@@ -76,11 +76,12 @@ Places, routes, sights and core values live in `content/config.json`, `content/d
 
 The content files are validated strictly, so a new destination (for example Madrid or Cape Town, FR-19) needs all of this in the same change, or `npm test` and CI fail and the app shows a content error on start:
 
-1. `content/destinations.json`: a lowercase kebab `id`, `name`, three-letter `iata`, `lat`, `lon`, `costFactor` (at most two decimals), `stampAngle` (whole degrees from -12 to 9) and a 2–3 sentence `fact`.
+1. `content/destinations.json`: a lowercase kebab `id`, `name`, three-letter `iata`, `lat`, `lon`, `costFactor` (at most two decimals), `stampAngle` (whole degrees from -12 to 9), a 2–3 sentence `fact` and `streetDrawing` (`assets/streets/<id>.svg`).
 2. `content/sights.json`: exactly 2 sights with ids `{destId}-{slug}`, whole-euro prices 8–20, a 1–2 sentence `fact`, `image`, an `imageAlt` starting with "Line drawing of" (for drawings), and `source`, `author` and `licence`.
 3. `public/assets/sights/`: one image file per sight, named exactly as its `image` path. An SVG drawing uses `viewBox="0 0 800 600"`, starts with the theme `<style>` block and strokes in `currentColor`.
-4. `content/routes.json`: at least one route that connects the destination to the network.
-5. Facts and images go through the fact-check process (NFR-8, see below).
+4. `public/assets/streets/<id>.svg`: the street drawing behind the Arrival fact card. It uses `viewBox="0 0 375 520"`, starts with the theme `<style>` block, strokes in `currentColor` and has no fills. The script that draws the existing ones is in [`tools/street-drawings/`](tools/street-drawings/).
+5. `content/routes.json`: at least one route that connects the destination to the network.
+6. Facts and images go through the fact-check process (NFR-8, see below).
 
 ### Content and image credits
 
@@ -113,6 +114,8 @@ Each sight in `content/sights.json` records the photo page as `source`, `"Claude
 The British Museum drawing also follows the overall layout of [British Museum - panoramic (20496222784).jpg](<https://commons.wikimedia.org/wiki/File:British_Museum_-_panoramic_(20496222784).jpg>) by Elliott Brown (CC BY-SA 2.0).
 
 When a photo replaces a drawing, save it at the same path (or as `.webp` and update `image`), record its source page, author and licence in `sights.json`, and update this table. Photos must come from Wikimedia Commons, Unsplash or Pexels, or be AI-generated, and are never hotlinked.
+
+The street drawings in `public/assets/streets/` (behind the Arrival fact card) are SVG line drawings by Claude (Anthropic), drawn by the script in [`tools/street-drawings/`](tools/street-drawings/). They are not derived from photos and are released under **CC0 1.0 (AI-generated; any rights waived by the Worldbound team)**. See [`public/assets/streets/README.md`](public/assets/streets/README.md).
 
 The destination and sight facts were drafted by one AI agent, fact-checked by a second AI agent with web sources (NFR-8), and then go through Christian's final check in the pull request. The fact-check report is in [`.docs/content-review/story-2-2-fact-check.md`](.docs/content-review/story-2-2-fact-check.md).
 

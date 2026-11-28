@@ -30,7 +30,8 @@
         "lon": 10.0,
         "costFactor": 1.0,
         "stampAngle": -5,
-        "fact": "Alpha is a test destination. It has two test sights."
+        "fact": "Alpha is a test destination. It has two test sights.",
+        "streetDrawing": "assets/streets/alpha.svg"
       },
       {
         "id": "beta-town",
@@ -40,7 +41,8 @@
         "lon": -20.0,
         "costFactor": 1.5,
         "stampAngle": 3,
-        "fact": "Beta Town is a test destination. It has two test sights."
+        "fact": "Beta Town is a test destination. It has two test sights.",
+        "streetDrawing": "assets/streets/beta-town.svg"
       }
     ]
   },

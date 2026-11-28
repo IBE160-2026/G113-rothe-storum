@@ -68,6 +68,7 @@ const SIGHTS_DIR = new URL("../../public/assets/sights/", import.meta.url);
 const SVG_THEME =
   "<style>:root{color:#0a1826}@media (prefers-color-scheme:dark){:root{color:#f4efe1}}</style>";
 const TOKENS_CSS = new URL("../../src/ui/styles/tokens.css", import.meta.url);
+const STREETS_DIR = new URL("../../public/assets/streets/", import.meta.url);
 
 function expectProblem(raw: RawContent, ...parts: string[]): void {
   const problems = problemsOf(raw);
@@ -204,10 +205,81 @@ describe("NFR-7 AR-6 content", () => {
       }
     });
 
+    it("FR-5 gives every destination its own street drawing (#106)", () => {
+      for (const d of content.destinations) {
+        expect(d.streetDrawing, d.id).toBe(`assets/streets/${d.id}.svg`);
+      }
+    });
+
+    // Exact names catch case mismatches that macOS hides, and orphan files.
+    it("NFR-7 has exactly one street drawing per destination, named after its id", () => {
+      const files = readdirSync(STREETS_DIR).filter(
+        (f) => !f.startsWith(".") && f !== "README.md",
+      );
+      expect(new Set(files)).toEqual(
+        new Set(content.destinations.map((d) => `${d.id}.svg`)),
+      );
+      expect(files).toHaveLength(8);
+    });
+
+    it("NFR-7 has 375 × 520 themed street line drawings with no fill, text, script or remote reference", () => {
+      // ArrivalSheet uses the file as a CSS mask, so any filled area would show
+      // as solid ink: only strokes, and no background rectangle.
+      for (const d of content.destinations) {
+        const svg = readFileSync(
+          new URL(d.streetDrawing.replace("assets/streets/", ""), STREETS_DIR),
+          "utf8",
+        );
+        expect(svg, d.id).toContain('viewBox="0 0 375 520"');
+        const rootEnd = svg.indexOf(">", svg.indexOf("<svg")) + 1;
+        expect(svg.slice(rootEnd).trimStart().startsWith(SVG_THEME), d.id).toBe(
+          true,
+        );
+        // Every shape sits in one group that sets no fill and a currentColor
+        // stroke, so no shape falls back to the default black fill.
+        const group = svg.match(
+          /<g\b(?=[^>]*\bfill="none")(?=[^>]*\bstroke="currentColor")[^>]*>/,
+        );
+        expect(
+          group,
+          `${d.id} has no <g fill="none" stroke="currentColor">`,
+        ).not.toBeNull();
+        const groupStart = group?.index ?? 0;
+        const groupEnd = svg.lastIndexOf("</g>");
+        expect(groupEnd, d.id).toBeGreaterThan(groupStart);
+        const shape = /<(path|circle|ellipse|rect|line|polyline|polygon)\b/i;
+        expect(svg.slice(0, groupStart), d.id).not.toMatch(shape);
+        expect(svg.slice(groupEnd), d.id).not.toMatch(shape);
+        const strokes = [
+          ...svg.matchAll(/(?<![\w-])stroke\s*[=:]\s*["']?([^"';\s>]+)/gi),
+        ].map((m) => m[1]);
+        expect(strokes.length, d.id).toBeGreaterThan(0);
+        for (const stroke of strokes) {
+          expect(stroke, `${d.id} stroke ${stroke}`).toBe("currentColor");
+        }
+        const fills = [
+          ...svg.matchAll(/fill\s*[=:]\s*["']?([^"';\s>]+)/gi),
+        ].map((m) => m[1]?.toLowerCase());
+        for (const fill of fills) {
+          expect(["none", "currentcolor"], `${d.id} fill ${fill}`).toContain(
+            fill,
+          );
+        }
+        expect(svg, d.id).not.toMatch(/<rect\b[^>]*width="(100%|375)"/i);
+        expect(svg, d.id).not.toMatch(
+          /<(text|script|image|foreignObject|use)\b/i,
+        );
+        expect(svg, d.id).not.toMatch(/@import/i);
+        expect(svg, d.id).not.toMatch(/href\s*=/i);
+        expect(svg, d.id).not.toMatch(/url\(/i);
+      }
+    });
+
     it("NFR-7 themes the SVGs with the current --color-ink tokens", () => {
       // The SVG theme block copies --color-ink (light, dark) as hex, because an
       // SVG in <img> cannot read CSS variables. A token change must update the
-      // 16 files in public/assets/sights/ and SVG_THEME together.
+      // 24 files (16 in public/assets/sights/, 8 in public/assets/streets/) and
+      // SVG_THEME together.
       const css = readFileSync(TOKENS_CSS, "utf8");
       const [light, dark] = [
         ...css.matchAll(/--color-ink:\s*(#[0-9a-f]{6});/gi),
@@ -574,6 +646,48 @@ describe("NFR-7 AR-6 content", () => {
         "sights[0].image",
         "must be assets/sights/<id>.svg or .webp",
       ],
+      [
+        "another destination's street drawing",
+        (r) =>
+          (r.destinations.destinations[0].streetDrawing =
+            "assets/streets/beta-town.svg"),
+        "destinations.json",
+        "destinations[0].streetDrawing",
+        "must be assets/streets/<id>.svg",
+      ],
+      [
+        "a .png street drawing",
+        (r) =>
+          (r.destinations.destinations[1].streetDrawing =
+            "assets/streets/beta-town.png"),
+        "destinations.json",
+        "destinations[1].streetDrawing",
+        "must be assets/streets/<id>.svg",
+      ],
+      [
+        "a hotlinked street drawing",
+        (r) =>
+          (r.destinations.destinations[0].streetDrawing =
+            "https://example.com/assets/streets/alpha.svg"),
+        "destinations.json",
+        "destinations[0].streetDrawing",
+        "must be assets/streets/<id>.svg",
+      ],
+      [
+        "a missing street drawing",
+        (r) => poke(r.destinations.destinations[1], "streetDrawing", undefined),
+        "destinations.json",
+        "destinations[1].streetDrawing",
+        "Invalid input: expected string, received undefined",
+      ],
+      [
+        "a street drawing on home",
+        (r) =>
+          poke(r.destinations.home, "streetDrawing", "assets/streets/home.svg"),
+        "destinations.json",
+        "home",
+        "streetDrawing",
+      ],
     ])("rejects %s", (_name, defect, file, path, text) => {
       expectProblem(withDefect(defect), file, path, text);
     });
@@ -751,14 +865,23 @@ describe("NFR-7 AR-6 content", () => {
       ],
       [
         "a duplicate place id",
-        (r) => (r.destinations.destinations[1].id = "alpha"),
+        // The street drawing follows the id, so only the duplicate is wrong (#106).
+        (r) =>
+          Object.assign(r.destinations.destinations[1], {
+            id: "alpha",
+            streetDrawing: "assets/streets/alpha.svg",
+          }),
         "destinations.json",
         "destinations[1].id",
         "duplicate place id",
       ],
       [
         "a destination reusing the id home",
-        (r) => (r.destinations.destinations[0].id = "home"),
+        (r) =>
+          Object.assign(r.destinations.destinations[0], {
+            id: "home",
+            streetDrawing: "assets/streets/home.svg",
+          }),
         "destinations.json",
         "destinations[0].id",
         "duplicate place id",
@@ -961,6 +1084,8 @@ describe("NFR-7 AR-6 content", () => {
         withDefect((r) => {
           poke(r.routes.routes[0].modes[0], "mode", "boat");
           r.destinations.destinations[1].id = "alpha";
+          r.destinations.destinations[1].streetDrawing =
+            "assets/streets/alpha.svg";
           // beta-town no longer exists, so drop its sights (Story 2.1).
           r.sights.sights = r.sights.sights.slice(0, 2);
         }),

@@ -34,3 +34,7 @@
 - source_spec: `.docs/implementation-artifacts/spec-gh-78-stamp-angle-content.md`
   summary: The README checklist for adding a destination (FR-19) does not say that the fixed tables in tests/content/content.test.ts (the 8-id list and the stamp-angle table) must be updated too.
   evidence: Blind Hunter BH1 in the gh-78 review; "loads home as Bergen and exactly 8 destinations" and the new angle test both list ids, so Madrid/Cape Town (Epic 5) fail them even when every README step is done.
+
+- source_spec: `.docs/implementation-artifacts/spec-gh-106-street-drawings.md`
+  summary: On short viewports (375 × 667) the arrival sheet starts at y ≈ 111, so only the rooftops of the street drawing show; on wide screens the drawing is a centred 375 px strip.
+  evidence: Checked in Chrome at 375 × 667 (GH-106 review, finding 11). The cause is the sheet height and the `.street` layer (`height: min(520px, 70vh)`, `contain`) in `ArrivalSheet.module.css`, Thomas's layout, not the SVGs.

@@ -19,8 +19,17 @@ import { App } from "../../src/ui/App";
 import { copy } from "../../src/ui/copy";
 
 const content = loadContent();
-const copenhagenFact =
-  content.destinations.find((d) => d.id === "copenhagen")?.fact ?? "";
+const copenhagen = content.destinations.find((d) => d.id === "copenhagen");
+const copenhagenFact = copenhagen?.fact ?? "";
+
+/** The street drawing in the card's layer, behind the dialog (#106). */
+function streetDrawingBehind(card: HTMLElement): string | null {
+  return (
+    card.parentElement
+      ?.querySelector("[data-street-drawing]")
+      ?.getAttribute("data-street-drawing") ?? null
+  );
+}
 
 function startOnMap() {
   window.localStorage.clear();
@@ -74,6 +83,8 @@ describe("Story 2.3 AC1 / FR-5 arrival card after travel", () => {
       within(card).getByRole("button", { name: copy.arrival.planDay }),
     ).toBeInTheDocument();
     expect(screen.getByRole("main")).toHaveAttribute("inert");
+    expect(streetDrawingBehind(card)).toBe("assets/streets/copenhagen.svg");
+    expect(streetDrawingBehind(card)).toBe(copenhagen?.streetDrawing);
   });
 
   it("Just passing through closes it; the city-day card stays on the map", async () => {
@@ -132,6 +143,7 @@ describe("Story 2.3 AC2 / FR-5 reopening the fact card", () => {
     });
     expect(within(card).getByText(copenhagenFact)).toBeInTheDocument();
     expect(within(card).getAllByRole("button")).toHaveLength(1);
+    expect(streetDrawingBehind(card)).toBe("assets/streets/copenhagen.svg");
 
     fireEvent.click(
       within(card).getByRole("button", { name: copy.arrival.close }),

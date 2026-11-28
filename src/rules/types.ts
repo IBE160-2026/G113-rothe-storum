@@ -35,6 +35,12 @@ export interface Destination extends Place {
    * characters (AD-7, NFR-6). Fact-checked per NFR-8.
    */
   fact: string;
+  /**
+   * The street drawing behind the Arrival fact card: always
+   * `assets/streets/{id}.svg`, a repo file and never a URL (EXPERIENCE →
+   * Content Assets). Decorative line art with no people or landmarks.
+   */
+  streetDrawing: string;
 }
 
 export interface ModeOption {
