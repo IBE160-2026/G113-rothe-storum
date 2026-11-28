@@ -31,3 +31,6 @@
 - source_spec: `.docs/implementation-artifacts/spec-polaroid-and-polaroid-sheet.md`
   summary: Settle whether DESIGN.md's "album strip of 118 px polaroids" (Journey summary) is the photo height or the whole print, before Story 3.3 uses `Polaroid size="large"`.
   evidence: Unverified, medium if wrong. DESIGN → Polaroid gives a "photo area 62–86 px tall", and `large` reads 118 px as the photo height, which makes a print about 171 px wide (two across 375 px). Review finding BH9; settle it with the design files for screen S8/J1 or by a decision of the Story 3.3 owner.
+- source_spec: `.docs/implementation-artifacts/spec-gh-78-stamp-angle-content.md`
+  summary: The README checklist for adding a destination (FR-19) does not say that the fixed tables in tests/content/content.test.ts (the 8-id list and the stamp-angle table) must be updated too.
+  evidence: Blind Hunter BH1 in the gh-78 review; "loads home as Bergen and exactly 8 destinations" and the new angle test both list ids, so Madrid/Cape Town (Epic 5) fail them even when every README step is done.
