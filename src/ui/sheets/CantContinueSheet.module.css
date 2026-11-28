@@ -1,0 +1,108 @@
+/* DESIGN.md → Can't-continue sheet (mockup CH2): ochre icon, the reason in
+   headline-sm, the line "This journey can't be completed.", the stranded
+   day bar (solid cells, an end rule, dashed overflow cells and words), and
+   one primary. The shell is sheet.module.css, with no close control. */
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-label-caps-family);
+  font-size: var(--font-label-caps-size);
+  letter-spacing: var(--font-label-caps-letter-spacing);
+  text-transform: uppercase;
+}
+
+.title {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-headline-sm-family);
+  font-size: var(--font-headline-sm-size);
+  font-weight: var(--font-headline-sm-weight);
+  line-height: var(--font-headline-sm-line-height);
+}
+
+.title:focus {
+  outline: none;
+}
+
+.icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-ochre);
+}
+
+.lede {
+  margin: 0;
+  color: var(--color-ink-body);
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line-height);
+}
+
+.bar {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-inset);
+}
+
+.labels {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
+  color: var(--color-ink-muted);
+  font-size: var(--font-caption-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.labels b {
+  color: var(--color-ink);
+}
+
+.cells {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-1);
+  margin: var(--space-2) 0 6px;
+}
+
+.in,
+.over {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  min-width: 0;
+  height: 30px;
+  box-sizing: border-box;
+  border-radius: 7px;
+  font-family: var(--font-chip-label-family);
+  font-size: var(--font-chip-label-size);
+  font-style: normal;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Days left: solid; overflow: dashed and muted. Shape and words carry the
+   difference, never colour alone. */
+.in {
+  border: 1.5px solid var(--color-ink);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.over {
+  border: 1.5px dashed var(--color-slot-dash);
+  background: transparent;
+  color: var(--color-ink-muted);
+}
+
+.end {
+  flex: none;
+  width: 2px;
+  margin: -3px 3px;
+  border-radius: 1px;
+  background: var(--color-ink);
+}

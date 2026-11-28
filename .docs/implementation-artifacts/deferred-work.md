@@ -43,3 +43,9 @@
 - source_spec: `.docs/implementation-artifacts/spec-3-3-journey-summary-and-new-journey.md`
   summary: No automated test pins that the Journey summary renders polaroids with `size="summary"` (D1, 118 px print); only the manual 375 px screenshots would catch a regression.
   evidence: Story 3.3 review R19 (Verification Gap); fix would be a `data-size` attribute on `Polaroid` and one assertion.
+- source_spec: `.docs/implementation-artifacts/spec-3-2-call-home-and-cant-continue-sheets.md`
+  summary: Test that the Call home sheet reached from the Map names the most recent stamp by its display name and empties the right slot (MapScreen `stampViews`), once Story 2.4 makes stamps reachable in app tests.
+  evidence: Story 3.2 review VG4; App-level tests reach the offer only with 0 stamps, and the store has no initial-state seam, so a wrong name or order in `stampViews` passes every test.
+- source_spec: `.docs/implementation-artifacts/spec-3-2-call-home-and-cant-continue-sheets.md`
+  summary: Test the Call home auto-open on a real return from City day (Story 2.4): it opens once if pending and does not reopen after "Not now".
+  evidence: Story 3.2 review BH19; the mount case is covered only by a synthetic `MountLater` harness because City day is not on this branch.

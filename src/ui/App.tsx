@@ -12,17 +12,28 @@
 //   the Map. Its "New journey" (and the reduced menu's, D5) goes to Start with
 //   the last name prefilled from this component's own `name` state. The ended
 //   game stays in the store until the next accepted `startJourney`.
+// - Story 3.2: a journey that ended away from home (`outcome` "failed") first
+//   shows the Can't-continue sheet over the inert Map; its "See your journey"
+//   opens the summary. Kept here, so they survive the Map's remounts: whether
+//   "See your journey" was pressed, and where the Call home sheet already
+//   opened by itself during this stay. Both reset on every new journey.
 import { useRef, useState } from "react";
 import { flushSync } from "react-dom";
-import { ContentProvider } from "../app/content";
+import { ContentProvider, useContent } from "../app/content";
 import { createDeviceStorage, type DeviceStorage } from "../app/storage";
 import { JourneyProvider, useJourney } from "../app/store";
 import { startJourney } from "../rules/apply";
 import { normalizeName } from "../rules/journey";
+import { callHomeStatus, daysRemaining, daysTotal } from "../rules/queries";
+import type { Content, GameState, PlaceId } from "../rules/types";
 import { IntroScreen, type IntroVariant } from "./screens/IntroScreen";
 import { MapScreen } from "./screens/MapScreen";
 import { JourneySummary } from "./screens/JourneySummary";
 import { StartScreen } from "./screens/StartScreen";
+import {
+  CantContinueSheet,
+  type CantContinue,
+} from "./sheets/CantContinueSheet";
 import { MenuSheet } from "./sheets/MenuSheet";
 
 type Screen =
@@ -38,8 +49,16 @@ function Screens({ storage }: { storage: DeviceStorage }) {
   const [name, setName] = useState(() => storage.lastName());
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const content = useContent();
+  /** Story 3.2: "See your journey" pressed on the Can't-continue sheet. */
+  const [endSeen, setEndSeen] = useState(false);
+  /** Story 3.2: the Call home sheet opened by itself at this place. */
+  const [callHomeAutoShownAt, setCallHomeAutoShownAt] =
+    useState<PlaceId | null>(null);
 
   function beginJourney() {
+    setEndSeen(false);
+    setCallHomeAutoShownAt(null);
     dispatch(startJourney({ name }));
     setScreen({ name: "starting" });
   }
@@ -96,6 +115,10 @@ function Screens({ storage }: { storage: DeviceStorage }) {
       );
     case "map": {
       const ended = state.game !== null && state.game.outcome !== null;
+      const cantContinue =
+        state.game !== null && !endSeen
+          ? cantContinueOf(state.game, content)
+          : null;
       const howToPlay = () => {
         setMenuOpen(false);
         setScreen({ name: "intro", variant: "inJourney" });
@@ -106,7 +129,7 @@ function Screens({ storage }: { storage: DeviceStorage }) {
       };
       return (
         <>
-          {state.game !== null && ended ? (
+          {state.game !== null && ended && cantContinue === null ? (
             <JourneySummary
               game={state.game}
               onNewJourney={toStart}
@@ -118,7 +141,15 @@ function Screens({ storage }: { storage: DeviceStorage }) {
             <MapScreen
               onOpenMenu={() => setMenuOpen(true)}
               menuButtonRef={menuButtonRef}
-              inert={menuOpen}
+              inert={menuOpen || cantContinue !== null}
+              callHomeAutoShownAt={callHomeAutoShownAt}
+              onCallHomeAutoShown={setCallHomeAutoShownAt}
+            />
+          )}
+          {cantContinue !== null && (
+            <CantContinueSheet
+              end={cantContinue}
+              onSeeJourney={() => setEndSeen(true)}
             />
           )}
           {menuOpen && (
@@ -132,6 +163,30 @@ function Screens({ storage }: { storage: DeviceStorage }) {
       );
     }
   }
+}
+
+/**
+ * The Can't-continue sheet's content for a journey the rules ended away from
+ * home, or null. Every number is a rules query (AD-3): left = daysRemaining(),
+ * the call home days from callHomeStatus(), the last day = daysTotal().
+ */
+function cantContinueOf(
+  game: GameState,
+  content: Content,
+): CantContinue | null {
+  if (game.outcome !== "failed") return null;
+  if (game.failReason === "stranded") {
+    return {
+      reason: "stranded",
+      callHomeDays: callHomeStatus(game, content).days,
+      left: daysRemaining(game, content),
+      lastDay: daysTotal(game, content),
+    };
+  }
+  const city =
+    content.destinations.find((d) => d.id === game.position)?.name ??
+    game.position;
+  return { reason: "outOfDays", city };
 }
 
 /** `storage` is injectable for tests; the app uses the browser's storage. */

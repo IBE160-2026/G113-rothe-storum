@@ -155,10 +155,10 @@ Variables are in `{braces}`. Values come from the rules layer or content data; t
 | dc.repeat | eyebrow "Day complete" · "Another day in {city}." · lede "A full day, well spent. No new stamp this time." | [ASSUMPTION] |
 | dc.actions | "New in album" · "Back to the map" · "View album" · [EXT] "{verb}" (night: "Board the train") | |
 | **Call home** | | |
-| call | "Call home" · "This costs 7 days and one stamp. No money needed." · "Calling home ends your journey without the goal." (PRD Decision N, #66) · "Day {day} → {dayAfter}" · "Stamps {n} → {n − 1} ({city} removed)" · "Slot {n} empties" · "Fly home to Bergen" · "Not now" / "Call home" | `{city}` = most recent stamp (FR-12). |
+| call | "Call home" · "This costs 7 days and one stamp. No money needed." · "Calling home ends your journey without the goal." (PRD Decision N, #66) · "Day {day} → {dayAfter}" · "Stamps {n} → {n − 1} ({city} removed)" · "Slot {n} empties" · "Fly home to Bergen" · "Not now" / "Call home" · [ASSUMPTION] unavailable reason (spec-3-2): "Not enough money (you have {money})" / otherwise "Not available" | `{city}` = most recent stamp (FR-12). |
 | call.noStamps | "This costs 7 days. You have no stamp to lose, and no money is needed." · "Stamps 0 — nothing to remove" | [ASSUMPTION] |
 | **Can't continue** | | |
-| end.stranded | "Calling home takes 7 days — you only have {left}." · "This journey can't be completed." · "Day {N} is the last day" · "{over} too many" (`{over}` in `{days}` form) · "See your journey" | CH2 |
+| end.stranded | "Calling home takes 7 days — you only have {left}." · "This journey can't be completed." · "Day {N} is the last day" · "{over} too many" (`{over}` in `{days}` form) · "See your journey" · [ASSUMPTION] from mockup CH2 (spec-3-2, D5): eyebrow "Call home" · "Days left {n}" · "Call home needs {n}" · day bar spoken label "Days {first} to {N} are left. Calling home needs {days}, {over} too many." · [ASSUMPTION] 0 days left (spec-3-2): spoken label "No days are left. Calling home needs {days}, {days} too many." | CH2 |
 | end.outOfDays | "You're out of days in {city}." · "This journey can't be completed." · "See your journey" | [ASSUMPTION] |
 | **Journey summary** | | |
 | sum.eyebrow | "Journey complete · home in Bergen" / failed: "Journey over · in {city}" | |
