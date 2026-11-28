@@ -68,3 +68,19 @@ test("200 % text: the text grows and no screen scrolls sideways", async ({
   ).toBeVisible();
   await noHorizontalScroll(page, "the end screen");
 });
+
+test("200 % text at 320 px: the Map does not scroll sideways", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/");
+  await page.evaluate(() =>
+    window.localStorage.setItem("worldbound.introSeen", "1"),
+  );
+  await page.reload();
+  await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+  await noHorizontalScroll(page, "Start at 320 px");
+  await page.getByRole("button", { name: "New journey" }).click();
+  // The wordmark is the logo (aria-hidden) and keeps its px size.
+  await noHorizontalScroll(page, "the Map at 320 px");
+});

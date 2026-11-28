@@ -98,16 +98,17 @@
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
   /* Type sizes in rem so text follows the reader's text size (epic-4-context:
      NFR-4/5, 200 % text; #97). 1rem = 16px, so the default look is unchanged.
-     Kept in px: the stamp code (text inside the stamp's SVG, DESIGN →
-     Typography, stamp-code exception) and the slot numeral (inside a fixed
-     circle, decorative). */
-  --font-wordmark-size: 1.1875rem; /* 19px */
+     Kept in px: the wordmark (the logo, aria-hidden; at 200 % it was wider
+     than a 320 px screen), the stamp code (text inside the stamp's SVG,
+     DESIGN → Typography, stamp-code exception) and the slot numeral (inside
+     a fixed circle, decorative). */
+  --font-wordmark-size: 19px;
   --font-wordmark-weight: 900;
   --font-wordmark-line-height: 1;
   --font-wordmark-letter-spacing: 0.5px;
   --font-wordmark-xl-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-wordmark-xl-size: 2.375rem; /* 38px */
+  --font-wordmark-xl-size: 38px;
   --font-wordmark-xl-weight: 900;
   --font-wordmark-xl-line-height: 1;
   --font-wordmark-xl-letter-spacing: 1px;
