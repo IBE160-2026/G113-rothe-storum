@@ -38,8 +38,8 @@ const SM1_FRS = [
 const EXPECTED_ROWS: Record<string, number> = {
   "FR-1": 7,
   "FR-4": 9,
-  "FR-6": 4,
-  "FR-7": 3,
+  "FR-6": 5,
+  "FR-7": 6,
   "FR-8": 8,
   "FR-9": 6,
   "FR-10": 6,
