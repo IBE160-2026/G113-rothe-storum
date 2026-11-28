@@ -28,7 +28,16 @@ Brukeren ba om en statussjekk av prosjektet. Deretter ba de om push hvis det ikk
   - Brukeren godkjente reviewteksten. Godkjenning postet, og PR-en merget som `0bd0526` (forelder `9d9b586`, den testede versjonen). Worktreen er fjernet.
   - Story 4.3 står fortsatt som `in-progress`. Det står i PR-en: skjermene i 2.5, 3.2 og 3.3 mangler, og VoiceOver-runden gjenstår.
 
+- **Re-review og merge av #83** (Story 2.3), gjort i en egen worktree `../Worldbound-pr83` (detached, fjernet etterpå). Thomas ba om ny review kl. 19:01.
+  - Funn 1 rettet i `6f02ffa` (`apply()`-sjekk i `confirmTravel`, som foreslått) med testen `ArrivalRejected.test.tsx`. Forslag 2 og 3 rettet i `5bd0982`.
+  - Kjørt på PR-en merget med main (`--no-commit`, avbrutt etterpå): ingen konflikter, `npm test` 494/494, lint og build ok, `playwright test` 3× (42/42), inkludert `contrast.spec.ts` fra #99 med ekte ankomstkort.
+  - Mutasjonssjekk: fjernet `accepted &&` midlertidig, og `ArrivalRejected.test.tsx` feilet. Med rettelsen tilbake besto den.
+  - Brukeren godkjente reviewteksten. Godkjenning postet med samme bunntekst som tidligere reviewer («Review gjort med Claude Code …»). Den linja var ikke med i teksten brukeren så. Merget som `1ad7182` (forelder `15b11f8`, den testede versjonen). Lukket #89 og #90.
+  - Story 2.3 står fortsatt som `in-progress` i `sprint-status.yaml`. Ifølge spec-en mangler gatetegningene: Christian skal legge til `streetDrawing`-skjema og data (8 SVG-er), og Thomas har allerede laget visningen.
+  - Etter mergen har #101 og #94 konflikt med main. #91, #95 og #102 kan merges.
+
 ### Åpne punkter
-- #83 og #101 venter på review. Begge har nå konflikt i `sprint-status.yaml`.
+- #101 venter på review og har nå konflikt med main.
+- Story 2.3: `streetDrawing`-skjema og data (Christians del ifølge spec-2-3) er ikke startet, og det finnes ikke noe issue for det.
 - `arrival.count()` i `contrast.spec.ts` bør bli `expect(arrival).toBeVisible()` når #83 er merget (kommentar i reviewen av #99, ikke ført som eget issue).
 - Strukturelt problem: alle PR-er endrer `last_updated` i `sprint-status.yaml`, så hver merge gir konflikt i de andre åpne PR-ene. Ført som #104.
