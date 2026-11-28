@@ -33,7 +33,7 @@ Thomas Rothe (UI owner) and Christian Storum (rules owner), agreed on PR #70, 20
 
 - **Ownership:** Christian owns `src/rules/`, including the new `travelPreview()` query (#71). This branch does not touch `src/rules/` and has no mock or copy of it.
 - **Temporary journey end:** when `game.outcome` is set by the rules, `TemporaryJourneyEnd` shows the outcome headline, the failure reason, "Goal reached / not reached", "Called home" when relevant, and "New journey". It is marked temporary in code (`data-temporary="journey-end"`) and replaced by Story 3.2 (Can't-continue sheet) and Story 3.3 (Journey summary). No new mechanics.
-- **#64:** a destination chip shows the cheapest *available* price from `routesFrom()`. When no mode is available it shows the short variant with the cheapest mode's reason: "Not enough money" (existing, decision B in spec-1-6) or **"Not enough days"** (wording approved by Thomas as UX owner, 2026-11-25; **pending Christian's confirmation**, asked on PR #70).
+- **#64:** a destination chip shows the cheapest *available* price from `routesFrom()`. When no mode is available it shows the short variant with the cheapest mode's reason: "Not enough money" (existing, decision B in spec-1-6) or **"Not enough days"** (wording approved by Thomas as UX owner, 2026-11-25; confirmed by Christian in his review of #73 on 2026-11-28).
 - **#65:** `useBackToClose` pops its history entry when the screen unmounts with a sheet open, and never goes back twice (a `closing` flag covers `close()` before its `popstate` arrives). Confirming travel pops the entry and closes at once.
 - **Navigation:** Esc, ×, scrim and browser Back close the sheet in both contents. "Not now" swaps back to the route content with nothing changed.
 

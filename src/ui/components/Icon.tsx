@@ -17,6 +17,8 @@ const PATHS = {
   check: "M5 12.5l4.5 4.5L19 7",
   open: "M12 3a9 9 0 110 18 9 9 0 010-18z",
   photo: "M4 7h4l2-3h4l2 3h4v12H4zM12 10a3 3 0 110 6 3 3 0 010-6z",
+  stamp:
+    "M12 3a9 9 0 110 18 9 9 0 010-18zM12 6.5a5.5 5.5 0 110 11 5.5 5.5 0 010-11zM9.5 12l1.8 1.8 3.2-3.6",
 } as const;
 
 export type IconName = keyof typeof PATHS | TransportMode;
