@@ -125,4 +125,21 @@ describe("UX-DR2 useBackToClose", () => {
     push.mockRestore();
     back.mockRestore();
   });
+
+  it("Story 2.4: whenSettled waits for a pending popstate, or runs at once", () => {
+    const back = vi.spyOn(window.history, "back").mockImplementation(() => {});
+    const { result } = renderHook(() => useBackToClose(() => {}));
+    const now = vi.fn();
+    result.current.whenSettled(now);
+    expect(now).toHaveBeenCalledTimes(1);
+
+    act(() => result.current.open());
+    result.current.close({ silent: true });
+    const later = vi.fn();
+    result.current.whenSettled(later);
+    expect(later).not.toHaveBeenCalled();
+    pop();
+    expect(later).toHaveBeenCalledTimes(1);
+    back.mockRestore();
+  });
 });

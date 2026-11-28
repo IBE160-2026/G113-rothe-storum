@@ -3,9 +3,9 @@
 // decides (AD-2). Once the game state has changed, the day was accepted and
 // Day complete shows the result; a rejected day leaves the state unchanged and
 // City day stays, with its draft. The App opens this flow from "Plan the day"
-// (Story 2.3) and returns to the Map with `onDone` (wired after #73 and #83,
-// spec-2-4).
-import { useState } from "react";
+// (Story 2.3) and returns to the Map with `onDone`, also on Esc; the App
+// handles browser Back (one history entry for the flow).
+import { useEffect, useRef, useState } from "react";
 import { useJourney } from "../../app/store";
 import { spendCityDay } from "../../rules/apply";
 import type { GameState } from "../../rules/types";
@@ -20,7 +20,23 @@ interface Props {
 export function CityDayFlow({ onDone }: Props) {
   const { state, dispatch } = useJourney();
   const [before, setBefore] = useState<GameState | null>(null);
+  const onDoneRef = useRef(onDone);
   const game = state.game;
+
+  useEffect(() => {
+    onDoneRef.current = onDone;
+  });
+
+  // Esc returns to the Map from both screens (EXPERIENCE → Back navigation).
+  // An open Polaroid sheet stops its own Esc, so it closes first.
+  useEffect(() => {
+    function onKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") onDoneRef.current();
+    }
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, []);
+
   if (game === null) return null;
 
   if (before !== null && game !== before) {

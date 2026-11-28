@@ -271,8 +271,6 @@ export const copy = {
     endDay: (total: number) => `End the day — ${euros(total)}`,
     totalLive: (total: number, moneyAfter: number) =>
       `Total ${euros(total)}, money after ${euros(moneyAfter)}`,
-    // Read between the before and after values instead of the arrow (#89).
-    to: "to",
     day: (n: number) => `Day ${n}`,
     ofTotal: (total: number) => `of ${total}`,
   },

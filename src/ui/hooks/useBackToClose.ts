@@ -11,6 +11,10 @@
 // `onBack` on that popstate, so it cannot move focus; and a sheet opened
 // before it arrives pushes its entry only after it, so the late popstate
 // cannot close the new sheet.
+// Story 2.4: `whenSettled` runs a callback once the pending popstate has
+// arrived (at once if none is pending). Another screen that pushes its own
+// entry (City day, after "Plan the day" closes the arrival card) waits for
+// it; otherwise that late back() would pop the new screen's entry instead.
 import { useCallback, useEffect, useRef } from "react";
 
 export interface BackToClose {
@@ -23,6 +27,8 @@ export interface BackToClose {
    * closed the sheet itself and `onBack` must not run.
    */
   close: (options?: { silent?: boolean }) => boolean;
+  /** Runs `callback` after a pending `close()`'s popstate, or at once. */
+  whenSettled: (callback: () => void) => void;
 }
 
 export function useBackToClose(onBack: () => void): BackToClose {
@@ -33,6 +39,8 @@ export function useBackToClose(onBack: () => void): BackToClose {
   const closing = useRef<{ silent: boolean } | null>(null);
   /** `open()` while closing: push once that `popstate` has arrived. */
   const pushLater = useRef(false);
+  /** Callbacks waiting for the pending `popstate` (whenSettled). */
+  const settled = useRef<(() => void)[]>([]);
 
   useEffect(() => {
     onBackRef.current = onBack;
@@ -51,6 +59,9 @@ export function useBackToClose(onBack: () => void): BackToClose {
         } else if (!silent) {
           onBackRef.current();
         }
+        const waiting = settled.current;
+        settled.current = [];
+        for (const callback of waiting) callback();
         return;
       }
       if (!pushed.current) return;
@@ -94,5 +105,10 @@ export function useBackToClose(onBack: () => void): BackToClose {
     return true;
   }, []);
 
-  return { open, close };
+  const whenSettled = useCallback((callback: () => void) => {
+    if (closing.current) settled.current.push(callback);
+    else callback();
+  }, []);
+
+  return { open, close, whenSettled };
 }

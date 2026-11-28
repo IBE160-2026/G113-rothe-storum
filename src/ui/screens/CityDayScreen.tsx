@@ -21,7 +21,9 @@ import type { GameState, SightPlanView } from "../../rules/types";
 import { Icon } from "../components/Icon";
 import { sightImageUrl } from "../components/Polaroid";
 import { StatusBar } from "../components/StatusBar";
+import { ToArrow } from "../components/ToArrow";
 import { copy } from "../copy";
+import { dayLabel } from "../dayLabel";
 import { usePolaroidSheet } from "../hooks/usePolaroidSheet";
 import controls from "../styles/controls.module.css";
 import styles from "./CityDayScreen.module.css";
@@ -32,19 +34,6 @@ interface Props {
   onBack: () => void;
   /** "End the day" with the chosen sights; the caller dispatches. */
   onEnd: (sightIds: string[]) => void;
-}
-
-/**
- * The before/after arrow: seen as "→", read as "to" (#89, Christian's review
- * of #73: `aria-label` on a `<p>` is not allowed and VoiceOver ignores it).
- */
-function Arrow() {
-  return (
-    <>
-      <span aria-hidden="true">→</span>
-      <span className={controls.visuallyHidden}> {copy.cityDay.to} </span>
-    </>
-  );
 }
 
 function sightReason(view: SightPlanView): string | null {
@@ -76,10 +65,10 @@ export function CityDayScreen({ game, onBack, onEnd }: Props) {
     .filter((v) => v.selected && !v.inAlbum)
     .map((v) => sightOf(v.id))
     .filter((s) => s !== undefined);
-  // `{day}` format rule: min(daysUsed + 1, N). A core city day is one day
-  // (FR-8); the plan has no day field yet (spec-2-4, deviation).
-  const dayBefore = Math.min(game.daysUsed + 1, total);
-  const dayAfter = Math.min(game.daysUsed + 2, total);
+  // A core city day is one day (FR-8). The plan has no day field yet, so the
+  // UI adds it here until #92 gives `daysUsedAfter` (spec-2-4, deviation).
+  const dayBefore = dayLabel(game.daysUsed, total);
+  const dayAfter = dayLabel(game.daysUsed + 1, total);
 
   function toggle(view: SightPlanView) {
     if (view.selected) {
@@ -222,7 +211,7 @@ export function CityDayScreen({ game, onBack, onEnd }: Props) {
                   <span className={styles.from}>
                     {copy.cityDay.price(game.money)}
                   </span>
-                  <Arrow />
+                  <ToArrow />
                   <b>{copy.cityDay.price(plan.moneyAfter)}</b>
                 </p>
                 <p className={styles.box}>
@@ -230,7 +219,7 @@ export function CityDayScreen({ game, onBack, onEnd }: Props) {
                   <span className={styles.from}>
                     {copy.cityDay.day(dayBefore)}
                   </span>
-                  <Arrow />
+                  <ToArrow />
                   <b>{copy.cityDay.day(dayAfter)}</b>
                   <span className={styles.from}>
                     {copy.cityDay.ofTotal(total)}

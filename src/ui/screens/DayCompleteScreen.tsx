@@ -19,6 +19,7 @@ import { Polaroid, resolveAlbumEntry } from "../components/Polaroid";
 import { Stamp } from "../components/Stamp";
 import { StatusBar } from "../components/StatusBar";
 import { copy } from "../copy";
+import { dayLabel } from "../dayLabel";
 import { usePolaroidSheet } from "../hooks/usePolaroidSheet";
 import controls from "../styles/controls.module.css";
 import styles from "./DayCompleteScreen.module.css";
@@ -121,7 +122,7 @@ export function DayCompleteScreen({ before, game, onDone }: Props) {
                 {copy.dayComplete.daysLeft(daysRemaining(game, content))}
               </small>
             </dt>
-            <dd>{copy.dayComplete.day(Math.min(game.daysUsed + 1, total))}</dd>
+            <dd>{copy.dayComplete.day(dayLabel(game.daysUsed, total))}</dd>
           </div>
         </dl>
 

@@ -91,7 +91,9 @@ function renderFlowInCopenhagen() {
 }
 
 const toggle = (name: string, price: number) =>
-  screen.getByRole("button", { name: copy.cityDay.toggleLabel(name, price) });
+  screen.getByRole("button", {
+    name: copy.cityDay.toggleLabel(name, price),
+  });
 
 beforeEach(() => {
   window.history.replaceState(null, "");
@@ -137,11 +139,11 @@ describe("Story 2.4 AC1 / FR-8 FR-21 sights and the running total", () => {
       .closest("p");
     expect(moneyBox).not.toHaveAttribute("aria-label");
     expect(moneyBox?.textContent).toBe(
-      `${copy.cityDay.price(1270)}→ ${copy.cityDay.to} ${copy.cityDay.price(both.moneyAfter ?? 0)}`,
+      `${copy.cityDay.price(1270)}→ ${copy.beforeAfter.to} ${copy.cityDay.price(both.moneyAfter ?? 0)}`,
     );
     const dayBox = screen.getByText(copy.cityDay.day(7)).closest("p");
     expect(dayBox?.textContent).toBe(
-      `${copy.cityDay.day(6)}→ ${copy.cityDay.to} ${copy.cityDay.day(7)}${copy.cityDay.ofTotal(30)}`,
+      `${copy.cityDay.day(6)}→ ${copy.beforeAfter.to} ${copy.cityDay.day(7)}${copy.cityDay.ofTotal(30)}`,
     );
 
     fireEvent.click(toggle(eiffel.name, eiffel.price));
