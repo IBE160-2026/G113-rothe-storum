@@ -38,6 +38,6 @@ Brukeren ba om en statussjekk av prosjektet. Deretter ba de om push hvis det ikk
 
 ### Åpne punkter
 - #101 venter på review og har nå konflikt med main.
-- Story 2.3: `streetDrawing`-skjema og data (Christians del ifølge spec-2-3) er ikke startet. Ført som #106.
+- Story 2.3: `streetDrawing`-skjema og data (Christians del ifølge spec-2-3) er ikke startet. Ført som #106, med en kommentar som samler kravene fra EXPERIENCE.md, det manglende skjemafeltet og koblingen som mangler i `MapScreen.tsx` (`streetDrawing` sendes ikke til `<ArrivalSheet>`).
 - `arrival.count()` i `contrast.spec.ts` bør bli `expect(arrival).toBeVisible()` når #83 er merget (kommentar i reviewen av #99, ikke ført som eget issue).
 - Strukturelt problem: alle PR-er endrer `last_updated` i `sprint-status.yaml`, så hver merge gir konflikt i de andre åpne PR-ene. Ført som #104.
