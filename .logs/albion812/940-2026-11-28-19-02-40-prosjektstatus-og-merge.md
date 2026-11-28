@@ -23,4 +23,4 @@ Brukeren ba om en statussjekk av prosjektet. Deretter ba de om push hvis det ikk
 ### Åpne punkter
 - #99 må reviewes på nytt etter `3cf315a`, og konflikten i `last_updated` må løses før merge.
 - #83 og #101 venter på review. Begge har nå konflikt i `sprint-status.yaml`.
-- Strukturelt problem: alle PR-er endrer `last_updated` i `sprint-status.yaml`, så hver merge gir konflikt i de andre åpne PR-ene. Foreslått som issue, venter på brukerens godkjenning.
+- Strukturelt problem: alle PR-er endrer `last_updated` i `sprint-status.yaml`, så hver merge gir konflikt i de andre åpne PR-ene. Ført som #104.
