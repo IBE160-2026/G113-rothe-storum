@@ -24,9 +24,13 @@ Hver PR reviewes av det andre medlemmet før merge, og hvert medlem logger sine 
 
 WORLDBOUND: NOMAD is a mobile-first browser travel game built with Vite, React and TypeScript. It runs locally; no `.env` file, API keys or accounts are needed.
 
+**The game (PRD §1):** you leave Bergen with €1,500 and 30 days, travel between eight world destinations by plane, train or bus, and have to collect five passport stamps and be home before the days run out. Every choice trades time against money. A journey takes one sitting and is not saved. It is made for players on the phone they already carry, and for the course: the rules are small, deterministic and tested, and the content is reviewable data.
+
+**Status:** the rules for the whole core game are done and tested. The screens are being built story by story; what is merged and what is in review is tracked in [`sprint-status.yaml`](.docs/implementation-artifacts/sprint-status.yaml).
+
 ### Prerequisites
 
-- Node.js `^22.22.2 || ^24.15.0 || >=26` (tested with 26.8.1)
+- Node.js `^22.22.2 || ^24.15.0 || >=26` (tested with 26.8.1 and 24.21.0)
 - npm (bundled with Node.js; tested with 11.19.0)
 - To play: a current browser (Chrome ≥ 107, Safari ≥ 16, Firefox ≥ 125). The floor comes from `Intl.Segmenter` (counts the traveller name in graphemes; Firefox ≥ 125) and Vite's default build target (baseline-widely-available; Chrome ≥ 107, Safari ≥ 16).
 
@@ -38,6 +42,10 @@ npx playwright install chromium   # one-time browser download for the end-to-end
 ```
 
 On macOS 13, Playwright has no Chromium build, so `npx playwright install chromium` fails. Install Google Chrome instead and run the end-to-end tests with `PW_CHANNEL=chrome npm run test:e2e`.
+
+npm 11 may print `npm warn install-scripts … approve <pkg>`. No action is needed: the app, the tests and the build do not depend on those scripts.
+
+Checked on 2026-11-28 from a fresh clone of `main` on macOS 13 (Node 24.21.0, npm 11.19.0): `npm install`, `npm test`, `npm run build`, `npm run lint` and `PW_CHANNEL=chrome npm run test:e2e` all pass in about a minute with a warm npm cache.
 
 ### Scripts
 
@@ -64,7 +72,18 @@ src/ui/          React screens, sheets, components, copy.ts and styles/tokens.cs
 tests/           rules, content, balance, ui, e2e and fixtures
 ```
 
-`npm run test:e2e` builds the app first and serves it on port 4173, so stop any running `npm run preview` before you start it.
+### Tests
+
+| Where                        | What                                                                                              | Run                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------- | ------------------ |
+| `tests/rules/`               | Every testable rule consequence of the PRD, named by FR id (`describe("FR-8 …")`)                 | `npm test`         |
+| `tests/balance/`             | The balance requirement SM-3: which journeys can reach the goal with the real content             | `npm test`         |
+| `tests/content/`             | The real content files against their schemas                                                      | `npm test`         |
+| `tests/ui/`                  | Screens and sheets with Testing Library, through the real store and rules                         | `npm test`         |
+| `tests/traceability.test.ts` | That every FR in the [FR test map](.docs/test-report/fr-test-map.md) points at a test that exists | `npm test`         |
+| `tests/e2e/`                 | The app in a browser (Playwright) at 375 × 812                                                    | `npm run test:e2e` |
+
+Run one file with `npx vitest run tests/rules/travel.test.ts`, or one e2e spec with `npx playwright test travel`. `npm run test:e2e` builds the app first and serves it on port 4173, so stop any running `npm run preview` before you start it.
 
 GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs `npm run lint`, `npm test` and `npm run build` on every pull request and on pushes to `main`. Run `npm run test:e2e` locally; it is not part of CI yet.
 
@@ -116,10 +135,25 @@ When a photo replaces a drawing, save it at the same path (or as `.webp` and upd
 
 The destination and sight facts were drafted by one AI agent, fact-checked by a second AI agent with web sources (NFR-8), and then go through Christian's final check in the pull request. The fact-check report is in [`.docs/content-review/story-2-2-fact-check.md`](.docs/content-review/story-2-2-fact-check.md).
 
+### How we work (AI and review)
+
+The game is built with Claude Code under the team's control, following the BMAD method:
+
+1. Planning documents first: [product brief](.docs/planning-artifacts/briefs/brief-worldbound-nomad-2026-09-15/brief.md), [PRD](.docs/planning-artifacts/prds/prd-worldbound-nomad-2026-10-12/prd.md), [UX](.docs/planning-artifacts/ux-designs/ux-worldbound-nomad-2026-10-13/EXPERIENCE.md), [architecture](.docs/planning-artifacts/architecture/architecture-worldbound-nomad-2026-11-13/ARCHITECTURE-SPINE.md) and [epics](.docs/planning-artifacts/epics.md).
+2. One story at a time: a spec in [`.docs/implementation-artifacts/`](.docs/implementation-artifacts/) (decisions, acceptance criteria, test evidence), then one branch and one pull request.
+3. Every pull request is reviewed by the other team member before merge, and CI must be green. Review comments, found defects and the fixes are in the pull requests on GitHub.
+4. Every AI session is logged in [`.logs/`](.logs/) (one folder per member): the task, the plan, what the AI did, the human decisions and the tests. Open points become GitHub issues.
+5. The rules for working with Claude Code in this repository are in [`CLAUDE.md`](CLAUDE.md).
+
 ### Documentation
 
 - [Product requirements (PRD)](.docs/planning-artifacts/prds/prd-worldbound-nomad-2026-10-12/prd.md)
 - [Architecture spine](.docs/planning-artifacts/architecture/architecture-worldbound-nomad-2026-11-13/ARCHITECTURE-SPINE.md)
 - [Epics and stories](.docs/planning-artifacts/epics.md)
 - [Sprint plan](.docs/implementation-artifacts/sprint-plan.md)
+- [UX: experience](.docs/planning-artifacts/ux-designs/ux-worldbound-nomad-2026-10-13/EXPERIENCE.md) and [design](.docs/planning-artifacts/ux-designs/ux-worldbound-nomad-2026-10-13/DESIGN.md)
+- [Sprint status](.docs/implementation-artifacts/sprint-status.yaml) and story specs in [`.docs/implementation-artifacts/`](.docs/implementation-artifacts/)
+- [FR test map](.docs/test-report/fr-test-map.md) (every rule consequence → its test)
 - [Session logs](.logs/) (one folder per team member)
+- [Assessment guide](.docs/reference/sensorveiledning-ibe160-del1.pdf) (course material)
+- External reference, **not about this project**: [`architecture/technology.md`](.docs/planning-artifacts/architecture/technology.md) holds notes on another website's stack (Pytagoras Forlag), kept only as background for the technology choice.
