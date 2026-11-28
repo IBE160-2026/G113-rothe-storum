@@ -1,22 +1,43 @@
 // Resting panel and destination chips (EXPERIENCE → Resting panel,
 // Destination chip; DESIGN → Resting panel, Destination chip, Map key). The
 // chips are the complete non-map path to every destination (Tap rule 6,
-// UX-DR4). Everything shown comes from routesFrom(): the chip's price is the
-// lowest price among the options it returns, and the short variant shows when
-// that option's reason is NOT_ENOUGH_MONEY (decision B, spec-1-6).
+// UX-DR4). Everything shown comes from routesFrom() (AD-3):
+// - #64 (Story 1.7): the price is the lowest among the *available* options, so
+//   a chip never advertises a mode the player cannot take.
+// - When no option is available, the chip shows the short variant with a
+//   reason drawn from all options (#73 review, finding 3): "Not enough days"
+//   (#64, wording pending Christian's confirmation) only when every option
+//   lacks days; "Not enough money" (decision B, spec-1-6) when any lacks
+//   money, since the rules check money first and more money could make it
+//   possible; any other code reads "Not available" (copy.route.unavailable).
 import type { MouseEvent } from "react";
 import type { PlaceId, RouteView, TravelOption } from "../../rules/types";
 import { copy } from "../copy";
 import styles from "./RestingPanel.module.css";
 import { MarkerShape, type MarkerState } from "./WorldMap";
 
-/** The option with the lowest price, as routesFrom() lists it. */
-export function cheapestOption(route: RouteView): TravelOption | undefined {
-  return route.options.reduce<TravelOption | undefined>(
+/** The option with the lowest price among `options`, as routesFrom() lists them. */
+function cheapest(options: readonly TravelOption[]): TravelOption | undefined {
+  return options.reduce<TravelOption | undefined>(
     (best, option) =>
       best === undefined || option.price < best.price ? option : best,
     undefined,
   );
+}
+
+/** The cheapest option the player can take now (#64). */
+export function cheapestAvailableOption(
+  route: RouteView,
+): TravelOption | undefined {
+  return cheapest(route.options.filter((o) => o.available));
+}
+
+/** Why nothing on the route fits, from every option's reason (#73 review). */
+export function shortReason(route: RouteView): string {
+  const reasons = route.options.map((o) => o.reason);
+  if (reasons.every((r) => r === "NOT_ENOUGH_DAYS")) return copy.map.chipNoDays;
+  if (reasons.includes("NOT_ENOUGH_MONEY")) return copy.map.chipShort;
+  return copy.route.unavailable;
 }
 
 interface Props {
@@ -45,15 +66,15 @@ export function RestingPanel({ place, routes, nameOf, homeId, onOpen }: Props) {
       <p className={styles.caption}>{copy.map.panelCaption(place)}</p>
       <ul className={styles.chips}>
         {routes.map((route) => {
-          const cheapest = cheapestOption(route);
-          if (!cheapest) return null;
-          const short = cheapest.reason === "NOT_ENOUGH_MONEY";
+          if (route.options.length === 0) return null;
+          const available = cheapestAvailableOption(route);
+          const short = available === undefined;
           const isHome = route.to === homeId;
-          const detail = short
-            ? copy.map.chipShort
-            : isHome
-              ? copy.map.chipHome(cheapest.price)
-              : copy.map.chipFrom(cheapest.price);
+          const detail = available
+            ? isHome
+              ? copy.map.chipHome(available.price)
+              : copy.map.chipFrom(available.price)
+            : shortReason(route);
           return (
             <li key={route.to}>
               <button
