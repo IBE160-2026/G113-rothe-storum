@@ -7,6 +7,7 @@ import { useContent } from "../../app/content";
 import { daysRemaining, daysTotal } from "../../rules/queries";
 import type { GameState } from "../../rules/types";
 import { copy } from "../copy";
+import { dayLabel } from "../dayLabel";
 import { Icon } from "./Icon";
 import styles from "./StatusBar.module.css";
 
@@ -14,8 +15,7 @@ export function StatusBar({ game }: { game: GameState }) {
   const content = useContent();
   const total = daysTotal(game, content);
   const left = daysRemaining(game, content);
-  // `{day}` format rule: min(daysUsed + 1, N), never "Day 31".
-  const day = Math.min(game.daysUsed + 1, total);
+  const day = dayLabel(game.daysUsed, total);
   const goal = content.config.goalStamps;
   const names = new Map(content.destinations.map((d) => [d.id, d.name]));
   const stampedCities = game.stamps.map((s) => names.get(s.id) ?? s.id);

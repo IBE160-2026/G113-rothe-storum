@@ -1,6 +1,6 @@
 # Release readiness — core (Epics 1–4)
 
-**As of 2026-11-28 21:00**, `main` = `81983a4` (#93, #96 and #98 merged at 19:00). Compiled by Claude Code for Thomas from GitHub (PR states, CI) and a trial merge; to be updated as PRs merge. Code freeze: Sunday 13 December; submission: Tuesday 15 December (sprint plan).
+**As of 2026-11-28 22:00**, `main` = `b5764f6`: #93, #96, #98, #99, #83 and #103 merged by Christian. `main` checked locally: lint, `npm test` 494/494, build, e2e 14/14. Compiled by Claude Code for Thomas from GitHub (PR states, CI) and a trial merge; to be updated as PRs merge. Code freeze: Sunday 13 December; submission: Tuesday 15 December (sprint plan).
 
 ## Stories
 
@@ -9,15 +9,15 @@
 | 1.1–1.6 | ✅ merged | `main` | — |
 | 1.7 Travel and travel home | ✅ merged (#73, `31c519b`) | `main` (sprint status on `main` still says "review"; #83 sets it to done) | — |
 | 2.1 City day rules, 2.2 Fact cards and content | ✅ merged | `main` | — |
-| 2.3 Arrival card and city-day card | 🟡 review fixes done (`6f02ffa`, `5bd0982`), `main` merged in, re-review requested | #83 | Christian's re-review |
-| 2.4 City day and Day complete | 🟡 draft; the app integration is done and tested | #91 (on #83) | #92 `daysUsedAfter` (Christian), then review |
+| 2.3 Arrival card and city-day card | ✅ merged (#83, `1ad7182`); street drawings still to come | `main` | #106 (Christian: `streetDrawing` schema and 8 SVGs); then one line in `MapScreen` (Thomas) |
+| 2.4 City day and Day complete | 🟡 draft; `main` merged in (`ec8ea67`), only 2.4 in the diff | #91 | #92 `daysUsedAfter` (Christian), then review |
 | 2.5 Passport and album | ⬜ not started | — | Christian |
 | 3.1 End rules | ✅ merged | `main` | — |
 | 3.2 Call home and Can't-continue | 🟠 spec only | #94 (draft) | Two UX decisions (Thomas): D1, and Can't-continue vs the arrival card |
 | 3.3 Journey summary | 🟡 ready, Thomas's review requested; Thomas's assessment: no blocking findings (see below) | #101 | Thomas's review decision |
 | 4.1 Journey and balance tests | ✅ merged | `main` | — |
 | 4.2 E2e tests | 🟡 draft: UJ-1 to the end screen, home early, the 30-day limit, UJ-2 to Rome; CI e2e job | #95 (on #91) | #83 and #91; "expected summary" after #101; UJ-2 after #94/3.2 |
-| 4.3 Accessibility pass | 🟡 #96 and #98 merged; #99 (report) needs re-approval after `3cf315a`; #103 follows up #98; #105 `document.title` per screen (draft, on #91) | from `main`; #105 on #91 | Merge of #99 and #103; #105 after #91; the 2.5/3.2 screens |
+| 4.3 Accessibility pass | 🟡 #96, #98, #99, #103 merged; #107 review follow-ups (ready); #105 `document.title` per screen (draft, on #91) | `main`; #107; #105 on #91 | #107 review; #105 after #91 and #101; the 2.5/3.2 screens |
 | 4.4 Playtest and report | ⬜ not started | — | A playable core (2.3, 2.4, 3.3 merged; 3.2 for UJ-2) |
 | 4.5 README and repository | 🟡 first pass (draft) | #102 | Final check last |
 
@@ -45,12 +45,12 @@ The playable core then runs end to end in the browser: Start → travel → arri
 
 ## Process (#104)
 
-PRs change only their own story line in `sprint-status.yaml`; `last_updated` is set on `main` after a merge (Christian's proposal in #104). Thomas's PRs follow this from now on.
+`sprint-status.yaml` is changed only on `main` after a merge (Christian's #104, branch `gh-104-sprint-status-on-main`). Thomas's open PRs (#91, #95, #102, #105, #107) no longer change it.
 
 ## Recommended integration order
 
-1. ~~#93, #96, #98~~ — merged 2026-11-28 19:00.
-2. **#83** (2.3) — review fixes done; it has merged #103's branch, so #83 and #103 can go in either order. **#99** and **#103** — approved / small.
+1. ~~#93, #96, #98, #99, #83, #103~~ — merged 2026-11-28.
+2. **#107** (review follow-ups) — ready, independent.
 3. **#101** (3.3) — after Thomas's review. If #83 is merged first, #101 merges `main` and adds "Just passing through" to `playToSummary` (`JourneySummary.test.tsx`); the rest merges cleanly.
 4. **#92** (Christian, small rules change) → **#91** (2.4): merge `main`, resolve `App.tsx` as above, switch the day box to `daysUsedAfter`, mark ready.
 5. **#95** (4.2): retarget to `main`, update UJ-1's end to the Journey summary and assert it, mark ready.

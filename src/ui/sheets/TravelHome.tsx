@@ -9,7 +9,9 @@
 import type { Ref } from "react";
 import type { TravelOption, TravelPreview } from "../../rules/types";
 import { Icon } from "../components/Icon";
+import { ToArrow } from "../components/ToArrow";
 import { copy } from "../copy";
+import { dayLabel } from "../dayLabel";
 import controls from "../styles/controls.module.css";
 import styles from "./RouteSheet.module.css";
 
@@ -45,9 +47,8 @@ export function TravelHome({
 }: Props) {
   const verb = copy.home.verb[option.mode];
   const reached = preview.outcome === "goalReached";
-  // `{day}` format rule: min(daysUsed + 1, N), never "Day 31".
-  const dayBefore = Math.min(daysUsed + 1, daysTotal);
-  const dayAfter = Math.min(preview.daysUsedAfter + 1, daysTotal);
+  const dayBefore = dayLabel(daysUsed, daysTotal);
+  const dayAfter = dayLabel(preview.daysUsedAfter, daysTotal);
   return (
     <>
       <p className={styles.status}>
@@ -67,22 +68,16 @@ export function TravelHome({
       </p>
       <p className={styles.stamps}>{copy.home.stamps(stamps, goalStamps)}</p>
       <div className={styles.beforeAfter}>
-        <p
-          className={styles.box}
-          aria-label={copy.home.moneyAfter(money, preview.moneyAfter)}
-        >
+        <p className={styles.box}>
           <Icon name="coin" size={16} className={styles.modeIcon} />
           <span className={styles.from}>{copy.route.price(money)}</span>
-          <span aria-hidden="true">→</span>
+          <ToArrow />
           <b>{copy.route.price(preview.moneyAfter)}</b>
         </p>
-        <p
-          className={styles.box}
-          aria-label={copy.home.dayAfter(dayBefore, dayAfter, daysTotal)}
-        >
+        <p className={styles.box}>
           <Icon name="calendar" size={16} className={styles.modeIcon} />
           <span className={styles.from}>{copy.home.day(dayBefore)}</span>
-          <span aria-hidden="true">→</span>
+          <ToArrow />
           <b>{copy.home.day(dayAfter)}</b>
           <span className={styles.from}>{copy.home.ofTotal(daysTotal)}</span>
         </p>
