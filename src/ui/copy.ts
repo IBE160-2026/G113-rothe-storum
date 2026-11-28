@@ -260,7 +260,8 @@ export const copy = {
     notNow: "Not now",
     primary: "Call home",
     close: "Close",
-    // [ASSUMPTION] callHomeStatus() reasons; with callHome.price 0 an offered
+    // callHomeStatus() reasons (approved by Christian 2026-11-28, #116); with
+    // callHome.price 0 an offered
     // call home that fits is always available (spec-3-2, Design Notes).
     unavailable: (reason: string | null, money: number) =>
       reason === "NOT_ENOUGH_MONEY"
@@ -292,7 +293,8 @@ export const copy = {
       overCell: (n: number) => `+${n}`,
       barLabel: (first: number, lastDay: number, days: number, over: number) =>
         `Days ${first} to ${lastDay} are left. Calling home needs ${dayCount(days)}, ${dayCount(over)} too many.`,
-      // [ASSUMPTION] 0 days left (arrived on the last day): no "Days … to …".
+      // 0 days left (arrived on the last day): no "Days … to …" (approved by
+      // Christian 2026-11-28, #116).
       barLabelNone: (days: number) =>
         `No days are left. Calling home needs ${dayCount(days)}, ${dayCount(days)} too many.`,
     },
