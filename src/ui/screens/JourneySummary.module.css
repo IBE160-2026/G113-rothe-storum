@@ -1,0 +1,328 @@
+/* DESIGN.md → Journey summary, Goal line, Called home tag, Tip, Passport
+   cover (summary band), Stamp (50 px). Layout after the J1/J2 mockups in
+   mockups/screens-core.html. All colours from tokens.css. */
+
+.screen {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: var(--space-column-max);
+  margin: 0 auto;
+  padding: var(--space-3) var(--space-gutter) var(--space-6);
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--space-touch-min);
+}
+
+.eyebrow {
+  margin: var(--space-2) 0 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-label-caps-family);
+  font-size: var(--font-label-caps-size);
+  line-height: var(--font-label-caps-line-height);
+  letter-spacing: var(--font-label-caps-letter-spacing);
+  text-transform: uppercase;
+}
+
+.headline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: var(--space-1);
+}
+
+.headlineIcon,
+.headlineIconMuted {
+  flex: none;
+}
+
+.headlineIcon {
+  color: var(--color-ink);
+}
+
+.headlineIconMuted {
+  color: var(--color-ink-muted);
+}
+
+.title {
+  margin: 0;
+  min-width: 0;
+  color: var(--color-ink);
+  font-family: var(--font-display-family);
+  font-size: var(--font-display-size);
+  font-weight: var(--font-display-weight);
+  line-height: var(--font-display-line-height);
+  overflow-wrap: anywhere;
+}
+
+.title:focus {
+  outline: none;
+}
+
+.lede {
+  margin: 6px 0 0;
+  color: var(--color-ink-body);
+  font-family: var(--font-body-family);
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line-height);
+}
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* Goal line: solid when reached, dashed when not; icon and words, never red
+   or green (DESIGN → Goal line). */
+.goalReached,
+.goalNotReached {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-height: var(--space-touch-min);
+  margin: 0;
+  padding: 0 var(--space-4) 0 var(--space-3);
+  border-radius: var(--radius-xl);
+  color: var(--color-ink);
+  font-family: var(--font-label-strong-family);
+  font-size: var(--font-label-strong-size);
+  line-height: var(--font-label-strong-line-height);
+}
+
+.goalReached {
+  border: 2px solid var(--color-ink);
+  background: var(--color-surface-selected);
+  font-weight: 700;
+}
+
+.goalNotReached {
+  border: 1.5px dashed var(--color-slot-dash);
+  background: var(--color-background);
+  font-weight: 600;
+}
+
+.goalNotReached svg {
+  color: var(--color-ink-muted);
+}
+
+/* Called home tag: a 30 px pill, ink border, ochre phone icon, caps. */
+.calledHome {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+  min-height: 30px;
+  margin: 0;
+  padding: 0 var(--space-3) 0 9px;
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-full);
+  color: var(--color-ink);
+  font-family: var(--font-chip-label-family);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: var(--font-chip-label-letter-spacing);
+  text-transform: uppercase;
+}
+
+.calledHome svg {
+  color: var(--color-ochre);
+}
+
+/* Passport card: a band in the mode's cover tokens with the three cover rows
+   (mode / name / count), then the stamp row. */
+.passport {
+  margin-top: 14px;
+  overflow: hidden;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface);
+}
+
+.bandExplorer,
+.bandNomad {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 14px;
+}
+
+.bandExplorer {
+  background: var(--color-cover-explorer);
+  box-shadow: inset 5px 0 0 var(--color-cover-explorer-spine);
+  color: var(--color-on-cover-explorer);
+}
+
+.bandNomad {
+  background: var(--color-cover-nomad);
+  box-shadow: inset 5px 0 0 var(--color-cover-nomad-spine);
+  color: var(--color-on-cover-nomad);
+}
+
+.bandMode {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-passport-mode-family);
+  font-size: var(--font-passport-mode-size);
+  font-weight: var(--font-passport-mode-weight);
+  line-height: var(--font-passport-mode-line-height);
+  letter-spacing: var(--font-passport-mode-letter-spacing);
+}
+
+.bandExplorer .bandMode {
+  color: var(--color-cover-explorer-mode);
+}
+
+.bandName {
+  overflow: hidden;
+  font-family: var(--font-passport-name-family);
+  font-size: var(--font-passport-name-size);
+  font-weight: var(--font-passport-name-weight);
+  line-height: var(--font-passport-name-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bandCount {
+  font-family: var(--font-passport-count-family);
+  font-size: var(--font-passport-count-size);
+  font-weight: var(--font-passport-count-weight);
+  line-height: var(--font-passport-count-line-height);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Five 50 px places that wrap (DESIGN → Stamp slot → Overflow). */
+.stamps {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  /* 5 × 62 px + 4 × 3 px fits the 333 px card at 375 px on one row. */
+  gap: 3px;
+  margin: 0;
+  padding: 10px 2px;
+  list-style: none;
+}
+
+.place {
+  display: flex;
+  flex: 0 0 62px;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.placeName {
+  color: var(--color-ink);
+  font-family: var(--font-label-strong-family);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.stats {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: 10px;
+}
+
+.stat {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 10px var(--space-3);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface);
+}
+
+.stat svg {
+  flex: none;
+  color: var(--color-ochre);
+}
+
+.statValue {
+  display: block;
+  color: var(--color-ink);
+  font-family: var(--font-serif-md-family);
+  font-size: var(--font-serif-md-size);
+  font-weight: var(--font-serif-md-weight);
+  line-height: 1.1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.statLabel {
+  display: block;
+  margin-top: 3px;
+  color: var(--color-ink-muted);
+  font-family: var(--font-caption-family);
+  font-size: 11px;
+  line-height: var(--font-caption-line-height);
+}
+
+/* Album strip of 118 px prints (D1); wraps, so the page never scrolls
+   sideways however many photos there are. */
+.album {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin: var(--space-4) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.albumEmpty {
+  margin-top: var(--space-4);
+}
+
+/* Tip: dashed, rounded.lg, ochre info icon, meta text (DESIGN → Tip). */
+.tip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 9px var(--space-3);
+  border: 1px dashed var(--color-slot-dash);
+  border-radius: var(--radius-lg);
+  background: var(--color-background);
+  color: var(--color-ink-body);
+  font-family: var(--font-meta-family);
+  font-size: var(--font-meta-size);
+  line-height: var(--font-meta-line-height);
+}
+
+.tip svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--color-ochre);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-5);
+}
+
+.footerLine {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-meta-family);
+  font-size: var(--font-meta-size);
+  line-height: var(--font-meta-line-height);
+  text-align: center;
+}

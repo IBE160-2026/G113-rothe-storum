@@ -17,6 +17,12 @@ const PATHS = {
   check: "M5 12.5l4.5 4.5L19 7",
   open: "M12 3a9 9 0 110 18 9 9 0 010-18z",
   photo: "M4 7h4l2-3h4l2 3h4v12H4zM12 10a3 3 0 110 6 3 3 0 010-6z",
+  // Story 3.3 Journey summary: the Explorer cover glyph, the Called home tag
+  // and the tip.
+  compass: "M12 3a9 9 0 110 18 9 9 0 010-18zM15.5 8.5l-2 5-5 2 2-5z",
+  phone:
+    "M6 3h3l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v3a2 2 0 01-2 2A16 16 0 014 5a2 2 0 012-2z",
+  info: "M12 3a9 9 0 110 18 9 9 0 010-18zM12 11v6m0-9.5v.5",
 } as const;
 
 export type IconName = keyof typeof PATHS | TransportMode;

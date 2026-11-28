@@ -2,7 +2,8 @@
 // EXPERIENCE → Polaroid, Empty album). Shared by Stories 2.4 (Day complete),
 // 2.5 (Album tab) and 3.3 (Journey summary). A print is a button that opens
 // the Polaroid sheet through usePolaroidSheet(). EmptyPolaroid is the empty
-// tile, which only the Album tab uses. It reads no rules and changes
+// tile, used by the Album tab with its default text and by the Journey
+// summary with `sum.album` (Story 3.3, D7). It reads no rules and changes
 // nothing in the game (FR-22, Decision G).
 import type { AlbumEntry, Content, Sight } from "../../rules/types";
 import { copy } from "../copy";
@@ -54,12 +55,19 @@ interface Props extends PolaroidPrint {
   tilt?: "left" | "right";
 }
 
-/** EXPERIENCE → Empty album: one wide dashed tile, not a button. */
-export function EmptyPolaroid() {
+/**
+ * EXPERIENCE → Empty album: one wide dashed tile, not a button. `text`
+ * defaults to the Album tab's line; the Journey summary passes its own.
+ */
+export function EmptyPolaroid({
+  text = copy.polaroid.empty,
+}: {
+  text?: string;
+}) {
   return (
     <div className={styles.empty}>
       <Icon name="photo" size={22} />
-      <span>{copy.polaroid.empty}</span>
+      <span>{text}</span>
     </div>
   );
 }

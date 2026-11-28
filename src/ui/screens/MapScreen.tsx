@@ -12,7 +12,7 @@
 // closes the sheet through history (#65); focus goes to the Map headline, as
 // the chips now list routes from the new place. The status chips, strip and
 // map follow the new game state. A trip that ends the journey leaves the Map
-// for the temporary end screen (App).
+// for the Journey summary (App, Story 3.3).
 import { useEffect, useRef, useState, type Ref } from "react";
 import { flushSync } from "react-dom";
 import { useContent } from "../../app/content";

@@ -17,7 +17,7 @@
   summary: Add player copy in `src/ui/copy.ts` for every `ReasonCode`, including `CALL_HOME_NOT_OFFERED` from Story 3.1.
   evidence: The spine's Rules API says every `ReasonCode` needs copy, but `copy.ts` has no reason copy for any code yet (review round 1, BH4); the UI stories that show rejections (1.6, 2.4, 3.2) should add it.
 - source_spec: `.docs/implementation-artifacts/spec-gh-50-begin-journey-rejection.md`
-  summary: When Story 3.3 adds "New journey" from the summary, test that a rejected `startJourney` with a previous journey in the store keeps the player off the Map.
+  summary: When Story 3.3 adds "New journey" from the summary, test that a rejected `startJourney` with a previous journey in the store keeps the player off the Map. → Done 2026-11-28 (Story 3.3): `tests/ui/JourneySummary.test.tsx` › "FR-1 #50 rejected start after a journey".
   evidence: App's check uses `rejection === null && game !== null`; today every test starts with `game === null`, because the UI has no path back to Start once a journey exists (#50 review, finding 1).
 - source_spec: `.docs/implementation-artifacts/spec-stamp-and-stamp-slot.md`
   summary: Before Story 2.5 uses `StampSlot` at 72 px on the Stamps page, settle the numeral style: DESIGN gives one 11 px serif `slot-numeral`, but the mockup's 72 px empty slot uses a 15 px sans numeral at weight 700 with a 2 px dash.
@@ -29,8 +29,17 @@
   summary: Give MenuSheet and RouteSheet the dark-mode 1 px rule top edge and `tabIndex={-1}` on the dialog, as PolaroidSheet now has.
   evidence: DESIGN.md → Elevation ("Sheets … get a 1 px rule top edge" in dark), and the review finding EC5: without a focusable dialog, a click on sheet text moves focus to the page, and Esc no longer closes the sheet. Both existed before this change and are not fixed here, because PR #73 changes those sheets. The move to `sheet.module.css` above fixes the edge.
 - source_spec: `.docs/implementation-artifacts/spec-polaroid-and-polaroid-sheet.md`
-  summary: Settle whether DESIGN.md's "album strip of 118 px polaroids" (Journey summary) is the photo height or the whole print, before Story 3.3 uses `Polaroid size="large"`.
+  summary: Settle whether DESIGN.md's "album strip of 118 px polaroids" (Journey summary) is the photo height or the whole print, before Story 3.3 uses `Polaroid size="large"`. → Settled 2026-11-27 (Story 3.3, D1): the whole print is 118 px (`size="summary"`).
   evidence: Unverified, medium if wrong. DESIGN → Polaroid gives a "photo area 62–86 px tall", and `large` reads 118 px as the photo height, which makes a print about 171 px wide (two across 375 px). Review finding BH9; settle it with the design files for screen S8/J1 or by a decision of the Story 3.3 owner.
 - source_spec: `.docs/implementation-artifacts/spec-gh-78-stamp-angle-content.md`
   summary: The README checklist for adding a destination (FR-19) does not say that the fixed tables in tests/content/content.test.ts (the 8-id list and the stamp-angle table) must be updated too.
   evidence: Blind Hunter BH1 in the gh-78 review; "loads home as Bergen and exactly 8 destinations" and the new angle test both list ids, so Madrid/Cape Town (Epic 5) fail them even when every README step is done.
+- source_spec: `.docs/implementation-artifacts/spec-3-3-journey-summary-and-new-journey.md`
+  summary: Back on the Journey summary should do nothing (EXPERIENCE → IA → Back navigation), but today it leaves the page, as on the Map. Trap Back on both screens with one shared history strategy in the navigation story.
+  evidence: Deviation D4 (Christian, 2026-11-27): trapping Back on one screen only would be inconsistent with the Map (Story 1.6 made the same call).
+- source_spec: `.docs/implementation-artifacts/spec-3-3-journey-summary-and-new-journey.md`
+  summary: The open MenuSheet item (dark-mode 1 px top edge, `tabIndex={-1}` on the dialog, EC5) still gives "PR #73 is changing the sheets" as its reason, but #73 is merged.
+  evidence: Story 3.3 review R14 (Blind Hunter); pre-existing item, not caused by 3.3.
+- source_spec: `.docs/implementation-artifacts/spec-3-3-journey-summary-and-new-journey.md`
+  summary: No automated test pins that the Journey summary renders polaroids with `size="summary"` (D1, 118 px print); only the manual 375 px screenshots would catch a regression.
+  evidence: Story 3.3 review R19 (Verification Gap); fix would be a `data-size` attribute on `Polaroid` and one assertion.
