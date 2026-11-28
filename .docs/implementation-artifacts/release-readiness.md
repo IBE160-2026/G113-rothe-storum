@@ -68,3 +68,15 @@ PRs change only their own story line in `sprint-status.yaml`; `last_updated` is 
 ## Shortest safe path to a complete submission
 
 Merge 2.3 → 3.3 → 2.4 (with #92) → 4.2 this week, so UJ-1 is playable and tested end to end on `main`. Decide D1 and the Can't-continue priority so 3.2 can be built; then UJ-2 in e2e. 2.5 (album) can follow in parallel. Playtest as soon as UJ-1 and UJ-2 run on `main`, then the final README check. Nothing in Epics 5–7.
+
+## Test plan for the screens still to come (Stories 3.2 and 2.5)
+
+When they are merged, Thomas adds (4.2 / 4.3):
+
+| Screen | E2e (4.2) | Accessibility (4.3) |
+|---|---|---|
+| Call home sheet (3.2) | UJ-2 to the end: Rome with €20 on Day 11 → the sheet opens by itself once → "Call home" → summary "Almost there.", "3 stamps, safely home.", "Called home", Rome removed (epic-4-context UJ-2). "Not now" keeps the offer on the route sheet / city-day card | Dialog name and focus; Esc/Back = "Not now"; the cost before the confirm is in text; contrast and 44 px targets (`contrast.spec`, `touch-targets.spec`); 200 % text |
+| Can't-continue sheet (3.2) | The UJ-2 edge case: the same position at 24 days used → "The adventure ends here.", stranded in Rome, 4 stamps kept | No close control; Esc/Back do nothing (EXPERIENCE → Back navigation); focus on its headline; the day bar's overflow is in words, not colour alone |
+| Passport and album (2.5) | Open from the strip and from Day complete's "View album"; the stamps of UJ-1 and its two photos | Tabs with arrow keys; stamps named "{city} stamp"; empty slots named; `document.title` (#105 pattern); 200 % text and 320 px |
+
+Also when they exist: `document.title` for the Journey summary and the Passport (#105 pattern), and the summary's stats in `contrast.spec` and `text-200.spec`.
