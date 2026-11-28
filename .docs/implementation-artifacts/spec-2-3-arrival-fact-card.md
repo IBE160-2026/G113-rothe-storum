@@ -40,6 +40,7 @@ Owner: Thomas (team split, PR #76 / #11).
 - Availability, reason and stay price come from `cityDayStatus()` (AD-3). "Stamped" is the game state. The trip pill uses the option the player confirmed (UI state, passed in by the caller).
 - Dialog semantics as the other sheets: `role="dialog"`, `aria-modal`, initial focus on the headline, `wrapTab` (#49), Esc and ×.
 - `src/ui/components/CityDayCard.tsx` (+ css): the city-day card with eyebrow, title with the stay price from `cityDayStatus()`, stamp hint (first / repeat), "Plan the day" (unavailable with its reason) and "About {city}" (`aria-haspopup="dialog"`, reports its button so focus can return to it). Renders nothing at home.
+- Street drawing rendering (2026-11-28, after the ownership decision): `ArrivalSheet` takes an optional `streetDrawing` content path and draws it at the top of the layer (375 × 520 safe area). EXPERIENCE asks for `currentColor` strokes in `ink` / `ink-dark`; an `<img>` cannot inherit that, so the SVG is a CSS mask filled with `--color-ink` and follows the theme. Decorative (`aria-hidden`). Checked in Chrome at 375 × 812, light and dark, with a sight SVG standing in (no street SVG exists yet). The SVGs need a transparent background, as EXPERIENCE says.
 - `src/ui/components/Icon.tsx`: a `stamp` icon stand-in for the card's hint (DESIGN: ochre stamp icon).
 - `src/ui/copy.ts`: `arrival.*` from EXPERIENCE → Copy (`arrival`, `arrival.repeat`, `arrival.unavailable` = `map.card.unavailable`) and `map.card.*` (`map.card`, `map.card.repeat`).
 
@@ -49,7 +50,7 @@ Summary: **#73** for all wiring into the Map; **Christian's `streetDrawing` sche
 
 1. **Opening after travel** (AC 1): the trip confirmation lives in Story 1.7 (PR #73, waiting for #74). After #73 merges, `MapScreen` opens the card after a confirmed trip to a destination, with the trip pill, and through `useBackToClose`.
 2. **City-day card on the Map** (AC 2 entry): decided (option A) and built as a component. Placing it on the Map and opening the fact card in read mode through `useBackToClose` is done together with dependency 1, since #73 reworks `MapScreen`.
-3. **Street drawings** (`assets/streets/{destId}.svg`, 8 SVGs, plus a `streetDrawing` field): decided: Christian adds the schema and data (after #81), Thomas renders the drawing behind the sheet. Until then the sheet sits on plain paper.
+3. **Street drawings** (`assets/streets/{destId}.svg`, 8 SVGs, plus a `streetDrawing` field): decided: Christian adds the schema and data (after #81, merged 2026-11-28; not started as of this update), Thomas renders the drawing. The rendering is done (`streetDrawing` prop); integration passes `destination.streetDrawing` once the field exists. Until then the sheet sits on plain paper.
 4. **"Plan the day"** opens City day, which is Story 2.4. In 2.3 the caller decides; the component only reports the tap.
 
 ## Not in 2.3
@@ -59,9 +60,10 @@ City day screen and Day complete (2.4), the home-unreachable warning on the city
 ## Verification (2026-11-28, Node 24.21.0, macOS 13.7.8, worktree `story-2-3-arrival`, base `b571375`)
 
 - `npm run lint`: exit 0
-- `npm test`: 25 files, **416/416** (405 + 11 new: ArrivalSheet 6, CityDayCard 5), twice
+- `npm test`: 25 files, **416/416** (405 + 11 new: ArrivalSheet 6, CityDayCard 5), twice. After merging `main` (`7a3e499`, #74–#77, #80, #81, #84) and the street drawing: **457/457** twice (13 new in 2.3)
 - `npm run build`: ok
 - e2e: 3/3 (existing; no screen uses the card yet), local Chrome (#22)
+- Mutation check (street drawing): without `aria-hidden` 1 test fails
 - Mutation checks: an always-active "Plan the day" fails 1 test (sheet) and 1 test (card); buttons in read mode fail 1 test
 - Not checked in a browser: no screen renders the sheet or the card yet (dependency 1)
 
