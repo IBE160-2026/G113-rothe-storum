@@ -31,7 +31,7 @@ Owner: Thomas (team split, #11 / #76). Reviewer: Christian.
 | 4 | "End the day" → Day complete with the stamp (first city day), new polaroids; animation skipped with reduced motion | ✅ AC4 (3 tests) |
 | 5 | A sight already in the album shows "In your album", is not selectable, and opens its Polaroid sheet for free | ✅ AC5 |
 
-All five pass at the component and flow level, through the real store. **Not yet reachable from the Map** (see Dependencies).
+All five pass at the component and flow level, through the real store, and in the app since the integration below (`tests/ui/CityDayApp.test.tsx`, e2e `city-day.spec.ts`).
 
 ## Done
 
@@ -49,9 +49,16 @@ All five pass at the component and flow level, through the real store. **Not yet
 - FR map: the two FR-8 UI rows owned by Story 2.4 moved from Flagged into the table (FR-8 8 → 10).
 - No change to `src/rules/`, `content/` or schema; no copy of Polaroid or Stamp.
 
+## App integration (2026-11-28, after #73 was merged)
+
+- This branch builds on #83 (`096ffd4` merges `story-2-3-arrival`), so **#83 is merged first**, then this PR.
+- `App` (`9267de6`): "Plan the day" (arrival card or city-day card) opens `CityDayFlow`; "‹ Map", "Back to the map", Esc and browser Back return to the Map, which focuses its headline. The flow has one history entry (an App-level `useBackToClose`). A city day that ends the journey shows the end screen, as after travel.
+- `useBackToClose.whenSettled`: "Plan the day" on the arrival card waits for the card's late `popstate` before City day pushes its entry. **Found in Chrome:** without it, that `popstate` popped City day's entry at once and the player was back on the Map. The e2e test fails without it; jsdom does not show the problem.
+- Shared `dayLabel()` (#90) and `ToArrow` (#89) from #83 replace the local versions.
+
 ## Dependencies (not done; no workaround in code)
 
-1. **Entry and return (App wiring):** "Plan the day" lives on the Arrival fact card and the city-day card (Story 2.3, #83), and the App screen switch is changed by Story 1.7 (#73). After both merge, the App opens `CityDayFlow` from "Plan the day" and returns to the Map with `onDone`. If a city day ends the journey (stranded / out of days), the App's end screen takes over (the temporary one from #73, then Story 3.3).
+1. ~~Entry and return~~: done (see App integration).
 2. **"View album"** on Day complete opens the Passport on the Album tab: Story 2.5 (Christian). Not shown until then.
 3. **The stamp's rest angle** from `stampAngle` (#78 part 2, Christian; the content field is merged in #81). The stamp lands at 0° until `Stamp` takes the angle.
 
@@ -77,6 +84,12 @@ All five pass at the component and flow level, through the real store. **Not yet
 
 - `npm run lint`: exit 0; `npm run build`: ok; `CityDay.test.tsx` 10/10.
 - `npm test`: 453/454 in three full runs; the one failure each time is the known rules test `cityDay.test.ts › … grid over real content` hitting Vitest's 5 s timeout (#82). Alone it passes (1.7 s, 52/52). `src/rules/` and `tests/rules/` are unchanged on this branch; #82 needs the same treatment as #84 (Christian).
+
+### Verification after the App integration (2026-11-28)
+
+- `npm run lint`: exit 0; `npm test`: **507/507** twice; `npm run build`: ok
+- e2e: **6/6** with `PW_CHANNEL=chrome`, including `city-day.spec.ts` (arrival → Plan the day → a sight → End the day — €102 → Day complete with the stamp, reduced motion → Back to the map with "1 of 5 stamps: Copenhagen" → a second city day, browser Back → Map; no horizontal scroll at 375 px)
+- Mutation checks: without `whenSettled` the e2e test fails in Chrome; without the flow's history entry the Back test fails
 
 ## AI Involvement
 
