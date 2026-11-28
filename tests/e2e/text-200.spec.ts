@@ -55,6 +55,13 @@ test("200 % text: the text grows and no screen scrolls sideways", async ({
   await primary.scrollIntoViewIfNeeded();
   await expect(primary).toBeInViewport();
   await primary.click();
+  // Story 2.3 (#83): a trip to a destination opens the arrival card. Check it
+  // at 200 % and close it; before #83 is merged there is none (#98 review).
+  const arrival = page.getByRole("dialog", { name: "Welcome to Copenhagen" });
+  if ((await arrival.count()) > 0) {
+    await noHorizontalScroll(page, "the arrival card");
+    await arrival.getByRole("button", { name: "Just passing through" }).click();
+  }
 
   await page.getByRole("button", { name: /^Bergen/ }).click();
   await page.getByRole("radio", { name: /^Train/ }).check({ force: true });
