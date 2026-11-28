@@ -25,6 +25,17 @@ export default defineConfig({
         hasTouch: true,
       },
     },
+    {
+      // Story 4.2: the whole journeys also on a desktop window (mouse, no
+      // touch). The other specs are written for the phone layout.
+      name: "desktop",
+      testMatch: /journeys\.spec\.ts/,
+      use: {
+        ...devices["Desktop Chrome"],
+        channel: process.env.PW_CHANNEL,
+        viewport: { width: 1280, height: 800 },
+      },
+    },
   ],
   webServer: {
     command: `npm run build && npm run preview -- --port ${PORT} --strictPort`,
