@@ -1,6 +1,6 @@
 # Release readiness — core (Epics 1–4)
 
-**As of 2026-11-28 22:00**, `main` = `b5764f6`: #93, #96, #98, #99, #83 and #103 merged by Christian. `main` checked locally: lint, `npm test` 494/494, build, e2e 14/14. Compiled by Claude Code for Thomas from GitHub (PR states, CI) and a trial merge; to be updated as PRs merge. Code freeze: Sunday 13 December; submission: Tuesday 15 December (sprint plan).
+**As of 2026-11-28 23:00**, `main` = `eb96504`: #93, #96, #98, #99, #83, #103 and #107 merged by Christian. A fresh clone of `main`, following the README only: `npm install`, `npm test` 494/494, build, lint, e2e 15/15 in 73 s. Compiled by Claude Code for Thomas from GitHub (PR states, CI) and a trial merge; to be updated as PRs merge. Code freeze: Sunday 13 December; submission: Tuesday 15 December (sprint plan).
 
 ## Stories
 
@@ -14,11 +14,11 @@
 | 2.5 Passport and album | ⬜ not started | — | Christian |
 | 3.1 End rules | ✅ merged | `main` | — |
 | 3.2 Call home and Can't-continue | 🟠 spec only | #94 (draft) | Two UX decisions (Thomas): D1, and Can't-continue vs the arrival card |
-| 3.3 Journey summary | 🟡 ready, Thomas's review requested; Thomas's assessment: no blocking findings (see below) | #101 | Thomas's review decision |
+| 3.3 Journey summary | 🟡 ready; `main` merged in by Christian (`2f0de00`), the arrival-card test changes done; checked by Thomas's session: lint, `npm test` 513/513, build, e2e 16/16 | #101 | Thomas's review decision |
 | 4.1 Journey and balance tests | ✅ merged | `main` | — |
 | 4.2 E2e tests | 🟡 draft: UJ-1 to the end screen, home early, the 30-day limit, UJ-2 to Rome; CI e2e job | #95 (on #91) | #83 and #91; "expected summary" after #101; UJ-2 after #94/3.2 |
-| 4.3 Accessibility pass | 🟡 #96, #98, #99, #103 merged; #107 review follow-ups (ready); #105 `document.title` per screen (draft, on #91) | `main`; #107; #105 on #91 | #107 review; #105 after #91 and #101; the 2.5/3.2 screens |
-| 4.4 Playtest and report | ⬜ not started | — | A playable core (2.3, 2.4, 3.3 merged; 3.2 for UJ-2) |
+| 4.3 Accessibility pass | 🟡 #96, #98, #99, #103, #107 merged; #110 long words at 200 % (ready); #105 `document.title` (draft, on #91); a regression audit after the sync found only the 320 px / 200 % overflows fixed in #110 and #91 | `main`; #110; #105 on #91 | #110 review; #105 after #91 and #101; the 2.5/3.2 screens |
+| 4.4 Playtest and report | 🟡 plan, script, observation sheet and report template (#109, draft); automated pre-playtest checks in #95 (`pre-playtest.spec.ts`); the §9.3 lever is ready (balance test passes with 21 days). **No human playtest yet** | #109, #95 | 2.4, 3.3 and **3.2** merged (without Call home a player out of money is stuck); five players |
 | 4.5 README and repository | 🟡 first pass (draft) | #102 | Final check last |
 
 Fixes and tests outside the stories: #93 (#82, flaky grid test) merged.
@@ -50,7 +50,7 @@ The playable core then runs end to end in the browser: Start → travel → arri
 ## Recommended integration order
 
 1. ~~#93, #96, #98, #99, #83, #103~~ — merged 2026-11-28.
-2. **#107** (review follow-ups) — ready, independent.
+2. **#110** (long words, 4.3) and **#108** (Christian's sprint-status rule) — ready, independent. ~~#107~~ merged.
 3. **#101** (3.3) — after Thomas's review. If #83 is merged first, #101 merges `main` and adds "Just passing through" to `playToSummary` (`JourneySummary.test.tsx`); the rest merges cleanly.
 4. **#92** (Christian, small rules change) → **#91** (2.4): merge `main`, resolve `App.tsx` as above, switch the day box to `daysUsedAfter`, mark ready.
 5. **#95** (4.2): retarget to `main`, update UJ-1's end to the Journey summary and assert it, mark ready.

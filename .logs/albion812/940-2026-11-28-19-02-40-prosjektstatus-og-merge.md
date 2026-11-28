@@ -39,8 +39,23 @@ Brukeren ba om en statussjekk av prosjektet. Deretter ba de om push hvis det ikk
 - **Sprintstatus for 2.3:** En annen økt satte 2.3 til `done` (`0e737b9`, kl. 19:32). Etter brukerens beslutning er den satt tilbake til `in-progress` (`6a325cb`), fordi gatetegningene mangler (#106).
 - **`.gitignore`:** `.claude/worktrees/` lagt til (`bc3afe6`). Mappa dukket opp som ikke-sporet i hovedmappa fra en annen økt som jobbet i worktree.
 
+- **Opprydding etter den andre økta (19:25–19:33):** Den jobbet med #104 i worktree `.claude/worktrees/gh-104-sprint-status-on-main` (`5d0e8ec`, `dae360f`, `d94e329`) og satte 2.3 til `done` på main (`0e737b9`), etter brukerens beskjed i den økta. Her ba brukeren om `in-progress`, og den beslutningen ble bekreftet. Pushet `6a325cb`, `bc3afe6` og `064d5f4` til main, og `d94e329` til #104-grenen. Opprettet PR #108 for #104 med Thomas som reviewer.
+- Rettelse: Jeg skrev tidligere i økta at Thomas må løse konflikten i #101. #101 og #94 er brukerens egne PR-er.
+
+- **Review og merge av #107** (Thomas, oppfølging av review-funn fra #96 og #99), gjort i en egen worktree `../Worldbound-pr107` (fjernet etterpå):
+  - `arrival.count()` er erstattet med `expect(arrival).toBeVisible()` og `toHaveCount(0)` i `contrast.spec.ts` og `text-200.spec.ts`. `.small[aria-disabled]` på bydagskortet har fått stiplet `slot-dash`-kant (samme mønster som `.primary` i #96).
+  - Kjørt på PR-en merget med main: ingen konflikter, `npm test` 494/494, lint og build ok, `playwright test` 3× (45/45). Mutasjonssjekk: uten kanten feiler den nye testen i `unavailable.spec.ts`.
+  - Brukeren godkjente reviewteksten. Merget som `88ac26e` (forelder `2982843`, den testede versjonen).
+
+- **#101 (Story 3.3, brukerens PR): merget main inn** i den eksisterende worktreen `../Worldbound-3-3` (ren og i sync før start). Commit `2f0de00`, pushet:
+  - Tekstkonflikter: `Icon.tsx` (begge sider la til ikoner, alle beholdt) og `MapScreen.tsx` (bare toppkommentaren, slått sammen).
+  - Semantisk konflikt med #83: ankomstkortet åpnes nå etter reisen til København. Etter mergen feilet 6 tester i `JourneySummary.test.tsx`, og `summary-200.spec.ts` fikk tidsavbrudd. Rettet ved at testene lukker kortet med «Just passing through», samme mønster som `Travel.test.tsx` og `text-200.spec.ts` på main.
+  - Etter rettelsen: `npm test` 513/513, lint og build ok, `playwright test` 3× (48/48). GitHub: MERGEABLE, og CI er grønn. Kommentar til Thomas på #101 om konfliktene og testrettelsene.
+  - `sprint-status.yaml`: grenen setter fortsatt 3-3 til `review`. Dette er latt stå til #108 (regelen om at bare main endrer fila) er avgjort, og gir ingen konflikt nå.
+
 ### Åpne punkter
-- #101 venter på review og har nå konflikt med main.
+- #101 venter på review fra Thomas (konflikten med main er løst i `2f0de00`).
+- #108 venter på review fra Thomas. Worktreen `.claude/worktrees/gh-104-…` fjernes etter merge.
 - Story 2.3: `streetDrawing`-skjema og data (Christians del ifølge spec-2-3) er ikke startet. Ført som #106, med en kommentar som samler kravene fra EXPERIENCE.md, det manglende skjemafeltet og koblingen som mangler i `MapScreen.tsx` (`streetDrawing` sendes ikke til `<ArrivalSheet>`).
 - `arrival.count()` i `contrast.spec.ts` bør bli `expect(arrival).toBeVisible()` når #83 er merget (kommentar i reviewen av #99, ikke ført som eget issue).
 - Strukturelt problem: alle PR-er endrer `last_updated` i `sprint-status.yaml`, så hver merge gir konflikt i de andre åpne PR-ene. Ført som #104.
