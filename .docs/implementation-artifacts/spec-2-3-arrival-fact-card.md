@@ -23,8 +23,8 @@ Owner: Thomas (team split, PR #76 / #11).
 
 | AC | Requirement | Status / evidence |
 |---|---|---|
-| 1 | On arrival at a destination, the card shows destination, day, money and the fact card, with "Plan the day" | Component done: `tests/ui/ArrivalSheet.test.tsx` (AC1, 5 tests). **Opening it after travel is pending #73** |
-| 2 | At the destination, reopening shows the same fact card | Read mode done (`ArrivalSheet.test.tsx` AC2); the "About {city}" entry on the city-day card done (`CityDayCard.test.tsx`). **Wiring both into the Map is pending #73** |
+| 1 | On arrival at a destination, the card shows destination, day, money and the fact card, with "Plan the day" | ✅ Through the app: `tests/ui/ArrivalFlow.test.tsx` (AC1, 3 tests), e2e `arrival.spec.ts`, `travel.spec.ts`; component: `ArrivalSheet.test.tsx` |
+| 2 | At the destination, reopening shows the same fact card | ✅ Through the app: `ArrivalFlow.test.tsx` (AC2), e2e `arrival.spec.ts`; components: `ArrivalSheet.test.tsx`, `CityDayCard.test.tsx` |
 
 ## Decisions (Thomas, 2026-11-28)
 
@@ -44,12 +44,20 @@ Owner: Thomas (team split, PR #76 / #11).
 - `src/ui/components/Icon.tsx`: a `stamp` icon stand-in for the card's hint (DESIGN: ochre stamp icon).
 - `src/ui/copy.ts`: `arrival.*` from EXPERIENCE → Copy (`arrival`, `arrival.repeat`, `arrival.unavailable` = `map.card.unavailable`) and `map.card.*` (`map.card`, `map.card.repeat`).
 
+## Map integration (2026-11-28, after #73 was merged)
+
+- `main` merged in (`553637a`); conflicts in `copy.ts` and `sprint-status.yaml` kept both sides.
+- `MapScreen` (`48ed49e`): one sheet state (`route` / `arrival` / `about`) and **one** `useBackToClose` for all of them, so the route sheet's late `popstate` after a confirmed trip cannot close the arrival card that replaces it (the deferred push from the #73 review, finding 1). A trip to a destination opens the arrival card with the trip pill from the confirmed option; a trip home or one that ends the journey does not. Closing returns focus to the Map headline; "About {city}" returns it to the button.
+- The city-day card sits above the resting panel at a destination (none at home).
+- "Plan the day" goes through `MapScreen`'s `onPlanDay`; the App passes it in Story 2.4 (#91), which opens City day. Until #91 is merged the button does nothing, so #83 and #91 are meant to be merged one after the other.
+- Story 1.7's travel tests now close the arrival card after a trip (1.7 AC1: "the arrival flow starts"); no assertion was removed.
+- Also from Christian's review of #73: **#90** one `dayLabel()` helper (the route row showed "arrive Day 31" on a trip that uses the last day; requirements analysis on #90), **#89** Travel home's before/after boxes read "to" instead of an `aria-label` on a `<p>`, and "Not enough days" (#64) marked as confirmed.
+
 ## Dependencies (not done; no workaround in code)
 
 Summary: **#73** for all wiring into the Map; **Christian's `streetDrawing` schema and data** for the drawing; **#77 / #80** only for Story 2.4, not for 2.3; **Story 3.2** for the card's "Call home" button.
 
-1. **Opening after travel** (AC 1): the trip confirmation lives in Story 1.7 (PR #73, waiting for #74). After #73 merges, `MapScreen` opens the card after a confirmed trip to a destination, with the trip pill, and through `useBackToClose`.
-2. **City-day card on the Map** (AC 2 entry): decided (option A) and built as a component. Placing it on the Map and opening the fact card in read mode through `useBackToClose` is done together with dependency 1, since #73 reworks `MapScreen`.
+1. ~~Opening after travel~~ and 2. ~~City-day card on the Map~~: done (see Map integration).
 3. **Street drawings** (`assets/streets/{destId}.svg`, 8 SVGs, plus a `streetDrawing` field): decided: Christian adds the schema and data (after #81, merged 2026-11-28; not started as of this update), Thomas renders the drawing. The rendering is done (`streetDrawing` prop); integration passes `destination.streetDrawing` once the field exists. Until then the sheet sits on plain paper.
 4. **"Plan the day"** opens City day, which is Story 2.4. In 2.3 the caller decides; the component only reports the tap.
 
@@ -57,7 +65,14 @@ Summary: **#73** for all wiring into the Map; **Christian's `streetDrawing` sche
 
 City day screen and Day complete (2.4), the home-unreachable warning on the city day (2.4, Decision M), stamps and album (2.5).
 
-## Verification (2026-11-28, Node 24.21.0, macOS 13.7.8, worktree `story-2-3-arrival`, base `b571375`)
+## Verification after the Map integration (2026-11-28, Node 24.21.0, macOS 13.7.8)
+
+- `npm run lint`: exit 0; `npm test`: **493/493** twice; `npm run build`: ok
+- e2e: **5/5** with `PW_CHANNEL=chrome` (new `arrival.spec.ts`: arrival card, browser Back, About {city}, Esc, focus, no horizontal scroll at 375 px; `travel.spec.ts` with the arrival step)
+- Mutation checks: no arrival card after travel → 10 fail; "About" in arrival mode → 1; no day cap → 1 (#90, days used 29); no "to" → 1 (#89)
+- Manual: screenshots at 375 × 812, light and dark: the arrival card after Bergen → Copenhagen, and the Map with the city-day card
+
+## Verification of the component milestone (2026-11-28, Node 24.21.0, macOS 13.7.8, worktree `story-2-3-arrival`, base `b571375`)
 
 - `npm run lint`: exit 0
 - `npm test`: 25 files, **416/416** (405 + 11 new: ArrivalSheet 6, CityDayCard 5), twice. After merging `main` (`7a3e499`, #74–#77, #80, #81, #84) and the street drawing: **457/457** twice (13 new in 2.3)
