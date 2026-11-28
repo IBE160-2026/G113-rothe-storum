@@ -25,6 +25,7 @@ import {
 } from "react";
 import type { CityDayStatus, TransportMode } from "../../rules/types";
 import { Icon } from "../components/Icon";
+import { cityDayReason } from "../cityDayReason";
 import { copy } from "../copy";
 import controls from "../styles/controls.module.css";
 import styles from "./ArrivalSheet.module.css";
@@ -63,17 +64,6 @@ interface Props {
 /** A content path under the site base, as `sightImageUrl` does for sights. */
 export function streetDrawingUrl(path: string): string {
   return `${import.meta.env.BASE_URL}${path}`;
-}
-
-function unavailableReason(cityDay: CityDayStatus, money: number) {
-  switch (cityDay.reason) {
-    case "NOT_ENOUGH_MONEY":
-      return copy.arrival.notEnoughMoney(money);
-    case "NOT_ENOUGH_DAYS":
-      return copy.arrival.noDays;
-    default:
-      return null;
-  }
 }
 
 export function ArrivalSheet({
@@ -115,7 +105,7 @@ export function ArrivalSheet({
     : stamped
       ? copy.arrival.backIn(city)
       : copy.arrival.welcome(city);
-  const reason = cityDay.available ? null : unavailableReason(cityDay, money);
+  const reason = cityDayReason(cityDay, money);
 
   return (
     <div className={styles.layer}>
@@ -169,7 +159,12 @@ export function ArrivalSheet({
           </p>
         )}
 
-        <section className={styles.fact} aria-label={copy.arrival.about(city)}>
+        {/* In read mode the dialog itself is "About {city}"; naming the
+            section too made screen readers say it twice (#83 review, 3). */}
+        <section
+          className={styles.fact}
+          aria-label={reading ? undefined : copy.arrival.about(city)}
+        >
           {!reading && (
             <p className={styles.factCaption}>{copy.arrival.about(city)}</p>
           )}
