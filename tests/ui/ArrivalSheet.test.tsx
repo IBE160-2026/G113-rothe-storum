@@ -159,6 +159,11 @@ describe("Story 2.3 AC2 / FR-5 reopened fact card", () => {
       screen.queryByText(copy.arrival.trip("bus", "Bergen", 2, 70)),
     ).not.toBeInTheDocument();
     expect(screen.getAllByRole("button")).toHaveLength(1);
+    // The dialog is "About Copenhagen"; the fact section is not named again
+    // (#83 review, suggestion 3).
+    expect(
+      screen.queryByRole("region", { name: copy.arrival.about("Copenhagen") }),
+    ).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: copy.arrival.close }));
     expect(handlers.onClose).toHaveBeenCalledTimes(1);

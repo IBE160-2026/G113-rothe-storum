@@ -47,7 +47,8 @@
   font-weight: var(--font-figure-weight);
   line-height: var(--font-figure-line-height);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  /* #97: may wrap at large text sizes ("Day 3 of / 30"); nowrap pushed
+     "30" under the money chip at 200 % text. One line at the default size. */
 }
 
 .label {
@@ -62,11 +63,14 @@
 
 .strip {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-1) var(--space-2);
   box-sizing: border-box;
   min-height: var(--space-strip-height);
-  padding: 0 var(--space-3);
+  /* #97: at 200 % text the mode label and the slots wrap onto two lines
+     instead of pushing the slots past the screen edge. */
+  padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-lg);
   background: var(--color-cover-explorer);
   color: var(--color-on-cover-explorer);
@@ -95,7 +99,11 @@
   border: 1.5px dashed var(--color-slot-dash-on-navy);
   border-radius: var(--radius-full);
   color: var(--color-slot-dash-on-navy);
-  font-size: var(--font-caption-size);
+  /* The numeral sits in a fixed 24 px circle (DESIGN → Stamp slot): the
+     slot-numeral size, kept in px, so it never outgrows the circle. */
+  font-family: var(--font-slot-numeral-family);
+  font-size: var(--font-slot-numeral-size);
+  font-weight: var(--font-slot-numeral-weight);
 }
 
 .slotFilled {
