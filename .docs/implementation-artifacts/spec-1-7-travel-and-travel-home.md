@@ -112,7 +112,7 @@ Run 2026-11-25 on Node 24.21.0, macOS 13.7.8, worktree of `story-1-7-travel` (ba
 ### Final verification (2026-11-28, Node 24.21.0, macOS 13.7.8, after merging `main` at `c9febf1`)
 
 - `npm run lint`: exit 0
-- `npm test`: 27 files, **457/458**, five runs. The one failure each time is `travel.test.ts › travel preview (#71, AD-3) › agrees with apply on every trip…` (Christian's test from #74) hitting the 5 s timeout, which **PR #84** fixes; it is not changed here. With `--testTimeout=30000` on that file only (not committed): 36/36. All 101 UI tests pass in every run.
+- `npm test`: 27 files, 457/458 before #84 (the one failure: the #74 agreement test's 5 s timeout). After merging `main` with #84 (`8f5a184`): **458/458**, three runs; that test takes about 4.7 s under its new 30 s limit.
 - `npm run build`: ok
 - e2e: **4/4**, `PW_CHANNEL=chrome npm run test:e2e` (#75)
 - Mutation checks (UI tests): no silent close → 1 fails; no deferred push → 2 fail; old Bergen primary → 1; other codes as money → 1; "any days" → 1; goal line not from the preview → 1; broken "New journey" → 2
