@@ -23,6 +23,11 @@ test("200 % text at 320 px: the Journey summary does not scroll sideways", async
   await page.getByRole("button", { name: /^Copenhagen/ }).click();
   await page.getByRole("radio", { name: /^Bus/ }).check({ force: true });
   await page.getByRole("button", { name: "Take the bus · €70" }).click();
+  // Story 2.3 (#83): the arrival card opens after the trip; close it.
+  const arrival = page.getByRole("dialog", { name: "Welcome to Copenhagen" });
+  await expect(arrival).toBeVisible();
+  await arrival.getByRole("button", { name: "Just passing through" }).click();
+  await expect(arrival).toHaveCount(0);
   await page.getByRole("button", { name: /^Bergen/ }).click();
   await page.getByRole("radio", { name: /^Train/ }).check({ force: true });
   await page.getByRole("button", { name: "Continue · €110" }).click();

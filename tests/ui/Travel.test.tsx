@@ -1,7 +1,8 @@
 // @vitest-environment jsdom
 // Story 1.7 through the app (FR-6, FR-7, AD-2, UX-DR2):
 // AC 1: confirming a mode applies `travel`; the map updates position, money
-//       and the day counter (the arrival card is Story 2.3).
+//       and the day counter, and the arrival flow starts: the Arrival fact
+//       card (Story 2.3) opens over the Map after a trip to a destination.
 // AC 2: a route to Bergen shows Travel home; "Not now" changes nothing; the
 //       confirmed trip home ends the journey on the Journey summary (Story 3.3).
 // #65: no history entry is left behind, even when the trip ends the journey.
@@ -11,6 +12,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeviceStorage } from "../../src/app/storage";
@@ -30,10 +32,18 @@ const chip = (city: string) =>
 const radio = (mode: string) =>
   screen.getByRole("radio", { name: new RegExp(`^${mode}`) });
 
+/** Travels, then closes the arrival card with "Just passing through". */
 async function travelTo(city: string, mode: string, primary: string) {
   fireEvent.click(chip(city));
   fireEvent.click(radio(mode));
   fireEvent.click(screen.getByRole("button", { name: primary }));
+  // Story 2.3: a trip to a destination opens the Arrival fact card.
+  const arrival = screen.getByRole("dialog", {
+    name: copy.arrival.welcome(city),
+  });
+  fireEvent.click(
+    within(arrival).getByRole("button", { name: copy.arrival.passThrough }),
+  );
   await waitFor(() =>
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
   );
@@ -186,6 +196,10 @@ describe("#73 review: the late popstate after a confirmed trip", () => {
       window.dispatchEvent(new PopStateEvent("popstate"));
     });
 
+  /**
+   * Confirms Bergen → Copenhagen by bus; the route sheet's back() popstate is
+   * still pending, and the arrival card (Story 2.3) has replaced the sheet.
+   */
   function confirmCopenhagen() {
     fireEvent.click(chip("Copenhagen"));
     fireEvent.click(radio("Bus"));
@@ -194,31 +208,44 @@ describe("#73 review: the late popstate after a confirmed trip", () => {
         name: copy.route.primary(copy.route.verb.bus, 70),
       }),
     );
-    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    const arrival = screen.getByRole("dialog", {
+      name: copy.arrival.welcome("Copenhagen"),
+    });
+    expect(
+      within(arrival).getByRole("heading", {
+        name: copy.arrival.welcome("Copenhagen"),
+      }),
+    ).toHaveFocus();
+    return arrival;
   }
 
   beforeEach(() => {
     vi.spyOn(window.history, "back").mockImplementation(() => {});
   });
 
-  it("control: a sheet opened after the popstate stays open", () => {
+  it("control: after the popstate, closing the arrival card lets a route sheet open", () => {
     startOnMap();
-    confirmCopenhagen();
+    const arrival = confirmCopenhagen();
     pop();
+    fireEvent.click(
+      within(arrival).getByRole("button", { name: copy.arrival.passThrough }),
+    );
+    pop(); // the arrival card's own back()
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     fireEvent.click(chip("Bergen"));
     expect(screen.getByRole("dialog")).toBeInTheDocument();
   });
 
-  it("finding 1: a sheet opened before the pending popstate stays open", () => {
+  it("finding 1: the arrival card, opened before the pending popstate, stays open", () => {
     const push = vi.spyOn(window.history, "pushState");
     startOnMap();
     confirmCopenhagen();
-    fireEvent.click(chip("Bergen"));
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
-    pop();
-    expect(screen.getByRole("dialog")).toBeInTheDocument();
-    // The new sheet's entry is pushed after the old one is gone, so Back
-    // still closes it.
+    pop(); // the route sheet's late popstate
+    expect(
+      screen.getByRole("dialog", { name: copy.arrival.welcome("Copenhagen") }),
+    ).toBeInTheDocument();
+    // The arrival card's entry is pushed after the route sheet's is gone,
+    // so Back still closes it.
     expect(push).toHaveBeenCalledTimes(2);
     pop();
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
@@ -226,10 +253,11 @@ describe("#73 review: the late popstate after a confirmed trip", () => {
 
   it("finding 2: the late popstate does not move focus", () => {
     startOnMap();
-    confirmCopenhagen();
-    const bergen = chip("Bergen");
-    act(() => bergen.focus());
+    const arrival = confirmCopenhagen();
+    const title = within(arrival).getByRole("heading", {
+      name: copy.arrival.welcome("Copenhagen"),
+    });
     pop();
-    expect(bergen).toHaveFocus();
+    expect(title).toHaveFocus();
   });
 });

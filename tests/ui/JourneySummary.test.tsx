@@ -375,6 +375,13 @@ function travelBus(city: string, primary: string) {
 async function playToSummary(name = "Jonas") {
   startApp(name);
   travelBus("Copenhagen", copy.route.primary(copy.route.verb.bus, 70));
+  // Story 2.3 (#83): a trip to a destination opens the Arrival fact card.
+  const arrival = screen.getByRole("dialog", {
+    name: copy.arrival.welcome("Copenhagen"),
+  });
+  fireEvent.click(
+    within(arrival).getByRole("button", { name: copy.arrival.passThrough }),
+  );
   await waitFor(() =>
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
   );
