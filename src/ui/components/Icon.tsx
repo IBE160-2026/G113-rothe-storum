@@ -19,6 +19,11 @@ const PATHS = {
   photo: "M4 7h4l2-3h4l2 3h4v12H4zM12 10a3 3 0 110 6 3 3 0 010-6z",
   stamp:
     "M12 3a9 9 0 110 18 9 9 0 010-18zM12 6.5a5.5 5.5 0 110 11 5.5 5.5 0 010-11zM9.5 12l1.8 1.8 3.2-3.6",
+  // Story 2.5: the Explorer glyph on the passport (DESIGN → Passport cover,
+  // `i-compass` in screens-core), the rule note and the strip's chevron.
+  compass: "M12 3a9 9 0 110 18 9 9 0 010-18zM16 8l-2.6 5.4L8 16l2.6-5.4z",
+  info: "M12 3a9 9 0 110 18 9 9 0 010-18zM12 11v5m0-8v.5",
+  chevron: "M10 7l5 5-5 5",
 } as const;
 
 export type IconName = keyof typeof PATHS | TransportMode;

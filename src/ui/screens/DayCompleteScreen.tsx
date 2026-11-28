@@ -9,9 +9,11 @@
 //   day, plus the new album entries' prices), money left, the day now.
 // - "New in album": one Polaroid per new album entry, which opens the
 //   Polaroid sheet; omitted when no sight was chosen.
-// Not here: "View album" opens the Passport (Story 2.5); the stamp's rest
-// angle from `stampAngle` (#78 part 2, Christian).
-import { useEffect, useRef } from "react";
+// - Story 2.5: "View album" opens the Passport on the Album tab, which the
+//   flow shows over this screen while it stays mounted (hidden), so the
+//   stamp moment does not replay on the way back.
+// Not here: the stamp's rest angle from `stampAngle` (#78 part 2, #101).
+import { useEffect, useRef, useState, type Ref } from "react";
 import { useContent } from "../../app/content";
 import { cityDayStatus, daysRemaining, daysTotal } from "../../rules/queries";
 import type { GameState } from "../../rules/types";
@@ -31,12 +33,28 @@ interface Props {
   game: GameState;
   /** "Back to the map". */
   onDone: () => void;
+  /** "View album": opens the Passport on the Album tab (Story 2.5). */
+  onViewAlbum?: () => void;
+  /** The "View album" button, so focus can return to it. */
+  viewAlbumRef?: Ref<HTMLButtonElement>;
+  /** True while the Passport is shown over this screen. */
+  hidden?: boolean;
 }
 
-export function DayCompleteScreen({ before, game, onDone }: Props) {
+export function DayCompleteScreen({
+  before,
+  game,
+  onDone,
+  onViewAlbum,
+  viewAlbumRef,
+  hidden = false,
+}: Props) {
   const content = useContent();
   const headingRef = useRef<HTMLHeadingElement>(null);
   const polaroid = usePolaroidSheet();
+  // The stamp lands once: a hidden screen that is shown again would restart
+  // a CSS animation, so the class goes once it has ended.
+  const [landed, setLanded] = useState(false);
 
   useEffect(() => {
     headingRef.current?.focus();
@@ -66,12 +84,16 @@ export function DayCompleteScreen({ before, game, onDone }: Props) {
 
   return (
     <>
-      <main className={styles.screen} inert={polaroid.isOpen}>
+      <main className={styles.screen} inert={polaroid.isOpen} hidden={hidden}>
         <StatusBar game={game} />
 
         <div className={styles.landed}>
           {firstDay && (
-            <div className={styles.stamp} aria-hidden="true">
+            <div
+              className={landed ? styles.stampLanded : styles.stamp}
+              aria-hidden="true"
+              onAnimationEnd={() => setLanded(true)}
+            >
               <Stamp
                 code={destination.iata}
                 label={copy.dayComplete.titleFirst(city)}
@@ -154,6 +176,21 @@ export function DayCompleteScreen({ before, game, onDone }: Props) {
           <button type="button" className={controls.primary} onClick={onDone}>
             {copy.dayComplete.backToMap}
           </button>
+          {onViewAlbum && (
+            <button
+              ref={viewAlbumRef}
+              type="button"
+              className={`${controls.textLink} ${styles.viewAlbum}`}
+              onClick={() => {
+                // Hiding the screen cancels a running land animation, so
+                // `animationend` may never come: mark it landed first.
+                setLanded(true);
+                onViewAlbum();
+              }}
+            >
+              {copy.dayComplete.viewAlbum}
+            </button>
+          )}
         </div>
       </main>
       {polaroid.sheet}

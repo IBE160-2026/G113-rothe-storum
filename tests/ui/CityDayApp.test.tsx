@@ -92,7 +92,7 @@ describe("Story 2.4 in the app / UJ-1 steps 4–5", () => {
     expect(screen.getByText(copy.status.day(4, 30))).toBeInTheDocument();
     expect(screen.getByText("€1,340")).toBeInTheDocument();
     expect(
-      screen.getByRole("img", {
+      screen.getByRole("button", {
         name: copy.status.stripLabel(1, 5, ["Copenhagen"]),
       }),
     ).toBeInTheDocument();

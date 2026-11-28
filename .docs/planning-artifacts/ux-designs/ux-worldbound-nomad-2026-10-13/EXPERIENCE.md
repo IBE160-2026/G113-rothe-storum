@@ -154,6 +154,8 @@ Variables are in `{braces}`. Values come from the rules layer or content data; t
 | dc.overGoal | lede "That's {n}. Goal already met." | [EXT] |
 | dc.repeat | eyebrow "Day complete" · "Another day in {city}." · lede "A full day, well spent. No new stamp this time." | [ASSUMPTION] |
 | dc.actions | "New in album" · "Back to the map" · "View album" · [EXT] "{verb}" (night: "Board the train") | |
+| **Passport** | | |
+| passport | status line "Day {day} of {N} · {money}" · cover "Explorer passport" (caps by CSS) · "Stamps {n}/5" · "Collect 5 and get home to Bergen by Day {N}" · tabs "Stamps" / "Album" with counts · "Stamps" · "{k} to go" · "Empty" · "Next city day" · "Every new city gives one stamp. Spend a full day there to get it. A second visit to the same city doesn't add one." · "Album" · "{n} photos · one per sight" · empty album "Your next photo goes here" · "Add a sight on a city day, and its photo and fact land in your album." · page title "Passport — Worldbound" | [ASSUMPTION] Story 2.5 D3: taken from mockups P1/P2, pending approval. "Empty", "Next city day" and "Your next photo goes here" are core strings (State Patterns). Also [ASSUMPTION], with no mockup string: tab list name "Passport pages", slot names "Slot {n}". |
 | **Call home** | | |
 | call | "Call home" · "This costs 7 days and one stamp. No money needed." · "Calling home ends your journey without the goal." (PRD Decision N, #66) · "Day {day} → {dayAfter}" · "Stamps {n} → {n − 1} ({city} removed)" · "Slot {n} empties" · "Fly home to Bergen" · "Not now" / "Call home" | `{city}` = most recent stamp (FR-12). |
 | call.noStamps | "This costs 7 days. You have no stamp to lose, and no money is needed." · "Stamps 0 — nothing to remove" | [ASSUMPTION] |

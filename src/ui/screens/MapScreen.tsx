@@ -20,6 +20,8 @@
 // sheets share one useBackToClose, so the late popstate of the route sheet
 // that a trip closes cannot close the arrival card that replaces it (the
 // deferred push from the #73 review, finding 1).
+// Story 2.5: the passport strip is a button that opens the Passport on the
+// Stamps tab (`onOpenPassport`); the App returns focus to it on the way back.
 import { useEffect, useRef, useState, type Ref } from "react";
 import { flushSync } from "react-dom";
 import { useContent } from "../../app/content";
@@ -53,6 +55,10 @@ interface Props {
   inert: boolean;
   /** "Plan the day": opens City day (Story 2.4). */
   onPlanDay?: () => void;
+  /** The passport strip: opens the Passport on the Stamps tab (Story 2.5). */
+  onOpenPassport?: () => void;
+  /** The strip button, so focus can return to it from the Passport. */
+  passportButtonRef?: Ref<HTMLButtonElement>;
 }
 
 /** The one sheet open over the Map, if any. */
@@ -66,6 +72,8 @@ export function MapScreen({
   menuButtonRef,
   inert,
   onPlanDay,
+  onOpenPassport,
+  passportButtonRef,
 }: Props) {
   const content = useContent();
   const { state, dispatch } = useJourney();
@@ -196,7 +204,11 @@ export function MapScreen({
           {copy.map.heading}
         </h1>
         <p className={controls.visuallyHidden}>{copy.map.srWhere(here)}</p>
-        <StatusBar game={game} />
+        <StatusBar
+          game={game}
+          onOpenPassport={onOpenPassport}
+          passportButtonRef={passportButtonRef}
+        />
         <WorldMap
           content={content}
           game={game}

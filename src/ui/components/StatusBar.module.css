@@ -61,53 +61,75 @@
   text-transform: uppercase;
 }
 
+/* DESIGN → Passport cover → Slim strip (mockup screens-core MAP-C,
+   `.pslim`): a surface strip with a navy cover tab ("EXPLORER · 1/5"), five
+   28 px slots or 30 px stamps, and a chevron on the Map. One 46 px target
+   (spacing.strip-hit). */
 .strip {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: var(--space-1) var(--space-2);
+  gap: var(--space-1) 6px;
   box-sizing: border-box;
-  min-height: var(--space-strip-height);
-  /* #97: at 200 % text the mode label and the slots wrap onto two lines
+  width: 100%;
+  min-height: var(--space-strip-hit);
+  /* #97: at 200 % text the cover tab and the slots wrap onto two lines
      instead of pushing the slots past the screen edge. */
-  padding: var(--space-1) var(--space-3);
+  margin: 0;
+  padding: 0 var(--space-1) 0 0;
+  border: 1px solid var(--color-rule);
   border-radius: var(--radius-lg);
-  background: var(--color-cover-explorer);
-  color: var(--color-on-cover-explorer);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font: inherit;
+  text-align: left;
 }
 
+.stripButton {
+  composes: focusRing from "../styles/controls.module.css";
+  cursor: pointer;
+}
+
+/* The cover tab: the Explorer cover colours with a spine edge (DESIGN →
+   Elevation → Cover). */
 .stripMode {
+  display: flex;
   flex: none;
+  align-self: stretch;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-1) var(--space-2) var(--space-1) 10px;
+  border-radius: 11px 0 0 11px;
+  background: var(--color-cover-explorer);
+  box-shadow: inset 4px 0 0 var(--color-cover-explorer-spine);
   color: var(--color-cover-explorer-mode);
   font-family: var(--font-strip-mode-family);
   font-size: var(--font-strip-mode-size);
   font-weight: var(--font-strip-mode-weight);
+  line-height: var(--font-strip-mode-line-height);
   letter-spacing: var(--font-strip-mode-letter-spacing);
+  white-space: nowrap;
+}
+
+/* The slots and the chevron stay on one line; only the cover tab and this
+   row wrap apart (200 % text, 320 px). */
+.slotRow {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 2px;
 }
 
 .slots {
   display: flex;
-  gap: 3px;
-  margin-left: auto;
+  flex: 1;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px;
+  padding: var(--space-1) 0;
 }
 
-.slot {
-  display: grid;
-  place-items: center;
-  width: 24px;
-  height: 24px;
-  border: 1.5px dashed var(--color-slot-dash-on-navy);
-  border-radius: var(--radius-full);
-  color: var(--color-slot-dash-on-navy);
-  /* The numeral sits in a fixed 24 px circle (DESIGN → Stamp slot): the
-     slot-numeral size, kept in px, so it never outgrows the circle. */
-  font-family: var(--font-slot-numeral-family);
-  font-size: var(--font-slot-numeral-size);
-  font-weight: var(--font-slot-numeral-weight);
-}
-
-.slotFilled {
-  border-style: solid;
-  border-color: var(--color-ochre-light);
-  color: var(--color-ochre-light);
+.chevron {
+  flex: none;
+  color: var(--color-ink-muted);
 }

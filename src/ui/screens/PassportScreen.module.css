@@ -1,0 +1,337 @@
+/* DESIGN.md → Passport cover → Passport screen cover, Stamp page, Tabs,
+   Polaroid; mockups screens-core P1, P2 (`.navrow`, `.pcover`, `.tabs`,
+   `.ppage`, `.sgrid`, `.agrid`). Colours from tokens, so dark mode follows
+   the device. */
+
+.screen {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: var(--space-column-max);
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-gutter-bar) var(--space-5);
+}
+
+/* D4: as City day, "‹ Map" and the status line. */
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 var(--space-2);
+}
+
+.back {
+  gap: var(--space-1);
+  font-weight: var(--font-label-strong-weight);
+}
+
+.status {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-caption-family);
+  font-size: var(--font-caption-size);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The 104 px book cover: spine edge, emblem ring, mode, name, count, goal. */
+.cover {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  box-sizing: border-box;
+  min-height: 104px;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-5);
+  border-radius: var(--radius-cover);
+  background: var(--color-cover-explorer);
+  box-shadow: inset 6px 0 0 var(--color-cover-explorer-spine);
+  color: var(--color-on-cover-explorer);
+}
+
+@media (prefers-color-scheme: dark) {
+  .cover {
+    border: 1px solid var(--color-rule);
+  }
+}
+
+.emblem {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 62px;
+  height: 62px;
+  border: 1.5px solid var(--color-cover-explorer-mode);
+  border-radius: 50%;
+  box-sizing: border-box;
+  color: var(--color-cover-explorer-mode);
+}
+
+.coverText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.mode {
+  margin: 0;
+  color: var(--color-cover-explorer-mode);
+  font-family: var(--font-passport-mode-family);
+  font-size: var(--font-passport-mode-size);
+  font-weight: var(--font-passport-mode-weight);
+  line-height: var(--font-passport-mode-line-height);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.mode:focus {
+  outline: none;
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-passport-name-family);
+  font-size: var(--font-passport-name-size);
+  font-weight: var(--font-passport-name-weight);
+  line-height: var(--font-passport-name-line-height);
+}
+
+.count {
+  margin: 0;
+  font-family: var(--font-headline-sm-family);
+  font-size: var(--font-headline-sm-size);
+  font-weight: 400;
+  line-height: var(--font-headline-sm-line-height);
+  font-variant-numeric: tabular-nums;
+}
+
+.count b {
+  font-weight: 700;
+}
+
+.goal {
+  margin: 0;
+  color: var(--color-on-cover-explorer);
+  opacity: 0.85;
+  font-family: var(--font-caption-family);
+  font-size: var(--font-caption-size);
+  line-height: var(--font-caption-line-height);
+}
+
+/* Tabs: a segmented control on background with a rule border. Selected:
+   primary fill, on-primary bold text, on-primary-accent icon. State is
+   also bold text and aria-selected, never colour alone. */
+.tabs {
+  display: flex;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-xl);
+  background: var(--color-background);
+}
+
+.tab {
+  composes: focusRing from "../styles/controls.module.css";
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: var(--space-touch-min);
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: 11px;
+  background: none;
+  color: var(--color-ink-muted);
+  font-family: var(--font-button-sm-family);
+  font-size: var(--font-button-sm-size);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tab[aria-selected="true"] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+}
+
+.tab[aria-selected="true"] svg {
+  color: var(--color-on-primary-accent);
+}
+
+.badge {
+  padding: 1px 7px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-full);
+  font-size: var(--font-caption-size);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The page: passport paper with a spine edge. The Stamps page adds 28 px
+   rule lines. */
+.page {
+  composes: focusRing from "../styles/controls.module.css";
+  padding: var(--space-4) var(--space-3) var(--space-4) var(--space-5);
+  border: 1px solid var(--color-rule);
+  border-radius: 6px 16px 16px 6px;
+  background-color: var(--color-surface-row);
+  box-shadow: inset 7px 0 0 var(--color-surface-inset);
+}
+
+.page[hidden] {
+  display: none;
+}
+
+/* The rule lines at 35 % (mockup P1), as a layer under the content: no
+   color-mix() below the README's browser floor (see Stamp.module.css). */
+.lined {
+  position: relative;
+  isolation: isolate;
+}
+
+.lined::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background-image: repeating-linear-gradient(
+    0deg,
+    transparent 0 27px,
+    var(--color-rule) 27px 28px
+  );
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+.pageHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.pageHead h2 {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif-md-family);
+  font-size: var(--font-serif-md-size);
+  font-weight: var(--font-serif-md-weight);
+}
+
+.pageHead span {
+  color: var(--color-ink-muted);
+  font-family: var(--font-caption-family);
+  font-size: var(--font-caption-size);
+}
+
+.stampGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4) 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  text-align: center;
+}
+
+/* The 72 px slot sits in an 80 px box, level with the stamps beside it. */
+.slotBox {
+  display: grid;
+  place-items: center;
+  width: 80px;
+  height: 80px;
+}
+
+.city {
+  color: var(--color-ink);
+  font-family: var(--font-serif-sm-family);
+  font-size: var(--font-serif-sm-size);
+  font-weight: 700;
+  line-height: var(--font-serif-sm-line-height);
+  overflow-wrap: anywhere;
+}
+
+.empty {
+  color: var(--color-ink-muted);
+  font-family: var(--font-label-strong-family);
+  font-size: var(--font-caption-size);
+  font-weight: 600;
+}
+
+.day {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--color-ink-muted);
+  font-family: var(--font-caption-family);
+  font-size: var(--font-caption-size);
+  font-variant-numeric: tabular-nums;
+}
+
+.day svg {
+  flex: none;
+  color: var(--color-ochre);
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: 10px var(--space-3);
+  border: 1px dashed var(--color-slot-dash);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-inset);
+  color: var(--color-ink-body);
+  font-family: var(--font-meta-family);
+  font-size: var(--font-meta-size);
+  line-height: var(--font-meta-line-height);
+}
+
+.note svg {
+  flex: none;
+  margin-top: 1px;
+  color: var(--color-ochre);
+}
+
+.albumGrid {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-4) var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emptyTile {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+}
+
+.emptyTile p {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-meta-family);
+  font-size: var(--font-meta-size);
+  line-height: var(--font-meta-line-height);
+}

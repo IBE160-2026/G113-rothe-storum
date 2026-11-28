@@ -59,7 +59,7 @@ test("arrival, City day, Day complete and back to the Map at 375 px", async ({
     page.getByRole("heading", { level: 1, name: "Map" }),
   ).toBeFocused();
   await expect(
-    page.getByRole("img", {
+    page.getByRole("button", {
       name: "Explorer passport, 1 of 5 stamps: Copenhagen",
     }),
   ).toBeVisible();

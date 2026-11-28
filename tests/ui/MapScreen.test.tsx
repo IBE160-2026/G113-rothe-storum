@@ -39,7 +39,7 @@ describe("Story 1.6 AC1 / FR-3 map and status", () => {
     expect(screen.getByText(copy.status.left(30))).toBeInTheDocument();
     expect(screen.getByText("€1,500")).toBeInTheDocument();
     expect(
-      screen.getByRole("img", { name: "Explorer passport, 0 of 5 stamps" }),
+      screen.getByRole("button", { name: "Explorer passport, 0 of 5 stamps" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { name: copy.map.panelTitle("Bergen") }),

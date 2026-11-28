@@ -33,6 +33,7 @@ with the story that owns them.
 | FR-1 | Without a name, "Traveller" is used | `tests/rules/startJourney.test.ts` | FR-1 start a journey › traveller name › uses Traveller for %j |
 | FR-1 | The name never affects the rules | `tests/rules/startJourney.test.ts` | FR-1 start a journey › traveller name › never affects the rules: the same actions give the same journey |
 | FR-1 | The name field caps input at 14 and shows the name on the passport preview | `tests/ui/NameField.test.tsx` | FR-1 name rule in the field › updates the counter and the passport preview as the player types |
+| FR-1 | The traveller name is shown on the Passport cover (Story 2.5) | `tests/ui/Passport.test.tsx` | Story 2.5 AC3 / FR-1 passport cover › shows the mode, the traveller name, the count and the goal line |
 | FR-4 | Only routes in the route data are shown, with each mode's price and days | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › route query › lists Copenhagen's routes from the real content |
 | FR-4 | A place with no route from here cannot be a travel target | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › rejected › $position → $to by $mode: NO_ROUTE |
 | FR-4 | Unaffordable modes and modes longer than the days remaining are unavailable with the reason | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › rejected › $name: $reason in query and apply |
@@ -124,6 +125,10 @@ with the story that owns them.
 | FR-22 | A sight already in the album cannot be chosen again | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › sights › rejects a sight already in the album |
 | FR-22 | A sight in the album is marked and left out of the draft's total | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › queries › marks a sight in the album and leaves it out of the total |
 | FR-22 | The album is empty at the start of a journey | `tests/rules/startJourney.test.ts` | FR-1 start a journey › starts at home with the fixture's Explorer values |
+| FR-22 | The Album tab is empty at the start of a journey: one empty tile, no prints (Story 2.5) | `tests/ui/Passport.test.tsx` | Story 2.5 AC2 / FR-22 photo album › FR-22 the album is empty at the start: one wide empty tile and no prints |
+| FR-22 | The Album tab shows each visited sight exactly once, in album order, with its photo and fact (Story 2.5) | `tests/ui/Passport.test.tsx` | Story 2.5 AC2 / FR-22 photo album › FR-22 shows each visited sight exactly once, in album order, with photo and fact |
+| FR-22 | An album photo opens its Polaroid sheet and closes back to that print (Story 2.5) | `tests/ui/Passport.test.tsx` | Story 2.5 AC2 / FR-22 photo album › FR-22 a tap opens the Polaroid sheet; × returns focus to that print |
+| FR-22 | Opening an album photo costs nothing, and Back closes only the sheet (Story 2.5, through the app) | `tests/ui/PassportApp.test.tsx` | Story 2.5 opener: Day complete → View album › FR-22 Back with a Polaroid sheet open closes only the sheet; the photo costs nothing |
 
 ## Flagged: consequences with no test yet
 
@@ -135,9 +140,8 @@ and removes the entry here.
 
 | FR | Consequence | Owner |
 | --- | --- | --- |
-| FR-1 | The name is shown on the passport and in the journey summary (the start-screen preview is mapped above) | Stories 2.5, 3.3 |
+| FR-1 | The name is shown in the journey summary (the start-screen preview and the Passport cover are mapped above) | Story 3.3 |
 | FR-1 | Starting a new journey discards one in progress after the player confirms | [EXT] saved journeys |
 | FR-7 | Arriving home shows the journey summary | Story 3.3 |
 | FR-9 | Every city day, sight or call home whose cost exceeds money is shown as unavailable with the reason on screen (travel is mapped above) | Stories 2.4, 3.2 |
 | FR-12 | The Call home sheet shows the cost, says when it cannot bring the player home in time, and "Not now" does not remove the offer | Story 3.2 |
-| FR-22 | The album shows each sight's photo and fact, and an album sight opens for free | Story 2.5 |

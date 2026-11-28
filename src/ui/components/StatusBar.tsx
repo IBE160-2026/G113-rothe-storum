@@ -1,24 +1,75 @@
-// Status chips and passport strip, always visible on the Map (FR-3;
-// EXPERIENCE → Status chip, Passport strip; DESIGN → Status chip). Values come
-// from the game state and the rules queries; the UI only formats them. Not a
-// live region: values change only after a committed action.
-// The strip opens the Passport in Story 2.5; here it only shows the count.
+// Status chips and passport strip (FR-3; EXPERIENCE → Status chip, Passport
+// strip; DESIGN → Status chip, Passport cover → Slim strip). Values come from
+// the game state and the rules queries; the UI only formats them. Not a live
+// region: values change only after a committed action.
+// Story 2.5 (#79): the strip is drawn from `StampSlot` and `Stamp`: a cover
+// tab with the mode word and the count, five 28 px slots or 30 px stamps,
+// and on the Map a chevron. On the Map the whole strip is one 46 px button
+// that opens the Passport on the Stamps tab (`onOpenPassport`); on City day
+// and Day complete it is not a button. Either way its name lists the
+// stamped cities (EXPERIENCE → a11y), and the slots are hidden from screen
+// readers. Stamps at 0° until #101 adds the angle.
+import type { Ref } from "react";
 import { useContent } from "../../app/content";
 import { daysRemaining, daysTotal } from "../../rules/queries";
 import type { GameState } from "../../rules/types";
 import { copy } from "../copy";
 import { dayLabel } from "../dayLabel";
 import { Icon } from "./Icon";
+import { Stamp, StampSlot } from "./Stamp";
 import styles from "./StatusBar.module.css";
 
-export function StatusBar({ game }: { game: GameState }) {
+interface Props {
+  game: GameState;
+  /** Makes the strip a button that opens the Passport (the Map only). */
+  onOpenPassport?: () => void;
+  /** The strip button, so focus can return to it from the Passport. */
+  passportButtonRef?: Ref<HTMLButtonElement>;
+}
+
+export function StatusBar({ game, onOpenPassport, passportButtonRef }: Props) {
   const content = useContent();
   const total = daysTotal(game, content);
   const left = daysRemaining(game, content);
   const day = dayLabel(game.daysUsed, total);
   const goal = content.config.goalStamps;
-  const names = new Map(content.destinations.map((d) => [d.id, d.name]));
-  const stampedCities = game.stamps.map((s) => names.get(s.id) ?? s.id);
+  const byId = new Map(content.destinations.map((d) => [d.id, d]));
+  const stampedCities = game.stamps.map((s) => byId.get(s.id)?.name ?? s.id);
+  const stripLabel = copy.status.stripLabel(
+    game.stamps.length,
+    goal,
+    stampedCities,
+  );
+
+  const strip = (
+    <>
+      <span className={styles.stripMode} aria-hidden="true">
+        <Icon name="compass" size={14} />
+        {copy.status.strip(game.stamps.length, goal)}
+      </span>
+      <span className={styles.slotRow}>
+        <span className={styles.slots} aria-hidden="true">
+          {Array.from({ length: goal }, (_, i) => {
+            const stamp = game.stamps[i];
+            const destination = stamp && byId.get(stamp.id);
+            return destination ? (
+              <Stamp
+                key={i}
+                code={destination.iata}
+                label={copy.passport.stampLabel(destination.name)}
+                size={30}
+              />
+            ) : (
+              <StampSlot key={i} numeral={i + 1} size={28} />
+            );
+          })}
+        </span>
+        {onOpenPassport && (
+          <Icon name="chevron" size={16} className={styles.chevron} />
+        )}
+      </span>
+    </>
+  );
 
   return (
     <div className={styles.bar}>
@@ -40,33 +91,21 @@ export function StatusBar({ game }: { game: GameState }) {
           </span>
         </p>
       </div>
-      <div
-        className={styles.strip}
-        role="img"
-        aria-label={copy.status.stripLabel(
-          game.stamps.length,
-          goal,
-          stampedCities,
-        )}
-      >
-        <span className={styles.stripMode} aria-hidden="true">
-          {copy.status.strip(game.stamps.length, goal)}
-        </span>
-        <span className={styles.slots} aria-hidden="true">
-          {Array.from({ length: goal }, (_, i) => (
-            <span
-              key={i}
-              className={
-                i < game.stamps.length
-                  ? `${styles.slot} ${styles.slotFilled}`
-                  : styles.slot
-              }
-            >
-              {i < game.stamps.length ? "✓" : i + 1}
-            </span>
-          ))}
-        </span>
-      </div>
+      {onOpenPassport ? (
+        <button
+          ref={passportButtonRef}
+          type="button"
+          className={`${styles.strip} ${styles.stripButton}`}
+          aria-label={stripLabel}
+          onClick={onOpenPassport}
+        >
+          {strip}
+        </button>
+      ) : (
+        <div className={styles.strip} role="img" aria-label={stripLabel}>
+          {strip}
+        </div>
+      )}
     </div>
   );
 }
