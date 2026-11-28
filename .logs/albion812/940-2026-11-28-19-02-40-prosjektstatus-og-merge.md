@@ -36,6 +36,9 @@ Brukeren ba om en statussjekk av prosjektet. Deretter ba de om push hvis det ikk
   - Story 2.3 står fortsatt som `in-progress` i `sprint-status.yaml`. Ifølge spec-en mangler gatetegningene: Christian skal legge til `streetDrawing`-skjema og data (8 SVG-er), og Thomas har allerede laget visningen.
   - Etter mergen har #101 og #94 konflikt med main. #91, #95 og #102 kan merges.
 
+- **Sprintstatus for 2.3:** En annen økt satte 2.3 til `done` (`0e737b9`, kl. 19:32). Etter brukerens beslutning er den satt tilbake til `in-progress` (`6a325cb`), fordi gatetegningene mangler (#106).
+- **`.gitignore`:** `.claude/worktrees/` lagt til (`bc3afe6`). Mappa dukket opp som ikke-sporet i hovedmappa fra en annen økt som jobbet i worktree.
+
 ### Åpne punkter
 - #101 venter på review og har nå konflikt med main.
 - Story 2.3: `streetDrawing`-skjema og data (Christians del ifølge spec-2-3) er ikke startet. Ført som #106, med en kommentar som samler kravene fra EXPERIENCE.md, det manglende skjemafeltet og koblingen som mangler i `MapScreen.tsx` (`streetDrawing` sendes ikke til `<ArrivalSheet>`).
