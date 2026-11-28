@@ -24,7 +24,7 @@ import { useEffect, useRef, useState, type Ref } from "react";
 import { flushSync } from "react-dom";
 import { useContent } from "../../app/content";
 import { useJourney } from "../../app/store";
-import { travel } from "../../rules/apply";
+import { apply, travel } from "../../rules/apply";
 import {
   cityDayStatus,
   daysTotal,
@@ -131,8 +131,18 @@ export function MapScreen({
    * exactly what `apply` accepts (routesFrom shares its check, AD-3).
    */
   function confirmTravel(to: PlaceId, mode: TransportMode) {
+    if (game === null) return;
     const option = openRoute?.options.find((o) => o.mode === mode);
     const toHome = to === content.home.id;
+    // #83 review (Christian, finding 1): the same check as the reducer
+    // (apply, AD-3), so the arrival card opens only for a trip the rules
+    // accept. A rejected trip must not leave the Map inert with no sheet, or
+    // show an arrival card for a trip that did not happen.
+    const accepted = apply(game, travel({ to, mode }), content).ok;
+    const arrival: ArrivalTrip | null =
+      accepted && !toHome && option !== undefined
+        ? { mode, from: here, days: option.days, price: option.price }
+        : null;
     openerRef.current = headingRef.current;
     // Pop the sheet's history entry (#65), then close at once: after the
     // trip the route is gone, so waiting for popstate would leave the Map
@@ -142,23 +152,11 @@ export function MapScreen({
     flushSync(() => {
       dispatch(travel({ to, mode }));
       // Story 2.3: a trip to a destination opens the arrival card at once.
-      setSheet(
-        toHome || option === undefined
-          ? null
-          : {
-              kind: "arrival",
-              trip: {
-                mode,
-                from: here,
-                days: option.days,
-                price: option.price,
-              },
-            },
-      );
+      setSheet(arrival ? { kind: "arrival", trip: arrival } : null);
     });
     // A trip that ends the journey has replaced the Map (refs are null).
     if (headingRef.current === null) return;
-    if (toHome || option === undefined) headingRef.current.focus();
+    if (arrival === null) headingRef.current.focus();
     // The arrival card's entry; pushed after the route sheet's popstate.
     else back.open();
   }
