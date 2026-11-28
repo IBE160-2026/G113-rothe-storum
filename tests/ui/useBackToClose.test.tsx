@@ -142,4 +142,37 @@ describe("UX-DR2 useBackToClose", () => {
     expect(later).toHaveBeenCalledTimes(1);
     back.mockRestore();
   });
+
+  it("#91: a popstate belongs to one instance — the closer, or the topmost on a real Back", () => {
+    const back = vi.spyOn(window.history, "back").mockImplementation(() => {});
+    const screenBack = vi.fn();
+    const sheetBack = vi.fn();
+    const screenHook = renderHook(() => useBackToClose(screenBack));
+    const sheetHook = renderHook(() => useBackToClose(sheetBack));
+    act(() => screenHook.result.current.open());
+    act(() => sheetHook.result.current.open());
+
+    // The sheet closes from the UI: its popstate is not a Back for the screen.
+    expect(sheetHook.result.current.close()).toBe(true);
+    pop();
+    expect(sheetBack).toHaveBeenCalledTimes(1);
+    expect(screenBack).not.toHaveBeenCalled();
+
+    // A real Back now closes the screen, the topmost entry left.
+    pop();
+    expect(screenBack).toHaveBeenCalledTimes(1);
+    back.mockRestore();
+  });
+
+  it("#91: a real Back with two entries closes only the topmost", () => {
+    const lower = vi.fn();
+    const upper = vi.fn();
+    const lowerHook = renderHook(() => useBackToClose(lower));
+    const upperHook = renderHook(() => useBackToClose(upper));
+    act(() => lowerHook.result.current.open());
+    act(() => upperHook.result.current.open());
+    pop();
+    expect(upper).toHaveBeenCalledTimes(1);
+    expect(lower).not.toHaveBeenCalled();
+  });
 });

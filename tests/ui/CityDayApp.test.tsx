@@ -182,4 +182,48 @@ describe("Story 2.4 in the app / UJ-1 steps 4–5", () => {
     expect(screen.getByText("€1,430")).toBeInTheDocument();
     expect(screen.getByText(copy.status.day(3, 30))).toBeInTheDocument();
   });
+
+  it("closing a polaroid on Day complete stays on Day complete (× and Esc)", async () => {
+    startOnMap();
+    travelToCopenhagen();
+    fireEvent.click(
+      within(
+        screen.getByRole("dialog", {
+          name: copy.arrival.welcome("Copenhagen"),
+        }),
+      ).getByRole("button", { name: copy.arrival.planDay }),
+    );
+    await screen.findByRole("heading", {
+      level: 1,
+      name: copy.cityDay.title("Copenhagen"),
+    });
+    fireEvent.click(screen.getByRole("button", { name: /^Nyhavn/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^End the day/ }));
+    const done = copy.dayComplete.titleFirst("Copenhagen");
+    const print = () =>
+      screen.getByRole("button", { name: /^Nyhavn canal tour, Copenhagen/ });
+
+    for (const close of ["×", "Esc"]) {
+      fireEvent.click(print());
+      const sheet = await screen.findByRole("dialog");
+      if (close === "×") {
+        fireEvent.click(
+          within(sheet).getByRole("button", { name: copy.polaroid.close }),
+        );
+      } else {
+        fireEvent.keyDown(sheet, { key: "Escape" });
+      }
+      await waitFor(() =>
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+      );
+      await new Promise((resolve) => setTimeout(resolve, 30));
+      expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(done);
+      expect(print()).toHaveFocus();
+    }
+    // Browser Back now leaves Day complete for the Map (its own entry).
+    window.history.back();
+    expect(
+      await screen.findByRole("heading", { level: 1, name: copy.map.heading }),
+    ).toBeInTheDocument();
+  });
 });
