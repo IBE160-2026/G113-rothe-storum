@@ -56,6 +56,10 @@ All five pass at the component and flow level, through the real store, and in th
 - `useBackToClose.whenSettled`: "Plan the day" on the arrival card waits for the card's late `popstate` before City day pushes its entry. **Found in Chrome:** without it, that `popstate` popped City day's entry at once and the player was back on the Map. The e2e test fails without it; jsdom does not show the problem.
 - Shared `dayLabel()` (#90) and `ToArrow` (#89) from #83 replace the local versions.
 
+### Defect found by Story 4.2 and fixed here (2026-11-28, `35effd0`)
+
+Closing a Polaroid sheet on Day complete (×, Esc or scrim) also took the player to the Map. **Root cause:** the sheet closes through `history.back()`, and that `popstate` reached every `useBackToClose` instance, so the App's City day flow took it for a Back. **Fix:** each `popstate` now belongs to exactly one instance: the oldest pending `close()`, otherwise the topmost entry (a real Back). A push waits while any close is pending. API unchanged; `tests/setup.ts` resets the shared state after each test. **Tests:** a Day complete regression test (× and Esc) and two hook tests; mutations fail 1 and 6 tests.
+
 ## Dependencies (not done; no workaround in code)
 
 1. ~~Entry and return~~: done (see App integration).
