@@ -2,7 +2,7 @@
 
 **Date:** 2026-11-28. **Checked by:** Claude Code (Opus 5.5), for Thomas Rothe, with scripts in Google Chrome on macOS 13.7.8. **Not** a manual test by a person, and no screen reader was used. A short manual pass with VoiceOver is still open (see Limits).
 
-**Scope:** every screen and sheet that exists at the time: Start, Intro, Map, menu, route sheet, Travel home, the temporary end screen (`main`), the arrival card and city-day card (#83), City day, Day complete and the Polaroid sheet (#91). Checked on a scratch merge of all open branches (`main` + #83 + #91 + #95 + #96 + #98), not pushed. Not covered: Passport/album (Story 2.5), the Call home and Can't-continue sheets (3.2) and the Journey summary (3.3), which do not exist yet.
+**Scope:** every screen and sheet that exists at the time: Start, Intro, Map, menu, route sheet, Travel home, the temporary end screen (`main`), the arrival card and city-day card (#83), City day, Day complete and the Polaroid sheet (#91). Checked on a scratch merge of all open branches (`main` + #83 + #91 + #95 + #96 + #98), not pushed. Not covered: Passport/album (Story 2.5) and the Call home and Can't-continue sheets (3.2), which do not exist yet. The Journey summary (3.3, #101) was checked later on a scratch merge; see Open.
 
 ## Acceptance criteria (epics.md, Story 4.3)
 
