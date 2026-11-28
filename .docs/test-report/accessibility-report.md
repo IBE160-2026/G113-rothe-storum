@@ -46,7 +46,9 @@
 
 - **`document.title`** per screen (EXPERIENCE → Focus on change): only Day complete sets it. To do in `App` after #83 and #91 are merged, to avoid conflicts.
 - **The arrival card, City day and Day complete in the committed contrast/target tests:** the scratch run found no failures; they are added to `contrast.spec.ts` and `touch-targets.spec.ts` when #83 and #91 are on `main`.
-- **Screens that do not exist yet** (2.5, 3.2, 3.3): checked when they are built.
+- **Polaroid at 200 % text:** in the Journey summary of #101 (Story 3.3, checked on a scratch merge with #98), the 118 px wide print breaks words in the middle ("Nyhav n can…", "COPENH AGEN"). Nothing is lost (the full name is in the accessible name and the Polaroid sheet), but it reads badly. `Polaroid` is Christian's component; noted for him in the review of #101.
+- **Journey summary (#101):** checked on the same scratch merge, both outcomes "Almost there." and "The adventure ends here.", light and dark, 320 / 375 / 768 / 1280 px, 100 % and 200 %: text contrast 0 failures, no target under 44 px, no horizontal scroll, no overflowing text.
+- **Screens that do not exist yet** (2.5, 3.2): checked when they are built.
 
 ## Limits
 
