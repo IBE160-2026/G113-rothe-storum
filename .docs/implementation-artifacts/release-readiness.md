@@ -1,6 +1,6 @@
 # Release readiness — core (Epics 1–4)
 
-**As of 2026-11-28 20:00**, `main` = `44df8b0` (#93, #96 and #98 merged at 19:00). Compiled by Claude Code for Thomas from GitHub (PR states, CI) and a trial merge; to be updated as PRs merge. Code freeze: Sunday 13 December; submission: Tuesday 15 December (sprint plan).
+**As of 2026-11-28 21:00**, `main` = `81983a4` (#93, #96 and #98 merged at 19:00). Compiled by Claude Code for Thomas from GitHub (PR states, CI) and a trial merge; to be updated as PRs merge. Code freeze: Sunday 13 December; submission: Tuesday 15 December (sprint plan).
 
 ## Stories
 
@@ -14,21 +14,38 @@
 | 2.5 Passport and album | ⬜ not started | — | Christian |
 | 3.1 End rules | ✅ merged | `main` | — |
 | 3.2 Call home and Can't-continue | 🟠 spec only | #94 (draft) | Two UX decisions (Thomas): D1, and Can't-continue vs the arrival card |
-| 3.3 Journey summary | 🟡 ready (no reviewer requested yet) | #101 | Thomas's review |
+| 3.3 Journey summary | 🟡 ready, Thomas's review requested; Thomas's assessment: no blocking findings (see below) | #101 | Thomas's review decision |
 | 4.1 Journey and balance tests | ✅ merged | `main` | — |
 | 4.2 E2e tests | 🟡 draft: UJ-1 to the end screen, home early, the 30-day limit, UJ-2 to Rome; CI e2e job | #95 (on #91) | #83 and #91; "expected summary" after #101; UJ-2 after #94/3.2 |
-| 4.3 Accessibility pass | 🟡 #96 and #98 merged; #99 (report) approved, review notes done; #103 follows up #98 | from `main` | Merge of #99 and #103; the 2.5/3.2 screens; `document.title` per screen |
+| 4.3 Accessibility pass | 🟡 #96 and #98 merged; #99 (report) needs re-approval after `3cf315a`; #103 follows up #98; #105 `document.title` per screen (draft, on #91) | from `main`; #105 on #91 | Merge of #99 and #103; #105 after #91; the 2.5/3.2 screens |
 | 4.4 Playtest and report | ⬜ not started | — | A playable core (2.3, 2.4, 3.3 merged; 3.2 for UJ-2) |
 | 4.5 README and repository | 🟡 first pass (draft) | #102 | Final check last |
 
 Fixes and tests outside the stories: #93 (#82, flaky grid test) merged.
 
-## Trial merge of #101 into the 4.2 chain (2026-11-28, scratch, not pushed)
+## Trial integration of everything (2026-11-28 21:00, scratch, not pushed)
+
+`main` (`81983a4`) + #83 (`15b11f8`) + #91 (`0706c02`) + #95 (`9bfa784`) + #101 (`8172b58`):
+- Conflicts as below (one `App.tsx` merge, the rest additive).
+- `npm test` **530/530**, lint and typecheck clean.
+- `npm run test:e2e` **23/23** with three small changes, each already verified:
+  1. `JourneySummary.test.tsx › playToSummary` (#101) closes the arrival card ("Just passing through") after the trip to Copenhagen.
+  2. `summary-200.spec.ts` (#101) closes it when there is one (the same pattern as `text-200.spec.ts`, #103).
+  3. `journeys.spec.ts` (#95) asserts the real Journey summary for UJ-1: "What an adventure, Ingrid.", "Goal reached", 16 days, €423, the five stamps by name, the two photos; home early reads "1 stamp, safely home — next time, 4 more.".
+- Accessibility of the summary in that build: text contrast 0 failures (light/dark), no horizontal scroll and no target under 44 px at 320–1280 px with 100 % and 200 % text; the Polaroid no longer splits words (#101's `c1df345`).
+
+The playable core then runs end to end in the browser: Start → travel → arrival card → City day with sights → stamp → more cities → travel home → Journey summary → New journey. Not yet: Call home and Can't-continue (3.2), Passport/album (2.5).
+
+## Earlier trial merge of #101 into the 4.2 chain (2026-11-28 19:00, scratch, not pushed)
 
 `main` + #83 + #91 + #95 + #101 merged in a scratch worktree:
 - **Conflicts:** additive in `MapScreen.tsx` (header comment), `Icon.tsx` (new icons on both sides), the FR map and `EXPECTED_ROWS` (both sides moved rows out of Flagged: FR-7 8, FR-8 10) and `sprint-status.yaml`. One real merge in `App.tsx`: the `map` case of #101 (`JourneySummary`, the reduced menu) needs the `cityDay` case and `onPlanDay={openCityDay}` from #91, about ten lines.
 - **After resolving:** typecheck and lint clean; `npm test` 523/529. The 6 failures are #101's app tests in `JourneySummary.test.tsx`, whose journey now meets the arrival card after the trip to Copenhagen (the same change #83 made in 1.7's travel tests); with "Just passing through" added there: **529/529**.
 - **E2e:** 17/19. UJ-1 (phone and desktop) expects the temporary headline "What an adventure."; the summary says "What an adventure, Ingrid.". #95 is updated after #101 and can then assert the whole expected summary (4.2 AC).
+
+## Process (#104)
+
+PRs change only their own story line in `sprint-status.yaml`; `last_updated` is set on `main` after a merge (Christian's proposal in #104). Thomas's PRs follow this from now on.
 
 ## Recommended integration order
 
