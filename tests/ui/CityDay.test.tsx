@@ -131,14 +131,18 @@ describe("Story 2.4 AC1 / FR-8 FR-21 sights and the running total", () => {
         copy.cityDay.totalLive(both.total ?? 0, both.moneyAfter ?? 0),
       ),
     ).toHaveAttribute("aria-live", "polite");
-    expect(
-      screen.getByLabelText(
-        copy.cityDay.moneyAfter(1270, both.moneyAfter ?? 0),
-      ),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByLabelText(copy.cityDay.dayAfter(6, 7, 30)),
-    ).toBeInTheDocument();
+    // Before/after boxes: visible text, the arrow read as "to" (#89).
+    const moneyBox = screen
+      .getByText(copy.cityDay.price(both.moneyAfter ?? 0))
+      .closest("p");
+    expect(moneyBox).not.toHaveAttribute("aria-label");
+    expect(moneyBox?.textContent).toBe(
+      `${copy.cityDay.price(1270)}→ ${copy.cityDay.to} ${copy.cityDay.price(both.moneyAfter ?? 0)}`,
+    );
+    const dayBox = screen.getByText(copy.cityDay.day(7)).closest("p");
+    expect(dayBox?.textContent).toBe(
+      `${copy.cityDay.day(6)}→ ${copy.cityDay.to} ${copy.cityDay.day(7)}${copy.cityDay.ofTotal(30)}`,
+    );
 
     fireEvent.click(toggle(eiffel.name, eiffel.price));
     expect(toggle(eiffel.name, eiffel.price)).toHaveAttribute(

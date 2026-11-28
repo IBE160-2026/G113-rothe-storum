@@ -34,6 +34,19 @@ interface Props {
   onEnd: (sightIds: string[]) => void;
 }
 
+/**
+ * The before/after arrow: seen as "→", read as "to" (#89, Christian's review
+ * of #73: `aria-label` on a `<p>` is not allowed and VoiceOver ignores it).
+ */
+function Arrow() {
+  return (
+    <>
+      <span aria-hidden="true">→</span>
+      <span className={controls.visuallyHidden}> {copy.cityDay.to} </span>
+    </>
+  );
+}
+
 function sightReason(view: SightPlanView): string | null {
   if (view.available || view.selected) return null;
   return view.reason === "NOT_ENOUGH_MONEY"
@@ -204,29 +217,20 @@ export function CityDayScreen({ game, onBack, onEnd }: Props) {
                 {copy.cityDay.totalLive(plan.total, plan.moneyAfter)}
               </p>
               <div className={styles.beforeAfter}>
-                <p
-                  className={styles.box}
-                  aria-label={copy.cityDay.moneyAfter(
-                    game.money,
-                    plan.moneyAfter,
-                  )}
-                >
+                <p className={styles.box}>
                   <Icon name="coin" size={16} />
                   <span className={styles.from}>
                     {copy.cityDay.price(game.money)}
                   </span>
-                  <span aria-hidden="true">→</span>
+                  <Arrow />
                   <b>{copy.cityDay.price(plan.moneyAfter)}</b>
                 </p>
-                <p
-                  className={styles.box}
-                  aria-label={copy.cityDay.dayAfter(dayBefore, dayAfter, total)}
-                >
+                <p className={styles.box}>
                   <Icon name="calendar" size={16} />
                   <span className={styles.from}>
                     {copy.cityDay.day(dayBefore)}
                   </span>
-                  <span aria-hidden="true">→</span>
+                  <Arrow />
                   <b>{copy.cityDay.day(dayAfter)}</b>
                   <span className={styles.from}>
                     {copy.cityDay.ofTotal(total)}
