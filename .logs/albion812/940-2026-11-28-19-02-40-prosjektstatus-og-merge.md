@@ -47,8 +47,14 @@ Brukeren ba om en statussjekk av prosjektet. Deretter ba de om push hvis det ikk
   - Kjørt på PR-en merget med main: ingen konflikter, `npm test` 494/494, lint og build ok, `playwright test` 3× (45/45). Mutasjonssjekk: uten kanten feiler den nye testen i `unavailable.spec.ts`.
   - Brukeren godkjente reviewteksten. Merget som `88ac26e` (forelder `2982843`, den testede versjonen).
 
+- **#101 (Story 3.3, brukerens PR): merget main inn** i den eksisterende worktreen `../Worldbound-3-3` (ren og i sync før start). Commit `2f0de00`, pushet:
+  - Tekstkonflikter: `Icon.tsx` (begge sider la til ikoner, alle beholdt) og `MapScreen.tsx` (bare toppkommentaren, slått sammen).
+  - Semantisk konflikt med #83: ankomstkortet åpnes nå etter reisen til København. Etter mergen feilet 6 tester i `JourneySummary.test.tsx`, og `summary-200.spec.ts` fikk tidsavbrudd. Rettet ved at testene lukker kortet med «Just passing through», samme mønster som `Travel.test.tsx` og `text-200.spec.ts` på main.
+  - Etter rettelsen: `npm test` 513/513, lint og build ok, `playwright test` 3× (48/48). GitHub: MERGEABLE, CI kjørte ved loggføring.
+  - `sprint-status.yaml`: grenen setter fortsatt 3-3 til `review`. Dette er latt stå til #108 (regelen om at bare main endrer fila) er avgjort, og gir ingen konflikt nå.
+
 ### Åpne punkter
-- #101 (brukerens PR) har konflikt med main og må løses før Thomas kan reviewe.
+- #101 venter på review fra Thomas (konflikten med main er løst i `2f0de00`).
 - #108 venter på review fra Thomas. Worktreen `.claude/worktrees/gh-104-…` fjernes etter merge.
 - Story 2.3: `streetDrawing`-skjema og data (Christians del ifølge spec-2-3) er ikke startet. Ført som #106, med en kommentar som samler kravene fra EXPERIENCE.md, det manglende skjemafeltet og koblingen som mangler i `MapScreen.tsx` (`streetDrawing` sendes ikke til `<ArrivalSheet>`).
 - `arrival.count()` i `contrast.spec.ts` bør bli `expect(arrival).toBeVisible()` når #83 er merget (kommentar i reviewen av #99, ikke ført som eget issue).
