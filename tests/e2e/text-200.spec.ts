@@ -31,6 +31,23 @@ test("200 % text: the text grows and no screen scrolls sideways", async ({
 
   await page.getByRole("button", { name: "New journey" }).click();
   await noHorizontalScroll(page, "the Map");
+  // Nothing in the status chips is cut off or hidden under the next chip:
+  // no text overflows its box, and no box passes its chip's edge.
+  const spill = await page.evaluate(() =>
+    [...document.querySelectorAll("main p")]
+      .filter((chip) => /Day \d+ of|Money/.test(chip.textContent ?? ""))
+      .flatMap((chip) => {
+        const box = chip.getBoundingClientRect();
+        return [...chip.querySelectorAll("span")]
+          .filter(
+            (s) =>
+              s.scrollWidth > s.clientWidth + 1 ||
+              s.getBoundingClientRect().right > box.right + 1,
+          )
+          .map((s) => s.textContent);
+      }),
+  );
+  expect(spill, "status chip text inside its chip").toEqual([]);
   await page.getByRole("button", { name: /^Copenhagen/ }).click();
   await page.getByRole("radio", { name: /^Bus/ }).check({ force: true });
   await noHorizontalScroll(page, "the route sheet");

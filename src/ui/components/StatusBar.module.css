@@ -47,7 +47,8 @@
   font-weight: var(--font-figure-weight);
   line-height: var(--font-figure-line-height);
   font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+  /* #97: may wrap at large text sizes ("Day 3 of / 30"); nowrap pushed
+     "30" under the money chip at 200 % text. One line at the default size. */
 }
 
 .label {
