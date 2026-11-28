@@ -6,19 +6,41 @@
 // - Route sheet for the chosen destination. Esc, ×, scrim and browser Back
 //   close it, and focus returns to the control that opened it; a pointer-only
 //   map marker hands focus to the same city's chip.
-// Every route value comes from routesFrom() (AD-3). Travel is Story 1.7.
+// Every route value comes from routesFrom(), and the money and day after a
+// trip from travelPreview() (#71) (AD-3).
+// Story 1.7: confirming a trip dispatches `travel` (apply decides, AD-2) and
+// closes the sheet through history (#65); focus goes to the Map headline, as
+// the chips now list routes from the new place. The status chips, strip and
+// map follow the new game state. A trip that ends the journey leaves the Map
+// for the temporary end screen (App).
+// Story 2.3: a trip to a destination opens the Arrival fact card (FR-5); at
+// a destination the city-day card sits above the resting panel, and "About
+// {city}" reopens the fact card in read mode. "Plan the day" (on either)
+// leaves the Map through `onPlanDay` (City day, Story 2.4). All of the Map's
+// sheets share one useBackToClose, so the late popstate of the route sheet
+// that a trip closes cannot close the arrival card that replaces it (the
+// deferred push from the #73 review, finding 1).
 import { useEffect, useRef, useState, type Ref } from "react";
 import { flushSync } from "react-dom";
 import { useContent } from "../../app/content";
 import { useJourney } from "../../app/store";
-import { daysTotal, routesFrom } from "../../rules/queries";
-import type { PlaceId } from "../../rules/types";
+import { travel } from "../../rules/apply";
+import {
+  cityDayStatus,
+  daysTotal,
+  routesFrom,
+  travelPreview,
+} from "../../rules/queries";
+import type { PlaceId, TransportMode } from "../../rules/types";
+import { CityDayCard } from "../components/CityDayCard";
 import { Logo } from "../components/Logo";
 import { RestingPanel } from "../components/RestingPanel";
 import { StatusBar } from "../components/StatusBar";
 import { WorldMap } from "../components/WorldMap";
 import { copy } from "../copy";
+import { dayLabel } from "../dayLabel";
 import { useBackToClose } from "../hooks/useBackToClose";
+import { ArrivalSheet, type ArrivalTrip } from "../sheets/ArrivalSheet";
 import { RouteSheet } from "../sheets/RouteSheet";
 import controls from "../styles/controls.module.css";
 import styles from "./MapScreen.module.css";
@@ -29,20 +51,33 @@ interface Props {
   menuButtonRef: Ref<HTMLButtonElement>;
   /** True while the menu sheet is open over the screen. */
   inert: boolean;
+  /** "Plan the day": opens City day (Story 2.4). */
+  onPlanDay?: () => void;
 }
 
-export function MapScreen({ onOpenMenu, menuButtonRef, inert }: Props) {
+/** The one sheet open over the Map, if any. */
+type Sheet =
+  | { kind: "route"; to: PlaceId }
+  | { kind: "arrival"; trip: ArrivalTrip }
+  | { kind: "about" };
+
+export function MapScreen({
+  onOpenMenu,
+  menuButtonRef,
+  inert,
+  onPlanDay,
+}: Props) {
   const content = useContent();
-  const { state } = useJourney();
+  const { state, dispatch } = useJourney();
   const game = state.game;
   const headingRef = useRef<HTMLHeadingElement>(null);
   const mainRef = useRef<HTMLElement>(null);
   const openerRef = useRef<HTMLElement | null>(null);
-  const [openTo, setOpenTo] = useState<PlaceId | null>(null);
+  const [sheet, setSheet] = useState<Sheet | null>(null);
 
   function closeSheet() {
     // Commit first: until then the Map is inert and ignores focus().
-    flushSync(() => setOpenTo(null));
+    flushSync(() => setSheet(null));
     openerRef.current?.focus();
   }
 
@@ -61,16 +96,71 @@ export function MapScreen({ onOpenMenu, menuButtonRef, inert }: Props) {
   ]);
   const nameOf = (id: PlaceId) => names.get(id) ?? id;
   const here = nameOf(game.position);
-  const openRoute = routes.find((r) => r.to === openTo);
+  const openRoute =
+    sheet?.kind === "route" ? routes.find((r) => r.to === sheet.to) : undefined;
+  const destination = content.destinations.find((d) => d.id === game.position);
+  const cityDay = cityDayStatus(game, content);
+  const stampedHere = game.stamps.some((s) => s.id === game.position);
+  const total = daysTotal(game, content);
 
   function open(to: PlaceId, opener: HTMLElement | null) {
     openerRef.current = opener;
     back.open();
-    setOpenTo(to);
+    setSheet({ kind: "route", to });
+  }
+
+  function openAbout(opener: HTMLElement) {
+    openerRef.current = opener;
+    back.open();
+    setSheet({ kind: "about" });
+  }
+
+  /** "Plan the day" on the arrival card: close it silently, then leave. */
+  function planDay() {
+    back.close({ silent: true });
+    flushSync(() => setSheet(null));
+    onPlanDay?.();
   }
 
   function requestClose() {
     if (!back.close()) closeSheet();
+  }
+
+  /**
+   * Commits the trip. Only available options can be confirmed, and they are
+   * exactly what `apply` accepts (routesFrom shares its check, AD-3).
+   */
+  function confirmTravel(to: PlaceId, mode: TransportMode) {
+    const option = openRoute?.options.find((o) => o.mode === mode);
+    const toHome = to === content.home.id;
+    openerRef.current = headingRef.current;
+    // Pop the sheet's history entry (#65), then close at once: after the
+    // trip the route is gone, so waiting for popstate would leave the Map
+    // inert and focus nowhere in between. Silent: the late popstate must not
+    // close again or move focus (#73 review, finding 2).
+    back.close({ silent: true });
+    flushSync(() => {
+      dispatch(travel({ to, mode }));
+      // Story 2.3: a trip to a destination opens the arrival card at once.
+      setSheet(
+        toHome || option === undefined
+          ? null
+          : {
+              kind: "arrival",
+              trip: {
+                mode,
+                from: here,
+                days: option.days,
+                price: option.price,
+              },
+            },
+      );
+    });
+    // A trip that ends the journey has replaced the Map (refs are null).
+    if (headingRef.current === null) return;
+    if (toHome || option === undefined) headingRef.current.focus();
+    // The arrival card's entry; pushed after the route sheet's popstate.
+    else back.open();
   }
 
   return (
@@ -78,7 +168,7 @@ export function MapScreen({ onOpenMenu, menuButtonRef, inert }: Props) {
       <main
         ref={mainRef}
         className={styles.screen}
-        inert={inert || openTo !== null}
+        inert={inert || sheet !== null}
       >
         <div className={styles.topBar}>
           <Logo />
@@ -118,6 +208,16 @@ export function MapScreen({ onOpenMenu, menuButtonRef, inert }: Props) {
             )
           }
         />
+        {destination && (
+          <CityDayCard
+            city={destination.name}
+            cityDay={cityDay}
+            stamped={stampedHere}
+            money={game.money}
+            onPlanDay={onPlanDay}
+            onAbout={openAbout}
+          />
+        )}
         <RestingPanel
           place={here}
           routes={routes}
@@ -135,10 +235,31 @@ export function MapScreen({ onOpenMenu, menuButtonRef, inert }: Props) {
           toIsHome={openRoute.to === content.home.id}
           toStamped={game.stamps.some((s) => s.id === openRoute.to)}
           money={game.money}
+          daysUsed={game.daysUsed}
           daysTotal={daysTotal(game, content)}
+          previewOf={(mode) => travelPreview(game, openRoute.to, mode, content)}
+          stamps={game.stamps.length}
+          goalStamps={content.config.goalStamps}
           onRequestClose={requestClose}
+          onConfirm={(mode) => confirmTravel(openRoute.to, mode)}
         />
       )}
+      {destination &&
+        (sheet?.kind === "arrival" || sheet?.kind === "about") && (
+          <ArrivalSheet
+            mode={sheet.kind === "arrival" ? "arrival" : "read"}
+            city={destination.name}
+            fact={destination.fact}
+            cityDay={cityDay}
+            stamped={stampedHere}
+            day={dayLabel(game.daysUsed, total)}
+            daysTotal={total}
+            money={game.money}
+            trip={sheet.kind === "arrival" ? sheet.trip : undefined}
+            onPlanDay={onPlanDay ? planDay : undefined}
+            onClose={requestClose}
+          />
+        )}
     </>
   );
 }

@@ -9,15 +9,31 @@
 //   aria-describedby; icon + text, never colour alone.
 // - Dialog: role="dialog", aria-modal, labelled by the headline, initial focus
 //   on the headline, Tab wraps inside (wrapTab, #49), Esc closes.
-// Confirming travel is Story 1.7: until `onConfirm` is given, the primary
-// button is shown but unavailable.
+// Story 1.7: the primary commits the chosen mode through `onConfirm` (the
+// screen dispatches `travel`). On a route to Bergen it reads "Continue" and
+// swaps the content to Travel home (EXPERIENCE → Route sheet, Travel home
+// sheet); "Not now" there swaps back with nothing changed. Esc, ×, scrim and
+// Back close the whole sheet in either content. Focus goes to the headline of
+// whichever content is shown.
+// After #71: the money and day after the chosen trip come from
+// travelPreview() (`previewOf`), shown as the consequence line under the
+// primary and as the goal line and before/after boxes in Travel home.
+// Without `onConfirm` the primary stays unavailable in both cases (#73
+// review), so Travel home cannot be reached without a way to commit.
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
-import type { RouteView, TransportMode, TravelOption } from "../../rules/types";
+import type {
+  RouteView,
+  TransportMode,
+  TravelOption,
+  TravelPreview,
+} from "../../rules/types";
 import { Icon } from "../components/Icon";
 import { copy } from "../copy";
+import { dayLabel } from "../dayLabel";
 import controls from "../styles/controls.module.css";
 import { wrapTab } from "./focusTrap";
 import styles from "./RouteSheet.module.css";
+import { TravelHome } from "./TravelHome";
 
 interface Props {
   route: RouteView;
@@ -27,10 +43,17 @@ interface Props {
   toStamped: boolean;
   /** Current money, for the "you have" part of the reason. */
   money: number;
+  /** Days used so far, for the before/after boxes. */
+  daysUsed: number;
   /** The journey's total days (daysTotal), for the over-the-limit reason. */
   daysTotal: number;
+  /** travelPreview() for a mode on this route (#71, AD-3). */
+  previewOf: (mode: TransportMode) => TravelPreview;
+  /** Stamps earned so far and the goal, for the Travel home content. */
+  stamps: number;
+  goalStamps: number;
   onRequestClose: () => void;
-  /** Story 1.7. Without it the primary button stays unavailable. */
+  /** Commits the trip. Without it the primary button stays unavailable. */
   onConfirm?: (mode: TransportMode) => void;
 }
 
@@ -54,7 +77,11 @@ export function RouteSheet({
   toIsHome,
   toStamped,
   money,
+  daysUsed,
   daysTotal,
+  previewOf,
+  stamps,
+  goalStamps,
   onRequestClose,
   onConfirm,
 }: Props) {
@@ -63,12 +90,14 @@ export function RouteSheet({
   const sheetRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [selected, setSelected] = useState<TransportMode | null>(null);
+  const [view, setView] = useState<"route" | "home">("route");
   const chosen = route.options.find((o) => o.mode === selected && o.available);
   const noneFits = route.options.every((o) => !o.available);
+  const showHome = view === "home" && chosen !== undefined;
 
   useEffect(() => {
     titleRef.current?.focus();
-  }, []);
+  }, [showHome]);
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "Escape") {
@@ -84,7 +113,66 @@ export function RouteSheet({
     : toIsHome
       ? copy.route.continueHome(chosen.price)
       : copy.route.primary(copy.route.verb[chosen.mode], chosen.price);
+  // To Bergen the primary only swaps the content; elsewhere it commits.
+  // Either way it needs a way to commit (#73 review).
   const primaryEnabled = chosen !== undefined && onConfirm !== undefined;
+  const preview = chosen ? previewOf(chosen.mode) : null;
+
+  function onPrimary() {
+    if (!chosen) return;
+    if (toIsHome) setView("home");
+    else onConfirm?.(chosen.mode);
+  }
+
+  const closeButton = (
+    <button
+      type="button"
+      className={controls.iconButton}
+      aria-label={copy.route.close}
+      onClick={onRequestClose}
+    >
+      <Icon name="close" size={22} />
+    </button>
+  );
+
+  if (showHome) {
+    return (
+      <div className={styles.layer}>
+        <div
+          className={styles.scrim}
+          aria-hidden="true"
+          onClick={onRequestClose}
+        />
+        <div
+          ref={sheetRef}
+          className={styles.sheet}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={titleId}
+          onKeyDown={onKeyDown}
+        >
+          <div className={styles.header}>
+            <span />
+            {closeButton}
+          </div>
+          <TravelHome
+            option={chosen}
+            preview={previewOf(chosen.mode)}
+            fromName={fromName}
+            stamps={stamps}
+            goalStamps={goalStamps}
+            money={money}
+            daysUsed={daysUsed}
+            daysTotal={daysTotal}
+            titleId={titleId}
+            titleRef={titleRef}
+            onConfirm={() => onConfirm?.(chosen.mode)}
+            onNotNow={() => setView("route")}
+          />
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className={styles.layer}>
@@ -119,14 +207,7 @@ export function RouteSheet({
               </p>
             )}
           </div>
-          <button
-            type="button"
-            className={controls.iconButton}
-            aria-label={copy.route.close}
-            onClick={onRequestClose}
-          >
-            <Icon name="close" size={22} />
-          </button>
+          {closeButton}
         </div>
 
         <fieldset className={styles.options}>
@@ -179,7 +260,10 @@ export function RouteSheet({
                     {copy.route.modeName[option.mode]}
                   </span>
                   <span className={styles.meta}>
-                    {copy.route.row(option.days, option.arrivalDay + 1)}
+                    {copy.route.row(
+                      option.days,
+                      dayLabel(option.arrivalDay, daysTotal),
+                    )}
                   </span>
                   {reason && <span className={styles.reason}>{reason}</span>}
                   {option.homeUnreachable && (
@@ -208,11 +292,20 @@ export function RouteSheet({
           className={controls.primary}
           aria-disabled={!primaryEnabled || undefined}
           onClick={() => {
-            if (chosen && onConfirm) onConfirm(chosen.mode);
+            if (primaryEnabled) onPrimary();
           }}
         >
           {primaryLabel}
         </button>
+        {preview && !toIsHome && (
+          <p className={styles.consequence}>
+            {copy.route.consequence(
+              toName,
+              dayLabel(preview.daysUsedAfter, daysTotal),
+              preview.moneyAfter,
+            )}
+          </p>
+        )}
       </div>
     </div>
   );

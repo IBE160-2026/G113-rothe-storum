@@ -91,6 +91,21 @@ export const copy = {
     // Decision (Thomas, 2026-11-24, spec-1-6): the short chip names the reason
     // reported by routesFrom() instead of an amount the UI would compute.
     chipShort: "Not enough money",
+    // #64 (Thomas, 2026-11-25): the same chip when no mode fits the days left.
+    // Wording confirmed by Christian in his review of #73 (2026-11-28).
+    chipNoDays: "Not enough days",
+    // Story 2.3: the city-day card (EXPERIENCE → Copy → map.card,
+    // map.card.repeat; the unavailable reasons are copy.arrival's, which
+    // EXPERIENCE defines as the same strings).
+    card: {
+      eyebrow: (city: string) => `You're in ${city}`,
+      title: (city: string, price: number) =>
+        `City day in ${city} — ${euros(price)}`,
+      hintFirst: (city: string) => `Finish the day to earn your ${city} stamp`,
+      hintRepeat: (city: string) => `You already have your ${city} stamp.`,
+      planDay: "Plan the day",
+      about: (city: string) => `About ${city}`,
+    },
     key: {
       here: "You're here",
       home: "Home",
@@ -125,6 +140,10 @@ export const copy = {
     },
     primary: (verb: string, price: number) => `${verb} · ${euros(price)}`,
     continueHome: (price: number) => `Continue · ${euros(price)}`,
+    // EXPERIENCE → route.consequence; the day and money come from
+    // travelPreview() (#71), the day label as everywhere: daysUsed + 1.
+    consequence: (to: string, dayLabel: number, moneyAfter: number) =>
+      `You'll reach ${to} on Day ${dayLabel} with ${euros(moneyAfter)} left.`,
     notEnoughMoney: (money: number) =>
       `Not enough money (you have ${euros(money)})`,
     notEnoughDays: (daysAfter: number, total: number) =>
@@ -137,6 +156,80 @@ export const copy = {
       `No route from ${city} fits your ${euros(money)}.`,
     options: "How to travel",
     close: "Close",
+  },
+  // Story 2.3 (EXPERIENCE → Copy templates: arrival, arrival.repeat,
+  // arrival.unavailable = map.card.unavailable; DESIGN → Fact card caption).
+  arrival: {
+    eyebrow: (day: number, total: number, money: number) =>
+      `You've arrived · Day ${day} of ${total} · ${euros(money)}`,
+    welcome: (city: string) => `Welcome to ${city}`,
+    backIn: (city: string) => `Back in ${city}`,
+    trip: (
+      mode: "plane" | "train" | "bus",
+      from: string,
+      days: number,
+      price: number,
+    ) =>
+      `${{ plane: "Plane", train: "Train", bus: "Bus" }[mode]} from ${from} · ${dayCount(days)} · ${euros(price)}`,
+    about: (city: string) => `About ${city}`,
+    planDay: "Plan the day",
+    costFirst: (price: number, city: string) =>
+      `A city day here costs ${euros(price)} and 1 day, and earns your ${city} stamp.`,
+    costRepeat: (price: number) =>
+      `A city day here costs ${euros(price)} and 1 day. No new stamp this time.`,
+    passThrough: "Just passing through",
+    noStampYet: "No stamp unless you spend a day here",
+    stamped: (city: string) => `You already have your ${city} stamp.`,
+    notEnoughMoney: (money: number) =>
+      `Not enough for a night here (you have ${euros(money)})`,
+    noDays: "No days left for a city day",
+    close: "Close",
+  },
+  // Story 1.7 (EXPERIENCE → Copy templates: home, {verb} home forms).
+  home: {
+    verb: {
+      plane: "Fly home",
+      train: "Take the train home",
+      bus: "Take the bus home",
+    },
+    title: (mode: "plane" | "train" | "bus", verb: string) =>
+      mode === "plane" ? "Fly home to Bergen?" : `${verb} to Bergen?`,
+    // DESIGN → Travel home sheet: "Istanbul → Bergen · Plane €250 · 1 day".
+    routeLine: (
+      from: string,
+      mode: "plane" | "train" | "bus",
+      price: number,
+      days: number,
+    ) =>
+      `${from} → Bergen · ${{ plane: "Plane", train: "Train", bus: "Bus" }[mode]} ${euros(price)} · ${dayCount(days)}`,
+    stamps: (n: number, goal: number) => `Stamps ${n}/${goal}`,
+    // The goal line answers first; which one shows is travelPreview()'s
+    // outcome (#71, AD-3).
+    goalReached: "Goal will be reached",
+    goalNotReached: (n: number, goal: number) =>
+      `You have ${n} of ${goal} stamps — goal not reached`,
+    day: (n: number) => `Day ${n}`,
+    ofTotal: (total: number) => `of ${total}`,
+    ends: "Your journey ends when you land.",
+    primary: (verb: string, price: number) => `${verb} · ${euros(price)}`,
+    notNow: "Not now",
+  },
+  // Temporary journey end (Story 1.7) until Stories 3.2 and 3.3: headlines and
+  // labels from EXPERIENCE → sum.*; the full summary is Story 3.3.
+  end: {
+    reached: "What an adventure.",
+    notReached: "Almost there.",
+    failed: "The adventure ends here.",
+    stranded: (city: string) => `Stranded in ${city} — no way home in time.`,
+    outOfDays: (city: string) => `Out of days in ${city}.`,
+    goalReached: "Goal reached",
+    goalNotReached: "Goal not reached",
+    calledHome: "Called home",
+    newJourney: "New journey",
+  },
+  // Before/after boxes (#89): read between the two values instead of "→".
+  beforeAfter: {
+    to: "to",
   },
   error: {
     title: "Travel interrupted",

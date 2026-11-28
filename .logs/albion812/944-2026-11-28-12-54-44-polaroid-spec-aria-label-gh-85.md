@@ -31,3 +31,17 @@ Vise status; Story 3.2 utsatt til #73 er merget (brukerens valg).
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-11-28 kl. 17:12 — Albion812
+
+### Oppgave
+Merge #87 etter Thomas sin godkjenning.
+
+### Plan
+- Sjekket CI (grønn på `f7f173e`), merget med merge commit etter brukerens ja.
+
+### Resultat
+- #87 merget (`3f5d9d1`). #85 er lukket via `Closes #85`.
+
+### Åpne punkter
+Ingen.

@@ -5,6 +5,12 @@
 // and the history never grows. The entry is pushed from the event handler
 // that opens the sheet, never from an effect, so StrictMode's double effects
 // cannot push twice.
+// #73 review (Christian, findings 1 and 2): `history.back()` is async, so its
+// `popstate` arrives a few ms later (30 ms on an iPhone). A silent close
+// (the screen already closed the sheet, e.g. a confirmed trip) skips
+// `onBack` on that popstate, so it cannot move focus; and a sheet opened
+// before it arrives pushes its entry only after it, so the late popstate
+// cannot close the new sheet.
 import { useCallback, useEffect, useRef } from "react";
 
 export interface BackToClose {
@@ -12,15 +18,21 @@ export interface BackToClose {
   open: () => void;
   /**
    * Call to close from the UI. Returns true when a history entry is being
-   * popped (`onBack` then runs on `popstate`); false when there is none, so
-   * the caller closes directly.
+   * popped (`onBack` then runs on `popstate`, unless `silent`); false when
+   * there is none, so the caller closes directly. `silent`: the caller has
+   * closed the sheet itself and `onBack` must not run.
    */
-  close: () => boolean;
+  close: (options?: { silent?: boolean }) => boolean;
 }
 
 export function useBackToClose(onBack: () => void): BackToClose {
   const onBackRef = useRef(onBack);
+  /** Our entry is on the history stack and not yet being popped. */
   const pushed = useRef(false);
+  /** `close()` called `history.back()`; its `popstate` has not arrived yet. */
+  const closing = useRef<{ silent: boolean } | null>(null);
+  /** `open()` while closing: push once that `popstate` has arrived. */
+  const pushLater = useRef(false);
 
   useEffect(() => {
     onBackRef.current = onBack;
@@ -28,22 +40,56 @@ export function useBackToClose(onBack: () => void): BackToClose {
 
   useEffect(() => {
     function onPopState() {
+      if (closing.current) {
+        const { silent } = closing.current;
+        closing.current = null;
+        if (pushLater.current) {
+          // A new sheet is open; this popstate belongs to the old one.
+          pushLater.current = false;
+          window.history.pushState({ worldboundSheet: true }, "");
+          pushed.current = true;
+        } else if (!silent) {
+          onBackRef.current();
+        }
+        return;
+      }
       if (!pushed.current) return;
       pushed.current = false;
       onBackRef.current();
     }
     window.addEventListener("popstate", onPopState);
-    return () => window.removeEventListener("popstate", onPopState);
+    return () => {
+      window.removeEventListener("popstate", onPopState);
+      // #65: unmounting with a sheet still open (for example a confirmed trip
+      // that ends the journey) would leave the entry behind, and the next
+      // Back would seem to do nothing. Pop it; no listener is left to react.
+      // Not when close() already popped it: that would go back twice.
+      if (pushed.current) {
+        pushed.current = false;
+        window.history.back();
+      }
+    };
   }, []);
 
   const open = useCallback(() => {
-    if (pushed.current) return;
+    if (pushed.current || pushLater.current) return;
+    if (closing.current) {
+      pushLater.current = true;
+      return;
+    }
     window.history.pushState({ worldboundSheet: true }, "");
     pushed.current = true;
   }, []);
 
-  const close = useCallback(() => {
+  const close = useCallback(({ silent = false } = {}) => {
+    if (pushLater.current) {
+      // Opened and closed before its entry was pushed: nothing to pop.
+      pushLater.current = false;
+      return false;
+    }
     if (!pushed.current) return false;
+    pushed.current = false;
+    closing.current = { silent };
     window.history.back();
     return true;
   }, []);
