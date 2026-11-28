@@ -29,7 +29,7 @@
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
 generated: 11-13-2026 15:53
-last_updated: 11-25-2026 20:45
+last_updated: 11-28-2026 18:03
 project: Worldbound Nomad
 project_key: NOKEY
 tracking_system: file-system
@@ -55,7 +55,7 @@ development_status:
 
   epic-3: in-progress
   3-1-goal-call-home-and-end-rules-rules: done
-  3-2-call-home-and-can-t-continue-sheets-ui: backlog
+  3-2-call-home-and-can-t-continue-sheets-ui: ready-for-dev
   3-3-journey-summary-and-new-journey-ui: backlog
   epic-3-retrospective: optional
 

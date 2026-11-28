@@ -30,7 +30,8 @@ Every journey ends in exactly one clearly explained way, either home with or wit
 - **Queries, not UI logic:** "call home offered" and "journey ended (outcome + reason)" are pure queries in `src/rules/queries.ts`. Each query shares its internal check with `apply`, so the UI cannot drift from the rules. Planned modules are `src/rules/callHome.ts` and `src/rules/end.ts`.
 - **Rules API listing:** the "Rules API" table in the architecture spine lists the members the UI may call. Adding `callHome`, the new queries or any new `ReasonCode` means updating that table and adding copy for every new code in `src/ui/copy.ts`.
 - **Stamp order:** stamps are an ordered `{ id, day }` array. "Most recently earned" is the last element.
-- **Days:** state stores `daysUsed`. The "Day X" label is `daysUsed + 1`, and `daysRemaining = modeDays − daysUsed`. Call home's "Day {day} → {dayAfter}" adds 7.
+- **Days:** state stores `daysUsed`. The "Day X" label is `daysUsed + 1`, and `daysRemaining = modeDays − daysUsed`. Call home's "Day {day} → {dayAfter}" adds 7. The UI caps the counter label at N ("never Day 31"); for an arrival day on the last day that cap shows one day too few, which is an open UX decision (#90) that call home's before/after label shares.
+- **Previews before commit:** the UI reads the result of an action before the player confirms it from a query that runs the same check as `apply` (`travelPreview()` for trips, `callHomeStatus()` for call home), never from its own arithmetic.
 - **Rules stay pure:** `src/rules/` imports no React, DOM, storage or app/UI code, and never throws for player actions. All copy lives in `src/ui/copy.ts`, using the EXPERIENCE keys (`call`, `call.noStamps`, `end.stranded`, `end.outOfDays`, `sum.*`). All colours come from `tokens.css`.
 - **Tests:** rules tests start their `describe` with the FR id (FR-11, FR-12, FR-13). UJ-2 is scripted as a rules test, and the Playwright version follows in Epic 4. PRs name the story id and the FR ids they cover.
 
@@ -42,7 +43,8 @@ Every journey ends in exactly one clearly explained way, either home with or wit
 
 ## Cross-Story Dependencies
 
-- 3.1 builds on the journey state (1.3), travel and route queries (1.4) and the city day check (2.1). Arriving home by travel already sets the goal outcome; 3.1 adds call home, stranded and out of days, and must stay consistent with it.
-- 3.2 needs 3.1's queries plus the Map screen, city-day card and route sheet (1.6, 2.4), which are still in the backlog.
-- 3.3 needs 3.1's outcome and reason, the stamp and polaroid components from 2.5, the Start screen (1.5) and the storage adapter's last traveller name. Travel home (1.7) also ends on this summary.
+- 3.1 (done) builds on the journey state (1.3), travel and route queries (1.4) and the city day check (2.1). Arriving home by travel already sets the goal outcome; 3.1 adds call home, stranded and out of days, and must stay consistent with it.
+- 3.2 needs 3.1's queries, the Map screen and route sheet (1.6, done) and travel (1.7, PR #73), which is the only way the player reaches these states in the app. The city-day card's "Call home" button depends on City day (2.4, Thomas), still in the backlog. 1.7 shows a temporary end screen when `outcome` is set and unmounts the Map; 3.2 must keep the Map mounted under the Can't-continue sheet.
+- 3.3 needs 3.1's outcome and reason, the shared Stamp/StampSlot and Polaroid components (merged ahead of 2.5), the Start screen (1.5) and the storage adapter's last traveller name. It replaces 1.7's temporary end screen. Planned order: 3.3 shows the summary directly for failed journeys, then 3.2 puts the Can't-continue sheet in front of it.
+- All sheets share the history hook (Back closes, #65) and, going forward, the shared sheet shell; the move of the older sheets to that shell waits for #73.
 - Epic 4 (4.1, 4.2) adds the UJ-2 journey test and the e2e test on top of this epic.

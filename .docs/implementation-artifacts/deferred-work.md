@@ -34,3 +34,6 @@
 - source_spec: `.docs/implementation-artifacts/spec-gh-78-stamp-angle-content.md`
   summary: The README checklist for adding a destination (FR-19) does not say that the fixed tables in tests/content/content.test.ts (the 8-id list and the stamp-angle table) must be updated too.
   evidence: Blind Hunter BH1 in the gh-78 review; "loads home as Bergen and exactly 8 destinations" and the new angle test both list ids, so Madrid/Cape Town (Epic 5) fail them even when every README step is done.
+- source_spec: `.docs/implementation-artifacts/spec-3-2-call-home-and-cant-continue-sheets.md`
+  summary: Story 2.4 adds the persistent "Call home" button to the city-day card while `callHomeStatus().offered` holds, opening the Call home sheet (EXPERIENCE → City-day card).
+  evidence: Decision D2 in the 3.2 spec: the city-day card does not exist until 2.4, so 3.2 puts the button in the route sheet only.
