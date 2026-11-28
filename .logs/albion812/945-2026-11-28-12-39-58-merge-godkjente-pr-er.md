@@ -22,3 +22,23 @@ Opprettet som GitHub-issues etter godkjenning:
 - #85 — #77: specen sier `aria-labelledby`, koden bruker `aria-label` (ikke-blokkerende funn fra Thomas sin review).
 - #86 — Visuell sjekk i nettleser av Polaroid-bredden og Stamp, når Story 3.3 tar dem i bruk (fra Thomas sine reviews av #77 og #80).
 - Etter #84: oppdatere #80 med `main` og merge; deretter #81 (konflikt i `deferred-work.md`).
+
+## 2026-11-28 kl. 16:25 — Albion812
+
+### Oppgave
+Fortsette mergingen etter at Thomas godkjente #84.
+
+### Plan
+- Godkjent av brukeren: merge #84, oppdatere og merge #80 og #81, oppdatere #87.
+
+### Resultat
+- **Merget med merge commit:** #84 (`8f5a184`), #80 (`a001c01`), #81 (`a99baa3`). CI på `main` er grønn på `a99baa3`.
+- **#80:** `main` merget inn (`35a3b88`) uten konflikt; CI grønn.
+- **#81:** `main` merget inn (`349c139`). Konflikten i `deferred-work.md` er løst ved å beholde begge sidene. Lokalt: prettier ok, lint ok, `npm test` 444/444, `npm run build` ok. CI grønn.
+- **#87:** `main` merget inn (`f7f173e`); CI grønn. Venter på review fra Thomas.
+- Thomas målte travelPreview-testen til 6,3–6,7 s på CI og ca. 4,85 s lokalt hos seg (review av #84). Kodekommentaren «close to the default 5 s» undervurderer det.
+- #73 (Story 1.7) er ute av draft, og brukeren er bedt om review. CI feilet der på samme timeout før #84 ble merget.
+
+### Åpne punkter
+- Forslag fra Thomas (review av #84), ikke opprettet som issue: flytte `routesFrom(state, content)` ut av den innerste løkken (ca. 25 % kortere tid) og rette kodekommentaren.
+- Brukeren skal reviewe #73; Story 3.2 starter når den er merget.
