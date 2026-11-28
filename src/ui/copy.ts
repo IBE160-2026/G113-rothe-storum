@@ -231,6 +231,14 @@ export const copy = {
   beforeAfter: {
     to: "to",
   },
+  // Story 4.3: one `document.title` per screen (EXPERIENCE → Focus on
+  // change, "Day complete — Worldbound"); the screen names from EXPERIENCE →
+  // Information architecture. Start keeps the game's name (start.title).
+  titles: {
+    intro: "How to play — Worldbound",
+    map: "Map — Worldbound",
+    cityDay: (city: string) => `City day in ${city} — Worldbound`,
+  },
   error: {
     title: "Travel interrupted",
     // #37: a reload cannot fix invalid content (it is bundled at build time),

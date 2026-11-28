@@ -24,6 +24,7 @@ import { StatusBar } from "../components/StatusBar";
 import { ToArrow } from "../components/ToArrow";
 import { copy } from "../copy";
 import { dayLabel } from "../dayLabel";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { usePolaroidSheet } from "../hooks/usePolaroidSheet";
 import controls from "../styles/controls.module.css";
 import styles from "./CityDayScreen.module.css";
@@ -54,6 +55,7 @@ export function CityDayScreen({ game, onBack, onEnd }: Props) {
   }, []);
 
   const destination = content.destinations.find((d) => d.id === game.position);
+  useDocumentTitle(copy.titles.cityDay(destination?.name ?? game.position));
   if (destination === undefined) return null;
   const city = destination.name;
   const plan = cityDayPlan(game, selected, content);
