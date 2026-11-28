@@ -96,6 +96,12 @@
 
   --font-wordmark-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
+  /* Type sizes in rem so text follows the reader's text size (epic-4-context:
+     NFR-4/5, 200 % text; #97). 1rem = 16px, so the default look is unchanged.
+     Kept in px: the wordmark (the logo, aria-hidden; at 200 % it was wider
+     than a 320 px screen), the stamp code (text inside the stamp's SVG,
+     DESIGN → Typography, stamp-code exception) and the slot numeral (inside
+     a fixed circle, decorative). */
   --font-wordmark-size: 19px;
   --font-wordmark-weight: 900;
   --font-wordmark-line-height: 1;
@@ -109,142 +115,142 @@
   --font-display-family:
     "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
     serif;
-  --font-display-size: 32px;
+  --font-display-size: 2rem; /* 32px */
   --font-display-weight: 600;
   --font-display-line-height: 1.05;
   --font-headline-family:
     "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
     serif;
-  --font-headline-size: 26px;
+  --font-headline-size: 1.625rem; /* 26px */
   --font-headline-weight: 600;
   --font-headline-line-height: 1.15;
   --font-headline-sm-family:
     "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
     serif;
-  --font-headline-sm-size: 22px;
+  --font-headline-sm-size: 1.375rem; /* 22px */
   --font-headline-sm-weight: 600;
   --font-headline-sm-line-height: 1.2;
   --font-title-family:
     "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
     serif;
-  --font-title-size: 20px;
+  --font-title-size: 1.25rem; /* 20px */
   --font-title-weight: 600;
   --font-title-line-height: 1.2;
   --font-tagline-family:
     "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
     serif;
-  --font-tagline-size: 19px;
+  --font-tagline-size: 1.1875rem; /* 19px */
   --font-tagline-weight: 400;
   --font-tagline-line-height: 1.35;
   --font-question-family:
     "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
     serif;
-  --font-question-size: 19px;
+  --font-question-size: 1.1875rem; /* 19px */
   --font-question-weight: 400;
   --font-question-line-height: 1.35;
   --font-serif-md-family:
     "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
     serif;
-  --font-serif-md-size: 19px;
+  --font-serif-md-size: 1.1875rem; /* 19px */
   --font-serif-md-weight: 600;
   --font-serif-md-line-height: 1.25;
   --font-fact-family:
     "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
     serif;
-  --font-fact-size: 16px;
+  --font-fact-size: 1rem; /* 16px */
   --font-fact-weight: 400;
   --font-fact-line-height: 1.45;
   --font-card-title-family:
     "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
     serif;
-  --font-card-title-size: 16px;
+  --font-card-title-size: 1rem; /* 16px */
   --font-card-title-weight: 700;
   --font-card-title-line-height: 1.2;
   --font-figure-family:
     "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
     serif;
-  --font-figure-size: 16.5px;
+  --font-figure-size: 1.03125rem; /* 16.5px */
   --font-figure-weight: 700;
   --font-figure-line-height: 1;
   --font-price-family:
     "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
     serif;
-  --font-price-size: 18px;
+  --font-price-size: 1.125rem; /* 18px */
   --font-price-weight: 600;
   --font-price-line-height: 1.2;
   --font-serif-sm-family:
     "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
     serif;
-  --font-serif-sm-size: 14.5px;
+  --font-serif-sm-size: 0.90625rem; /* 14.5px */
   --font-serif-sm-weight: 600;
   --font-serif-sm-line-height: 1.25;
   --font-body-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-body-size: 14.5px;
+  --font-body-size: 0.90625rem; /* 14.5px */
   --font-body-weight: 400;
   --font-body-line-height: 1.45;
   --font-body-strong-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-body-strong-size: 15px;
+  --font-body-strong-size: 0.9375rem; /* 15px */
   --font-body-strong-weight: 700;
   --font-body-strong-line-height: 1.22;
   --font-item-title-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-item-title-size: 14px;
+  --font-item-title-size: 0.875rem; /* 14px */
   --font-item-title-weight: 600;
   --font-item-title-line-height: 1.25;
   --font-label-strong-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-label-strong-size: 13.5px;
+  --font-label-strong-size: 0.84375rem; /* 13.5px */
   --font-label-strong-weight: 600;
   --font-label-strong-line-height: 1.3;
   --font-body-sm-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-body-sm-size: 13px;
+  --font-body-sm-size: 0.8125rem; /* 13px */
   --font-body-sm-weight: 400;
   --font-body-sm-line-height: 1.4;
   --font-meta-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-meta-size: 12.5px;
+  --font-meta-size: 0.78125rem; /* 12.5px */
   --font-meta-weight: 400;
   --font-meta-line-height: 1.4;
   --font-caption-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-caption-size: 12px;
+  --font-caption-size: 0.75rem; /* 12px */
   --font-caption-weight: 400;
   --font-caption-line-height: 1.35;
   --font-label-caps-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-label-caps-size: 11px;
+  --font-label-caps-size: 0.6875rem; /* 11px */
   --font-label-caps-weight: 400;
   --font-label-caps-line-height: 1.2;
   --font-label-caps-letter-spacing: 1.6px;
   --font-chip-label-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-chip-label-size: 11px;
+  --font-chip-label-size: 0.6875rem; /* 11px */
   --font-chip-label-weight: 600;
   --font-chip-label-line-height: 1;
   --font-chip-label-letter-spacing: 0.6px;
   --font-passport-mode-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-passport-mode-size: 11px;
+  --font-passport-mode-size: 0.6875rem; /* 11px */
   --font-passport-mode-weight: 800;
   --font-passport-mode-line-height: 1;
   --font-passport-mode-letter-spacing: 0.6px;
   --font-passport-name-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-passport-name-size: 13.5px;
+  --font-passport-name-size: 0.84375rem; /* 13.5px */
   --font-passport-name-weight: 700;
   --font-passport-name-line-height: 1.1;
   --font-passport-count-family:
     "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
     serif;
-  --font-passport-count-size: 12.5px;
+  --font-passport-count-size: 0.78125rem; /* 12.5px */
   --font-passport-count-weight: 400;
   --font-passport-count-line-height: 1;
   --font-strip-mode-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-strip-mode-size: 11px;
+  --font-strip-mode-size: 0.6875rem; /* 11px */
   --font-strip-mode-weight: 800;
   --font-strip-mode-line-height: 1;
   --font-strip-mode-letter-spacing: 1px;
@@ -256,7 +262,7 @@
   --font-slot-numeral-line-height: 1;
   --font-map-label-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-map-label-size: 11px;
+  --font-map-label-size: 0.6875rem; /* 11px */
   --font-map-label-weight: 600;
   --font-map-label-line-height: 1.1;
   --font-stamp-code-family:
@@ -266,18 +272,18 @@
   --font-stamp-code-letter-spacing: 0.6px;
   --font-button-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-button-size: 16px;
+  --font-button-size: 1rem; /* 16px */
   --font-button-weight: 600;
   --font-button-line-height: 1.2;
   --font-button-letter-spacing: 0.2px;
   --font-button-sm-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-button-sm-size: 14px;
+  --font-button-sm-size: 0.875rem; /* 14px */
   --font-button-sm-weight: 600;
   --font-button-sm-line-height: 1.2;
   --font-input-family:
     "Avenir Next", "Segoe UI", system-ui, -apple-system, sans-serif;
-  --font-input-size: 16px;
+  --font-input-size: 1rem; /* 16px */
   --font-input-weight: 400;
   --font-input-line-height: 1.2;
 }
