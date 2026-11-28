@@ -23,3 +23,21 @@ Startet med `/bmad-help` for å se hvor prosjektet står. Anbefalingen var å fi
 
 ### Åpne punkter
 - Ingen nye issues. Åpne PR-er (#83, #101, #102, #94, #95, #91) bør fjerne sine `sprint-status.yaml`-endringer ved neste rebase. Dette står i PR-beskrivelsen.
+
+## 2026-11-28 kl. 19:33 — Albion812
+
+### Oppgave
+#83 (Story 2.3) ble merget mens #104 ble laget. Brukeren ba om at 2.3 merkes som done på `main` («ja, merk 2.3 som done på main»). Dette er første bruk av den nye regelen.
+
+### Plan
+- Bruker samme worktree, men løsrevet på `origin/main`, slik at hovedmappen ikke røres.
+- Endrer bare story-linja og `last_updated`, committer og pusher `HEAD:main`.
+- Bytter tilbake til grenen `gh-104-sprint-status-on-main`.
+
+### Resultat
+- Commit `0e737b9` «docs: sprint status, 2.3 done (#83 merged)» er pushet til `main` (`b5764f6..0e737b9`).
+- Endret: `2-3-arrival-fact-card-ui: in-progress → done`, og `last_updated` satt til 11-28-2026 19:32.
+- #104-grenen er pushet. Brukeren kjørte `git push` selv, fordi auto-modus blokkerte pushen.
+
+### Åpne punkter
+- Ingen.
