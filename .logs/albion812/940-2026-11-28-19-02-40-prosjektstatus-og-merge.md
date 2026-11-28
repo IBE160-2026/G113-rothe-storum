@@ -36,8 +36,16 @@ Brukeren ba om en statussjekk av prosjektet. Deretter ba de om push hvis det ikk
   - Story 2.3 står fortsatt som `in-progress` i `sprint-status.yaml`. Ifølge spec-en mangler gatetegningene: Christian skal legge til `streetDrawing`-skjema og data (8 SVG-er), og Thomas har allerede laget visningen.
   - Etter mergen har #101 og #94 konflikt med main. #91, #95 og #102 kan merges.
 
+- **Sprintstatus for 2.3:** En annen økt satte 2.3 til `done` (`0e737b9`, kl. 19:32). Etter brukerens beslutning er den satt tilbake til `in-progress` (`6a325cb`), fordi gatetegningene mangler (#106).
+- **`.gitignore`:** `.claude/worktrees/` lagt til (`bc3afe6`). Mappa dukket opp som ikke-sporet i hovedmappa fra en annen økt som jobbet i worktree.
+
+- **Opprydding etter den andre økta (19:25–19:33):** Den jobbet med #104 i worktree `.claude/worktrees/gh-104-sprint-status-on-main` (`5d0e8ec`, `dae360f`, `d94e329`) og satte 2.3 til `done` på main (`0e737b9`), etter brukerens beskjed i den økta. Her ba brukeren om `in-progress`, og den beslutningen ble bekreftet. Pushet `6a325cb`, `bc3afe6` og `064d5f4` til main, og `d94e329` til #104-grenen. Opprettet PR #108 for #104 med Thomas som reviewer.
+- Rettelse: Jeg skrev tidligere i økta at Thomas må løse konflikten i #101. #101 og #94 er brukerens egne PR-er.
+
 ### Åpne punkter
-- #101 venter på review og har nå konflikt med main.
+- #101 (brukerens PR) har konflikt med main og må løses før Thomas kan reviewe.
+- #108 venter på review fra Thomas. Worktreen `.claude/worktrees/gh-104-…` fjernes etter merge.
+- #107 (Thomas) venter på review fra brukeren.
 - Story 2.3: `streetDrawing`-skjema og data (Christians del ifølge spec-2-3) er ikke startet. Ført som #106, med en kommentar som samler kravene fra EXPERIENCE.md, det manglende skjemafeltet og koblingen som mangler i `MapScreen.tsx` (`streetDrawing` sendes ikke til `<ArrivalSheet>`).
 - `arrival.count()` i `contrast.spec.ts` bør bli `expect(arrival).toBeVisible()` når #83 er merget (kommentar i reviewen av #99, ikke ført som eget issue).
 - Strukturelt problem: alle PR-er endrer `last_updated` i `sprint-status.yaml`, så hver merge gir konflikt i de andre åpne PR-ene. Ført som #104.
