@@ -6,7 +6,7 @@
 //   a chip never advertises a mode the player cannot take.
 // - When no option is available, the chip shows the short variant with a
 //   reason drawn from all options (#73 review, finding 3): "Not enough days"
-//   (#64, wording pending Christian's confirmation) only when every option
+//   (#64, wording confirmed by Christian in his review of #73) only when every option
 //   lacks days; "Not enough money" (decision B, spec-1-6) when any lacks
 //   money, since the rules check money first and more money could make it
 //   possible; any other code reads "Not available" (copy.route.unavailable).

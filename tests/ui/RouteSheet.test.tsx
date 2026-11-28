@@ -252,14 +252,20 @@ describe("Story 1.7 / FR-6 FR-7 confirm travel in the route sheet", () => {
     expect(
       screen.getByText(copy.home.goalNotReached(1, 5)),
     ).toBeInTheDocument();
-    expect(
-      screen.getByLabelText(copy.home.moneyAfter(900, preview.moneyAfter)),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByLabelText(
-        copy.home.dayAfter(5, preview.daysUsedAfter + 1, 30),
-      ),
-    ).toBeInTheDocument();
+    // #89: visible values, the arrow read as "to", no aria-label on a <p>.
+    const moneyBox = screen
+      .getByText(copy.route.price(preview.moneyAfter))
+      .closest("p");
+    expect(moneyBox).not.toHaveAttribute("aria-label");
+    expect(moneyBox?.textContent).toBe(
+      `${copy.route.price(900)}→ ${copy.beforeAfter.to} ${copy.route.price(preview.moneyAfter)}`,
+    );
+    const dayBox = screen
+      .getByText(copy.home.day(preview.daysUsedAfter + 1))
+      .closest("p");
+    expect(dayBox?.textContent).toBe(
+      `${copy.home.day(5)}→ ${copy.beforeAfter.to} ${copy.home.day(preview.daysUsedAfter + 1)}${copy.home.ofTotal(30)}`,
+    );
 
     fireEvent.click(screen.getByRole("button", { name: copy.home.notNow }));
     expect(
@@ -357,4 +363,37 @@ describe("Story 1.7 / FR-6 FR-7 travelPreview in the route sheet", () => {
       screen.getByRole("dialog", { name: "Copenhagen → Bergen" }),
     ).toBeInTheDocument();
   });
+});
+
+// #90: the day label never passes the journey's total (PRD glossary → Day
+// counter; EXPERIENCE → Day 30), also for a trip that uses the last day.
+describe("#90 day labels on the last days", () => {
+  it.each([28, 29])(
+    "never shows Day 31 on the route rows or in Travel home (days used %i)",
+    (daysUsed) => {
+      const game = journey({ position: "paris", money: 900, daysUsed });
+      const route = routesFrom(game, content).find((r) => r.to === "home");
+      const plane = route?.options.find((o) => o.mode === "plane");
+      expect(plane).toMatchObject({
+        available: true,
+        arrivalDay: daysUsed + 1,
+      });
+      renderSheet(game, "home", vi.fn(), vi.fn());
+
+      expect(row("Plane")).toHaveAccessibleName(
+        new RegExp(copy.route.row(1, Math.min(daysUsed + 2, 30))),
+      );
+      expect(screen.queryByText(/Day 31/)).not.toBeInTheDocument();
+      fireEvent.click(row("Plane"));
+      fireEvent.click(
+        screen.getByRole("button", {
+          name: copy.route.continueHome(plane?.price ?? 0),
+        }),
+      );
+      expect(screen.queryByText(/Day 31/)).not.toBeInTheDocument();
+      expect(
+        screen.getAllByText(copy.home.day(Math.min(daysUsed + 2, 30))).length,
+      ).toBeGreaterThan(0);
+    },
+  );
 });

@@ -92,7 +92,7 @@ export const copy = {
     // reported by routesFrom() instead of an amount the UI would compute.
     chipShort: "Not enough money",
     // #64 (Thomas, 2026-11-25): the same chip when no mode fits the days left.
-    // Wording proposed to Christian; pending his confirmation (spec-1-7).
+    // Wording confirmed by Christian in his review of #73 (2026-11-28).
     chipNoDays: "Not enough days",
     // Story 2.3: the city-day card (EXPERIENCE → Copy → map.card,
     // map.card.repeat; the unavailable reasons are copy.arrival's, which
@@ -208,11 +208,6 @@ export const copy = {
     goalReached: "Goal will be reached",
     goalNotReached: (n: number, goal: number) =>
       `You have ${n} of ${goal} stamps — goal not reached`,
-    // DESIGN → Travel home sheet, before/after boxes; labels as the mockup.
-    moneyAfter: (before: number, after: number) =>
-      `Money: ${euros(before)} to ${euros(after)}`,
-    dayAfter: (before: number, after: number, total: number) =>
-      `Day ${before} to Day ${after} of ${total}`,
     day: (n: number) => `Day ${n}`,
     ofTotal: (total: number) => `of ${total}`,
     ends: "Your journey ends when you land.",
@@ -231,6 +226,10 @@ export const copy = {
     goalNotReached: "Goal not reached",
     calledHome: "Called home",
     newJourney: "New journey",
+  },
+  // Before/after boxes (#89): read between the two values instead of "→".
+  beforeAfter: {
+    to: "to",
   },
   error: {
     title: "Travel interrupted",

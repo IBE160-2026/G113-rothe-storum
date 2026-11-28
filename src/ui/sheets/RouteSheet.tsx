@@ -29,6 +29,7 @@ import type {
 } from "../../rules/types";
 import { Icon } from "../components/Icon";
 import { copy } from "../copy";
+import { dayLabel } from "../dayLabel";
 import controls from "../styles/controls.module.css";
 import { wrapTab } from "./focusTrap";
 import styles from "./RouteSheet.module.css";
@@ -259,7 +260,10 @@ export function RouteSheet({
                     {copy.route.modeName[option.mode]}
                   </span>
                   <span className={styles.meta}>
-                    {copy.route.row(option.days, option.arrivalDay + 1)}
+                    {copy.route.row(
+                      option.days,
+                      dayLabel(option.arrivalDay, daysTotal),
+                    )}
                   </span>
                   {reason && <span className={styles.reason}>{reason}</span>}
                   {option.homeUnreachable && (
@@ -297,7 +301,7 @@ export function RouteSheet({
           <p className={styles.consequence}>
             {copy.route.consequence(
               toName,
-              Math.min(preview.daysUsedAfter + 1, daysTotal),
+              dayLabel(preview.daysUsedAfter, daysTotal),
               preview.moneyAfter,
             )}
           </p>
