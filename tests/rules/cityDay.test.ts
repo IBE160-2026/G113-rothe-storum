@@ -1,7 +1,8 @@
 // FR-8 FR-9 FR-10 FR-21 FR-22 city days, stamps and sights: every row of the
 // I/O matrix in .docs/implementation-artifacts/spec-2-1-city-day-stamps-and-sights.md,
 // the city-day queries, and a query-and-apply agreement grid (AD-3).
-// Every spendCityDay call runs through applyFrozen (see ./helpers.ts).
+// Every spendCityDay call runs through applyFrozen (see ./helpers.ts), except
+// in the agreement grid, which uses spendDeepFrozen (#82).
 import { describe, expect, it } from "vitest";
 import { loadContent } from "../../src/content/load";
 import {
@@ -50,6 +51,34 @@ function spend(state: GameState, sightIds: unknown, content: Content): Result {
     spendCityDay({ sightIds: sightIds as string[] }),
     content,
   );
+}
+
+/**
+ * Spends a city day on inputs that are already deep-frozen, without
+ * applyFrozen's clone and deep compare. Any write to a frozen object throws
+ * in an ES module (strict mode), so a mutating `apply` still fails here. #82:
+ * the agreement grid makes about 3,000 calls, and cloning and comparing the
+ * whole real content on each took about 95 % of its time (about 1.4 s alone,
+ * 3.4–3.8 s in a full run against Vitest's 5 s limit); this takes about 70 ms.
+ */
+function spendDeepFrozen(
+  state: GameState,
+  sightIds: unknown,
+  content: Content,
+): Result {
+  if (!isDeepFrozen(state) || !isDeepFrozen(content)) {
+    throw new Error("spendDeepFrozen needs deep-frozen state and content");
+  }
+  return apply(
+    state,
+    spendCityDay({ sightIds: sightIds as string[] }),
+    content,
+  );
+}
+
+function isDeepFrozen(value: unknown): boolean {
+  if (value === null || typeof value !== "object") return true;
+  return Object.isFrozen(value) && Object.values(value).every(isDeepFrozen);
 }
 
 /** A frozen state at alpha in the small fixture. */
@@ -559,7 +588,7 @@ describe("FR-8 FR-9 FR-10 FR-21 FR-22 city day", () => {
       let checked = 0;
       for (const { state, drafts } of cases(content)) {
         const status = cityDayStatus(state, content);
-        const empty = spend(state, [], content);
+        const empty = spendDeepFrozen(state, [], content);
         expect(status.available).toBe(empty.ok);
         expect(status.reason).toBe(empty.ok ? null : empty.reason);
         if (!status.available) expect(status.homeUnreachable).toBe(false);
@@ -572,7 +601,7 @@ describe("FR-8 FR-9 FR-10 FR-21 FR-22 city day", () => {
         }
         for (const sightIds of drafts) {
           const plan = cityDayPlan(state, sightIds, content);
-          const result = spend(state, sightIds, content);
+          const result = spendDeepFrozen(state, sightIds, content);
           expect(plan.ok).toBe(result.ok);
           expect(plan.reason).toBe(result.ok ? null : result.reason);
           if (result.ok) {

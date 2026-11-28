@@ -27,6 +27,16 @@
   cursor: pointer;
 }
 
+/* DESIGN → button-unavailable: an unavailable primary (aria-disabled, with
+   its reason next to it) must not look like one that can be pressed. Not
+   colour alone: the dashed border marks it too. */
+.primary[aria-disabled="true"] {
+  border: 1.5px dashed var(--color-slot-dash);
+  background: var(--color-unavailable);
+  color: var(--color-on-unavailable);
+  cursor: default;
+}
+
 .textLink {
   composes: focusRing;
   display: inline-flex;
