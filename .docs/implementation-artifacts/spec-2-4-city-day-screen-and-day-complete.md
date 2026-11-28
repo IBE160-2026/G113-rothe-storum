@@ -57,7 +57,9 @@ All five pass at the component and flow level, through the real store. **Not yet
 
 ## Deviations and open points for decision
 
-- **Day after the city day:** `cityDayPlan()` has no day field, so the "Day X → Day Y" box uses `daysUsed + 2` (one core city day, FR-8). That is a small rule in the UI (AD-3). Proposal: Christian adds `daysUsedAfter` to `CityDayPlan`, as `travelPreview()` has, and the box switches to it.
+- **Day after the city day:** `cityDayPlan()` has no day field, so the "Day X → Day Y" box uses `daysUsed + 2` (one core city day, FR-8). That is a small rule in the UI (AD-3). **Decision (Thomas, 2026-11-28):** the rules layer owns it; issue **#92** asks Christian for `daysUsedAfter` in `CityDayPlan`, and the box switches to it before merge.
+- **Day label on the last day (#90, from Christian's review of #73):** `min(daysUsed + 1, N)` can show "Day 30 → Day 30" when the day used is the last one. The same label rule is used here; it follows the UX decision on #90 (Thomas) and a shared helper.
+- **Screen reader, before/after boxes (#89):** fixed here on 2026-11-28 (`3aee03f`) the way Christian proposed for Travel home: no `aria-label` on the `<p>`; the arrow is `aria-hidden` and a visually hidden "to" is read instead. Chrome's accessibility tree: "€1,270 to €1,190", "Day 6 to Day 7 of 30".
 - **"Money's tight"** (`cityday.tight`, an [ASSUMPTION] copy line, not in the ACs) needs a rules query for the cheapest fare out of the city; not built.
 - **Top stack:** DESIGN asks for the full passport cover on City day and Day complete; the existing `StatusBar` strip is used (a full cover is new UI that overlaps #79, Christian's StatusBar work).
 - **Sounds** (stamp thud, closing chime) are not built.
@@ -70,6 +72,11 @@ All five pass at the component and flow level, through the real store. **Not yet
 - e2e: 3/3 (existing; no route to the new screens yet), `PW_CHANNEL=chrome`
 - Mutation checks (one per AC): unavailable sight addable → 1 fails; warning hidden → 1; "‹ Map" charging → 1; no stamp on the first day → 1; reduced-motion rule removed → 1; album sight as a toggle → 1
 - Manual, Chrome at 375 × 812, light and dark, through a temporary harness page that was not committed (the screens have no route yet): the plan with a selected sight, low money in Rome (unavailable Vatican Museums with its reason), the warning in Sydney, a repeat visit in Paris (album line), Day complete with stamp, summary and polaroid; no horizontal scroll. Keyboard only: Tab from the headline to the toggles and "End the day", Space toggles, Enter ends the day and focus lands on the Day complete headline; the polaroid opens its sheet and Esc closes it.
+
+### Update 2026-11-28 (after Christian's approval of #73)
+
+- `npm run lint`: exit 0; `npm run build`: ok; `CityDay.test.tsx` 10/10.
+- `npm test`: 453/454 in three full runs; the one failure each time is the known rules test `cityDay.test.ts › … grid over real content` hitting Vitest's 5 s timeout (#82). Alone it passes (1.7 s, 52/52). `src/rules/` and `tests/rules/` are unchanged on this branch; #82 needs the same treatment as #84 (Christian).
 
 ## AI Involvement
 
