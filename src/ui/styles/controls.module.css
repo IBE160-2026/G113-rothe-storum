@@ -58,6 +58,9 @@
 .iconButton {
   composes: focusRing;
   display: inline-flex;
+  /* Story 4.3: never shrink below the 44 px target (NFR-4). In a header
+     next to a long title (320 px, or 200 % text) flex shrank it to 28 px. */
+  flex: none;
   align-items: center;
   justify-content: center;
   width: var(--space-touch-min);
