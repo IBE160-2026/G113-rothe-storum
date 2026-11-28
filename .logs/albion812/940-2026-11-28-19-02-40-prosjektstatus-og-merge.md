@@ -20,7 +20,15 @@ Brukeren ba om en statussjekk av prosjektet. Deretter ba de om push hvis det ikk
 - Ikke merget fordi godkjenning mangler: #83 (CHANGES_REQUESTED, ny commit etter review) og #101 (ingen review). Utkastene #91, #94, #95 og #102 ble ikke rørt.
 - `sprint-status.yaml`: 1.7 satt fra `review` til `done` (#73 er merget), og `last_updated` oppdatert. Commit `7aba947`, pushet til main. Øvrige statuser settes av de respektive PR-ene når de merges.
 
+- **To økter på main samtidig:** Brukeren påpekte at en annen Claude-økt kjørte i samme mappe. Kl. 19:01 hadde jeg byttet hovedmappa til en PR-gren i 35 sekunder og kjørt `reset --hard`, noe som kunne ha slettet den andre øktas ulagrede arbeid. Mappa var ren etterpå, men det kan ikke bevises at ingenting gikk tapt. Ny regel i Claude-minnet: aldri checkout eller reset i hovedmappa, grenarbeid skal i en egen worktree.
+- **Re-review og merge av #99**, gjort i en egen worktree `../Worldbound-pr99`:
+  - Endringer siden godkjenningen av `205f4bd`: `3cf315a` (kontrasttesten måler og lukker ankomstkortet fra #83), `fd485a7` (setning i tilgjengelighetsrapporten) og `9d9b586` (Thomas merget main inn og løste `last_updated`-konflikten, ingen netto endring i `sprint-status.yaml` mot main).
+  - Kjørt: `npm ci`, `npm test` (474/474), lint, build og `playwright test` (13/13). Midlertidig merge med #83 (`--no-commit`, avbrutt etterpå): `contrast.spec.ts` kjørt 5× gav 15/15 grønne.
+  - Ikke-blokkerende funn: `arrival.count()` venter ikke på kortet og kan hoppe over kontrollen uten å si fra hvis kortet senere får forsinkelse. Lagt inn som kommentar i reviewen, foreslått å bruke `expect(arrival).toBeVisible()`.
+  - Brukeren godkjente reviewteksten. Godkjenning postet, og PR-en merget som `0bd0526` (forelder `9d9b586`, den testede versjonen). Worktreen er fjernet.
+  - Story 4.3 står fortsatt som `in-progress`. Det står i PR-en: skjermene i 2.5, 3.2 og 3.3 mangler, og VoiceOver-runden gjenstår.
+
 ### Åpne punkter
-- #99 må reviewes på nytt etter `3cf315a`, og konflikten i `last_updated` må løses før merge.
 - #83 og #101 venter på review. Begge har nå konflikt i `sprint-status.yaml`.
+- `arrival.count()` i `contrast.spec.ts` bør bli `expect(arrival).toBeVisible()` når #83 er merget (kommentar i reviewen av #99, ikke ført som eget issue).
 - Strukturelt problem: alle PR-er endrer `last_updated` i `sprint-status.yaml`, så hver merge gir konflikt i de andre åpne PR-ene. Ført som #104.
