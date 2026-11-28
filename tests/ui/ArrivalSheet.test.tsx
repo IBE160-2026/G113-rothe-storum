@@ -164,3 +164,46 @@ describe("Story 2.3 AC2 / FR-5 reopened fact card", () => {
     expect(handlers.onClose).toHaveBeenCalledTimes(1);
   });
 });
+
+describe("Story 2.3 street drawing behind the card", () => {
+  it("renders the given drawing as decorative art, hidden from screen readers", () => {
+    const { container } = render(
+      <ArrivalSheet
+        mode="arrival"
+        city="Copenhagen"
+        fact={copenhagen?.fact ?? ""}
+        cityDay={cityDayStatus(inCopenhagen(), content)}
+        stamped={false}
+        day={3}
+        daysTotal={30}
+        money={1430}
+        trip={bus}
+        streetDrawing="assets/streets/copenhagen.svg"
+        onClose={vi.fn()}
+      />,
+    );
+    const art = container.querySelector("[data-street-drawing]");
+    expect(art).toHaveAttribute("aria-hidden", "true");
+    expect(
+      (art as HTMLElement).style.getPropertyValue("--street-drawing"),
+    ).toBe('url("/assets/streets/copenhagen.svg")');
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("is plain paper without a drawing", () => {
+    const { container } = render(
+      <ArrivalSheet
+        mode="read"
+        city="Copenhagen"
+        fact={copenhagen?.fact ?? ""}
+        cityDay={cityDayStatus(inCopenhagen(), content)}
+        stamped={false}
+        day={3}
+        daysTotal={30}
+        money={1430}
+        onClose={vi.fn()}
+      />,
+    );
+    expect(container.querySelector("[data-street-drawing]")).toBeNull();
+  });
+});

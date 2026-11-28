@@ -1,6 +1,6 @@
 /* DESIGN.md → Arrival fact card, Fact card. The sheet sits over the city's
-   street drawing, not the dimmed map; until the drawings exist (spec-2-3) the
-   layer is plain paper. */
+   street drawing, not the dimmed map; without a drawing the layer is plain
+   paper. */
 
 .layer {
   position: fixed;
@@ -10,6 +10,18 @@
   align-items: flex-end;
   justify-content: center;
   background: var(--color-background);
+}
+
+/* EXPERIENCE → Assets: 375 × 520 safe area at the top, strokes in the
+   theme's ink. The SVG is the mask, so its own colours do not matter. */
+.street {
+  position: absolute;
+  inset: 0 0 auto;
+  height: min(520px, 70vh);
+  background-color: var(--color-ink);
+  -webkit-mask: var(--street-drawing) center top / contain no-repeat;
+  mask: var(--street-drawing) center top / contain no-repeat;
+  pointer-events: none;
 }
 
 .sheet {

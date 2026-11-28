@@ -7,11 +7,22 @@
 //   its reason), the cost line, "Just passing through" and the stamp line.
 // - read: reopened from "About {city}"; the fact card only, × closes.
 // Availability, reason and the stay price come from `cityDayStatus()` (AD-3);
-// "stamped" is the game state. The street drawing behind the sheet is pending
-// (`streetDrawing` and the 8 SVGs, spec-2-3); a paper background stands in.
+// "stamped" is the game state.
+// Street drawing (EXPERIENCE → Assets: `assets/streets/{destId}.svg`,
+// `currentColor` strokes in `ink` / `ink-dark`, decorative): the content field
+// and the SVGs are Christian's (decision 2026-11-28); this sheet renders the
+// path it is given. An <img> cannot inherit `currentColor`, so the drawing is
+// a CSS mask filled with the theme's ink, which follows light and dark mode.
+// Without a path the layer is plain paper.
 // Dialog: role="dialog", aria-modal, labelled by the headline, initial focus
 // on the headline, Tab wraps inside (wrapTab), Esc and × close.
-import { useEffect, useId, useRef, type KeyboardEvent } from "react";
+import {
+  useEffect,
+  useId,
+  useRef,
+  type CSSProperties,
+  type KeyboardEvent,
+} from "react";
 import type { CityDayStatus, TransportMode } from "../../rules/types";
 import { Icon } from "../components/Icon";
 import { copy } from "../copy";
@@ -41,10 +52,17 @@ interface Props {
   money: number;
   /** Arrival mode only. */
   trip?: ArrivalTrip;
+  /** The city's street drawing, a content path like `assets/streets/paris.svg`. */
+  streetDrawing?: string;
   /** Arrival mode: "Plan the day". City day is Story 2.4. */
   onPlanDay?: () => void;
   /** ×, Esc and "Just passing through". */
   onClose: () => void;
+}
+
+/** A content path under the site base, as `sightImageUrl` does for sights. */
+export function streetDrawingUrl(path: string): string {
+  return `${import.meta.env.BASE_URL}${path}`;
 }
 
 function unavailableReason(cityDay: CityDayStatus, money: number) {
@@ -68,6 +86,7 @@ export function ArrivalSheet({
   daysTotal,
   money,
   trip,
+  streetDrawing,
   onPlanDay,
   onClose,
 }: Props) {
@@ -100,6 +119,18 @@ export function ArrivalSheet({
 
   return (
     <div className={styles.layer}>
+      {streetDrawing && (
+        <div
+          className={styles.street}
+          aria-hidden="true"
+          data-street-drawing={streetDrawing}
+          style={
+            {
+              "--street-drawing": `url("${streetDrawingUrl(streetDrawing)}")`,
+            } as CSSProperties
+          }
+        />
+      )}
       <div
         ref={sheetRef}
         className={styles.sheet}
