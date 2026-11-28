@@ -68,6 +68,17 @@ export const copy = {
     howToPlay: "How to play",
     close: "Close",
   },
+  // Polaroid and Polaroid sheet (shared by Stories 2.4, 2.5 and 3.3). The meta
+  // line is written in normal case and shown in caps by CSS (DESIGN →
+  // Polaroid: "PARIS · DAY 6"), so screen readers do not spell it out.
+  polaroid: {
+    // A no-break space keeps "Day 6" on one line.
+    meta: (city: string, day: number) => `${city} · Day\u00a0${day}`,
+    label: (name: string, city: string, day: number) =>
+      `${name}, ${city}, Day ${day}`,
+    empty: "Your next photo goes here",
+    close: "Close",
+  },
   map: {
     heading: "Map",
     srWhere: (city: string) => `You're in ${city}. Routes are listed below.`,
@@ -80,6 +91,9 @@ export const copy = {
     // Decision (Thomas, 2026-11-24, spec-1-6): the short chip names the reason
     // reported by routesFrom() instead of an amount the UI would compute.
     chipShort: "Not enough money",
+    // #64 (Thomas, 2026-11-25): the same chip when no mode fits the days left.
+    // Wording proposed to Christian; pending his confirmation (spec-1-7).
+    chipNoDays: "Not enough days",
     key: {
       here: "You're here",
       home: "Home",
@@ -114,6 +128,10 @@ export const copy = {
     },
     primary: (verb: string, price: number) => `${verb} · ${euros(price)}`,
     continueHome: (price: number) => `Continue · ${euros(price)}`,
+    // EXPERIENCE → route.consequence; the day and money come from
+    // travelPreview() (#71), the day label as everywhere: daysUsed + 1.
+    consequence: (to: string, dayLabel: number, moneyAfter: number) =>
+      `You'll reach ${to} on Day ${dayLabel} with ${euros(moneyAfter)} left.`,
     notEnoughMoney: (money: number) =>
       `Not enough money (you have ${euros(money)})`,
     notEnoughDays: (daysAfter: number, total: number) =>
@@ -126,6 +144,53 @@ export const copy = {
       `No route from ${city} fits your ${euros(money)}.`,
     options: "How to travel",
     close: "Close",
+  },
+  // Story 1.7 (EXPERIENCE → Copy templates: home, {verb} home forms).
+  home: {
+    verb: {
+      plane: "Fly home",
+      train: "Take the train home",
+      bus: "Take the bus home",
+    },
+    title: (mode: "plane" | "train" | "bus", verb: string) =>
+      mode === "plane" ? "Fly home to Bergen?" : `${verb} to Bergen?`,
+    // DESIGN → Travel home sheet: "Istanbul → Bergen · Plane €250 · 1 day".
+    routeLine: (
+      from: string,
+      mode: "plane" | "train" | "bus",
+      price: number,
+      days: number,
+    ) =>
+      `${from} → Bergen · ${{ plane: "Plane", train: "Train", bus: "Bus" }[mode]} ${euros(price)} · ${dayCount(days)}`,
+    stamps: (n: number, goal: number) => `Stamps ${n}/${goal}`,
+    // The goal line answers first; which one shows is travelPreview()'s
+    // outcome (#71, AD-3).
+    goalReached: "Goal will be reached",
+    goalNotReached: (n: number, goal: number) =>
+      `You have ${n} of ${goal} stamps — goal not reached`,
+    // DESIGN → Travel home sheet, before/after boxes; labels as the mockup.
+    moneyAfter: (before: number, after: number) =>
+      `Money: ${euros(before)} to ${euros(after)}`,
+    dayAfter: (before: number, after: number, total: number) =>
+      `Day ${before} to Day ${after} of ${total}`,
+    day: (n: number) => `Day ${n}`,
+    ofTotal: (total: number) => `of ${total}`,
+    ends: "Your journey ends when you land.",
+    primary: (verb: string, price: number) => `${verb} · ${euros(price)}`,
+    notNow: "Not now",
+  },
+  // Temporary journey end (Story 1.7) until Stories 3.2 and 3.3: headlines and
+  // labels from EXPERIENCE → sum.*; the full summary is Story 3.3.
+  end: {
+    reached: "What an adventure.",
+    notReached: "Almost there.",
+    failed: "The adventure ends here.",
+    stranded: (city: string) => `Stranded in ${city} — no way home in time.`,
+    outOfDays: (city: string) => `Out of days in ${city}.`,
+    goalReached: "Goal reached",
+    goalNotReached: "Goal not reached",
+    calledHome: "Called home",
+    newJourney: "New journey",
   },
   error: {
     title: "Travel interrupted",
