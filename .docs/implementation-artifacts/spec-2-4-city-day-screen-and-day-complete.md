@@ -60,6 +60,10 @@ All five pass at the component and flow level, through the real store, and in th
 
 Closing a Polaroid sheet on Day complete (×, Esc or scrim) also took the player to the Map. **Root cause:** the sheet closes through `history.back()`, and that `popstate` reached every `useBackToClose` instance, so the App's City day flow took it for a Back. **Fix:** each `popstate` now belongs to exactly one instance: the oldest pending `close()`, otherwise the topmost entry (a real Back). A push waits while any close is pending. API unchanged; `tests/setup.ts` resets the shared state after each test. **Tests:** a Day complete regression test (× and Esc) and two hook tests; mutations fail 1 and 6 tests.
 
+### Sight drawings at 4:3 (2026-11-28, `910a949`, #46)
+
+The sight cards cropped the 4:3 drawings to squares (82 × 82, and 48 × 48 on the album line, `object-fit: cover`). Now 109 × 82 and 48 × 36 with `contain` (EXPERIENCE → Content assets). All 16 drawings checked in Chrome in light and dark mode; results on #46.
+
 ## Dependencies (not done; no workaround in code)
 
 1. ~~Entry and return~~: done (see App integration).

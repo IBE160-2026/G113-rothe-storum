@@ -141,11 +141,14 @@
 
 .card img {
   flex: none;
-  width: 82px;
+  /* EXPERIENCE → Content assets: sight images are 4:3 at every size; the
+     card drawing is 82 px high (DESIGN → Sight card, mockup CD1), never
+     cropped (#46). */
   height: 82px;
+  aspect-ratio: 4 / 3;
   border-radius: var(--radius-md);
   background: var(--color-surface-inset);
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .on {
@@ -240,8 +243,8 @@
 }
 
 .albumLine img {
-  width: 48px;
-  height: 48px;
+  /* The thumb (EXPERIENCE: 44 × 36), kept at 4:3. */
+  height: 36px;
 }
 
 .total {

@@ -9,6 +9,7 @@
 // Not here: the "Call home" button while FR-12 holds (Story 3.2) and the
 // [EXT] work variant.
 import type { CityDayStatus } from "../../rules/types";
+import { cityDayReason } from "../cityDayReason";
 import { copy } from "../copy";
 import controls from "../styles/controls.module.css";
 import styles from "./CityDayCard.module.css";
@@ -35,13 +36,7 @@ export function CityDayCard({
   onAbout,
 }: Props) {
   if (cityDay.stayPrice === null) return null;
-  const reason = cityDay.available
-    ? null
-    : cityDay.reason === "NOT_ENOUGH_DAYS"
-      ? copy.arrival.noDays
-      : cityDay.reason === "NOT_ENOUGH_MONEY"
-        ? copy.arrival.notEnoughMoney(money)
-        : null;
+  const reason = cityDayReason(cityDay, money);
 
   return (
     <section className={styles.card} aria-labelledby="city-day-card-title">
