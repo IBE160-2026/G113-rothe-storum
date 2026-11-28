@@ -1,0 +1,76 @@
+---
+title: 'Story 2.4 — City day screen and day complete'
+type: 'feature'
+created: '2026-11-28'
+status: 'in-progress'
+baseline_commit: 'b49ee4bc'
+route: 'direct'
+context:
+  - '{project-root}/.docs/implementation-artifacts/epic-2-context.md'
+  - '{project-root}/.docs/implementation-artifacts/spec-polaroid-and-polaroid-sheet.md'
+  - '{project-root}/.docs/implementation-artifacts/spec-stamp-and-stamp-slot.md'
+  - '{project-root}/.docs/planning-artifacts/ux-designs/ux-worldbound-nomad-2026-10-13/EXPERIENCE.md'
+  - '{project-root}/.docs/planning-artifacts/ux-designs/ux-worldbound-nomad-2026-10-13/DESIGN.md'
+---
+
+## Intent
+
+**Problem:** The rules for a city day exist (Story 2.1), but the player cannot plan one, see the cost before committing, or see the stamp land (FR-8, FR-10, FR-21, FR-22, UX-DR1, UX-DR6, UX-DR7).
+
+**Approach:** Build City day and Day complete as screens on `main`, with every value from the rules queries (`cityDayPlan`, `cityDayStatus`) and the commit through `spendCityDay` in the store (AD-2, AD-3). Reuse Christian's `Polaroid`, `usePolaroidSheet` and `Stamp` (#77, #80). Wire the entry ("Plan the day") into the App after Story 1.7 (#73) and Story 2.3 (#83), which change the same files.
+
+Owner: Thomas (team split, #11 / #76). Reviewer: Christian.
+
+## Acceptance Criteria (epics.md, Story 2.4)
+
+| AC | Requirement | Status / evidence (`tests/ui/CityDay.test.tsx`) |
+|---|---|---|
+| 1 | Toggling up to 2 sights updates "End the day — €X" from rules queries; unaffordable sights show their reason; nothing is charged before "End the day" | ✅ AC1 (3 tests) |
+| 2 | The home-unreachable warning (`cityday.warning`) from a rules query; "End the day" stays available (Decision M) | ✅ AC2 (2 tests) |
+| 3 | "Back to map" before ending the day changes no money or days | ✅ AC3 |
+| 4 | "End the day" → Day complete with the stamp (first city day), new polaroids; animation skipped with reduced motion | ✅ AC4 (3 tests) |
+| 5 | A sight already in the album shows "In your album", is not selectable, and opens its Polaroid sheet for free | ✅ AC5 |
+
+All five pass at the component and flow level, through the real store. **Not yet reachable from the Map** (see Dependencies).
+
+## Done
+
+- `src/ui/screens/CityDayScreen.tsx` (+ css):
+  - "‹ Map", `StatusBar`, "City day · planning", "A day in {city}" (repeat: "Back in {city}" + "No new stamp this time"), the stay line;
+  - the warning line when `cityDayStatus().homeUnreachable`;
+  - one sight card per `cityDayPlan().sights`: drawing, name, price, the fact (2 lines), an Add/Added toggle with `aria-pressed` and a name including the price. When unavailable: dashed card, block icon and "Not enough left after your stay — you'd have €N" (`moneyLeft`), `aria-disabled`. In-album sight: an "{sight} — in your album" line that opens its Polaroid sheet;
+  - the running total footer: "Today: stay €X + {sight} €Y", total, money and day before/after boxes, a polite live region "Total €X, money after €Y", and "End the day — €X" (`aria-disabled` unless `plan.ok`).
+- `src/ui/screens/DayCompleteScreen.tsx` (+ css):
+  - first city day: the 96 px `Stamp` lands (600 ms, ease-out, `aria-hidden`, no animation with `prefers-reduced-motion`); eyebrow "{city} stamp added to your passport", headline "{city}, stamped." which also announces "{city} stamp added to your passport. {n} of 5." to screen readers, lede with "{n} of 5 … {toGo} to go" (5 of 5: "now get home to Bergen");
+  - repeat visit: "Day complete", "Another day in {city}.", no stamp;
+  - the summary card (Spent today with the stay and sights, Money left, It's now Day N with days left), "New in album" polaroids (omitted with no sights), "Back to the map"; focus on the headline and `document.title` "Day complete — Worldbound" (EXPERIENCE → Focus on change).
+- `src/ui/screens/CityDayFlow.tsx`: connects the two screens to the store; "End the day" dispatches `spendCityDay`, and Day complete shows once the state has changed (accepted). A rejected day keeps City day with its draft.
+- `src/ui/copy.ts`: `cityDay.*` and `dayComplete.*` from EXPERIENCE → Copy (cityday, cityday.repeat, cityday.sightUnavailable, cityday.warning, dc.first, dc.fifth, dc.repeat, dc.actions, a11y).
+- FR map: the two FR-8 UI rows owned by Story 2.4 moved from Flagged into the table (FR-8 8 → 10).
+- No change to `src/rules/`, `content/` or schema; no copy of Polaroid or Stamp.
+
+## Dependencies (not done; no workaround in code)
+
+1. **Entry and return (App wiring):** "Plan the day" lives on the Arrival fact card and the city-day card (Story 2.3, #83), and the App screen switch is changed by Story 1.7 (#73). After both merge, the App opens `CityDayFlow` from "Plan the day" and returns to the Map with `onDone`. If a city day ends the journey (stranded / out of days), the App's end screen takes over (the temporary one from #73, then Story 3.3).
+2. **"View album"** on Day complete opens the Passport on the Album tab: Story 2.5 (Christian). Not shown until then.
+3. **The stamp's rest angle** from `stampAngle` (#78 part 2, Christian; the content field is merged in #81). The stamp lands at 0° until `Stamp` takes the angle.
+
+## Deviations and open points for decision
+
+- **Day after the city day:** `cityDayPlan()` has no day field, so the "Day X → Day Y" box uses `daysUsed + 2` (one core city day, FR-8). That is a small rule in the UI (AD-3). Proposal: Christian adds `daysUsedAfter` to `CityDayPlan`, as `travelPreview()` has, and the box switches to it.
+- **"Money's tight"** (`cityday.tight`, an [ASSUMPTION] copy line, not in the ACs) needs a rules query for the cheapest fare out of the city; not built.
+- **Top stack:** DESIGN asks for the full passport cover on City day and Day complete; the existing `StatusBar` strip is used (a full cover is new UI that overlaps #79, Christian's StatusBar work).
+- **Sounds** (stamp thud, closing chime) are not built.
+
+## Verification (2026-11-28, Node 24.21.0, macOS 13.7.8, worktree `story-2-4-city-day`, base `b49ee4b`)
+
+- `npm run lint`: exit 0
+- `npm test`: 27 files, **454/454** (444 + 10 new). In one of three full runs the known flaky rules test `cityDay.test.ts` grid (#82, unchanged here) failed; alone it passes 52/52.
+- `npm run build`: ok
+- e2e: 3/3 (existing; no route to the new screens yet), `PW_CHANNEL=chrome`
+- Mutation checks (one per AC): unavailable sight addable → 1 fails; warning hidden → 1; "‹ Map" charging → 1; no stamp on the first day → 1; reduced-motion rule removed → 1; album sight as a toggle → 1
+- Manual, Chrome at 375 × 812, light and dark, through a temporary harness page that was not committed (the screens have no route yet): the plan with a selected sight, low money in Rome (unavailable Vatican Museums with its reason), the warning in Sydney, a repeat visit in Paris (album line), Day complete with stamp, summary and polaroid; no horizontal scroll. Keyboard only: Tab from the headline to the toggles and "End the day", Space toggles, Enter ends the day and focus lands on the Day complete headline; the polaroid opens its sheet and Esc closes it.
+
+## AI Involvement
+
+Implemented by Claude Code (Opus 5.5) on Thomas's instruction to start Story 2.4 while #73 is in review. The AI found the missing day field in `cityDayPlan()`, the rules query that "Money's tight" would need, and the overlap with #79, and raised them as open points instead of adding rules or new shared UI.
