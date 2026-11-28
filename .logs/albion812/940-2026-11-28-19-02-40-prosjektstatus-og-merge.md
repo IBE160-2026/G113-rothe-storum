@@ -50,7 +50,7 @@ Brukeren ba om en statussjekk av prosjektet. Deretter ba de om push hvis det ikk
 - **#101 (Story 3.3, brukerens PR): merget main inn** i den eksisterende worktreen `../Worldbound-3-3` (ren og i sync før start). Commit `2f0de00`, pushet:
   - Tekstkonflikter: `Icon.tsx` (begge sider la til ikoner, alle beholdt) og `MapScreen.tsx` (bare toppkommentaren, slått sammen).
   - Semantisk konflikt med #83: ankomstkortet åpnes nå etter reisen til København. Etter mergen feilet 6 tester i `JourneySummary.test.tsx`, og `summary-200.spec.ts` fikk tidsavbrudd. Rettet ved at testene lukker kortet med «Just passing through», samme mønster som `Travel.test.tsx` og `text-200.spec.ts` på main.
-  - Etter rettelsen: `npm test` 513/513, lint og build ok, `playwright test` 3× (48/48). GitHub: MERGEABLE, CI kjørte ved loggføring.
+  - Etter rettelsen: `npm test` 513/513, lint og build ok, `playwright test` 3× (48/48). GitHub: MERGEABLE, og CI er grønn. Kommentar til Thomas på #101 om konfliktene og testrettelsene.
   - `sprint-status.yaml`: grenen setter fortsatt 3-3 til `review`. Dette er latt stå til #108 (regelen om at bare main endrer fila) er avgjort, og gir ingen konflikt nå.
 
 ### Åpne punkter
