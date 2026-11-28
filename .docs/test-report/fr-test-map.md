@@ -53,6 +53,7 @@ with the story that owns them.
 | FR-7 | Before travel home, the rules say the goal will not be reached one stamp short (`travelPreview`, rules part) | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › travel preview (#71, AD-3) › shows goalNotReached for a trip home one stamp short |
 | FR-7 | The travel preview agrees with `apply` on every trip, including the outcome and fail reason (AD-3) | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › travel preview (#71, AD-3) › agrees with apply on every trip, including every outcome and fail reason |
 | FR-7 | Before travel home, the game shows the stamp count and asks for confirmation; "Not now" changes nothing (UI part) | `tests/ui/Travel.test.tsx` | Story 1.7 AC2 / FR-7 travel home › Not now returns to the route sheet and nothing changes |
+| FR-7 | Before travel home, the game shows whether the goal will be reached, from `travelPreview()` (UI part) | `tests/ui/RouteSheet.test.tsx` | Story 1.7 / FR-6 FR-7 travelPreview in the route sheet › says the goal will be reached when travelPreview says so |
 | FR-8 | A city day deducts base × cost factor, rounded halves up | `tests/rules/money.test.ts` | FR-8 AD-5 accommodationPrice › accommodationPrice(%d, %s) is %d |
 | FR-8 | The real stays match PRD addendum §2 | `tests/rules/money.test.ts` | FR-8 AD-5 accommodationPrice › gives the stays of PRD addendum §2 for the real content |
 | FR-8 | A city day deducts the stay and adds 1 day | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › stay and stamp › spends a city day in Paris with the real content |
@@ -134,7 +135,6 @@ and removes the entry here.
 | --- | --- | --- |
 | FR-1 | The name is shown on the passport and in the journey summary (the start-screen preview is mapped above) | Stories 2.5, 3.3 |
 | FR-1 | Starting a new journey discards one in progress after the player confirms | [EXT] saved journeys |
-| FR-7 | Before travel home, the game shows whether the goal will be reached (needs `travelPreview()`, #71) | Story 1.7 |
 | FR-7 | Arriving home shows the journey summary | Story 3.3 |
 | FR-8 | The City day screen shows the home-unreachable warning from `cityDayStatus().homeUnreachable` (UI part) | Story 2.4 |
 | FR-8 | The UI lets the player pick sights before "End the day" | Story 2.4 |
