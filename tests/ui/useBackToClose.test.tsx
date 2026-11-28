@@ -78,4 +78,51 @@ describe("UX-DR2 useBackToClose", () => {
     expect(onBack).toHaveBeenCalledTimes(1);
     back.mockRestore();
   });
+
+  it("#73 review: a silent close skips onBack on its popstate", () => {
+    const back = vi.spyOn(window.history, "back").mockImplementation(() => {});
+    const onBack = vi.fn();
+    const { result } = renderHook(() => useBackToClose(onBack));
+    act(() => result.current.open());
+    expect(result.current.close({ silent: true })).toBe(true);
+
+    pop();
+    expect(onBack).not.toHaveBeenCalled();
+    back.mockRestore();
+  });
+
+  it("#73 review: open() before the pending popstate pushes after it", () => {
+    const back = vi.spyOn(window.history, "back").mockImplementation(() => {});
+    const push = vi.spyOn(window.history, "pushState");
+    const onBack = vi.fn();
+    const { result } = renderHook(() => useBackToClose(onBack));
+    act(() => result.current.open());
+    result.current.close({ silent: true });
+
+    act(() => result.current.open());
+    expect(push).toHaveBeenCalledTimes(1);
+    pop(); // the old sheet's popstate: pushes the new entry, closes nothing
+    expect(push).toHaveBeenCalledTimes(2);
+    expect(onBack).not.toHaveBeenCalled();
+    pop(); // Back on the new sheet
+    expect(onBack).toHaveBeenCalledTimes(1);
+    push.mockRestore();
+    back.mockRestore();
+  });
+
+  it("#73 review: open() then close() before the popstate pushes nothing", () => {
+    const back = vi.spyOn(window.history, "back").mockImplementation(() => {});
+    const push = vi.spyOn(window.history, "pushState");
+    const { result } = renderHook(() => useBackToClose(() => {}));
+    act(() => result.current.open());
+    result.current.close({ silent: true });
+    act(() => result.current.open());
+
+    expect(result.current.close()).toBe(false);
+    pop();
+    expect(push).toHaveBeenCalledTimes(1);
+    expect(back).toHaveBeenCalledTimes(1);
+    push.mockRestore();
+    back.mockRestore();
+  });
 });

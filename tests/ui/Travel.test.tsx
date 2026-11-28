@@ -5,7 +5,13 @@
 // AC 2: a route to Bergen shows Travel home; "Not now" changes nothing; the
 //       confirmed trip home ends the journey on the temporary end screen.
 // #65: no history entry is left behind, even when the trip ends the journey.
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeviceStorage } from "../../src/app/storage";
 import { App } from "../../src/ui/App";
@@ -118,8 +124,12 @@ describe("Story 1.7 AC2 / FR-7 travel home", () => {
     expect(screen.queryByText(copy.end.calledHome)).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: copy.end.newJourney }));
+    // Both screens have "New journey"; assert what only Start has (#73 review).
     expect(
-      screen.getByRole("button", { name: copy.start.newJourney }),
+      screen.queryByRole("heading", { name: copy.end.notReached }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: copy.start.howToPlay }),
     ).toBeInTheDocument();
   });
 });
@@ -129,11 +139,18 @@ describe("#65 no history entry left behind", () => {
     const push = vi.spyOn(window.history, "pushState");
     const back = vi.spyOn(window.history, "back");
     startOnMap();
+    // jsdom fires back()'s popstate later; wait for it, so the next sheet
+    // pushes its entry at once (opened earlier, it pushes after the popstate,
+    // see the #73 review tests below).
+    const popped = new Promise((resolve) =>
+      window.addEventListener("popstate", resolve, { once: true }),
+    );
     await travelTo(
       "Copenhagen",
       "Bus",
       copy.route.primary(copy.route.verb.bus, 70),
     );
+    await popped;
     expect(push).toHaveBeenCalledTimes(1);
     expect(back).toHaveBeenCalledTimes(1);
 
@@ -151,5 +168,62 @@ describe("#65 no history entry left behind", () => {
     expect(push).toHaveBeenCalledTimes(2);
     // Exactly one back per pushed entry: never twice (that would leave the app).
     expect(back).toHaveBeenCalledTimes(2);
+  });
+});
+
+// #73 review, findings 1 and 2 (Christian's repro, 2026-11-27): history.back()
+// is stubbed so the test decides when its popstate arrives, as in a real
+// browser where it comes a few ms (30 ms on an iPhone) after back().
+describe("#73 review: the late popstate after a confirmed trip", () => {
+  const pop = () =>
+    act(() => {
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
+
+  function confirmCopenhagen() {
+    fireEvent.click(chip("Copenhagen"));
+    fireEvent.click(radio("Bus"));
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: copy.route.primary(copy.route.verb.bus, 70),
+      }),
+    );
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  }
+
+  beforeEach(() => {
+    vi.spyOn(window.history, "back").mockImplementation(() => {});
+  });
+
+  it("control: a sheet opened after the popstate stays open", () => {
+    startOnMap();
+    confirmCopenhagen();
+    pop();
+    fireEvent.click(chip("Bergen"));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+  });
+
+  it("finding 1: a sheet opened before the pending popstate stays open", () => {
+    const push = vi.spyOn(window.history, "pushState");
+    startOnMap();
+    confirmCopenhagen();
+    fireEvent.click(chip("Bergen"));
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    pop();
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    // The new sheet's entry is pushed after the old one is gone, so Back
+    // still closes it.
+    expect(push).toHaveBeenCalledTimes(2);
+    pop();
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+  });
+
+  it("finding 2: the late popstate does not move focus", () => {
+    startOnMap();
+    confirmCopenhagen();
+    const bergen = chip("Bergen");
+    act(() => bergen.focus());
+    pop();
+    expect(bergen).toHaveFocus();
   });
 });

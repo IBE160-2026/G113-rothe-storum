@@ -4,9 +4,12 @@
 // UX-DR4). Everything shown comes from routesFrom() (AD-3):
 // - #64 (Story 1.7): the price is the lowest among the *available* options, so
 //   a chip never advertises a mode the player cannot take.
-// - When no option is available, the chip shows the short variant with the
-//   reason of the cheapest option: "Not enough money" (decision B, spec-1-6)
-//   or "Not enough days" (#64, wording pending Christian's confirmation).
+// - When no option is available, the chip shows the short variant with a
+//   reason drawn from all options (#73 review, finding 3): "Not enough days"
+//   (#64, wording pending Christian's confirmation) only when every option
+//   lacks days; "Not enough money" (decision B, spec-1-6) when any lacks
+//   money, since the rules check money first and more money could make it
+//   possible; any other code reads "Not available" (copy.route.unavailable).
 import type { MouseEvent } from "react";
 import type { PlaceId, RouteView, TravelOption } from "../../rules/types";
 import { copy } from "../copy";
@@ -29,9 +32,12 @@ export function cheapestAvailableOption(
   return cheapest(route.options.filter((o) => o.available));
 }
 
-/** The cheapest option overall, whose reason names why nothing fits. */
-export function cheapestOption(route: RouteView): TravelOption | undefined {
-  return cheapest(route.options);
+/** Why nothing on the route fits, from every option's reason (#73 review). */
+export function shortReason(route: RouteView): string {
+  const reasons = route.options.map((o) => o.reason);
+  if (reasons.every((r) => r === "NOT_ENOUGH_DAYS")) return copy.map.chipNoDays;
+  if (reasons.includes("NOT_ENOUGH_MONEY")) return copy.map.chipShort;
+  return copy.route.unavailable;
 }
 
 interface Props {
@@ -60,18 +66,15 @@ export function RestingPanel({ place, routes, nameOf, homeId, onOpen }: Props) {
       <p className={styles.caption}>{copy.map.panelCaption(place)}</p>
       <ul className={styles.chips}>
         {routes.map((route) => {
+          if (route.options.length === 0) return null;
           const available = cheapestAvailableOption(route);
-          const fallback = cheapestOption(route);
-          if (!fallback) return null;
           const short = available === undefined;
           const isHome = route.to === homeId;
           const detail = available
             ? isHome
               ? copy.map.chipHome(available.price)
               : copy.map.chipFrom(available.price)
-            : fallback.reason === "NOT_ENOUGH_DAYS"
-              ? copy.map.chipNoDays
-              : copy.map.chipShort;
+            : shortReason(route);
           return (
             <li key={route.to}>
               <button

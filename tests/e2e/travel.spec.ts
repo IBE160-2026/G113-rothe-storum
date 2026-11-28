@@ -41,6 +41,9 @@ test("travel, travel home and the temporary end at 375 px", async ({
   });
   await expect(home).toBeVisible();
   await expect(home.getByText("Stamps 0/5")).toBeVisible();
+  await expect(
+    home.getByText("You have 0 of 5 stamps — goal not reached"),
+  ).toBeVisible();
   await expectNoHorizontalScroll(page);
 
   await page.goBack();
@@ -67,5 +70,9 @@ test("travel, travel home and the temporary end at 375 px", async ({
   await expectNoHorizontalScroll(page);
 
   await page.getByRole("button", { name: "New journey" }).click();
-  await expect(page.getByRole("button", { name: "New journey" })).toBeVisible();
+  // Both screens have "New journey"; assert what only Start has (#73 review).
+  await expect(
+    page.getByRole("heading", { name: "Almost there." }),
+  ).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "How to play" })).toBeVisible();
 });

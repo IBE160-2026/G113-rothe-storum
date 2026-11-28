@@ -128,6 +128,10 @@ export const copy = {
     },
     primary: (verb: string, price: number) => `${verb} · ${euros(price)}`,
     continueHome: (price: number) => `Continue · ${euros(price)}`,
+    // EXPERIENCE → route.consequence; the day and money come from
+    // travelPreview() (#71), the day label as everywhere: daysUsed + 1.
+    consequence: (to: string, dayLabel: number, moneyAfter: number) =>
+      `You'll reach ${to} on Day ${dayLabel} with ${euros(moneyAfter)} left.`,
     notEnoughMoney: (money: number) =>
       `Not enough money (you have ${euros(money)})`,
     notEnoughDays: (daysAfter: number, total: number) =>
@@ -159,6 +163,18 @@ export const copy = {
     ) =>
       `${from} → Bergen · ${{ plane: "Plane", train: "Train", bus: "Bus" }[mode]} ${euros(price)} · ${dayCount(days)}`,
     stamps: (n: number, goal: number) => `Stamps ${n}/${goal}`,
+    // The goal line answers first; which one shows is travelPreview()'s
+    // outcome (#71, AD-3).
+    goalReached: "Goal will be reached",
+    goalNotReached: (n: number, goal: number) =>
+      `You have ${n} of ${goal} stamps — goal not reached`,
+    // DESIGN → Travel home sheet, before/after boxes; labels as the mockup.
+    moneyAfter: (before: number, after: number) =>
+      `Money: ${euros(before)} to ${euros(after)}`,
+    dayAfter: (before: number, after: number, total: number) =>
+      `Day ${before} to Day ${after} of ${total}`,
+    day: (n: number) => `Day ${n}`,
+    ofTotal: (total: number) => `of ${total}`,
     ends: "Your journey ends when you land.",
     primary: (verb: string, price: number) => `${verb} · ${euros(price)}`,
     notNow: "Not now",

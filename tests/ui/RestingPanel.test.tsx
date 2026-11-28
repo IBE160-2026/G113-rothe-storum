@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 // #64 (Story 1.7): a destination chip shows the cheapest *available* price;
-// when no mode is available it names the reason of the cheapest mode. All
+// when no mode is available it names a reason drawn from all modes (#73
+// review, finding 3). All
 // values come from routesFrom() on states built with apply() (AD-3).
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
@@ -56,5 +57,26 @@ describe("#64 destination chips", () => {
   it('names "Not enough money" when no mode is affordable', () => {
     renderPanel(journey({ money: 10 }));
     expect(chip("Copenhagen")).toHaveTextContent(copy.map.chipShort);
+  });
+
+  it('names "Not enough money" when one mode lacks money and the others days', () => {
+    // Christian's case: the bus is affordable but too long, the plane fits
+    // the day but not the money. More money would make the trip possible.
+    const routes = renderPanel(journey({ daysUsed: 29, money: 80 }));
+    const reasons = routes
+      .find((r) => r.to === "copenhagen")
+      ?.options.map((o) => o.reason);
+    expect(reasons).toContain("NOT_ENOUGH_MONEY");
+    expect(reasons).toContain("NOT_ENOUGH_DAYS");
+    expect(reasons).not.toContain(null);
+    expect(chip("Copenhagen")).toHaveTextContent(copy.map.chipShort);
+  });
+
+  it("names any other reason as Not available, not as money", () => {
+    const routes = renderPanel(journey({ outcome: "goalNotReached" }));
+    expect(
+      routes.find((r) => r.to === "copenhagen")?.options.map((o) => o.reason),
+    ).toEqual(["JOURNEY_ENDED", "JOURNEY_ENDED", "JOURNEY_ENDED"]);
+    expect(chip("Copenhagen")).toHaveTextContent(copy.route.unavailable);
   });
 });

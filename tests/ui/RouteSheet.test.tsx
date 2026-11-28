@@ -8,7 +8,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { loadContent } from "../../src/content/load";
 import { apply, startJourney } from "../../src/rules/apply";
-import { daysTotal, routesFrom } from "../../src/rules/queries";
+import { daysTotal, routesFrom, travelPreview } from "../../src/rules/queries";
 import type { GameState, PlaceId, TransportMode } from "../../src/rules/types";
 import { copy } from "../../src/ui/copy";
 import { RouteSheet } from "../../src/ui/sheets/RouteSheet";
@@ -41,7 +41,9 @@ function renderSheet(
       toIsHome={to === "home"}
       toStamped={game.stamps.some((s) => s.id === to)}
       money={game.money}
+      daysUsed={game.daysUsed}
       daysTotal={daysTotal(game, content)}
+      previewOf={(mode) => travelPreview(game, to, mode, content)}
       stamps={game.stamps.length}
       goalStamps={content.config.goalStamps}
       onRequestClose={onRequestClose}
@@ -136,7 +138,9 @@ describe("Story 1.6 AC2 / FR-4 route sheet", () => {
           toIsHome={false}
           toStamped={false}
           money={game.money}
+          daysUsed={game.daysUsed}
           daysTotal={30}
+          previewOf={(mode) => travelPreview(game, route.to, mode, content)}
           stamps={0}
           goalStamps={5}
           onRequestClose={() => {}}
@@ -242,6 +246,20 @@ describe("Story 1.7 / FR-6 FR-7 confirm travel in the route sheet", () => {
     expect(screen.getByRole("heading", { name: title })).toHaveFocus();
     expect(screen.getByText(copy.home.stamps(1, 5))).toBeInTheDocument();
     expect(screen.getByText(copy.home.ends)).toBeInTheDocument();
+    // #71: the goal line and the before/after boxes come from travelPreview().
+    const preview = travelPreview(game, "home", "train", content);
+    expect(preview.outcome).toBe("goalNotReached");
+    expect(
+      screen.getByText(copy.home.goalNotReached(1, 5)),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByLabelText(copy.home.moneyAfter(900, preview.moneyAfter)),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByLabelText(
+        copy.home.dayAfter(5, preview.daysUsedAfter + 1, 30),
+      ),
+    ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: copy.home.notNow }));
     expect(
@@ -279,5 +297,64 @@ describe("Story 1.7 / FR-6 FR-7 confirm travel in the route sheet", () => {
 
     fireEvent.keyDown(dialog, { key: "Escape" });
     expect(onRequestClose).toHaveBeenCalledTimes(1);
+  });
+});
+
+// #71 travelPreview() and the #73 review (finding 4).
+describe("Story 1.7 / FR-6 FR-7 travelPreview in the route sheet", () => {
+  it("shows the consequence line from travelPreview for the chosen mode", () => {
+    const game = journey();
+    renderSheet(game, "copenhagen", vi.fn(), vi.fn());
+    expect(screen.queryByText(/^You'll reach/)).not.toBeInTheDocument();
+
+    fireEvent.click(row("Bus"));
+    const preview = travelPreview(game, "copenhagen", "bus", content);
+    expect(preview).toMatchObject({ ok: true, moneyAfter: 1430 });
+    expect(
+      screen.getByText(
+        copy.route.consequence(
+          "Copenhagen",
+          preview.daysUsedAfter + 1,
+          preview.moneyAfter,
+        ),
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("says the goal will be reached when travelPreview says so", () => {
+    const stamps = content.destinations
+      .slice(0, 5)
+      .map((d, i) => ({ id: d.id, day: i + 2 }));
+    const game = journey({
+      position: "copenhagen",
+      money: 900,
+      daysUsed: 10,
+      stamps,
+    });
+    expect(travelPreview(game, "home", "bus", content).outcome).toBe(
+      "goalReached",
+    );
+    renderSheet(game, "home", vi.fn(), vi.fn());
+    fireEvent.click(row("Bus"));
+    fireEvent.click(
+      screen.getByRole("button", { name: copy.route.continueHome(70) }),
+    );
+    expect(screen.getByText(copy.home.goalReached)).toBeInTheDocument();
+    expect(
+      screen.queryByText(copy.home.goalNotReached(5, 5)),
+    ).not.toBeInTheDocument();
+  });
+
+  it("keeps the primary unavailable on a route to Bergen without onConfirm", () => {
+    renderSheet(journey({ position: "copenhagen", money: 900 }), "home");
+    fireEvent.click(row("Bus"));
+    const primary = screen.getByRole("button", {
+      name: copy.route.continueHome(70),
+    });
+    expect(primary).toHaveAttribute("aria-disabled", "true");
+    fireEvent.click(primary);
+    expect(
+      screen.getByRole("dialog", { name: "Copenhagen → Bergen" }),
+    ).toBeInTheDocument();
   });
 });
