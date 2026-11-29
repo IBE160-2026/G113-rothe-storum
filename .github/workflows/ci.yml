@@ -1,6 +1,9 @@
 # Runs the same checks as a local review (lint, unit/component tests, build)
 # on every pull request and on pushes to main (#25).
-# E2e (Playwright) stays local until Story 4.2, since it needs browsers installed.
+# Story 4.2: the Playwright e2e tests run too, in a separate job with
+# Playwright's own Chromium (phone 375 × 812 and desktop 1280 × 800 projects)
+# and WebKit (the whole journeys on a phone, iOS Safari's engine). On failure
+# the traces and screenshots are uploaded (#95 review, finding 8).
 name: CI
 
 on:
@@ -18,6 +21,7 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v7
 
@@ -30,3 +34,25 @@ jobs:
       - run: npm run lint
       - run: npm test
       - run: npm run build
+
+  e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium webkit
+      - run: npm run test:e2e
+
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-test-results
+          path: test-results/
+          retention-days: 7
