@@ -1,35 +1,53 @@
 # Playtest report (Story 4.4)
 
-**Status:** template — not run yet. Fill in after the playtest (see `playtest-plan.md`).
+**Status:** template — **not run yet.** Fill in after the playtest (see `playtest-plan.md`). Players are P1–P5 only; no names, initials or phone models.
+
+**Outcome:** (one line: SM-2 pass/fail, SM-2b pass/fail, the lever decision if any)
 
 - Date:
-- Build (commit):
+- Build (commit hash):
 - Facilitator / note-taker:
-
-## Players
-
-| # | Phone / browser | Finished without help | Outcome | Stamps · days · money | SM-2b | Goal understood? | Play again (1–5) | Notes |
-|---|---|---|---|---|---|---|---|---|
-| 1 | | | | | | | | |
-| 2 | | | | | | | | |
-| 3 | | | | | | | | |
-| 4 | | | | | | | | |
-| 5 | | | | | | | | |
+- Counting rules confirmed by (both, before the test): Thomas ☐ Christian ☐
+- Discarded sessions (and why):
 
 ## Results
 
 | Measure | Threshold | Result | Pass? |
 |---|---|---|---|
-| SM-2 finished without help | ≥ 4 of 5 | | |
-| SM-2b answered yes | ≥ 3 of 5 | | |
+| SM-2 finished without help | ≥ 4 of 5 | _ of 5 | |
+| SM-2b answered yes (all 5 asked; "don't know" = no) | ≥ 3 of 5 | _ of 5 | |
+| Reached the goal (reported, not a threshold) | — | _ of 5 | — |
+
+## Players
+
+| Player | Phone kind / browser | Finished? | Help given | Finished without help? | Where it stopped | Outcome | Stamps · days used · money left | Transport per leg | Actions not allowed | Q1 goal understood | SM-2b (word for word) | Q3 confusing | Q4 play again (1–5) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| P1 | | | | | | | | | | | | | |
+| P2 | | | | | | | | | | | | | |
+| P3 | | | | | | | | | | | | | |
+| P4 | | | | | | | | | | | | | |
+| P5 | | | | | | | | | | | | | |
 
 ## Decision (§9.3, if SM-2b fails)
 
-- Balance test with 21 days: (result and commit)
+- Balance test with 21 days on the frozen commit: (result, commit hash, command from the plan)
 - Decision: (21 days adopted / 30 days kept and slower routes tried), decided by:
+
+## If SM-2 fails
+
+- Screens where players stopped, with an issue each (after approval):
+- New test date, with new players:
 
 ## Findings and issues
 
-| Finding | Players | Issue |
-|---|---|---|
-| | | |
+Bugs get an issue each; a UX problem gets one when at least 2 players met it. Issues are created only after Thomas has approved this list (CLAUDE.md).
+
+| Finding | Kind (bug / UX) | Players | Issue |
+|---|---|---|---|
+| | | | |
+
+## Links
+
+- Plan: `playtest-plan.md`
+- FR → test map: `fr-test-map.md` (SM-2, SM-2b evidence)
+- Balance test: `tests/balance/`
