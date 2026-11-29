@@ -8,7 +8,7 @@
 // flag and the last name are kept on the device (AD-8).
 // - Starting a journey goes to the Map only when the store shows that
 //   `startJourney` was accepted; on a rejection the player stays on Start (#50).
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ContentProvider } from "../app/content";
 import { createDeviceStorage, type DeviceStorage } from "../app/storage";
@@ -51,6 +51,19 @@ function Screens({ storage }: { storage: DeviceStorage }) {
     cityDayBack.close({ silent: true });
     setScreen({ name: "map" });
   }
+
+  // #91 review (Christian, finding 1): a city day can end the journey (out of
+  // days, or stranded). The end screen then replaces the flow, but City day's
+  // history entry was still there: the next Back (on the end screen, on Start
+  // or in the next journey) ran `setScreen("map")`. Pop it silently, as a
+  // confirmed trip pops its sheet's entry (#65). A second call is a no-op.
+  const ended = state.game !== null && state.game.outcome !== null;
+  const closeCityDayBack = cityDayBack.close;
+  useEffect(() => {
+    if (screen.name === "cityDay" && ended) {
+      closeCityDayBack({ silent: true });
+    }
+  }, [screen.name, ended, closeCityDayBack]);
 
   function beginJourney() {
     dispatch(startJourney({ name }));
