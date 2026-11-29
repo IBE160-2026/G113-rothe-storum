@@ -22,8 +22,8 @@ Play UJ-1 and UJ-2 through the real UI at 375 × 812, so the screens and the rul
 
 | Part | Status | Evidence |
 |---|---|---|
-| UJ-1 completes through the UI | ✅ to the end screen | `journeys.spec.ts` › UJ-1 Ingrid |
-| UJ-1 "expected summary" | ⏳ partly: the end screen shows "What an adventure." and "Goal reached"; the summary's stamps, album, days used and money left are Story 3.3. Travel home shows €673 → €423 and "Goal will be reached" before the flight | same |
+| UJ-1 completes through the UI | ✅ to the Journey summary (Story 3.3) | `journeys.spec.ts` › UJ-1 Ingrid |
+| UJ-1 "expected summary" | ✅ (2026-11-29, after #101): "What an adventure, Ingrid.", "16 days, 5 stamps, safely home — a true explorer.", "Goal reached", the five stamps by name, "16 days used of 30", "€423 left over", the two Paris polaroids. Home early and the 30-day limit check their summary lines too | same |
 | UJ-2 completes through the UI | ⛔ **blocked by Story 3.2** (Call home sheet): played up to Rome with €20 on Day 11, where every route and the city day are unavailable with their reasons; call home cannot be tested before it exists | `journeys.spec.ts` › UJ-2 Jonas up to Rome |
 | UJ-2 "Almost there." summary and the stranded edge case | ⛔ Stories 3.2 / 3.3 | — |
 | No horizontal scroll | ✅ `noHorizontalScroll()` (`helpers.ts`) checks the page **and** every scroll container (a sheet's body scrolls sideways when a row is too wide) **and** text wider than its box. Called with each route sheet open (`travel()`), on City day and Day complete in every journey, at the end screens, on the Polaroid sheet, and in dark mode (phone, up to Day complete). A probe with a 500 px row in the route sheet: the page-only check passed, the helper failed (2026-11-29). | `helpers.ts`, `journeys.spec.ts`, `accessibility.spec.ts`, `pre-playtest.spec.ts` |

@@ -9,8 +9,8 @@
 // - UJ-2 (Jonas) up to Rome with €20: every route and the city day are
 //   unavailable with their reasons. The rest (Call home, Story 3.2) is
 //   blocked; see spec-4-2.
-// The end screen is still the temporary one from Story 1.7 (headline, goal
-// label, reason); the full Journey summary is Story 3.3.
+// The end of every journey is the Journey summary (Story 3.3); UJ-1 checks it
+// in full.
 import { expect, test } from "@playwright/test";
 import {
   arrived,
@@ -65,10 +65,30 @@ test.describe("Story 4.2 whole journeys", () => {
     await noHorizontalScroll(page);
     await home.getByRole("button", { name: "Fly home · €250" }).click();
 
+    // The Journey summary (Story 3.3), as in the UJ-1 script (epic-4-context,
+    // EXPERIENCE → UJ-1 climax): 16 days, 5 stamps, €423, two polaroids.
     await expect(
-      page.getByRole("heading", { level: 1, name: "What an adventure." }),
+      page.getByRole("heading", {
+        level: 1,
+        name: "What an adventure, Ingrid.",
+      }),
     ).toBeFocused();
-    await expect(page.getByText("Goal reached")).toBeVisible();
+    await expect(
+      page.getByText("16 days, 5 stamps, safely home — a true explorer."),
+    ).toBeVisible();
+    await expect(page.getByText("Goal reached", { exact: true })).toBeVisible();
+    for (const city of ["Copenhagen", "Paris", "London", "Rome", "Istanbul"]) {
+      await expect(
+        page.getByRole("img", { name: `${city} stamp` }),
+      ).toBeVisible();
+    }
+    await expect(page.getByText("16 days used of 30")).toBeVisible();
+    await expect(page.getByText("€423 left over")).toBeVisible();
+    await expect(
+      page.getByRole("button", {
+        name: /^(Eiffel Tower|Louvre), Paris, Day 6$/,
+      }),
+    ).toHaveCount(2);
     await noHorizontalScroll(page);
   });
 
@@ -89,10 +109,17 @@ test.describe("Story 4.2 whole journeys", () => {
       .getByRole("button", { name: "Take the train home · €110" })
       .click();
 
+    // The Journey summary (Story 3.3) for an early return.
     await expect(
       page.getByRole("heading", { level: 1, name: "Almost there." }),
     ).toBeFocused();
-    await expect(page.getByText("Goal not reached")).toBeVisible();
+    await expect(
+      page.getByText("1 stamp, safely home — next time, 4 more."),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Goal not reached", { exact: true }),
+    ).toBeVisible();
+    await noHorizontalScroll(page);
     await page.getByRole("button", { name: "New journey" }).click();
     await expect(
       page.getByRole("button", { name: "How to play" }),
@@ -125,8 +152,14 @@ test.describe("Story 4.2 whole journeys", () => {
     await expect(
       page.getByRole("heading", { level: 1, name: "The adventure ends here." }),
     ).toBeFocused();
-    await expect(page.getByText("Out of days in Copenhagen.")).toBeVisible();
-    await expect(page.getByText("Goal not reached")).toBeVisible();
+    await expect(
+      page.getByText(
+        "Out of days in Copenhagen. Every route teaches something — try again?",
+      ),
+    ).toBeVisible();
+    await expect(
+      page.getByText("Goal not reached", { exact: true }),
+    ).toBeVisible();
     await noHorizontalScroll(page);
   });
 

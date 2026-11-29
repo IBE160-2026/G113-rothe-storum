@@ -145,12 +145,14 @@ export async function cityDay(
 }
 
 /**
- * The passport strip by its accessible name: an image on City day and Day
- * complete, a button that opens the Passport on the Map (Story 2.5).
+ * The passport strip by its accessible name and role: an image on City day
+ * and Day complete, a button that opens the Passport on the Map (Story 2.5).
  */
-export const passport = (page: Page, n: number, cities: string[]) =>
-  page.getByLabel(
+export const passport = (page: Page, n: number, cities: string[]) => {
+  const name =
     `Explorer passport, ${n} of 5 stamps` +
-      (cities.length ? `: ${cities.join(", ")}` : ""),
-    { exact: true },
-  );
+    (cities.length ? `: ${cities.join(", ")}` : "");
+  return page
+    .getByRole("img", { name, exact: true })
+    .or(page.getByRole("button", { name, exact: true }));
+};
