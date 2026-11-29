@@ -50,6 +50,7 @@ import { WorldMap } from "../components/WorldMap";
 import { copy } from "../copy";
 import { dayLabel } from "../dayLabel";
 import { useBackToClose } from "../hooks/useBackToClose";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { ArrivalSheet, type ArrivalTrip } from "../sheets/ArrivalSheet";
 import type { StampView } from "../sheets/CallHome";
 import { CallHomeSheet } from "../sheets/CallHomeSheet";
@@ -108,6 +109,7 @@ export function MapScreen({
   useEffect(() => {
     headingRef.current?.focus();
   }, []);
+  useDocumentTitle(copy.titles.map);
 
   const position = game?.position ?? null;
   const offered = game !== null && callHomeStatus(game, content).offered;
@@ -193,11 +195,15 @@ export function MapScreen({
     });
   }
 
-  /** "Plan the day" on the arrival card: close it silently, then leave. */
+  /**
+   * "Plan the day" on the arrival card: close it silently, then leave once
+   * its back() has popped, so City day's own history entry is not the one
+   * that late popstate removes (Story 2.4, UX-DR2).
+   */
   function planDay() {
     back.close({ silent: true });
     flushSync(() => setSheet(null));
-    onPlanDay?.();
+    back.whenSettled(() => onPlanDay?.());
   }
 
   function requestClose() {

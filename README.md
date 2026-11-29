@@ -20,6 +20,8 @@ Repoet inneholder gruppens applikasjon og dokumentasjon av utvikling, testing og
 
 Hver PR reviewes av det andre medlemmet før merge, og hvert medlem logger sine KI-økter i sin egen mappe under [`.logs/`](.logs/). Fordelingen ble bestemt i [#5](https://github.com/IBE160-2026/G113-rothe-storum/issues/5) og justert 2026-11-27 i [#11](https://github.com/IBE160-2026/G113-rothe-storum/issues/11). Den fullstendige tabellen med reviewer per område står i [sprintplanen](.docs/implementation-artifacts/sprint-plan.md#team-split-agreed-in-review-of-pr-4).
 
+[`sprint-status.yaml`](.docs/implementation-artifacts/sprint-status.yaml) oppdateres bare på `main` etter merge, i en egen commit («docs: sprint status, X done (#N merged)»). PR-grener endrer ikke fila, heller ikke `last_updated`, fordi parallelle PR-er ellers får mergekonflikt ([#104](https://github.com/IBE160-2026/G113-rothe-storum/issues/104)). Regelen ligger i `_bmad/custom/bmad-build.toml` og `_bmad/custom/bmad-code-review.toml`, så BMAD-skillene følger den.
+
 ## Getting started
 
 WORLDBOUND: NOMAD is a mobile-first browser travel game built with Vite, React and TypeScript. It runs locally; no `.env` file, API keys or accounts are needed.
@@ -66,7 +68,7 @@ tests/           rules, content, balance, ui, e2e and fixtures
 
 `npm run test:e2e` builds the app first and serves it on port 4173, so stop any running `npm run preview` before you start it.
 
-GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs `npm run lint`, `npm test` and `npm run build` on every pull request and on pushes to `main`. Run `npm run test:e2e` locally; it is not part of CI yet.
+GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs `npm run lint`, `npm test` and `npm run build` on every pull request and on pushes to `main`, and, in a separate `e2e` job, `npm run test:e2e` with Playwright's Chromium (Story 4.2).
 
 ### Editing game content
 

@@ -1,0 +1,152 @@
+/* DESIGN.md → Day complete: centred, a 96 px stamp lands, eyebrow, headline,
+   lede, summary card, "New in album" polaroids, button-primary. EXPERIENCE →
+   Motion: the stamp lands in at most 600 ms, ease-out, settling slightly
+   smaller; with reduced motion it appears in place. No confetti. */
+
+.screen {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: var(--space-column-max);
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-gutter) 0;
+}
+
+.landed {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  text-align: center;
+}
+
+/* 4.3: a centred column item is as wide as its longest word, so at 320 px with
+   200 % text "Copenhagen," ran 2 px past both edges. Capped at the column, a
+   word that cannot fit is broken instead (body, #110). */
+.landed > * {
+  max-width: 100%;
+}
+
+.stamp {
+  color: var(--color-ochre);
+  animation: land 600ms ease-out both;
+}
+
+@keyframes land {
+  from {
+    opacity: 0;
+    transform: scale(1.35);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stamp {
+    animation: none;
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-label-caps-family);
+  font-size: var(--font-label-caps-size);
+  font-weight: var(--font-label-caps-weight);
+  letter-spacing: var(--font-label-caps-letter-spacing);
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-headline-family);
+  font-size: var(--font-headline-size);
+  font-weight: var(--font-headline-weight);
+  line-height: var(--font-headline-line-height);
+}
+
+.title:focus {
+  outline: none;
+}
+
+.lede {
+  margin: 0;
+  color: var(--color-ink-body);
+  font-size: var(--font-body-size);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: var(--space-1) var(--space-4);
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  color: var(--color-ink);
+}
+
+.row + .row {
+  border-top: 1px solid var(--color-rule);
+}
+
+.row dt {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-item-title-family);
+  font-size: var(--font-item-title-size);
+  font-weight: var(--font-item-title-weight);
+}
+
+.row small {
+  color: var(--color-ink-muted);
+  font-family: var(--font-meta-family);
+  font-size: var(--font-meta-size);
+  font-weight: normal;
+}
+
+.row dd {
+  margin: 0;
+  font-family: var(--font-price-family);
+  font-size: var(--font-price-size);
+  font-weight: var(--font-price-weight);
+}
+
+.album {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.prints {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+.foot {
+  position: sticky;
+  bottom: 0;
+  margin-top: auto;
+  padding: var(--space-3) 0 var(--space-4);
+  background: var(--color-background);
+}

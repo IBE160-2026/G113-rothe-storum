@@ -1,0 +1,130 @@
+# Playtest plan (Story 4.4)
+
+**Status:** prepared by Claude Code for Thomas (2026-11-28) and revised after Christian's review of #109 (2026-11-29). **No human playtest has been run yet.** Story 4.4 is shared (Thomas and Christian, #11). The counting rules below were proposed by Christian in that review; **both confirm them before the first session** (tick the box in `playtest-report.md`; Christian confirmed them on #109, 2026-11-29), so SM-2 and SM-2b are never interpreted after the results are known.
+
+## Facilitator card (read this on your phone during the session)
+
+1. Build running, `git status` clean, commit written on the sheet. Test page opens on one phone.
+2. Ask: "Have you seen or played Worldbound before?" **Yes → thank them, do not test** (find another player).
+3. Read the consent line (below). **No → stop.**
+4. Read the script word for word, start the timer, then stay silent.
+5. Asked about the game → say only: **"What would you try?"** (not help; say it at most once per screen).
+6. Anything else you say about a button, a rule or the goal **is help**: write it down.
+7. Watch the clock: **no progress on the same screen for 3 minutes → stop, "not finished"**. The player asks to stop → "not finished". **25 minutes in total → stop.**
+8. At the end screen: ask the questions **in the order below** (goal first, then SM-2b word for word).
+9. Fill in the sheet before the next player.
+
+## What the playtest decides (epics.md, Story 4.4; PRD §7)
+
+| Measure | Pass | Counts |
+|---|---|---|
+| **SM-2** A first-time player can finish a journey | **≥ 4 of 5** finish **without help** | A player **finished** when they reach the Journey summary with **any** outcome (goal reached, goal not reached at home, called home, or failed away from home), with no help with the game. |
+| **SM-2b** Players feel the clock | **≥ 3 of 5** answer **yes** | All 5 players are asked, including those who did not finish. "Don't know" counts as **no**. The answer is written down word for word. |
+
+Also reported, next to SM-2 (not a pass/fail measure): **how many reached the goal** (5 stamps, home on time), so a pass on "finished" cannot hide that nobody reached the goal.
+
+**If SM-2b fails, the §9.3 lever:** run the balance test (SM-3) with 21 days on the frozen commit; adopt 21 days if SM-3 holds, otherwise keep 30 and try slower routes. Log the decision (Decision J). Readiness: on 2026-11-28 the balance test passed with `totalDays` 30 and 21 on the content of that day (4/4 both; a scratch run, commit not recorded). **Run it again on the frozen commit before deciding:**
+
+```sh
+# content/config.json: "totalDays": 21 (do not commit), then
+npx vitest run tests/balance
+git checkout -- content/config.json
+```
+
+Adopting 21 days is a content change in `content/config.json` (Christian's area), decided by both.
+
+**If SM-2 fails:** one GitHub issue per screen where a player stopped (approved by both before it is created, CLAUDE.md), fix them, then a new test with **new** players. No new features until it passes (SM-C1).
+
+## Counting rules (decided before the test)
+
+| Situation | Counts as |
+|---|---|
+| Reaches the Journey summary, no help with the game | **finished** |
+| Asks to stop | **not finished** (note the screen) |
+| No progress on the same screen for 3 minutes | **not finished** (note the screen) |
+| 25 minutes in total without reaching the end | **not finished** |
+| Any help that names a button, a rule or the goal, reads a button aloud, or points | **help given**: **not finished without help**, even if they reach the end |
+| "What would you try?" once per screen | **not help** |
+| Help outside the game (phone, Wi-Fi, zoom) | **not help**; note it |
+| The journey ends because of a bug or a crash | **not finished**; note it and open an issue for the bug |
+| An action the game does not allow (a greyed-out route, a city day they cannot afford) | **not help, not a failure**: note what they tried and whether the reason on screen was enough |
+| **Invalid session:** Wi-Fi drops, the phone locks and the game reloads, an accidental reload (no save in the core, Decision L, so the journey is lost), the player has to leave | **discard** the session, note why, and **replace the player**. A discarded session is not one of the five. |
+
+## When to run it
+
+- **Needed on `main`:** Story 2.4 City day (#91, with #111 for #92), Story 3.3 Journey summary (#101) and **Story 3.2** Call home and Can't-continue (#114). Without 3.2 a player who runs out of money (UJ-2: Rome with €20) cannot go on, and would count as "not finished" because of a missing screen, not the game.
+- **Nice to have:** Story 2.5 Passport and album (#124).
+- **Planned:** 3–5 December (sprint plan), on the `main` build once the needed PRs are merged. **Freeze that commit** for all five players.
+- **If 3.2 is not on `main` in time:** postpone; do not run without it. Running without 3.2 would measure a missing screen.
+
+## Setup
+
+- **Build:** on a laptop, at the frozen commit with a clean `git status`:
+
+  ```sh
+  npm ci && npm run build && npm run preview -- --host --port 4173 --strictPort
+  ```
+
+  The phones open `http://<laptop-ip>:4173`. Write the commit hash on every sheet.
+- **Network:** campus networks and eduroam often block traffic between devices. **Test from one phone the day before**, on the same network. **Fallback:** a hotspot from the laptop or a phone, with the laptop and the test phone on it.
+- **Phones:** the players' own phones if possible (any current iOS or Android browser). Note the kind (iPhone / Android) and the browser, **not** the model.
+- **Players:** 5 people who have not seen or played Worldbound, ideally not programmers.
+- **One facilitator** (Thomas or Christian) and, if possible, one note-taker. Nothing is recorded but the notes: no audio, no video, no screenshots of the player.
+
+## Consent and privacy (read aloud before starting)
+
+> "We are testing the game, not you. You can stop at any time without giving a reason. We write down what happens on the screen and your answers, but not your name. Is that okay?"
+
+- In the repository players are **P1–P5** only: no names, initials, dates of birth or phone models. The facilitator keeps no list that links P1–P5 to people.
+- The paper or phone notes stay with the facilitator and are deleted once the report is written. Raw notes are not committed.
+- A player who says no, or later asks to be left out, is not tested or is removed from the report.
+
+## Script (read aloud, then stay silent)
+
+> "This is a travel game. Play one journey from the start until the game says it is over. Think aloud if you like. We will not help or answer questions about the game until you are done."
+
+## After the journey (ask in this order)
+
+1. "What was the goal of the game?" (free answer; did they understand it?) — asked **before** SM-2b, so the yes/no question does not colour it.
+2. **SM-2b (word for word):** "Did you at least once choose a faster and pricier (or slower and cheaper) transport mode because of the days?" — yes / no / don't know (= no). **After a yes:** "When? Which route?"
+3. "Was anything confusing or hard to find?" (free answer)
+4. "How much did you want to play again?" 1 (not at all) – 5 (very much).
+
+## Observation sheet (one per player)
+
+The field names are the same as in the report.
+
+| Field | Note |
+|---|---|
+| Player | P1 / P2 / P3 / P4 / P5 |
+| Phone kind and browser | iPhone / Android · Safari / Chrome / … |
+| Build (commit hash) | |
+| Seen Worldbound before? | must be no |
+| Start and end time | |
+| Session valid? | yes / discarded (why) |
+| Finished? | yes / no |
+| Help given | none / what was said, on which screen |
+| Finished without help? | yes / no |
+| Where it stopped (if not finished) | screen, and what happened |
+| Outcome | goal reached / goal not reached at home / called home / failed (out of days / stranded) |
+| Stamps, days used, money left | from the Journey summary |
+| Transport per leg | e.g. Bergen→Copenhagen bus, Copenhagen→Paris train, … |
+| Actions not allowed (what they tried) | e.g. tapped a greyed-out route; was the reason enough? |
+| Moments of hesitation | screen, what happened |
+| Bugs or layout problems | |
+| Q1 goal understood | answer |
+| SM-2b answer (word for word) | yes / no; when, which route |
+| Q3 confusing | answer |
+| Q4 play again (1–5) | |
+
+## Report
+
+Fill in `.docs/test-report/playtest-report.md` (template next to this file) the same day. Findings that are about understanding (a player did not get something) are the most important result:
+
+- **A bug:** one GitHub issue, label `bug`.
+- **A UX problem seen with at least 2 players:** one GitHub issue. Check for duplicates first.
+- **Issues are listed in the report first and created only once both have approved the list** (CLAUDE.md; Story 4.4 is shared, #11).
+
+## Already covered automatically (not a substitute)
+
+The e2e tests added in #95 (`journeys.spec.ts`, `pre-playtest.spec.ts`, `accessibility.spec.ts`; on `main` once #95 is merged) play UJ-1, an early return, the 30-day limit, the last days with the Decision M warning, UJ-2 up to Rome, a reload (no save, Decision L), a second journey, keyboard-only play, reduced motion and dark mode at 375 × 812. They show that the screens work; they cannot show whether a first-time player understands them, which is what the playtest is for. The FR → test map (`fr-test-map.md`) links here: this report is the evidence for SM-2 and SM-2b.

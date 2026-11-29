@@ -17,7 +17,7 @@
 //   opens the summary. Kept here, so they survive the Map's remounts: whether
 //   "See your journey" was pressed, and where the Call home sheet already
 //   opened by itself during this stay. Both reset on every new journey.
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ContentProvider, useContent } from "../app/content";
 import { createDeviceStorage, type DeviceStorage } from "../app/storage";
@@ -27,9 +27,11 @@ import { normalizeName } from "../rules/journey";
 import { callHomeStatus, daysRemaining, daysTotal } from "../rules/queries";
 import type { Content, GameState, PlaceId } from "../rules/types";
 import { IntroScreen, type IntroVariant } from "./screens/IntroScreen";
+import { CityDayFlow } from "./screens/CityDayFlow";
 import { MapScreen } from "./screens/MapScreen";
 import { JourneySummary } from "./screens/JourneySummary";
 import { StartScreen } from "./screens/StartScreen";
+import { useBackToClose } from "./hooks/useBackToClose";
 import {
   CantContinueSheet,
   type CantContinue,
@@ -41,7 +43,9 @@ type Screen =
   | { name: "intro"; variant: IntroVariant }
   /** `startJourney` was dispatched; resolved to "map" or "start" next render. */
   | { name: "starting" }
-  | { name: "map" };
+  | { name: "map" }
+  /** Story 2.4: City day → Day complete, opened by "Plan the day". */
+  | { name: "cityDay" };
 
 function Screens({ storage }: { storage: DeviceStorage }) {
   const { state, dispatch } = useJourney();
@@ -55,6 +59,32 @@ function Screens({ storage }: { storage: DeviceStorage }) {
   /** Story 3.2: the Call home sheet opened by itself at this place. */
   const [callHomeAutoShownAt, setCallHomeAutoShownAt] =
     useState<PlaceId | null>(null);
+  // Story 2.4: City day and Day complete are screens with one history entry,
+  // so browser Back and Esc return to the Map (EXPERIENCE → Back navigation).
+  const cityDayBack = useBackToClose(() => setScreen({ name: "map" }));
+
+  function openCityDay() {
+    cityDayBack.open();
+    setScreen({ name: "cityDay" });
+  }
+
+  function leaveCityDay() {
+    cityDayBack.close({ silent: true });
+    setScreen({ name: "map" });
+  }
+
+  // #91 review (Christian, finding 1): a city day can end the journey (out of
+  // days, or stranded). The end screen then replaces the flow, but City day's
+  // history entry was still there: the next Back (on the end screen, on Start
+  // or in the next journey) ran `setScreen("map")`. Pop it silently, as a
+  // confirmed trip pops its sheet's entry (#65). A second call is a no-op.
+  const ended = state.game !== null && state.game.outcome !== null;
+  const closeCityDayBack = cityDayBack.close;
+  useEffect(() => {
+    if (screen.name === "cityDay" && ended) {
+      closeCityDayBack({ silent: true });
+    }
+  }, [screen.name, ended, closeCityDayBack]);
 
   function beginJourney() {
     setEndSeen(false);
@@ -113,8 +143,8 @@ function Screens({ storage }: { storage: DeviceStorage }) {
           onClose={() => leaveIntro(screen.variant)}
         />
       );
-    case "map": {
-      const ended = state.game !== null && state.game.outcome !== null;
+    case "map":
+    case "cityDay": {
       const cantContinue =
         state.game !== null && !endSeen
           ? cantContinueOf(state.game, content)
@@ -127,6 +157,12 @@ function Screens({ storage }: { storage: DeviceStorage }) {
         setMenuOpen(false);
         setScreen({ name: "start" });
       };
+      // Story 2.4: "‹ Map" and "Back to the map" return to the Map, which
+      // focuses its headline when it mounts. Once the rules end the journey
+      // (also by a city day), the Journey summary replaces both (Story 3.3).
+      if (screen.name === "cityDay" && !ended) {
+        return <CityDayFlow onDone={leaveCityDay} />;
+      }
       return (
         <>
           {state.game !== null && ended && cantContinue === null ? (
@@ -142,6 +178,7 @@ function Screens({ storage }: { storage: DeviceStorage }) {
               onOpenMenu={() => setMenuOpen(true)}
               menuButtonRef={menuButtonRef}
               inert={menuOpen || cantContinue !== null}
+              onPlanDay={openCityDay}
               callHomeAutoShownAt={callHomeAutoShownAt}
               onCallHomeAutoShown={setCallHomeAutoShownAt}
             />

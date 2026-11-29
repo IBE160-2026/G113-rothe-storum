@@ -22,6 +22,7 @@ import {
 } from "../components/Polaroid";
 import { Stamp, StampSlot } from "../components/Stamp";
 import { copy } from "../copy";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { usePolaroidSheet } from "../hooks/usePolaroidSheet";
 import controls from "../styles/controls.module.css";
 import styles from "./JourneySummary.module.css";
@@ -47,6 +48,8 @@ export function JourneySummary({
   const content = useContent();
   const polaroid = usePolaroidSheet();
   const headingRef = useRef<HTMLHeadingElement>(null);
+  // Story 4.3 (#105): the screen's own title.
+  useDocumentTitle(copy.titles.journeySummary);
 
   useEffect(() => {
     headingRef.current?.focus();
