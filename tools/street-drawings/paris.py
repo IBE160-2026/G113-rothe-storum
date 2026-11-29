@@ -4,7 +4,8 @@
 # The photo gives the street's layout and rhythm; the drawing is laid out in its own design space
 # (1500 units wide, 4 per canvas pixel) so the roofs fit above the Arrival sheet, and drawn as an ink
 # illustration after the Copenhagen recipe. The rows of parked cars are left out; a café terrace, a
-# street lamp and a bike stand in for the street life. No lettering on the shopfronts.
+# street lamp and a bike stand in for the street life, with café terraces and parasols added on
+# Christian's request (2026-11-29). No lettering on the shopfronts or parasols.
 from streetlib import *
 import random
 st=Street(1500)
@@ -130,8 +131,54 @@ def table(x,z):
     tx,ty=st.T(bx,top); st.d.path(f"M{f(tx-rx*st.S)} {f(ty)}a{f(rx*st.S)} {f(ry*st.S)} 0 1 0 {f(2*rx*st.S)} 0a{f(rx*st.S)} {f(ry*st.S)} 0 1 0 {f(-2*rx*st.S)} 0",W2)
     st.d.occ_circle(tx,ty,rx*st.S,ry*st.S)
     st.line(bx,top+ry,bx,by,W2); st.curve(f"M{bx-16*s} {by}Q{bx} {by-10*s} {bx+16*s} {by}",W2)
-st.layer("terrace2"); table(372,1.5)
-st.layer("terrace1"); table(372,1.05)
+def parasol(x,z,r=150,turn=0.0):
+    """A café parasol seen from just above: eight striped panels from the finial to a scalloped rim
+    (an ellipse in perspective), a valance hanging from the front half, and the pole down to the table."""
+    sc=1/z; bx,by=op.P(x,z,GROUND)
+    top=by-270*sc; rw=r*sc; ry=rw*0.24; cy=top+52*sc
+    big=z<1.8
+    n=8
+    pts=[(bx+rw*math.cos(turn+math.pi/8+k*2*math.pi/n), cy+ry*math.sin(turn+math.pi/8+k*2*math.pi/n)) for k in range(n)]
+    apex=(bx,top)
+    st.line(bx,by-72*sc,bx,cy+ry*0.2,W2 if big else W3)                                         # pole, from the table up
+    st.poly([(bx-3*sc,cy+ry*0.5),(bx+3*sc,cy+ry*0.5),(bx+3*sc,cy+ry*0.5+14*sc),(bx-3*sc,cy+ry*0.5+14*sc)],W4,True)
+    occ=[apex]
+    for k in range(n):
+        a_=pts[k]; b_=pts[(k+1)%n]; m_=mix(a_,b_,0.5)
+        out=(m_[0]+(m_[0]-bx)*0.06,m_[1]+(m_[1]-cy)*0.06+3*sc)                                # rim sags between the ribs
+        occ+=[a_,out]
+    st.d.occ_poly([st.T(*p_) for p_ in sorted(occ,key=lambda p_:math.atan2(p_[1]-cy,p_[0]-bx))] )
+    st.layer(f"canopy{x}_{z}")
+    for k in range(n):                                                                            # panels and stripes
+        a_=pts[k]; b_=pts[(k+1)%n]; m_=mix(a_,b_,0.5); out=(m_[0]+(m_[0]-bx)*0.06,m_[1]+(m_[1]-cy)*0.06+3*sc)
+        st.curve(f"M{a_[0]} {a_[1]}Q{out[0]} {out[1]} {b_[0]} {b_[1]}",W2 if big else W3)
+        st.line(*apex,*a_,W3 if big else W4)
+        if k%2==0: shade(st,[apex,a_,out,b_])
+    for k in range(n):                                                                            # valance on the front half
+        a_=pts[k]; b_=pts[(k+1)%n]
+        if (a_[1]+b_[1])/2<cy: continue
+        m_=mix(a_,b_,0.5); out=(m_[0]+(m_[0]-bx)*0.06,m_[1]+(m_[1]-cy)*0.06+3*sc)
+        h_=14*sc
+        st.curve(f"M{a_[0]} {a_[1]}L{a_[0]} {a_[1]+h_}Q{(a_[0]+out[0])/2} {(a_[1]+out[1])/2+h_*1.6} {out[0]} {out[1]+h_}Q{(out[0]+b_[0])/2} {(out[1]+b_[1])/2+h_*1.6} {b_[0]} {b_[1]+h_}L{b_[0]} {b_[1]}",W3 if big else W4)
+    st.line(bx,top,bx,top-16*sc,W3); st.circle(bx,top-19*sc,3.5*sc,W3)                          # finial
+def awning(X,side,z0,z1,depth=200):
+    """A striped café awning out from the shop floor of the wall plane X."""
+    aw=[op.P(X,z0,800),op.P(X,z1,800),op.P(X-side*depth,z1,890),op.P(X-side*depth,z0,890)]
+    st.poly(aw,W2,True,occ=True)
+    n=8
+    for k in range(1,n): st.line(*quadpt(aw,k/n,0),*quadpt(aw,k/n,1),W4)
+    for k in range(0,n,2): shade(st,[quadpt(aw,k/n,0),quadpt(aw,(k+1)/n,0),quadpt(aw,(k+1)/n,1),quadpt(aw,k/n,1)])
+    for k in range(n):
+        a_=quadpt(aw,k/n,1); b_=quadpt(aw,(k+1)/n,1); m_=mix(a_,b_,0.5)
+        st.curve(f"M{a_[0]} {a_[1]}Q{m_[0]} {m_[1]+16/z0} {b_[0]} {b_[1]}",W4)
+# café awnings over two shopfronts, then the terraces far to near so each hides what lies behind
+st.layer("awnings")
+awning(L,-1,1.6,2.6,240); awning(RT,1,1.9,3.0,240)
+TERR=[(372,2.9,"L",True),(1128,2.6,"R",True),(372,2.0,"L",True),(1128,1.85,"R",True),(372,1.35,"L",True),(1128,1.25,"R",True)]
+for i,(x,z,side,umb) in enumerate(sorted(TERR,key=lambda t:-t[1])):
+    st.layer(f"terrace{i}")
+    table(x,z)
+    if umb: parasol(x,z,150,turn=0.3*i)
 def lamp(x,z):
     """A Paris street lamp: fluted post on a stepped base, a lantern with a little crown."""
     b=op.P(x,z,GROUND); t=op.P(x,z,GROUND-640); s=1/z
@@ -143,8 +190,8 @@ def lamp(x,z):
     st.poly([(t[0]-38*s,t[1]),(t[0]+38*s,t[1]),(t[0]+20*s,t[1]-24*s),(t[0]-20*s,t[1]-24*s)],W2,True,occ=True)
     st.line(t[0],t[1]-24*s,t[0],t[1]-44*s,W3); st.circle(t[0],t[1]-48*s,5*s,W3)
     shade(st,[(t[0]+4*s,t[1]),(t[0]+30*s,t[1]),(t[0]+20*s,t[1]+80*s),(t[0]+4*s,t[1]+80*s)])
-st.layer("lamp"); lamp(1150,1.7)
+st.layer("lamp"); lamp(1150,3.6)
 st.layer("bike")
-bp=op.P(1150,0.82,GROUND)
-citybike(st,bp[0]-20,bp[1],34,1)
+bp=op.P(1150,0.8,GROUND)
+citybike(st,bp[0]-10,bp[1],32,1)
 save(st,"paris")
