@@ -1,7 +1,9 @@
-// Story 4.3 (#97; epic-4-context: "the layout survives 200 % text"): at
-// 320 px with 200 % text a sheet's title next to its × must wrap, not push
-// the × off the screen or make the sheet scroll sideways. Found in the 4.3
-// regression audit of 2026-11-29 (the route sheet's × ended at 333 px of 320).
+// Story 4.3 (#97; epic-4-context: "the layout survives 200 % text"), at
+// 320 px with 200 % text. Found in the 4.3 regression audit of 2026-11-29:
+// - a sheet's title next to its × must wrap, not push the × off the screen or
+//   make the sheet scroll sideways (the route sheet's × ended at 333 px);
+// - a destination chip with its reason ("Not enough money") must stay within
+//   the panel (it ended at 321 px).
 import { expect, test, type Page } from "@playwright/test";
 
 /** Text wider than its box, or a scroll container that scrolls sideways. */
@@ -68,4 +70,33 @@ test("320 px with 200 % text: the arrival card and the menu fit", async ({
   await page.getByRole("button", { name: "Menu" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
   expect(await sideways(page)).toEqual([]);
+});
+
+test("320 px with 200 % text: the destination chips stay within the screen", async ({
+  page,
+}) => {
+  // Bergen → Istanbul → Sydney → Istanbul by plane leaves €50: every chip
+  // from Istanbul carries "Not enough money".
+  await startBig(page);
+  for (const [to, price] of [
+    ["Istanbul", 250],
+    ["Sydney", 600],
+    ["Istanbul", 600],
+  ] as const) {
+    await page.getByRole("button", { name: new RegExp(`^${to}`) }).click();
+    await page
+      .locator("label")
+      .filter({ has: page.getByRole("radio", { name: /^Plane/ }) })
+      .click();
+    await page
+      .getByRole("button", { name: `Take the plane · €${price}` })
+      .click();
+    await page.getByRole("button", { name: "Just passing through" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+  }
+  const chip = page.getByRole("button", { name: /^Copenhagen/ });
+  await expect(chip).toContainText("Not enough money");
+  expect(await sideways(page)).toEqual([]);
+  const box = await chip.boundingBox();
+  expect(box && box.x + box.width).toBeLessThanOrEqual(320);
 });
