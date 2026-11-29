@@ -60,10 +60,49 @@ describe("Story 4.3 document.title per screen", () => {
     fireEvent.click(
       screen.getByRole("button", { name: copy.cityDay.endDay(90) }),
     );
-    expect(document.title).toBe(copy.dayComplete.pageTitle);
+    expect(document.title).toBe(copy.titles.dayComplete);
     fireEvent.click(
       screen.getByRole("button", { name: copy.dayComplete.backToMap }),
     );
     expect(document.title).toBe(copy.titles.map);
+  });
+
+  it("the end screen sets its own title (#105 review)", async () => {
+    // Home early with no stamp: the journey ends on the Map, whose title
+    // must not stay.
+    const storage = createDeviceStorage(window.localStorage);
+    storage.markIntroSeen();
+    render(<App storage={storage} />);
+    fireEvent.click(
+      screen.getByRole("button", { name: copy.start.newJourney }),
+    );
+    expect(document.title).toBe(copy.titles.map);
+    fireEvent.click(screen.getByRole("button", { name: /^Copenhagen/ }));
+    fireEvent.click(screen.getByRole("radio", { name: /^Bus/ }));
+    fireEvent.click(
+      screen.getByRole("button", {
+        name: copy.route.primary(copy.route.verb.bus, 70),
+      }),
+    );
+    fireEvent.click(
+      await screen.findByRole("button", { name: copy.arrival.passThrough }),
+    );
+    await waitFor(() =>
+      expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
+    );
+    fireEvent.click(screen.getByRole("button", { name: /^Bergen/ }));
+    fireEvent.click(screen.getByRole("radio", { name: /^Bus/ }));
+    fireEvent.click(screen.getByRole("button", { name: /^Continue/ }));
+    fireEvent.click(
+      await screen.findByRole("button", { name: /^Take the bus home/ }),
+    );
+
+    expect(
+      await screen.findByRole("heading", {
+        level: 1,
+        name: copy.end.notReached,
+      }),
+    ).toBeInTheDocument();
+    expect(document.title).toBe(copy.titles.journeySummary);
   });
 });

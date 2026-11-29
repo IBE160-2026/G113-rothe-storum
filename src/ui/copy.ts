@@ -234,10 +234,18 @@ export const copy = {
   // Story 4.3: one `document.title` per screen (EXPERIENCE → Focus on
   // change, "Day complete — Worldbound"); the screen names from EXPERIENCE →
   // Information architecture. Start keeps the game's name (start.title).
+  // Story 4.3: `document.title` per screen, "<screen name> — Worldbound"
+  // (EXPERIENCE → Focus on change). The names are the screens of EXPERIENCE
+  // → IA ("City day", "Journey summary"), not their headlines.
   titles: {
     intro: "How to play — Worldbound",
     map: "Map — Worldbound",
     cityDay: (city: string) => `City day in ${city} — Worldbound`,
+    dayComplete: "Day complete — Worldbound",
+    // Also the temporary end screen (Story 1.7), which stands in for the
+    // Journey summary until #101 is merged.
+    journeySummary: "Journey summary — Worldbound",
+    error: "Travel interrupted — Worldbound",
   },
   error: {
     title: "Travel interrupted",
@@ -315,6 +323,5 @@ export const copy = {
     backToMap: "Back to the map",
     amount: (amount: number) => euros(amount),
     day: (n: number) => `Day ${n}`,
-    pageTitle: "Day complete — Worldbound",
   },
 } as const;

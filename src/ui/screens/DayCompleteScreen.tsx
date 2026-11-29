@@ -42,7 +42,7 @@ export function DayCompleteScreen({ before, game, onDone }: Props) {
   useEffect(() => {
     headingRef.current?.focus();
   }, []);
-  useDocumentTitle(copy.dayComplete.pageTitle);
+  useDocumentTitle(copy.titles.dayComplete);
 
   const destination = content.destinations.find((d) => d.id === game.position);
   if (destination === undefined) return null;

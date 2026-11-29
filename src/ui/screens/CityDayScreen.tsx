@@ -55,7 +55,10 @@ export function CityDayScreen({ game, onBack, onEnd }: Props) {
   }, []);
 
   const destination = content.destinations.find((d) => d.id === game.position);
-  useDocumentTitle(copy.titles.cityDay(destination?.name ?? game.position));
+  // #105 review: never an internal id in the title.
+  useDocumentTitle(
+    destination ? copy.titles.cityDay(destination.name) : copy.start.title,
+  );
   if (destination === undefined) return null;
   const city = destination.name;
   const plan = cityDayPlan(game, selected, content);

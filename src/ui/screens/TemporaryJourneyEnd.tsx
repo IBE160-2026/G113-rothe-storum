@@ -9,6 +9,7 @@ import { useContent } from "../../app/content";
 import type { GameState } from "../../rules/types";
 import { Logo } from "../components/Logo";
 import { copy } from "../copy";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import controls from "../styles/controls.module.css";
 import styles from "./TemporaryJourneyEnd.module.css";
 
@@ -27,6 +28,8 @@ export function TemporaryJourneyEnd({ game, onNewJourney }: Props) {
   useEffect(() => {
     headingRef.current?.focus();
   }, []);
+  // #105 review, finding 1: without it the title of the last screen stayed.
+  useDocumentTitle(copy.titles.journeySummary);
 
   const headline =
     game.outcome === "goalReached"

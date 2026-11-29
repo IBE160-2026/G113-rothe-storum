@@ -250,7 +250,7 @@ describe("Story 2.4 AC4 / FR-10 FR-22 Day complete", () => {
       copy.dayComplete.titleFirst("Copenhagen") +
         copy.dayComplete.titleFirstSr("Copenhagen", 1, 5),
     );
-    expect(document.title).toBe(copy.dayComplete.pageTitle);
+    expect(document.title).toBe(copy.titles.dayComplete);
     // The stamp is decorative; the headline carries the meaning.
     const stamp = document.querySelector("svg[viewBox='0 0 50 50']");
     expect(stamp?.closest("[aria-hidden='true']")).not.toBeNull();
