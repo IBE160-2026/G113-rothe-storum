@@ -91,7 +91,7 @@ test("arrival, City day, Day complete and back to the Map at 375 px", async ({
   await expect(page.getByText("€1,328")).toBeVisible();
 });
 
-test("City day at 320 px with 200 % text: no sideways scroll, every Add reachable", async ({
+test("City day and Day complete at 320 px with 200 % text: no sideways scroll, every Add reachable", async ({
   page,
 }) => {
   // Story 4.3: the sight prices used to push past the screen edge here.
@@ -120,7 +120,15 @@ test("City day at 320 px with 200 % text: no sideways scroll, every Add reachabl
     await add.click();
     await expect(add).toHaveAttribute("aria-pressed", "true");
   }
+  await page.getByRole("button", { name: "End the day — €122" }).click();
+
+  // Day complete: the centred headline ("Copenhagen, stamped.") used to run
+  // past both edges here.
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Copenhagen, stamped.",
+  );
+  await noHorizontalScroll(page);
   await expect(
-    page.getByRole("button", { name: "End the day — €122" }),
+    page.getByRole("button", { name: "Back to the map" }),
   ).toBeVisible();
 });
