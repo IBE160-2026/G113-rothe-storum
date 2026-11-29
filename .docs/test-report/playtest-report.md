@@ -35,12 +35,12 @@
 
 ## If SM-2 fails
 
-- Screens where players stopped, with an issue each (after approval):
+- Screens where players stopped, with an issue each (after both have approved):
 - New test date, with new players:
 
 ## Findings and issues
 
-Bugs get an issue each; a UX problem gets one when at least 2 players met it. Issues are created only after Thomas has approved this list (CLAUDE.md).
+Bugs get an issue each; a UX problem gets one when at least 2 players met it. Issues are created only after both have approved this list (CLAUDE.md).
 
 | Finding | Kind (bug / UX) | Players | Issue |
 |---|---|---|---|

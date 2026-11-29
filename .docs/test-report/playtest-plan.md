@@ -1,6 +1,6 @@
 # Playtest plan (Story 4.4)
 
-**Status:** prepared by Claude Code for Thomas (2026-11-28) and revised after Christian's review of #109 (2026-11-29). **No human playtest has been run yet.** Story 4.4 is shared (Thomas and Christian, #11). The counting rules below were proposed by Christian in that review; **both confirm them before the first session** (tick the box in #109), so SM-2 and SM-2b are never interpreted after the results are known.
+**Status:** prepared by Claude Code for Thomas (2026-11-28) and revised after Christian's review of #109 (2026-11-29). **No human playtest has been run yet.** Story 4.4 is shared (Thomas and Christian, #11). The counting rules below were proposed by Christian in that review; **both confirm them before the first session** (tick the box in `playtest-report.md`; Christian confirmed them on #109, 2026-11-29), so SM-2 and SM-2b are never interpreted after the results are known.
 
 ## Facilitator card (read this on your phone during the session)
 
@@ -33,7 +33,7 @@ git checkout -- content/config.json
 
 Adopting 21 days is a content change in `content/config.json` (Christian's area), decided by both.
 
-**If SM-2 fails:** one GitHub issue per screen where a player stopped (approved before it is created, CLAUDE.md), fix them, then a new test with **new** players. No new features until it passes (SM-C1).
+**If SM-2 fails:** one GitHub issue per screen where a player stopped (approved by both before it is created, CLAUDE.md), fix them, then a new test with **new** players. No new features until it passes (SM-C1).
 
 ## Counting rules (decided before the test)
 
@@ -123,8 +123,8 @@ Fill in `.docs/test-report/playtest-report.md` (template next to this file) the 
 
 - **A bug:** one GitHub issue, label `bug`.
 - **A UX problem seen with at least 2 players:** one GitHub issue. Check for duplicates first.
-- **Issues are listed in the report first and created only once Thomas has approved the list** (CLAUDE.md).
+- **Issues are listed in the report first and created only once both have approved the list** (CLAUDE.md; Story 4.4 is shared, #11).
 
 ## Already covered automatically (not a substitute)
 
-The e2e tests in #95 (`journeys.spec.ts`, `pre-playtest.spec.ts`, `accessibility.spec.ts`) play UJ-1, an early return, the 30-day limit, the last days with the Decision M warning, UJ-2 up to Rome, a reload (no save, Decision L), a second journey, keyboard-only play, reduced motion and dark mode at 375 × 812. They show that the screens work; they cannot show whether a first-time player understands them, which is what the playtest is for. The FR → test map (`fr-test-map.md`) links here: this report is the evidence for SM-2 and SM-2b.
+The e2e tests added in #95 (`journeys.spec.ts`, `pre-playtest.spec.ts`, `accessibility.spec.ts`; on `main` once #95 is merged) play UJ-1, an early return, the 30-day limit, the last days with the Decision M warning, UJ-2 up to Rome, a reload (no save, Decision L), a second journey, keyboard-only play, reduced motion and dark mode at 375 × 812. They show that the screens work; they cannot show whether a first-time player understands them, which is what the playtest is for. The FR → test map (`fr-test-map.md`) links here: this report is the evidence for SM-2 and SM-2b.
