@@ -72,7 +72,7 @@ The sight cards cropped the 4:3 drawings to squares (82 × 82, and 48 × 48 on t
 
 ## Deviations and open points for decision
 
-- **Day after the city day:** `cityDayPlan()` has no day field, so the "Day X → Day Y" box uses `daysUsed + 2` (one core city day, FR-8). That is a small rule in the UI (AD-3). **Decision (Thomas, 2026-11-28):** the rules layer owns it; issue **#92** asks Christian for `daysUsedAfter` in `CityDayPlan`, and the box switches to it before merge.
+- **Day after the city day: resolved (2026-11-29).** The "Day X → Day Y" box reads `plan.daysUsedAfter` from `cityDayPlan()` (#92, Christian's #111, merged), so the UI adds no day itself (AD-3). Before, it used `daysUsed + 1` as a recorded deviation. A mutant that shows today's day fails the City day tests.
 - **Day label on the last day (#90, from Christian's review of #73):** `min(daysUsed + 1, N)` can show "Day 30 → Day 30" when the day used is the last one. The same label rule is used here; it follows the UX decision on #90 (Thomas) and a shared helper.
 - **Screen reader, before/after boxes (#89):** fixed here on 2026-11-28 (`3aee03f`) the way Christian proposed for Travel home: no `aria-label` on the `<p>`; the arrow is `aria-hidden` and a visually hidden "to" is read instead. Chrome's accessibility tree: "€1,270 to €1,190", "Day 6 to Day 7 of 30".
 - **"Money's tight"** (`cityday.tight`, an [ASSUMPTION] copy line, not in the ACs) needs a rules query for the cheapest fare out of the city; not built.
