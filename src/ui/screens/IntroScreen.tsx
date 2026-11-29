@@ -6,6 +6,7 @@
 // - inJourney: × and "Back to my journey", both back to the journey.
 // Focus moves to the headline when the screen opens (EXPERIENCE → Focus).
 import { useEffect, useRef } from "react";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { useContent } from "../../app/content";
 import { Logo } from "../components/Logo";
 import { copy } from "../copy";
@@ -37,6 +38,7 @@ export function IntroScreen({ variant, onContinue, onClose }: Props) {
   useEffect(() => {
     headingRef.current?.focus();
   }, []);
+  useDocumentTitle(copy.titles.intro);
 
   return (
     <main className={styles.screen}>
