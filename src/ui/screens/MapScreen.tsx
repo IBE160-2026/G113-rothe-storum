@@ -12,7 +12,7 @@
 // closes the sheet through history (#65); focus goes to the Map headline, as
 // the chips now list routes from the new place. The status chips, strip and
 // map follow the new game state. A trip that ends the journey leaves the Map
-// for the temporary end screen (App).
+// for the Journey summary (App, Story 3.3).
 // Story 2.3: a trip to a destination opens the Arrival fact card (FR-5); at
 // a destination the city-day card sits above the resting panel, and "About
 // {city}" reopens the fact card in read mode. "Plan the day" (on either)
