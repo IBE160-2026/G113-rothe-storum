@@ -115,11 +115,15 @@ export function MapScreen({
     setSheet({ kind: "about" });
   }
 
-  /** "Plan the day" on the arrival card: close it silently, then leave. */
+  /**
+   * "Plan the day" on the arrival card: close it silently, then leave once
+   * its back() has popped, so City day's own history entry is not the one
+   * that late popstate removes (Story 2.4, UX-DR2).
+   */
   function planDay() {
     back.close({ silent: true });
     flushSync(() => setSheet(null));
-    onPlanDay?.();
+    back.whenSettled(() => onPlanDay?.());
   }
 
   function requestClose() {

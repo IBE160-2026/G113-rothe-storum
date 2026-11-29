@@ -66,6 +66,8 @@ with the story that owns them.
 | FR-8 | A city-day plan gives the day after the city day from `apply`, also on the last day (#92) | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › queries › gives the day after the city day, with or without sights |
 | FR-8 | A rejected city-day plan keeps today's day (#92) | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › queries › keeps today's day when the plan is rejected: %s |
 | FR-8 | A city day that makes home unreachable in time warns, and is never blocked (Decision M, rules part) | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › home-unreachable warning › warns but does not block when home is out of reach after the day |
+| FR-8 | The City day screen lets the player pick sights before "End the day"; the total comes from `cityDayPlan()` and nothing is charged before (UI part) | `tests/ui/CityDay.test.tsx` | Story 2.4 AC1 / FR-8 FR-21 sights and the running total › updates the total from cityDayPlan as up to 2 sights are toggled |
+| FR-8 | The City day screen shows the home-unreachable warning from `cityDayStatus().homeUnreachable` and "End the day" stays available (UI part) | `tests/ui/CityDay.test.tsx` | Story 2.4 AC2 / FR-8 home-unreachable warning (Decision M) › warns from cityDayStatus and keeps End the day available |
 | FR-9 | No action takes money below €0: money equal to the cost reaches exactly €0 | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › travel › allows money equal to the price |
 | FR-9 | No action takes money below €0: a stay and both sights equal to the money | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › sights › allows money equal to the stay and both sights |
 | FR-9 | Every action whose cost exceeds money is unavailable with the reason (travel) | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › query and apply agree (AD-3) › gives the same reason for every option, and accepts every available one |
@@ -140,8 +142,6 @@ and removes the entry here.
 | --- | --- | --- |
 | FR-1 | The name is shown on the Passport screen (the start-screen preview and the journey summary are mapped above) | Story 2.5 |
 | FR-1 | Starting a new journey discards one in progress after the player confirms | [EXT] saved journeys |
-| FR-8 | The City day screen shows the home-unreachable warning from `cityDayStatus().homeUnreachable` (UI part) | Story 2.4 |
-| FR-8 | The UI lets the player pick sights before "End the day" | Story 2.4 |
 | FR-9 | Every city day, sight or call home whose cost exceeds money is shown as unavailable with the reason on screen (travel is mapped above) | Stories 2.4, 3.2 |
 | FR-12 | The Call home sheet shows the cost, says when it cannot bring the player home in time, and "Not now" does not remove the offer | Story 3.2 |
 | FR-22 | The album shows each sight's photo and fact, and an album sight opens for free | Story 2.5 |
