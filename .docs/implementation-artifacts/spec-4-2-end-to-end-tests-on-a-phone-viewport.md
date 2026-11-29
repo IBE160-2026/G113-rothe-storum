@@ -26,7 +26,7 @@ Play UJ-1 and UJ-2 through the real UI at 375 × 812, so the screens and the rul
 | UJ-1 "expected summary" | ⏳ partly: the end screen shows "What an adventure." and "Goal reached"; the summary's stamps, album, days used and money left are Story 3.3. Travel home shows €673 → €423 and "Goal will be reached" before the flight | same |
 | UJ-2 completes through the UI | ⛔ **blocked by Story 3.2** (Call home sheet): played up to Rome with €20 on Day 11, where every route and the city day are unavailable with their reasons; call home cannot be tested before it exists | `journeys.spec.ts` › UJ-2 Jonas up to Rome |
 | UJ-2 "Almost there." summary and the stranded edge case | ⛔ Stories 3.2 / 3.3 | — |
-| No horizontal scroll | ✅ checked at every stop of every journey, phone and desktop, light and dark | `journeys.spec.ts`, `accessibility.spec.ts` |
+| No horizontal scroll | ✅ `noHorizontalScroll()` (`helpers.ts`) checks the page **and** every scroll container (a sheet's body scrolls sideways when a row is too wide) **and** text wider than its box. Called with each route sheet open (`travel()`), on City day and Day complete in every journey, at the end screens, on the Polaroid sheet, and in dark mode (phone, up to Day complete). A probe with a 500 px row in the route sheet: the page-only check passed, the helper failed (2026-11-29). | `helpers.ts`, `journeys.spec.ts`, `accessibility.spec.ts`, `pre-playtest.spec.ts` |
 
 ## Test data (documented, not computed by the tests)
 
@@ -39,8 +39,11 @@ The tests click and read what the screens show. The numbers come from:
 
 - `tests/e2e/journeys.spec.ts`: UJ-1; home early (goal not reached, New journey to Start); the 30-day limit (out of days, the route row says "arrive Day 30" and never "Day 31", #90); UJ-2 to Rome (unaffordable routes and city day with reasons, FR-9). Phone **and** desktop.
 - `tests/e2e/accessibility.spec.ts` (groundwork for 4.3): keyboard only from Start to Day complete and back (Tab order, radio group arrows, Space/Enter, focus on each new headline, focus back on the opener after a sheet); the running total's live region text; browser Back and Esc from Day complete; reduced motion (the stamp has no animation) and without it; dark mode (theme token, no horizontal scroll).
-- `playwright.config.ts`: a `desktop` project (1280 × 800, no touch) for the journeys.
-- CI: an `e2e` job runs `npm run test:e2e` with Playwright's Chromium on Ubuntu (epic-4-context left this to 4.2).
+- `tests/e2e/pre-playtest.spec.ts` (**Story 4.4 preparation**, not a human playtest; see #109): the last days in Paris (a city day on Day 29 without the home warning, a warned one on Day 30, then out of days), a reload ends the journey (Decision L) and New journey starts fresh, and a second journey after the end starts fresh.
+- `tests/e2e/accessibility.spec.ts` also closes a Polaroid on Day complete with browser Back, × and the scrim: each closes only the sheet, focus returns to the print, and the next Back leaves for the Map (#95 review, finding 7).
+- `tests/e2e/helpers.ts`: the shared steps (`start`, `travel`, `pickMode`, `arrived`, `passThrough`, `cityDay`, `expectStatus`, `noHorizontalScroll`). Modes are picked by tapping the row, as a player does, not with `check({ force: true })`; amounts are matched exactly; names are escaped in RegExps.
+- `playwright.config.ts`: a `desktop` project (1280 × 800, no touch) for the journeys; `forbidOnly` on CI, `retries: 0`, explicit time limits; a `webkit-phone` project for the journeys on CI. `tests/playwrightConfig.test.ts` checks these settings.
+- CI: an `e2e` job (20 min limit) runs `npm run test:e2e` with Playwright's Chromium and WebKit on Ubuntu, and uploads `test-results/` when it fails (epic-4-context left this to 4.2).
 
 The earlier specs stay: `start`, `first-visit`, `map`, `travel`, `arrival`, `city-day`.
 
@@ -52,12 +55,14 @@ The earlier specs stay: `start`, `first-visit`, `map`, `travel`, `arrival`, `cit
 ## Browsers and limits
 
 - **Tested:** Google Chrome (local, `PW_CHANNEL=chrome`) at 375 × 812 with touch, and at 1280 × 800; light and dark; reduced motion on and off.
-- **Not tested here:** Firefox and WebKit. Playwright 1.65 does not support them on macOS 13 (`npx playwright install firefox|webkit` fails: "does not support … on mac13"). iOS Safari on a phone is not tested by these runs.
+- **WebKit:** only on CI (Ubuntu), journeys only, `webkit-phone` project. Playwright 1.65 has no WebKit or Firefox for macOS 13, so it is not run locally. WebKit on Linux is not iOS Safari on a phone: that still needs a person with an iPhone.
+- **Not tested:** Firefox.
 - 200 % text, tablet widths and contrast measurements are Story 4.3.
 
 ## Verification (2026-11-28, Node 24.21.0, macOS 13.7.8, Chrome)
 
-- `npm run test:e2e` (all specs): **19/19**, three runs in a row (15 phone, 4 desktop), 42–48 s
+- 2026-11-28: `npm run test:e2e` 19/19 at the time.
+- **2026-11-29, local Chrome:** 36 tests in 14 files (32 phone, 4 desktop), two runs in a row green, 47–49 s. The CI count adds the WebKit journeys; see the PR for the CI run.
 - A wrong amount (€424 for €423) makes UJ-1 fail, so the assertions can fail.
 
 ## AI Involvement
