@@ -1,11 +1,15 @@
 /* DESIGN.md → Polaroid: surface-row frame, 6 px padding (9 px bottom),
    rounded.xs, object shadow, rotated ±2–2.5°. A 4:3 photo area, the title in
    serif-sm, a caps place and day line, and an italic muted fact. Title and
-   fact are clamped to 2 lines; the sheet shows them whole. */
+   fact are clamped to 2 lines; the sheet shows them whole.
+   The photo height sets the print width, so it is in rem: the print grows
+   with the reader's text size and words are not split at 200 % text (#99,
+   Story 4.3). 1rem = 16px, so the default size is unchanged. Frame padding
+   and border stay in px. */
 
 .print {
   composes: focusRing from "../styles/controls.module.css";
-  --photo-height: 62px;
+  --photo-height: 3.875rem; /* 62px */
   display: flex;
   flex-direction: column;
   gap: 2px;
@@ -25,17 +29,18 @@
 }
 
 .album {
-  --photo-height: 62px;
+  --photo-height: 3.875rem; /* 62px */
 }
 
 .dayComplete {
-  --photo-height: 86px;
+  --photo-height: 5.375rem; /* 86px */
 }
 
-/* 118 px wide in all: 104 px photo (78 px tall at 4:3) + 2 × 6 px padding
-   + 2 × 1 px border, as in the J1 mockup (Story 3.3, D1). */
+/* 118 px wide in all at the default text size: 104 px photo (78 px tall at
+   4:3) + 2 × 6 px padding + 2 × 1 px border, as in the J1 mockup (Story 3.3,
+   D1). */
 .summary {
-  --photo-height: 78px;
+  --photo-height: 4.875rem; /* 78px */
 }
 
 .left {

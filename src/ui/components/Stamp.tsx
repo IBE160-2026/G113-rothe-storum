@@ -1,9 +1,10 @@
 // Round ink stamp and empty stamp slot (DESIGN.md → Stamp, Stamp slot), shared
 // by the Journey summary (50 px), the Passport (80 px) and Day complete (96 px).
 // Geometry from the `st-cph` symbol in mockups/screens-core.html, in a 50-unit
-// viewBox. The angle is 0° until `stampAngle` exists in the content (Story 3.3
-// spec, D3). Text for screen readers comes from the caller, so all copy stays
-// in copy.ts with the screen that uses the stamp.
+// viewBox. The caller passes the destination's fixed `stampAngle` from the
+// content (DESIGN → Stamp → Angle; Story 3.3 spec, D3, #78); without it the
+// stamp is drawn at 0°. Text for screen readers comes from the caller, so all
+// copy stays in copy.ts with the screen that uses the stamp.
 import type { CSSProperties } from "react";
 import styles from "./Stamp.module.css";
 
@@ -14,9 +15,14 @@ interface StampProps {
   label: string;
   /** Diameter in CSS px, chosen by the caller (for example 50 on the summary). */
   size?: number;
+  /**
+   * Rotation in degrees, the destination's `stampAngle` (−12 to +9), so every
+   * render of the same stamp is identical (NFR-1). Default 0: no rotation.
+   */
+  angle?: number;
 }
 
-export function Stamp({ code, label, size = 50 }: StampProps) {
+export function Stamp({ code, label, size = 50, angle = 0 }: StampProps) {
   return (
     <svg
       className={styles.stamp}
@@ -25,6 +31,7 @@ export function Stamp({ code, label, size = 50 }: StampProps) {
       height={size}
       role="img"
       aria-label={label}
+      style={angle === 0 ? undefined : { transform: `rotate(${angle}deg)` }}
     >
       <circle className={styles.ring} cx="25" cy="25" r="22" />
       <circle className={styles.innerRing} cx="25" cy="25" r="17" />

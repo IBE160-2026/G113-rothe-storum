@@ -1,7 +1,8 @@
 // Story 1.7 in the browser at 375 × 812 (FR-6, FR-7, UX-DR2, NFR-4): travel
 // Bergen → Copenhagen updates the status and opens the arrival card (2.3); Travel home opens from "Continue",
 // browser Back closes it, "Not now" changes nothing; the confirmed trip home
-// ends on the temporary end screen; no screen scrolls horizontally.
+// ends on the Journey summary (Story 3.3), whose "New journey" goes back to
+// Start; no screen scrolls horizontally.
 import { expect, test, type Page } from "@playwright/test";
 
 async function expectNoHorizontalScroll(page: Page) {
@@ -12,7 +13,7 @@ async function expectNoHorizontalScroll(page: Page) {
   expect(scrollWidth).toBeLessThanOrEqual(clientWidth);
 }
 
-test("travel, travel home and the temporary end at 375 px", async ({
+test("travel, travel home and the journey summary at 375 px", async ({
   page,
 }) => {
   await page.goto("/");
@@ -78,6 +79,9 @@ test("travel, travel home and the temporary end at 375 px", async ({
     page.getByRole("heading", { level: 1, name: "Almost there." }),
   ).toBeVisible();
   await expect(page.getByText("Goal not reached")).toBeVisible();
+  await expect(
+    page.getByText("No stamps, safely home — next time, 5 more."),
+  ).toBeVisible();
   await expectNoHorizontalScroll(page);
 
   await page.getByRole("button", { name: "New journey" }).click();
