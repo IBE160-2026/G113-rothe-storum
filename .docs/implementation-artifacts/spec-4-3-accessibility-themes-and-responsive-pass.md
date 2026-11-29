@@ -22,11 +22,15 @@ The pass touches several open branches, so it is split:
 - **#98** (from `main`, part 1, closes #97): rem type sizes; strip, day chip and wordmark at 200 %.
 - **This PR** (from `main`, part 2): icon buttons keep 44 px; `contrast.spec.ts`; `touch-targets.spec.ts`; the report `.docs/test-report/accessibility-report.md`.
 - **#91** (Story 2.4): the popstate fix and 4:3 sight drawings, found during 4.2/4.3.
+- **#105** (this story, part 3): `document.title` per screen (`useDocumentTitle`).
 - **#95** (Story 4.2): `accessibility.spec.ts` (keyboard only, Back/Esc, reduced motion, dark mode).
 
 ## Acceptance Criteria
 
-See the report: AC 1 and 2 are met for every screen that exists; AC 3 is the report. Still open: `document.title` per screen, and the screens of Stories 2.5, 3.2 and 3.3.
+See the report: AC 1 and 2 are met for every screen that exists; AC 3 is the report.
+
+- **`document.title` per screen (#105):** done for Start, Intro, Map, City day, Day complete, the end screen ("Journey summary — Worldbound", also on the temporary end screen until #101) and the error screen ("Travel interrupted — Worldbound"). Sheets keep the title of the screen under them. Tested through the real app in `DocumentTitle.test.tsx` and in `ErrorBoundary.test.tsx`.
+- **Still open:** the screens of Stories 2.5 (Passport, #124) and 3.2 (sheets only, no title) and the real Journey summary of 3.3 (#101): each must call `useDocumentTitle` when merged; #105 moves the summary title from the temporary screen to `JourneySummary` once #101 is on `main`.
 
 ## Verification (2026-11-28, Chrome, macOS 13.7.8)
 
