@@ -48,3 +48,63 @@ Christian vurderte de åtte gatetegningene i #112 (NFR-8). Han mente de måtte b
 - Christian gjør en ny NFR-8-vurdering av de nye tegningene før `116195e` og `cd16041` pushes. Tokyo og Sydney er grovest og kan trenge en ny runde.
 - Etter push: Thomas må reviewe #112 på nytt, og lisenstallet i kommentaren på #112 må rettes.
 - Ingen nye issues. Punktene hører til #112.
+
+## 2026-11-29 kl. 23:00 — Albion812
+
+### Oppgave
+Christian syntes de nye tegningene var gode utkast, men at alle måtte «jobbes adskillig mer med». Etter flere runder valgte han **kjente gater** i stedet for stille bakgater («Kjente gater for alle 8»), og senere de opprinnelige fotoene fra Trastevere og Tokyo. Til slutt ba han Claude lage alle tegningene ferdig, la en subagent rette dem, og deretter gi ham tegningene til tilbakemelding.
+
+### Plan
+- **Oppskrift i tusjstil**, godkjent av Christian på Copenhagen:
+  - rene streker og tydelige forskjeller i strektykkelse;
+  - én lyskilde fra øvre venstre, med skygge som skravering i 45°;
+  - vinduer med nisje og vinduskarm, og tekstur bare der den rammer inn en flate;
+  - synlige tak, få men godt tegnede rekvisitter, ingenting som svever, og ingenting som ligger oppå noe det skulle stått bak.
+- **Nye hjelpefunksjoner i `streetlib.py`:** `sash`, `shade`, `stones`, `bricks`, `citybike`, `quadpt` og `clip_hatch`.
+- **Verktøy i scratchpad:**
+  - et rutenett for å lese koordinater av fotoet;
+  - et overlegg av tegningen på fotoet;
+  - render i headless Chrome som CSS-maske, slik appen viser tegningen.
+- **Valg av foto:** Christian valgte ett foto av en kjent gate per by fra Commons (`refs6/`). Copenhagen ble Amagertorv med Storkespringvandet. Paris beholdt Rue des Immeubles-Industriels, med gatekafeer lagt til, etter et forsøk på Montmartre. Christian syntes Montmartre bare var «OK», og den er lagret i scratchpad (`montmartre-saved/`).
+
+### Resultat
+- **Committet lokalt på `gh-106-street-drawings`, ikke pushet:**
+  - `e7e02be` Copenhagen og Paris, første versjon i tusjstil;
+  - `efed03f` London (mews);
+  - `9596651` **Copenhagen: Amagertorv**, godkjent («vakkert»). Fotoene er av Jorge Láscar og Johan Wessman (Café Norden), og tegningen er CC BY-SA 4.0. Testen godtar nå både «after a photo by» og «after photos by»;
+  - `da3244e` **Paris: Rue des Immeubles-Industriels med gatekafeer og parasoller**, godkjent. Fotoet er av Poulpy, og tegningen er CC BY-SA 4.0.
+- **Ikke committet. Ferdig tegnet og rettet av subagenten, men ikke vurdert av Christian:**
+
+  | By | Gate | Foto | Lisens på tegningen |
+  |---|---|---|---|
+  | London | Covent Garden | Derek Harper | CC BY-SA 4.0 |
+  | Rome | Via della Scala, Trastevere | Jensens | CC0 |
+  | Istanbul | İstiklal med trikken | Janderk1968 | CC BY-SA 4.0 |
+  | New York | Greenwich Village | Kidfly182 | CC BY-SA 4.0 |
+  | Tokyo | Kagurazaka | Daderot | CC0 |
+  | Sydney | Argyle Street, The Rocks | Ymblanter | CC BY-SA 4.0 |
+
+  Fotolinjen i hvert skript og `destinations.json` stemmer med hverandre.
+- **To agenter samtidig:** en bakgrunnsagent startet av Claude-økten tegnet alle byene parallelt med hovedøkten, i samme worktree. Den brukte Trastevere-fotoet til Cossu for Rome og Yanaka for Tokyo, og skrev over Kagurazaka-tegningen. Hovedøkten hentet tilbake Via della Scala og Kagurazaka, slik Christian ønsket, og rettet krediteringen. London, Istanbul, New York og Sydney fra bakgrunnsagenten er beholdt.
+- **Gjennomgang av subagenten** (`general-purpose`) for de seks byene:
+  - London: lyktestolpen fjernet, kiosken flyttet inn på fortauet;
+  - Rome: blomsterkasser og Vespa tegnet på nytt;
+  - Istanbul: trikken tegnet på nytt på skinner, med strømavtaker;
+  - New York: brannstigen tegnet på nytt;
+  - Tokyo: lysboksen og gassrøret rettet, døroverbygningen festet til veggen;
+  - Sydney: platantrærne tegnet på nytt.
+  - Copenhagen og Paris er ikke endret.
+- **Tester:** lint ok og `npm test` 530 av 530, kjørt av subagenten. Innholdstesten 120 av 120 er kjørt av hovedøkten etterpå.
+- **Gjennomgangsside med alle åtte i lys og mørk modus** ligger i scratchpad: `/private/tmp/claude-501/-Users-christianstorum-Rammeverket-Worldbound/70566529-b23c-45fd-8d81-1134c316b75b/scratchpad/nfr8-v2/alle-8-gjennomgatt.html`.
+
+### Åpne punkter
+- Christian må vurdere London, Rome, Istanbul, New York, Tokyo og Sydney. Deretter committes de.
+- Før push:
+  - tabellen med kreditering i `public/assets/streets/README.md` og teksten i hoved-README må oppdateres til de nye fotoene;
+  - spec-gh-106 må få en oppføring i endringsloggen om kjente gater;
+  - kommentaren på #112 må rettes, siden lisenstallene er endret;
+  - ny NFR-8-vurdering, der det skrives inn at kjente gater, Storkespringvandet og Sacré-Cœur-forsøket er valgt bevisst, og at EXPERIENCE.md sier «no landmark clichés»;
+  - `main` må merges inn på nytt, fordi #91, #95, #105 og #109 er merget siden sist;
+  - Thomas må reviewe på nytt.
+- `curve()` i `streetlib.py` tolker relative SVG-kommandoer feil. Det bør enten avvises eller rettes.
+- Ingen nye issues. Alt hører til #112.
