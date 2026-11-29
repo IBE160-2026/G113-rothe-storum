@@ -78,6 +78,8 @@ The sight cards cropped the 4:3 drawings to squares (82 × 82, and 48 × 48 on t
 - **"Money's tight"** (`cityday.tight`, an [ASSUMPTION] copy line, not in the ACs) needs a rules query for the cheapest fare out of the city; not built.
 - **Top stack:** DESIGN asks for the full passport cover on City day and Day complete; the existing `StatusBar` strip is used (a full cover is new UI that overlaps #79, Christian's StatusBar work).
 - **Sounds** (stamp thud, closing chime) are not built.
+- **Open question, a city day that ends the journey (Christian's review of #91, finding 4; not decided):** when the city day uses the last day (out of days) or leaves the player stranded, the end screen replaces City day at once, so Day complete (the stamp landing, "Spent today") is never shown for that day. EXPERIENCE and the Story 3.2 spec give Can't-continue priority (D4), but neither says whether Day complete comes first. **Current behaviour:** no Day complete; City day's history entry is popped (fixed 2026-11-29, finding 1). **Needs:** a UX decision by Thomas, after #114 is merged, so it is decided together with Can't-continue.
+- **Open question, the third sight (finding 5; not decided):** with two sights chosen, the other sights show the generic "Not available" (the rules' `INVALID_SIGHTS`), and "Pick up to 2" stands above the list. EXPERIENCE has no copy for "you already picked 2". Kept as it is; new copy needs approval.
 
 ## Verification (2026-11-28, Node 24.21.0, macOS 13.7.8, worktree `story-2-4-city-day`, base `b49ee4b`)
 

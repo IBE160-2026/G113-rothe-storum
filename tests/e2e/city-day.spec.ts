@@ -18,6 +18,13 @@ test("arrival, City day, Day complete and back to the Map at 375 px", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  // Counts popstate events, so the test can wait for the arrival card's late
+  // one instead of a fixed time (#91 review, finding 6).
+  await page.addInitScript(() => {
+    const w = window as unknown as { pops: number };
+    w.pops = 0;
+    window.addEventListener("popstate", () => (w.pops += 1));
+  });
   await page.goto("/");
   await page.evaluate(() =>
     window.localStorage.setItem("worldbound.introSeen", "1"),
@@ -27,17 +34,24 @@ test("arrival, City day, Day complete and back to the Map at 375 px", async ({
   await page.getByRole("button", { name: /^Copenhagen/ }).click();
   await page.getByRole("radio", { name: /^Bus/ }).check({ force: true });
   await page.getByRole("button", { name: "Take the bus · €70" }).click();
-  await page
-    .getByRole("dialog", { name: "Welcome to Copenhagen" })
-    .getByRole("button", { name: "Plan the day" })
-    .click();
+  const arrival = page.getByRole("dialog", { name: "Welcome to Copenhagen" });
+  await expect(arrival).toBeVisible();
+  await page.evaluate(() => ((window as unknown as { pops: number }).pops = 0));
+  await arrival.getByRole("button", { name: "Plan the day" }).click();
 
   const cityDay = page.getByRole("heading", {
     level: 1,
     name: "A day in Copenhagen",
   });
   await expect(cityDay).toBeFocused();
-  await page.waitForTimeout(300);
+  // The arrival card's back() has popped (one popstate) and City day's own
+  // entry is on top; that late popstate did not send City day back.
+  await page.waitForFunction(
+    () =>
+      (window as unknown as { pops: number }).pops === 1 &&
+      (window.history.state as { worldboundSheet?: boolean } | null)
+        ?.worldboundSheet === true,
+  );
   await expect(cityDay).toBeVisible();
   await noHorizontalScroll(page);
 
