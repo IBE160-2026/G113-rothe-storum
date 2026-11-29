@@ -292,10 +292,9 @@ describe("NFR-7 AR-6 content", () => {
         expect(d.streetSource, d.id).toMatch(
           /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
         );
-        expect(
-          d.streetAuthor.startsWith("Claude (AI), after a photo by "),
-          d.id,
-        ).toBe(true);
+        expect(d.streetAuthor, d.id).toMatch(
+          /^Claude \(AI\), after (a photo|photos) by /,
+        );
         expect(
           [
             "CC BY-SA 4.0",
