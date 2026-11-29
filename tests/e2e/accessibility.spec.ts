@@ -3,14 +3,7 @@
 // Day complete, and the running total's live region, in Chrome at 375 × 812.
 // Values come from the screens; the journey is the start of UJ-1.
 import { expect, test, type Page } from "@playwright/test";
-
-async function start(page: Page) {
-  await page.goto("/");
-  await page.evaluate(() =>
-    window.localStorage.setItem("worldbound.introSeen", "1"),
-  );
-  await page.reload();
-}
+import { noHorizontalScroll, pickMode, start, travel } from "./helpers";
 
 const focusedName = (page: Page) =>
   page.evaluate(() => {
@@ -32,14 +25,6 @@ async function tabTo(page: Page, name: RegExp) {
     await page.keyboard.press("Tab");
   }
   throw new Error(`Tab never reached ${name}`);
-}
-
-async function noHorizontalScroll(page: Page) {
-  const { sw, cw } = await page.evaluate(() => ({
-    sw: document.documentElement.scrollWidth,
-    cw: document.documentElement.clientWidth,
-  }));
-  expect(sw).toBeLessThanOrEqual(cw);
 }
 
 test("keyboard only: start, travel, arrival, city day, Day complete, back to the Map", async ({
@@ -113,7 +98,7 @@ test("browser Back and Esc from Day complete return to the Map", async ({
   await start(page);
   await page.getByRole("button", { name: "New journey" }).click();
   await page.getByRole("button", { name: /^Copenhagen/ }).click();
-  await page.getByRole("radio", { name: /^Bus/ }).check({ force: true });
+  await pickMode(page, "Bus");
   await page.getByRole("button", { name: "Take the bus · €70" }).click();
   await page
     .getByRole("dialog", { name: "Welcome to Copenhagen" })
@@ -152,7 +137,7 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
     await start(page);
     await page.getByRole("button", { name: "New journey" }).click();
     await page.getByRole("button", { name: /^Copenhagen/ }).click();
-    await page.getByRole("radio", { name: /^Bus/ }).check({ force: true });
+    await pickMode(page, "Bus");
     await page.getByRole("button", { name: "Take the bus · €70" }).click();
     await page
       .getByRole("dialog", { name: "Welcome to Copenhagen" })
@@ -183,7 +168,7 @@ test.describe("dark mode", () => {
     await page.getByRole("button", { name: "New journey" }).click();
     await noHorizontalScroll(page);
     await page.getByRole("button", { name: /^Copenhagen/ }).click();
-    await page.getByRole("radio", { name: /^Bus/ }).check({ force: true });
+    await pickMode(page, "Bus");
     await noHorizontalScroll(page);
     await page.getByRole("button", { name: "Take the bus · €70" }).click();
     await expect(
@@ -200,3 +185,48 @@ test.describe("dark mode", () => {
     expect(await background()).toBe("rgb(15, 27, 38)");
   });
 });
+
+// #95 review, finding 7: the popstate fix in #91 is about the history, so
+// the browser's Back is the main way to close a Polaroid on Day complete; ×
+// and the scrim are checked too. Each must close only the sheet.
+for (const how of ["browser Back", "×", "scrim"] as const) {
+  test(`a Polaroid on Day complete closed with ${how} stays on Day complete`, async ({
+    page,
+  }) => {
+    await start(page);
+    await page.getByRole("button", { name: "New journey" }).click();
+    await travel(page, "Copenhagen", "Bus", 70);
+    await page
+      .getByRole("dialog", { name: "Welcome to Copenhagen" })
+      .getByRole("button", { name: "Plan the day" })
+      .click();
+    await page.getByRole("button", { name: /^Nyhavn/ }).click();
+    await page.getByRole("button", { name: "End the day — €102" }).click();
+    const done = page.getByRole("heading", { level: 1 });
+    await expect(done).toContainText("Copenhagen, stamped.");
+
+    const print = page.getByRole("button", {
+      name: /^Nyhavn canal tour, Copenhagen/,
+    });
+    await print.click();
+    const sheet = page.getByRole("dialog");
+    await expect(sheet).toBeVisible();
+    await noHorizontalScroll(page);
+    if (how === "browser Back") await page.goBack();
+    else if (how === "×") {
+      await sheet.getByRole("button", { name: "Close" }).click();
+    } else {
+      // The scrim is the dimmed area above the sheet.
+      await page.mouse.click(187, 20);
+    }
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(done).toContainText("Copenhagen, stamped.");
+    await expect(print).toBeFocused();
+
+    // Day complete's own entry is still there: Back now leaves for the Map.
+    await page.goBack();
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Map" }),
+    ).toBeFocused();
+  });
+}

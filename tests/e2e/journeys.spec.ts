@@ -1,5 +1,5 @@
 // Story 4.2 (SM-2 prep, NFR-4, UX-DR8): whole journeys played through the
-// real UI at 375 × 812, with the real rules and content (no mocks, no
+// real UI, on the phone (375 × 812) and desktop (1280 × 800) projects, with the real rules and content (no mocks, no
 // fixtures in the app). The scripts and their numbers are the documented
 // test data in epic-4-context.md (UJ-1, UJ-2) and spec-4-2 (the others); the
 // test only clicks and reads what the screens show, it computes no rule.
@@ -11,95 +11,21 @@
 //   blocked; see spec-4-2.
 // The end screen is still the temporary one from Story 1.7 (headline, goal
 // label, reason); the full Journey summary is Story 3.3.
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import {
+  arrived,
+  cityDay,
+  expectStatus,
+  noHorizontalScroll,
+  passThrough,
+  passport,
+  pickMode,
+  start,
+  startsWith,
+  travel,
+} from "./helpers";
 
-type Mode = "Plane" | "Train" | "Bus";
-const verb: Record<Mode, string> = {
-  Plane: "Take the plane",
-  Train: "Take the train",
-  Bus: "Take the bus",
-};
-
-async function noHorizontalScroll(page: Page) {
-  const { sw, cw } = await page.evaluate(() => ({
-    sw: document.documentElement.scrollWidth,
-    cw: document.documentElement.clientWidth,
-  }));
-  expect(sw, "no horizontal scroll").toBeLessThanOrEqual(cw);
-}
-
-async function start(page: Page, name: string) {
-  await page.goto("/");
-  await page.evaluate(() =>
-    window.localStorage.setItem("worldbound.introSeen", "1"),
-  );
-  await page.reload();
-  await page.getByLabel(/Your name/).fill(name);
-  await page.getByRole("button", { name: "New journey" }).click();
-  await expect(page.getByText("Day 1 of 30")).toBeVisible();
-  await expect(page.getByText("€1,500")).toBeVisible();
-}
-
-/** Picks a destination chip and a mode, and confirms the trip. */
-async function travel(page: Page, city: string, mode: Mode, price: number) {
-  await page.getByRole("button", { name: new RegExp(`^${city}`) }).click();
-  await page
-    .getByRole("radio", { name: new RegExp(`^${mode}`) })
-    .check({ force: true });
-  await page.getByRole("button", { name: `${verb[mode]} · €${price}` }).click();
-}
-
-/** After a trip: the arrival card for `city`; returns it. */
-async function arrived(page: Page, city: string, eyebrow?: string) {
-  const card = page.getByRole("dialog", {
-    name: new RegExp(`^(Welcome to|Back in) ${city}$`),
-  });
-  await expect(card).toBeVisible();
-  if (eyebrow) await expect(card.getByText(eyebrow)).toBeVisible();
-  return card;
-}
-
-/** "Plan the day" on the arrival card, the sights, then "End the day". */
-async function cityDay(
-  page: Page,
-  city: string,
-  total: number,
-  sights: string[] = [],
-) {
-  const card = await arrived(page, city);
-  await card.getByRole("button", { name: "Plan the day" }).click();
-  await expect(
-    page.getByRole("heading", { level: 1, name: `A day in ${city}` }),
-  ).toBeFocused();
-  for (const sight of sights) {
-    await page.getByRole("button", { name: new RegExp(`^${sight}`) }).click();
-  }
-  await noHorizontalScroll(page);
-  await page.getByRole("button", { name: `End the day — €${total}` }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    `${city}, stamped.`,
-  );
-  await noHorizontalScroll(page);
-  await page.getByRole("button", { name: "Back to the map" }).click();
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Map" }),
-  ).toBeFocused();
-}
-
-async function passThrough(page: Page, city: string) {
-  const card = await arrived(page, city);
-  await card.getByRole("button", { name: "Just passing through" }).click();
-  await expect(page.getByRole("dialog")).toHaveCount(0);
-}
-
-const passport = (page: Page, n: number, cities: string[]) =>
-  page.getByRole("img", {
-    name:
-      `Explorer passport, ${n} of 5 stamps` +
-      (cities.length ? `: ${cities.join(", ")}` : ""),
-  });
-
-test.describe("Story 4.2 whole journeys at 375 × 812", () => {
+test.describe("Story 4.2 whole journeys", () => {
   test("UJ-1 Ingrid: five stamps, two photos, home on time — goal reached", async ({
     page,
   }) => {
@@ -128,14 +54,14 @@ test.describe("Story 4.2 whole journeys at 375 × 812", () => {
     ).toBeVisible();
 
     // Travel home: the goal line and the numbers before committing.
-    await page.getByRole("button", { name: /^Bergen/ }).click();
-    await page.getByRole("radio", { name: /^Plane/ }).check({ force: true });
+    await page.getByRole("button", { name: startsWith("Bergen") }).click();
+    await pickMode(page, "Plane");
     await page.getByRole("button", { name: "Continue · €250" }).click();
     const home = page.getByRole("dialog", { name: "Fly home to Bergen?" });
     await expect(home.getByText("Goal will be reached")).toBeVisible();
     await expect(home.getByText("Stamps 5/5")).toBeVisible();
-    await expect(home.getByText("€673")).toBeVisible();
-    await expect(home.getByText("€423")).toBeVisible();
+    await expect(home.getByText("€673", { exact: true })).toBeVisible();
+    await expect(home.getByText("€423", { exact: true })).toBeVisible();
     await noHorizontalScroll(page);
     await home.getByRole("button", { name: "Fly home · €250" }).click();
 
@@ -150,8 +76,8 @@ test.describe("Story 4.2 whole journeys at 375 × 812", () => {
     await start(page, "Ada");
     await travel(page, "Copenhagen", "Bus", 70);
     await cityDay(page, "Copenhagen", 90);
-    await page.getByRole("button", { name: /^Bergen/ }).click();
-    await page.getByRole("radio", { name: /^Train/ }).check({ force: true });
+    await page.getByRole("button", { name: startsWith("Bergen") }).click();
+    await pickMode(page, "Train");
     await page.getByRole("button", { name: "Continue · €110" }).click();
     const home = page.getByRole("dialog", {
       name: "Take the train home to Bergen?",
@@ -185,16 +111,15 @@ test.describe("Story 4.2 whole journeys at 375 × 812", () => {
       await travel(page, to, "Bus", 70);
       await passThrough(page, to);
     }
-    await expect(page.getByText("Day 29 of 30")).toBeVisible();
-    await expect(page.getByText("€520")).toBeVisible();
+    await expectStatus(page, 29, "€520");
 
     // The last bus uses the last two days: the row never says "Day 31" (#90).
-    await page.getByRole("button", { name: /^Copenhagen/ }).click();
+    await page.getByRole("button", { name: startsWith("Copenhagen") }).click();
     await expect(
       page.getByRole("radio", { name: /^Bus/ }),
     ).toHaveAccessibleName(/arrive Day 30/);
     await expect(page.getByText(/Day 31/)).toHaveCount(0);
-    await page.getByRole("radio", { name: /^Bus/ }).check({ force: true });
+    await pickMode(page, "Bus");
     await page.getByRole("button", { name: "Take the bus · €70" }).click();
 
     await expect(
@@ -238,24 +163,31 @@ test.describe("Story 4.2 whole journeys at 375 × 812", () => {
     await travel(page, "Rome", "Plane", 140);
     await cityDay(page, "Rome", 70);
 
-    await expect(page.getByText("Day 11 of 30")).toBeVisible();
-    await expect(page.getByText("€20", { exact: true })).toBeVisible();
-    // Every route out is unaffordable (FR-9): short chips, and the sheet
-    // gives the reason on every row.
-    for (const city of ["London", "Paris", "Istanbul"]) {
+    await expectStatus(page, 11, "€20");
+    // Every route out of Rome is unaffordable (FR-9), home included: short
+    // chips, and the route sheet gives the reason on every row.
+    const routesOut = ["London", "Paris", "Istanbul", "Bergen"];
+    for (const city of routesOut) {
       await expect(
-        page.getByRole("button", { name: new RegExp(`^${city}`) }),
+        page.getByRole("button", { name: startsWith(city) }),
       ).toContainText("Not enough money");
     }
-    await page.getByRole("button", { name: /^Paris/ }).click();
-    for (const mode of ["Plane", "Train", "Bus"]) {
-      const row = page.getByRole("radio", { name: new RegExp(`^${mode}`) });
-      await expect(row).toBeDisabled();
-      await expect(row).toHaveAccessibleName(
-        /Not enough money \(you have €20\)/,
-      );
+    for (const city of routesOut) {
+      await page.getByRole("button", { name: startsWith(city) }).click();
+      const sheet = page.getByRole("dialog");
+      await expect(sheet).toBeVisible();
+      // Every mode the route has (Rome → London is plane only).
+      const rows = sheet.getByRole("radio");
+      expect(await rows.count()).toBeGreaterThan(0);
+      for (const row of await rows.all()) {
+        await expect(row).toBeDisabled();
+        await expect(row).toHaveAccessibleName(
+          /Not enough money \(you have €20\)/,
+        );
+      }
+      await page.keyboard.press("Escape");
+      await expect(page.getByRole("dialog")).toHaveCount(0);
     }
-    await page.keyboard.press("Escape");
     // A second city day here is unavailable too, with its reason.
     const card = page.getByRole("region", { name: "City day in Rome — €70" });
     await expect(
