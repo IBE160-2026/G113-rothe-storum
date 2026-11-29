@@ -1,6 +1,6 @@
 // Read-only queries for the UI (AD-3). They share their checks with `apply`,
 // so what the UI shows as available is exactly what `apply` accepts.
-import { apply, travel } from "./apply";
+import { apply, spendCityDay, travel } from "./apply";
 import {
   callHomeFits,
   callHomeOffered,
@@ -85,8 +85,9 @@ export function cityDayStatus(
 
 /**
  * The whole city-day draft for the City day screen (FR-8, FR-10, FR-21): the
- * stay, the running total, money after, the whole-draft check (exactly what
- * `apply(spendCityDay({ sightIds }))` decides) and each sight of this
+ * stay, the running total, money after, days used after (#92), the
+ * whole-draft check (exactly what `apply(spendCityDay({ sightIds }))`
+ * decides) and each sight of this
  * destination in content order. A sight is available when the check accepts
  * the other valid selected sights plus this one (AD-3). Never throws, even
  * when `sightIds` is not an array of strings.
@@ -107,6 +108,7 @@ export function cityDayPlan(
       stay: null,
       total: null,
       moneyAfter: null,
+      daysUsedAfter: null,
       sights: [],
     };
   }
@@ -138,7 +140,27 @@ export function cityDayPlan(
       moneyLeft: state.money - stay - priceOf(others),
     };
   });
-  return { ok, reason, stay, total, moneyAfter: state.money - total, sights };
+  // #92: the day after comes from apply, so the UI never adds it (AD-3), and
+  // a rule change (e.g. FR-23 night departures) needs no UI change. A plan
+  // that is not ok keeps today's day, as travelPreview does for a rejected trip.
+  let daysUsedAfter = state.daysUsed;
+  if (ok) {
+    const result = apply(
+      state,
+      spendCityDay({ sightIds: [...sightIds] }),
+      content,
+    );
+    if (result.ok) daysUsedAfter = result.state.daysUsed;
+  }
+  return {
+    ok,
+    reason,
+    stay,
+    total,
+    moneyAfter: state.money - total,
+    daysUsedAfter,
+    sights,
+  };
 }
 
 /**
