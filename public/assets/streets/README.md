@@ -13,7 +13,13 @@ EXPERIENCE.md → Content Assets → "Street drawing"; issue #106, Story 2.3.
 
 ## NFR-8 review
 
-Result: pending — Christian fills in reviewer, date and verdict before merge.
+**2026-11-29, Christian: not approved.** The drawings contain no people,
+stereotypes or landmark clichés, but they are too simple and too far from the
+quality of the sight drawings. They are to be redrawn the same way as the
+Polaroids: after a reference photo from Wikimedia Commons, with the shared
+`tools/sight-drawings/lib.py` (depth layers, hatching, line weights), and
+credited per drawing (AD-7). Christian approved the eight reference photos the
+same day. A new NFR-8 review follows when the redrawn files are in this PR.
 
 ## How they were made
 
