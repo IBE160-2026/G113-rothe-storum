@@ -279,15 +279,17 @@ describe("Story 2.4 in the app / UJ-1 steps 4–5", () => {
     );
 
     expect(
-      screen.getByRole("heading", { level: 1, name: copy.end.failed }),
+      screen.getByRole("heading", { level: 1, name: copy.sum.failed.headline }),
     ).toBeInTheDocument();
     // Every entry pushed for a sheet or City day is popped again.
     await waitFor(() =>
       expect(back.mock.calls.length).toBe(push.mock.calls.length),
     );
 
-    // Back on Start no longer jumps to the Map (or the old end screen).
-    fireEvent.click(screen.getByRole("button", { name: copy.end.newJourney }));
+    // Back on Start no longer jumps to the Map (or the Journey summary).
+    fireEvent.click(
+      screen.getByRole("button", { name: copy.sum.footer.newJourney }),
+    );
     expect(
       screen.getByRole("button", { name: copy.start.newJourney }),
     ).toBeInTheDocument();

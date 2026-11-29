@@ -100,7 +100,7 @@ describe("Story 4.3 document.title per screen", () => {
     expect(
       await screen.findByRole("heading", {
         level: 1,
-        name: copy.end.notReached,
+        name: copy.sum.notReached.headline,
       }),
     ).toBeInTheDocument();
     expect(document.title).toBe(copy.titles.journeySummary);

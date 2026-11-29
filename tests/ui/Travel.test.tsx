@@ -4,7 +4,7 @@
 //       and the day counter, and the arrival flow starts: the Arrival fact
 //       card (Story 2.3) opens over the Map after a trip to a destination.
 // AC 2: a route to Bergen shows Travel home; "Not now" changes nothing; the
-//       confirmed trip home ends the journey on the temporary end screen.
+//       confirmed trip home ends the journey on the Journey summary (Story 3.3).
 // #65: no history entry is left behind, even when the trip ends the journey.
 import {
   act,
@@ -109,7 +109,7 @@ describe("Story 1.7 AC2 / FR-7 travel home", () => {
     });
   });
 
-  it("the confirmed trip home ends the journey on the temporary end screen", async () => {
+  it("the confirmed trip home ends the journey on the journey summary", async () => {
     startOnMap();
     await travelTo(
       "Copenhagen",
@@ -128,15 +128,21 @@ describe("Story 1.7 AC2 / FR-7 travel home", () => {
     );
 
     expect(
-      await screen.findByRole("heading", { name: copy.end.notReached }),
+      await screen.findByRole("heading", {
+        name: copy.sum.notReached.headline,
+      }),
     ).toHaveFocus();
-    expect(screen.getByText(copy.end.goalNotReached)).toBeInTheDocument();
-    expect(screen.queryByText(copy.end.calledHome)).not.toBeInTheDocument();
+    expect(screen.getByText(copy.sum.notReached.goal)).toBeInTheDocument();
+    expect(
+      screen.queryByText(copy.sum.notReached.calledHome),
+    ).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: copy.end.newJourney }));
+    fireEvent.click(
+      screen.getByRole("button", { name: copy.sum.footer.newJourney }),
+    );
     // Both screens have "New journey"; assert what only Start has (#73 review).
     expect(
-      screen.queryByRole("heading", { name: copy.end.notReached }),
+      screen.queryByRole("heading", { name: copy.sum.notReached.headline }),
     ).not.toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: copy.start.howToPlay }),
@@ -174,7 +180,7 @@ describe("#65 no history entry left behind", () => {
         name: copy.home.primary(copy.home.verb.bus, 70),
       }),
     );
-    await screen.findByRole("heading", { name: copy.end.notReached });
+    await screen.findByRole("heading", { name: copy.sum.notReached.headline });
     expect(push).toHaveBeenCalledTimes(2);
     // Exactly one back per pushed entry: never twice (that would leave the app).
     expect(back).toHaveBeenCalledTimes(2);
