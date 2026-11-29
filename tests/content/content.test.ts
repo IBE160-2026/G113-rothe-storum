@@ -222,9 +222,11 @@ describe("NFR-7 AR-6 content", () => {
       expect(files).toHaveLength(8);
     });
 
-    it("NFR-7 has 375 × 520 themed street line drawings with no fill, text, script or remote reference", () => {
+    it("NFR-7 has 375 × 520 themed street line drawings with no visible fill, text, script or remote reference", () => {
       // ArrivalSheet uses the file as a CSS mask, so any filled area would show
-      // as solid ink: only strokes, and no background rectangle.
+      // as solid ink. Fills are allowed only inside <mask> elements, where they
+      // hide the strokes behind a nearer layer (tools/sight-drawings/lib.py)
+      // and never paint themselves.
       for (const d of content.destinations) {
         const svg = readFileSync(
           new URL(d.streetDrawing.replace("assets/streets/", ""), STREETS_DIR),
@@ -235,43 +237,80 @@ describe("NFR-7 AR-6 content", () => {
         expect(svg.slice(rootEnd).trimStart().startsWith(SVG_THEME), d.id).toBe(
           true,
         );
-        // Every shape sits in one group that sets no fill and a currentColor
+        // Inside the masks: only the white "show" rectangle and black
+        // occluder paths, no strokes in the theme colour.
+        const masks = [...svg.matchAll(/<mask\b[^>]*>([\s\S]*?)<\/mask>/g)];
+        for (const [, body = ""] of masks) {
+          const paints = [...body.matchAll(/(?:fill|stroke)="([^"]*)"/g)].map(
+            (m) => m[1]?.toLowerCase(),
+          );
+          for (const paint of paints) {
+            expect(["#fff", "#000"], `${d.id} mask paint ${paint}`).toContain(
+              paint,
+            );
+          }
+        }
+        const visible = svg.replace(/<defs>[\s\S]*?<\/defs>/g, "");
+        expect(visible, d.id).not.toMatch(/<mask\b/);
+        // Every shape sits in a group that sets no fill and a currentColor
         // stroke, so no shape falls back to the default black fill.
-        const group = svg.match(
-          /<g\b(?=[^>]*\bfill="none")(?=[^>]*\bstroke="currentColor")[^>]*>/,
-        );
-        expect(
-          group,
-          `${d.id} has no <g fill="none" stroke="currentColor">`,
-        ).not.toBeNull();
-        const groupStart = group?.index ?? 0;
-        const groupEnd = svg.lastIndexOf("</g>");
-        expect(groupEnd, d.id).toBeGreaterThan(groupStart);
+        const groups =
+          /<g\b(?=[^>]*\bfill="none")(?=[^>]*\bstroke="currentColor")[^>]*>(?:(?!<\/?g\b)[\s\S])*<\/g>/g;
+        expect(visible.match(groups)?.length ?? 0, d.id).toBeGreaterThan(0);
         const shape = /<(path|circle|ellipse|rect|line|polyline|polygon)\b/i;
-        expect(svg.slice(0, groupStart), d.id).not.toMatch(shape);
-        expect(svg.slice(groupEnd), d.id).not.toMatch(shape);
+        expect(visible.replace(groups, ""), d.id).not.toMatch(shape);
         const strokes = [
-          ...svg.matchAll(/(?<![\w-])stroke\s*[=:]\s*["']?([^"';\s>]+)/gi),
+          ...visible.matchAll(/(?<![\w-])stroke\s*[=:]\s*["']?([^"';\s>]+)/gi),
         ].map((m) => m[1]);
         expect(strokes.length, d.id).toBeGreaterThan(0);
         for (const stroke of strokes) {
           expect(stroke, `${d.id} stroke ${stroke}`).toBe("currentColor");
         }
         const fills = [
-          ...svg.matchAll(/fill\s*[=:]\s*["']?([^"';\s>]+)/gi),
+          ...visible.matchAll(/fill\s*[=:]\s*["']?([^"';\s>]+)/gi),
         ].map((m) => m[1]?.toLowerCase());
         for (const fill of fills) {
           expect(["none", "currentcolor"], `${d.id} fill ${fill}`).toContain(
             fill,
           );
         }
-        expect(svg, d.id).not.toMatch(/<rect\b[^>]*width="(100%|375)"/i);
+        // The only references are to the drawing's own masks.
+        const refs = [...svg.matchAll(/url\(([^)]*)\)/g)].map((m) => m[1]);
+        for (const ref of refs) {
+          expect(ref, `${d.id} url(${ref})`).toMatch(/^#m\d+$/);
+        }
         expect(svg, d.id).not.toMatch(
           /<(text|script|image|foreignObject|use)\b/i,
         );
         expect(svg, d.id).not.toMatch(/@import/i);
         expect(svg, d.id).not.toMatch(/href\s*=/i);
-        expect(svg, d.id).not.toMatch(/url\(/i);
+      }
+    });
+
+    it("AD-7 NFR-8 credits every street drawing with its reference photo, author and licence", () => {
+      for (const d of content.destinations) {
+        expect(d.streetSource, d.id).toMatch(
+          /^https:\/\/commons\.wikimedia\.org\/wiki\/File:/,
+        );
+        expect(
+          d.streetAuthor.startsWith("Claude (AI), after a photo by "),
+          d.id,
+        ).toBe(true);
+        expect(
+          [
+            "CC BY-SA 4.0",
+            "CC0 1.0 (AI-generated; any rights waived by the Worldbound team)",
+          ],
+          d.id,
+        ).toContain(d.streetLicence);
+        // The drawing script names the same photo on its first line.
+        const script = readFileSync(
+          new URL(`../../tools/street-drawings/${d.id}.py`, import.meta.url),
+          "utf8",
+        );
+        const first = script.split("\n")[0] ?? "";
+        expect(first, d.id).toMatch(/^# Reference photo: File:/);
+        expect(first, d.id).toContain(d.streetSource);
       }
     });
 
@@ -679,6 +718,20 @@ describe("NFR-7 AR-6 content", () => {
         "destinations.json",
         "destinations[1].streetDrawing",
         "Invalid input: expected string, received undefined",
+      ],
+      [
+        "a missing street drawing licence",
+        (r) => poke(r.destinations.destinations[0], "streetLicence", undefined),
+        "destinations.json",
+        "destinations[0].streetLicence",
+        "Invalid input: expected string, received undefined",
+      ],
+      [
+        "a blank street drawing source",
+        (r) => (r.destinations.destinations[1].streetSource = " "),
+        "destinations.json",
+        "destinations[1].streetSource",
+        "must not be empty",
       ],
       [
         "a street drawing on home",

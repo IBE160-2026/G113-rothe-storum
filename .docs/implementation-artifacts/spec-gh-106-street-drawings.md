@@ -2,7 +2,7 @@
 title: 'GH-106 — Street drawings behind the Arrival fact card (Story 2.3)'
 type: 'feature'
 created: '2026-11-28'
-status: 'done'
+status: 'in-review'
 baseline_commit: 'cea538b903f5f68221408e74076fa2ee5c7af790'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -79,12 +79,19 @@ context:
 - Implemented by a Claude Code subagent from this spec; the diff was then read and checked against every task and matrix row by the main session.
 - The ArrivalSheet mask shows only the top of the layer above the sheet, so the ground line was moved from y = 330 to y = 250 after the first browser check (only rooftops showed).
 - Three existing duplicate-id tests now also set `streetDrawing` to match the new id, so the new name rule does not fire first; no assertion was removed.
-- The SVGs are drawn by `tools/street-drawings/streets.py` (moved from the session scratchpad in review pass 1; regenerates them byte-identically).
+- The first SVGs were drawn by `tools/street-drawings/streets.py` (moved from the session scratchpad in review pass 1). It was replaced on 2026-11-29 by one script per street (see the Spec Change Log).
 - Verified by the main session (Node, macOS, Chrome): `npm run lint` exit 0; `vitest run` 502/502; `npm run build` ok; screenshots at 375 × 812 of the arrival card and "About Copenhagen" in light and dark (layer ink `rgb(10, 24, 38)` / `rgb(244, 239, 225)`); contact sheet of all 8 drawings checked by eye (no people, no landmarks). The subagent also reported e2e 15/15 and a mutation check (no prop in MapScreen → 2 ArrivalFlow assertions fail).
 - Review pass 1 patches (triage rows 1-10): generator script moved to `tools/street-drawings/` (with README; regenerates the 8 SVGs byte-identically), root README (adding-a-destination step and credits), streets README (script link, NFR-8 outcome line), stricter street SVG tests (all strokes currentColor, no shape outside the `fill="none"` group, file set drops only dotfiles and README.md, exact required-field message), token comment (24 files). Each new SVG check was mutation-tested by the subagent (1 failing test per break).
 - Final verification by the main session after the patches (Node 24, macOS, Chrome channel): `npm run lint` exit 0; `vitest run` 502/502 twice; `npm run build` ok; `PW_CHANNEL=chrome npx playwright test` 15/15; mutation check: `streetDrawing` prop removed from `MapScreen` → 2 ArrivalFlow tests fail, restored → 4/4 pass. 375 × 667 arrival card checked (only rooftops show, deferred, triage row 11).
 
 ## Spec Change Log
+
+- **2026-11-29, NFR-8 review: not approved (Christian).** The first drawings had no people, stereotypes or landmark clichés, but were too simple next to the sight drawings. Christian asked for them to be redrawn the same way as the Polaroids, chose to keep the work in PR #112, and approved one reference photo per city on Wikimedia Commons (Magstræde, Rue des Immeubles-Industriels, Lancaster Mews, Via della Scala, Balat houses, Lower Bushwick Ave, Kagurazaka, McElhone Street). What changed:
+  - `tools/sight-drawings/lib.py`: `D(width, height, scale)` and `save(d, name, out)`. The defaults keep 800 × 600 and `public/assets/sights/`, and all 16 sight SVGs regenerate byte-identically.
+  - `tools/street-drawings/`: `streets.py` is removed. `streetlib.py` (photo-to-canvas mapping, one-point perspective, cobblestones) and one script per street, each naming its photo on the first line. People, lettering, number plates and flags are left out.
+  - The drawings now use `<mask>` occluders like the sight drawings. The street SVG test allows fills only inside `<mask>` (white or black), keeps "no visible fill" outside, requires every shape to sit in a `fill="none"`/`currentColor` group, and allows only `url(#m…)` references. Both new rules were mutation-checked (a visible fill and a remote `url()` each fail the test).
+  - Credits (AD-7): `streetSource`, `streetAuthor` and `streetLicence` on every destination (type, schema, data, fixtures), with a test that the script's first line names the same photo. Five drawings are CC BY-SA 4.0 and three (Rome, New York, Tokyo, after public-domain or CC0 photos) are CC0 1.0. The PR comment of 2026-11-29 said six and two, from before the Tokyo photo was swapped for a CC0 one. The streets README has the credits table, and the root README points to it.
+  - A new NFR-8 review by Christian and a new review by Thomas follow before merge.
 
 ## Review Triage Log
 

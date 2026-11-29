@@ -1,17 +1,17 @@
 # Street drawings
 
-`streets.py` draws the 8 street drawings in `public/assets/streets/` that sit behind the Arrival fact card (Story 2.3, issue #106). Claude (Anthropic) wrote it in an AI-assisted session on 2026-11-28, on Christian's instruction, in the style of the Paris street in mockup F2. The drawings are not based on photos.
+These scripts draw the 8 street drawings in `public/assets/streets/` that sit behind the Arrival fact card (Story 2.3, issue #106). Claude (Anthropic) wrote them in an AI-assisted session on 2026-11-29, on Christian's instruction, working from reference photos on Wikimedia Commons that Christian chose. They replace a first version from 2026-11-28 that was not based on photos and did not pass the NFR-8 review (see `public/assets/streets/README.md`).
 
-- Small helpers at the top draw house fronts, windows, doors, bikes, lamps and the pavement. One function per destination draws its street, and `CITIES` maps each destination id to its function.
-- The ground line is at y = 250, so the street shows above the sheet, with empty sky above it.
+- `streetlib.py` builds on the shared helpers in [`../sight-drawings/lib.py`](../sight-drawings/lib.py) (line weights, depth layers that hide what lies behind them, hatching, leafy trees). `Street()` maps the photo's pixels onto the 375 × 520 canvas: the photo fills the width at the top, so the street shows above the sheet. Strokes are half the sight drawings' weight. `OnePoint` places walls, windows and cars in one-point perspective, and `setts()` draws cobblestones.
+- Each `<id>.py` draws one street. Its first comment line names the reference photo, the photographer, the licence and the Commons page. The same data is in `content/destinations.json` (`streetSource`, `streetAuthor`, `streetLicence`) and the README credits table. People, lettering, number plates and flags in the photos are left out.
 
-Run it from this folder to redraw all 8 files, then run `npm test`:
+Run a script from this folder to redraw one file, then run `npm test`:
 
 ```sh
 cd tools/street-drawings
-python3 streets.py
+python3 copenhagen.py
 ```
 
-Without an argument it writes to `../../public/assets/streets/`; pass a directory to write somewhere else. The script uses only the Python 3 standard library. The output follows the content rules (NFR-7) that `tests/content/content.test.ts` checks: `viewBox="0 0 375 520"`, the theme `<style>` block first, strokes in `currentColor` inside one `<g fill="none" stroke="currentColor">`, no fills, and no text, scripts or external references. `ArrivalSheet` uses each file as a CSS mask, so any filled area would show as solid ink.
+The scripts use only the Python 3 standard library. The output follows the content rules (NFR-7) that `tests/content/content.test.ts` checks: `viewBox="0 0 375 520"`, the theme `<style>` block first, strokes in `currentColor` inside `<g fill="none" stroke="currentColor">` groups, no text, scripts or external references, and fills only inside the `<mask>` elements that hide the lines behind a nearer layer. `ArrivalSheet` uses each file as a CSS mask, so only the strokes show.
 
-The drawings are released under CC0 1.0 (AI-generated; any rights waived by the Worldbound team). See `public/assets/streets/README.md` for the NFR-8 review.
+A drawing made after a CC BY or CC BY-SA photo is a derivative work and is licensed CC BY-SA 4.0. A drawing made after a public-domain or CC0 photo is CC0 1.0. See "Content and image credits" in the main README.

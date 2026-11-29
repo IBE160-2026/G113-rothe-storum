@@ -117,6 +117,9 @@ const destinationSchema = z
       .max(9, "must be at most 9 degrees"),
     fact: fact(2, 3, 320),
     streetDrawing: text,
+    streetSource: text,
+    streetAuthor: text,
+    streetLicence: text,
   })
   .superRefine((destination, ctx) => {
     if (typeof destination.id !== "string") return;
