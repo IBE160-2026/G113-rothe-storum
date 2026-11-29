@@ -1,0 +1,8 @@
+# Team override for bmad-build (committed, applies to every developer).
+# Merged over .claude/skills/bmad-build/customize.toml; persistent_facts appends.
+
+[workflow]
+
+persistent_facts = [
+  "Sprint status rule (GitHub issue #104): .docs/implementation-artifacts/sprint-status.yaml is updated only on main, after a PR is merged, in a separate 'docs: sprint status, <story> done (#<PR> merged)' commit. On any other branch (story, fix or PR branch) do NOT edit sprint-status.yaml at all: neither development_status lines nor last_updated. Skip every sprint-status sync step there (sync-sprint-status.md), and instead state in the PR description and final summary which status the story should get after merge. Reason: parallel PRs that touch this file, even on neighbouring lines, get merge conflicts.",
+]
