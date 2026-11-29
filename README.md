@@ -57,7 +57,7 @@ Checked on 2026-11-29 from a fresh clone of `main` (`d0201cb`) on macOS 13 (Node
 | `npm run build`    | Type-checks (`tsc -b`) and builds to `dist/`                         |
 | `npm run preview`  | Serves the built `dist/` at http://localhost:4173                    |
 | `npm test`         | Runs unit and component tests (Vitest)                               |
-| `npm run test:e2e` | Builds, serves and runs the Playwright tests at a 375 × 812 viewport |
+| `npm run test:e2e` | Builds, serves and runs the Playwright tests (mainly 375 × 812)      |
 | `npm run lint`     | Runs ESLint (zero warnings allowed) and checks formatting (Prettier) |
 
 ### Project structure
@@ -92,7 +92,7 @@ The UX folder keeps the team's earlier pitch deck (`.docs/planning-artifacts/ux-
 
 Run one file with `npx vitest run tests/rules/travel.test.ts`, or one e2e spec with `npx playwright test travel`. `npm run test:e2e` builds the app first and serves it on port 4173, so stop any running `npm run preview` before you start it.
 
-GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs `npm run lint`, `npm test` and `npm run build` on every pull request and on pushes to `main`, and, in a separate `e2e` job, `npm run test:e2e` with Playwright's Chromium (Story 4.2).
+GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs `npm run lint`, `npm test` and `npm run build` on every pull request and on pushes to `main`, and, in a separate `e2e` job, `npm run test:e2e` with Playwright's Chromium (phone and desktop) and WebKit (the whole journeys on a phone); a failed run uploads its traces and screenshots (Story 4.2). WebKit runs locally only with `PW_WEBKIT=1` where Playwright supports it, not on macOS 13.
 
 ### Editing game content
 
