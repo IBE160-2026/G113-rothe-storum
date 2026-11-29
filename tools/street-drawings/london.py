@@ -1,118 +1,218 @@
 # Reference photo: File:Lancaster Mews, Paddington.jpg by Oxfordian Kissuth (CC BY-SA 3.0), https://commons.wikimedia.org/wiki/File:Lancaster_Mews,_Paddington.jpg
 # Lancaster Mews: a cobbled mews of small two-storey houses with dormers, garage doors and pot
-# plants, the backs of tall terraces with their chimneys rising behind. Traced in the photo's
-# pixels (1280 x 854). The house number and satellite dish are left out.
+# plants, the backs of tall terraces with their chimneys rising behind. Laid out after the photo
+# (1280 x 854 pixels, vanishing point to the right) and drawn as an ink illustration after the
+# Copenhagen recipe. The house number and the satellite dish are left out.
 from streetlib import *
 import random
-st=Street(1280)
-VP=(1110,486)
-def toward(p,t): return mix(p,VP,t)
+st=Street(1280,x0=-40,x1=1320,top=20)
+VP=(1110,470)
+op=OnePoint(st,VP)
+R=random.Random(5)
+X0=-900                     # the mews fronts
+PAVE=-650                   # the edge of their pavement
+KERB_R=1040; RIGHT=1400      # the far pavement's kerb and the house front on the right
+G=800                       # ground at the picture plane
+def q(x,z0,z1,h0,h1): return [op.P(x,z0,h0),op.P(x,z1,h0),op.P(x,z1,h1),op.P(x,z0,h1)]
+def wide(z0,z1): return abs(op.P(X0,z1,0)[0]-op.P(X0,z0,0)[0])*st.S
+def bird(x,y,s=1): st.curve(f"M{x-9*s} {y-2*s}Q{x-4*s} {y-7*s} {x} {y}Q{x+4*s} {y-8*s} {x+10*s} {y-3*s}",W4)
+def shutters(wq):
+    """Louvred shutters either side of a window."""
+    for u0,u1 in ((-0.46,-0.04),(1.04,1.46)):
+        sq=[quadpt(wq,u0,0),quadpt(wq,u1,0),quadpt(wq,u1,1),quadpt(wq,u0,1)]
+        st.poly(sq,W3,True)
+        for k in range(1,9): st.line(*quadpt(sq,0.1,k/9),*quadpt(sq,0.9,k/9),W4)
+def window_box(wq,plants=True):
+    b=[quadpt(wq,-0.08,1.08),quadpt(wq,1.08,1.08),quadpt(wq,1.04,1.24),quadpt(wq,-0.04,1.24)]
+    st.poly(b,W3,True,occ=True); shade(st,[quadpt(b,0.7,0),quadpt(b,1,0),quadpt(b,1,1),quadpt(b,0.7,1)])
+    if plants:
+        for u in (0.1,0.35,0.6,0.85):
+            p=quadpt(wq,u,1.08); s_=abs(b[1][0]-b[0][0])*0.12
+            st.curve(f"M{p[0]-s_} {p[1]}Q{p[0]-s_*0.6} {p[1]-s_*1.6} {p[0]} {p[1]-s_*1.7}Q{p[0]+s_*0.7} {p[1]-s_*1.5} {p[0]+s_} {p[1]}",W4)
+def garage(gq,boards=True):
+    st.poly(gq,W2,True)
+    if boards:
+        for k in range(1,9): st.line(*quadpt(gq,k/9,0.04),*quadpt(gq,k/9,1),W4)
+    st.line(*quadpt(gq,0.5,0),*quadpt(gq,0.5,1),W3)
+    shade(st,[quadpt(gq,0,0),quadpt(gq,1,0),quadpt(gq,1,0.08),quadpt(gq,0,0.08)],deep=True)
+    for u in (0.42,0.58): st.circle(*quadpt(gq,u,0.55),1.5/ (1),W4)
+def roof(z0,z1,eave,ridge,depth=220,tiles=True):
+    """A pitched slate roof seen from the street: from the eaves on the front plane back to the ridge."""
+    e=[op.P(X0,z0,eave),op.P(X0,z1,eave)]; r=[op.P(X0-depth,z0,ridge),op.P(X0-depth,z1,ridge)]
+    rf=[r[0],r[1],e[1],e[0]]; st.poly(rf,W2,True,occ=True)
+    if tiles:
+        for t in (0.25,0.5,0.75): st.line(*mix(e[0],r[0],t),*mix(e[1],r[1],t),W4)
+    return rf
+def dormer(zc,dz,eave,ridge,depth=220):
+    xa=X0-depth*0.35; ha=eave+(ridge-eave)*0.35; hb=ha-150
+    fr=[op.P(xa,zc-dz,hb),op.P(xa,zc+dz,hb),op.P(xa,zc+dz,ha),op.P(xa,zc-dz,ha)]
+    st.poly(fr,W2,True,occ=True)
+    sash(st,[quadpt(fr,0.16,0.16),quadpt(fr,0.84,0.16),quadpt(fr,0.84,0.92),quadpt(fr,0.16,0.92)],2,2,0.0,side="right",reveal=0.2,sill=False)
+    cap=[op.P(xa+20,zc-dz-0.02,hb),op.P(xa+20,zc+dz+0.02,hb),op.P(X0-depth,zc+dz+0.02,ridge+20),op.P(X0-depth,zc-dz-0.02,ridge+20)]
+    st.poly(cap,W2,True,occ=True)
+    shade(st,[fr[0],fr[1],quadpt(fr,1,0.1),quadpt(fr,0,0.1)],deep=True)
+def chimney(z,ridge,depth=220,h=120):
+    a=op.P(X0-depth,z,ridge); b=op.P(X0-depth,z+0.12,ridge)
+    c=[a,b,(b[0],b[1]-h/z),(a[0],a[1]-h/z)]
+    st.poly(c,W2,True,occ=True); shade(st,[quadpt(c,0.6,0),quadpt(c,1,0),quadpt(c,1,1),quadpt(c,0.6,1)])
+    st.poly([quadpt(c,-0.1,0),quadpt(c,1.1,0),quadpt(c,1.1,0.12),quadpt(c,-0.1,0.12)],W3,True)
+    for u in (0.3,0.7):
+        p=quadpt(c,u,0); st.poly([(p[0]-2.5,p[1]),(p[0]+2.5,p[1]),(p[0]+2,p[1]-9/z*4),(p[0]-2,p[1]-9/z*4)],W4,True)
 
-# ---- behind: the backs of the tall terraces, and the block at the end of the mews
+# ======================================================== sky and the backs of the tall terraces behind
 st.back()
-roof=[(430,18),(470,10),(520,14),(560,62),(600,70),(640,104),(700,140),(740,164),(780,186),(812,206),(850,228),(890,252),(940,282),(968,302)]
-st.poly(roof,W2)
-r=random.Random(2)
-for (x0,y0),(x1,y1) in zip(roof[2:],roof[3:]):                      # chimney stacks and pots
-    cx=(x0+x1)/2; cy=(y0+y1)/2; h=24*(1-cx/1400)+6; wd=14*(1-cx/1500)+4
-    st.poly([(cx-wd,cy),(cx-wd,cy-h),(cx+wd,cy-h),(cx+wd,cy)],W3,True)
-    for k in (-1,0,1): st.line(cx+k*wd*0.6,cy-h,cx+k*wd*0.6,cy-h-6,W4)
-for x in range(590,960,26):                                          # rows of small sash windows
-    t=(x-560)/420
-    for k in range(2):
-        y=roof[0][1]+80+t*230+k*36*(1-t*0.6)
-        st.poly([(x,y),(x+8*(1-t*.5),y),(x+8*(1-t*.5),y+18*(1-t*.5)),(x,y+18*(1-t*.5))],W4,True)
-st.poly([(966,480),(966,306),(1112,296),(1150,330),(1150,480)],W2,True)  # the block at the end
+bird(760,40,1.4); bird(800,62,1.0); bird(690,20,0.9)
+TB=X0-1500
+for z0,z1,top in ((2.2,3.6,-1000),(3.6,5.2,-900),(5.2,7.4,-1050),(7.4,10,-900),(10,13,-980)):
+    w=[op.P(TB,z0,top),op.P(TB,z1,top),op.P(TB,z1,600),op.P(TB,z0,600)]
+    st.poly(w,W3,True)
+    st.line(*op.P(TB,z0,top+40),*op.P(TB,z1,top+40),W4)
+    n=max(2,int((z1-z0)*3))
+    for k in range(n):
+        zc=z0+(z1-z0)*(k+0.5)/n
+        for row in range(3):
+            h0=top+110+row*190
+            wq=[op.P(TB,zc-0.06,h0),op.P(TB,zc+0.06,h0),op.P(TB,zc+0.06,h0+110),op.P(TB,zc-0.06,h0+110)]
+            st.poly(wq,W4,True)
+    for k in range(int((z1-z0)*2)+1):                                     # chimney stacks
+        zc=z0+0.15+k*0.5
+        if zc>z1-0.1: break
+        a=op.P(TB,zc,top); b=op.P(TB,zc+0.2,top); hh=160/zc
+        st.poly([a,b,(b[0],b[1]-hh),(a[0],a[1]-hh)],W3,True)
+        for j in range(4):
+            p=mix(a,b,(j+0.5)/4); st.line(p[0],p[1]-hh,p[0],p[1]-hh-12/zc*3,W4)
+# the block that closes the mews
+bk=[op.P(X0,13.5,-500),op.P(RIGHT+200,13.5,-500),op.P(RIGHT+200,13.5,G),op.P(X0,13.5,G)]
+st.poly(bk,W2,True)
 for i in range(6):
-    for j in range(6): st.poly([(980+j*25,322+i*25),(990+j*25,322+i*25),(990+j*25,338+i*25),(980+j*25,338+i*25)],W4,True)
-st.line(1112,296,1112,290,W3); st.line(1084,300,1084,288,W3)
-# far houses down the mews, and the parked cars at the end
-st.poly([(850,346),(1060,424),(1060,500),(850,540)],W3)
-for x in range(870,1050,30): st.line(x,346+(x-850)*0.37+20,x,540-(x-850)*0.19-10,W4)
-for x0,y0,ln in ((968,522,48),(996,516,40),(1026,510,30),(1050,506,24)):
-    st.poly([(x0,y0),(x0,y0-14*ln/48),(x0+ln*0.25,y0-24*ln/48),(x0+ln*0.8,y0-24*ln/48),(x0+ln,y0-12*ln/48),(x0+ln,y0)],W4,True)
-    st.circle(x0+ln*0.22,y0,5*ln/48,W4); st.circle(x0+ln*0.8,y0,5*ln/48,W4)
+    for j in range(5):
+        x=bk[0][0]+(bk[1][0]-bk[0][0])*(j+0.25)/5; y=bk[0][1]+(bk[2][1]-bk[0][1])*(0.08+i*0.15)
+        st.poly([(x,y),(x+(bk[1][0]-bk[0][0])*0.09,y),(x+(bk[1][0]-bk[0][0])*0.09,y+(bk[2][1]-bk[0][1])*0.09),(x,y+(bk[2][1]-bk[0][1])*0.09)],W4,True)
 
-# ---- the mews houses on the left, nearest last
-st.layer("houses")
-def win(x0,y0,x1,y1,w=W3,panes=(2,3)):
-    st.poly([(x0,y0),(x1,y0+(x1-x0)*0.12),(x1,y1+(x1-x0)*0.05),(x0,y1)],w,True)
-    for i in range(1,panes[0]): xi=x0+(x1-x0)*i/panes[0]; st.line(xi,y0+(xi-x0)*0.12,xi,y1+(xi-x0)*0.05,W4)
-    for j in range(1,panes[1]): yj=y0+(y1-y0)*j/panes[1]; st.line(x0,yj,x1,yj+(x1-x0)*0.09,W4)
-# 4: cream house with a garage block
-st.poly([(725,240),(850,300),(850,570),(725,575)],W2,True,occ=True)
-for x in (760,784,806): win(x,350+(x-760)*0.3,x+14,400+(x-760)*0.25,W4,(1,2))
-st.poly([(700,430),(850,440),(850,560),(700,572)],W2,True,occ=True); st.line(700,442,850,452,W4)
-st.poly([(740,464),(776,466),(776,566),(740,568)],W3,True); st.poly([(816,468),(848,470),(848,546),(816,548)],W3,True)
-for x in (726,746,766,792): st.curve(f"M{x} 428 Q{x+8} 412 {x+16} 428",W4)                         # pot plants
-for x in (826,846,866): st.curve(f"M{x} 436 Q{x+10} 420 {x+20} 436",W4)
-st.poly([(816,470),(848,470)],W4)
-# 3: cream house with a boarded balcony
-st.poly([(604,220),(728,236),(728,575),(604,580)],W2,True,occ=True)
-st.poly([(600,216),(728,236),(724,320),(604,300)],W2,True,occ=True)
-for k in range(1,7): st.line(604,216+k*12,726,236+k*12,W4)
-win(632,318,656,376,W3,(1,2)); win(676,330,695,386,W4,(1,2))
-st.poly([(648,456),(690,458),(690,572),(648,574)],W3,True)
-for y in range(470,570,14): st.line(648,y,690,y+1,W4)
-# 2: the tiled house with dormers, a trellis and a timber garage door
-st.poly([(345,130),(606,262),(606,580),(345,600)],W1,True,occ=True)
-for x0,y0,x1,y1 in ((364,48,406,152),(448,90,486,186),(516,128,546,212)):
-    st.poly([(x0,y1),(x0,y0),(x1,y0+10),(x1,y1)],W2,True); st.poly([(x0,y0),((x0+x1)/2,y0-14),(x1,y0+10)],W3)
-    win(x0+6,y0+14,x1-6,y1-8,W4,(1,2))
-st.poly([(330,40),(606,250)],W2)                                          # roof slope behind the dormers
-win(400,252,442,330,W3); win(483,276,519,336,W3); win(548,296,574,346,W4,(2,2))
-trel=[(365,345),(600,392),(600,420),(365,412)]
-st.poly(trel,W3,True); st.hatch(trel,gap=7,angle=45); st.hatch(trel,gap=7,angle=135)
-st.poly([(535,436),(601,438),(601,576),(535,578)],W2,True); st.line(568,437,568,577,W3)
-for x0 in (540,573):
-    for y0 in (446,514): st.poly([(x0,y0),(x0+22,y0),(x0+22,y0+52),(x0,y0+52)],W4,True)
-r=random.Random(5)                                                     # the climbing shrub in front
-bush=[(340,470),(360,400),(400,356),(450,350),(500,380),(520,450),(515,540),(490,600),(400,610),(350,580)]
-st.poly(bush,W2,True,occ=True)
-for _ in range(70):
-    x=r.uniform(345,515); y=r.uniform(355,605)
-    if inside(bush)(x,y): a=st.T(x-7,y); st.d.path(f"M{f(a[0])} {f(a[1])}a{f(7*st.S)} {f(5*st.S)} 0 0 1 {f(14*st.S)} 0",W4)
-# 1: the white house with its painted brick and big ground-floor windows
-st.layer("near")
-st.poly([(0,64),(350,150),(350,640),(0,600)],W1,True,occ=True)
-st.poly([(0,0),(345,50),(350,150),(0,64)],W2,True,occ=True)
-for k in range(1,4): st.line(0,k*18,345,50+k*30,W4)
-win(52,166,140,302,W2,(2,1)); win(212,212,278,326,W2,(2,1))
-for x0,x1,y0,y1 in ((56,80,174,296),(102,134,176,296),(216,240,220,320),(248,274,224,322)):
-    for y in range(int(y0)+8,int(y1),8): st.line(x0,y,x1,y,W4)         # shutters
-for y0,y1 in ((298,304),(328,336)): st.line(40,y0,150,y0+10,W4); st.line(200,y1,290,y1+6,W4)
-st.poly([(0,300),(350,356),(350,382),(0,330)],W3,True); st.poly([(0,388),(350,418)],W3)
-for x0,x1 in ((0,78),(188,232),(237,285),(290,327)): win(x0,396 if x0 else 394,x1,585,W3,(2,6))
-st.poly([(98,466),(176,470),(176,660),(98,656)],W2,True)
-for y0,y1 in ((480,560),(570,648)): st.poly([(108,y0),(166,y0+2),(166,y1),(108,y1)],W4,True)
-st.poly([(96,400),(178,404),(178,456),(96,452)],W3,True); st.line(137,402,137,454,W4)
-r=random.Random(9)
-for k in range(90):                                                    # painted brick courses
-    x=r.uniform(6,340); y=r.uniform(80,290)
-    if not (46<x<146 and 160<y<310) and not (206<x<284 and 206<y<334): st.line(x,y,x+r.uniform(10,22),y+2,W4)
-st.poly([(0,600),(350,640)],W2)
-# bench, pots and a planter on the pavement
-st.poly([(250,608),(360,596)],W3); st.poly([(250,580),(355,570),(358,596)],W3); st.line(254,606,270,662,W3); st.line(350,600,366,646,W3)
-st.line(270,624,350,614,W4)
-for cx,cy,rw,h in ((50,700,24,40),(410,640,16,26),(228,664,20,50)):
-    st.poly([(cx-rw,cy-h),(cx+rw,cy-h),(cx+rw*0.8,cy),(cx-rw*0.8,cy)],W3,True)
-    st.curve(f"M{cx-rw} {cy-h} Q{cx-rw*0.6} {cy-h-30} {cx} {cy-h-34} Q{cx+rw*0.7} {cy-h-30} {cx+rw} {cy-h}",W3)
-st.poly([(84,660),(140,654),(144,700),(86,704)],W3,True); st.hatch([(84,660),(140,654),(144,700),(86,704)],gap=6,angle=90)
-
-# ---- the cobbled roadway, the pavement and the yellow-brick house on the right
+# ======================================================== the cobbled mews and its pavements
 st.layer("street")
-st.poly([(0,720),(500,640),(860,548),(1110,512)],W3)
-st.poly([(960,854),(1052,640),(1124,516)],W3)
-st.cobbles((0,854),(960,854),(1080,516),(1124,516),rows=14,cols=22,seed=4)
-st.poly([(1148,530),(1160,854)],W3); st.poly([(1136,534),(1148,854)],W4)
-for y in (600,680,760,840): st.line(1124-(y-516)*0.485+8,y,1140+(y-530)*0.04,y,W4)   # paving slabs
+for x,w_ in ((PAVE,W2),(KERB_R,W2)): st.poly([op.P(x,0.85,G),op.P(x,13.5,G)],w_)
+st.poly([op.P(PAVE,0.85,G+16),op.P(PAVE,13.5,G+16)],W4); st.poly([op.P(KERB_R,0.85,G+16),op.P(KERB_R,13.5,G+16)],W4)
+stones(st,op.P(PAVE,0.85,G+16),op.P(KERB_R,0.85,G+16),op.P(PAVE,13.5,G+16),op.P(KERB_R,13.5,G+16),rows=30,per_row=30,seed=4,min_h=2.2)
+for z in [0.85+0.45*k for k in range(1,30)]:
+    if z>13: break
+    st.line(*op.P(X0,z,G),*op.P(PAVE,z,G),W4); st.line(*op.P(KERB_R,z,G),*op.P(RIGHT,z,G),W4)
+# a drain cover in the middle of the mews
+dc=[op.P(300,2.3,G+16),op.P(450,2.3,G+16),op.P(450,2.6,G+16),op.P(300,2.6,G+16)]
+st.poly(dc,W3,True)
+for k in range(1,5): st.line(*quadpt(dc,k/5,0),*quadpt(dc,k/5,1),W4)
+
+# ======================================================== the mews houses, far to near
+HOUSES=[  # z0, z1, eave, ridge, kind
+    (9.0,12.0,120,-20,"plain"),(7.0,9.0,60,-120,"plain"),(5.6,7.0,40,-150,"garage"),
+    (4.5,5.6,-60,-250,"balcony"),(2.6,4.5,-150,-430,"tiled"),(1.66,2.6,-250,-420,"white")]
+for n,(z0,z1,eave,ridge,kind) in enumerate(HOUSES):
+    st.layer(f"house{n}")
+    front=[op.P(X0,z0,eave),op.P(X0,z1,eave),op.P(X0,z1,G),op.P(X0,z0,G)]
+    st.poly(front,W1 if kind=="white" else W2,True,occ=True)
+    roof(z0,z1,eave,ridge,220 if kind!="balcony" else 160)
+    st.line(*op.P(X0,z0,eave+14),*op.P(X0,z1,eave+14),W3)                         # gutter and fascia
+    shade(st,q(X0,z0,z1,eave+14,eave+34),deep=True)
+    mid=(eave+G)/2+20                                                             # first floor / ground floor
+    st.line(*op.P(X0,z0,mid),*op.P(X0,z1,mid),W3)
+    if kind=="white":
+        # first floor: two sash windows with shutters and window boxes; ground: a bay of windows and a door
+        for zc in (2.0,2.36):
+            wq=q(X0,zc-0.07,zc+0.07,eave+110,mid-80); sash(st,wq,2,3,0.4,side="right",reveal=0.16)
+            shutters(wq); window_box(wq)
+        shade(st,q(X0,z0,z1,mid,mid+22))
+        for zc in (1.92,2.05):
+            sash(st,q(X0,zc-0.055,zc+0.055,mid+60,G-70),2,5,0.2,side="right",reveal=0.12,sill=False)
+        door=q(X0,2.16,2.27,mid+110,G); st.poly(door,W2,True)
+        fan=[quadpt(door,0,-0.3),quadpt(door,1,-0.3),quadpt(door,1,0),quadpt(door,0,0)]; st.poly(fan,W3,True)
+        for u in (0.25,0.5,0.75): st.line(*quadpt(fan,0.5,1),*quadpt(fan,u,0),W4)
+        for v0,v1 in ((0.08,0.45),(0.55,0.92)): st.poly([quadpt(door,0.15,v0),quadpt(door,0.85,v0),quadpt(door,0.85,v1),quadpt(door,0.15,v1)],W4,True)
+        st.circle(*quadpt(door,0.5,0.5),1.6,W3); st.circle(*quadpt(door,0.8,0.55),1.2,W4)
+        sash(st,q(X0,2.36,2.5,mid+60,G-70),2,5,0.2,side="right",reveal=0.12,sill=False)
+        chimney(1.95,ridge,h=140)
+    elif kind=="tiled":
+        for zc in (2.85,3.4,3.95):
+            wq=q(X0,zc-0.08,zc+0.08,eave+70,mid-60); sash(st,wq,2,2,0.0,side="right",reveal=0.18); window_box(wq)
+        for zc in (3.0,3.6,4.15): dormer(zc,0.09,eave,ridge)
+        tr=q(X0,2.7,4.4,mid+10,mid+90); st.poly(tr,W3,True)                       # trellis
+        for k in range(1,14): st.line(*quadpt(tr,k/14,0),*quadpt(tr,(k-1)/14,1),W4); st.line(*quadpt(tr,(k-1)/14,0),*quadpt(tr,k/14,1),W4)
+        garage(q(X0,3.95,4.4,mid+130,G))
+        st.poly(q(X0,2.95,3.12,mid+150,G),W2,True); st.circle(*op.P(X0,3.1,mid+470),1.4,W4)
+        for k in range(10):                                                       # tile cladding courses
+            h=eave+50+k*(mid-eave-60)/10
+            st.line(*op.P(X0,z0,h),*op.P(X0,z1,h),W4)
+        chimney(2.8,ridge); chimney(4.2,ridge)
+    elif kind=="balcony":
+        bx=X0+80
+        bal=[op.P(bx,z0+0.05,eave+20),op.P(bx,z1-0.05,eave+20),op.P(bx,z1-0.05,mid-30),op.P(bx,z0+0.05,mid-30)]
+        st.poly(bal,W2,True,occ=True)
+        for k in range(1,8): st.line(*quadpt(bal,0,k/8),*quadpt(bal,1,k/8),W4)
+        shade(st,[quadpt(bal,0,1),quadpt(bal,1,1),quadpt(bal,1,1.12),quadpt(bal,0,1.12)],deep=True)
+        sash(st,q(X0,4.7,4.85,mid+60,G-120),2,3,0.3,side="right",reveal=0.16)
+        garage(q(X0,5.0,5.45,mid+120,G))
+    elif kind=="garage":
+        garage(q(X0,5.75,6.25,mid+120,G)); st.poly(q(X0,6.45,6.7,mid+140,G),W2,True)
+        for zc in (5.9,6.3,6.7): sash(st,q(X0,zc-0.08,zc+0.08,eave+80,mid-60),2,2,0.0,side="right",reveal=0.16)
+        for zc in (5.8,6.2,6.6):                                                  # pot plants on the garage roof
+            p=op.P(X0,zc,eave); s_=60/zc
+            st.poly([(p[0]-s_*0.5,p[1]),(p[0]+s_*0.5,p[1]),(p[0]+s_*0.4,p[1]-s_*0.5),(p[0]-s_*0.4,p[1]-s_*0.5)],W4,True)
+            st.curve(f"M{p[0]-s_*0.6} {p[1]-s_*0.5}Q{p[0]} {p[1]-s_*1.6} {p[0]+s_*0.6} {p[1]-s_*0.5}",W4)
+    else:
+        n_=max(2,int((z1-z0)*1.5))
+        for k in range(n_):
+            zc=z0+(z1-z0)*(k+0.5)/n_
+            st.poly(q(X0,zc-0.08,zc+0.08,eave+80,mid-60),W4,True); st.poly(q(X0,zc-0.1,zc+0.1,mid+100,G),W4,True)
+    st.line(*op.P(X0,z0,eave),*op.P(X0,z0,G),W2)                                   # party wall
+
+# ======================================================== bench and pots in front of the white house, a bike
+st.layer("props")
+def pot(z,x,size):
+    b=op.P(x,z,G); s_=size/z
+    pq=[(b[0]-s_*0.55,b[1]-s_),(b[0]+s_*0.55,b[1]-s_),(b[0]+s_*0.42,b[1]),(b[0]-s_*0.42,b[1])]
+    st.poly(pq,W2,True,occ=True); st.line(pq[0][0],pq[0][1]+s_*0.14,pq[1][0],pq[1][1]+s_*0.14,W4)
+    shade(st,[mix(pq[0],pq[1],0.62),pq[1],pq[2],mix(pq[3],pq[2],0.62)])
+    lib.leafy(st.d,*st.T(b[0],b[1]-s_*1.7),s_*0.75*st.S,s_*0.7*st.S,seed=int(z*10))
+pot(1.9,-800,150); pot(2.35,-820,120)
+b0=op.P(-760,2.16,G); b1=op.P(-760,2.5,G); s_=1/2.3
+for p in (b0,b1): st.line(p[0],p[1],p[0],p[1]-120*s_,W2)
+seat=[(b0[0],b0[1]-120*s_),(b1[0],b1[1]-120*s_),(b1[0]+14*s_,b1[1]-134*s_),(b0[0]+14*s_,b0[1]-134*s_)]
+st.poly(seat,W2,True,occ=True)
+for k in range(1,4): st.line(*quadpt(seat,0,k/4),*quadpt(seat,1,k/4),W4)
+back=[(b0[0]+16*s_,b0[1]-160*s_),(b1[0]+16*s_,b1[1]-160*s_),(b1[0]+16*s_,b1[1]-220*s_),(b0[0]+16*s_,b0[1]-220*s_)]
+st.poly(back,W2,True)
+for k in range(1,3): st.line(*quadpt(back,0,k/3),*quadpt(back,1,k/3),W4)
+st.line(*seat[3],*back[3],W3); st.line(*seat[2],*back[2],W3)
+st.layer("bike")
+bp=op.P(-700,3.3,G); citybike(st,bp[0],bp[1],24,1)
+
+# ======================================================== the yellow-brick house on the right
 st.layer("right")
-rw=[(1168,0),(1280,0),(1280,800),(1168,600)]
-st.poly(rw,W1,True,occ=True)
-for x,yt in ((1200,330),(1238,350)):
-    st.poly([(x,yt),(x+26,yt+8),(x+26,780),(x,760)],W2,True)
-st.poly([(1194,70),(1258,78),(1258,172),(1194,166)],W2,True); st.hatch([(1194,70),(1258,78),(1258,172),(1194,166)],gap=8,angle=0)
-st.line(1186,180,1186,400,W3); st.circle(1186,402,9,W3); st.line(1176,392,1196,392,W4)
-st.curve("M1222 30 Q1240 10 1262 24 Q1270 40 1250 44",W4)
-st.poly([(1146,606),(1194,604),(1186,690),(1156,694)],W3,True); st.poly([(1196,820),(1280,812),(1280,854),(1196,854)],W3,True)
+RZ0,RZ1=0.85,6.0
+rf=[op.P(RIGHT,RZ0,-700),op.P(RIGHT,RZ1,-700),op.P(RIGHT,RZ1,G),op.P(RIGHT,RZ0,G)]
+st.poly(rf,W2,True,occ=True)
+PIERS=(1.42,1.7,2.05,2.5,3.1,3.9,5.0)
+for zc in PIERS:                                                                # brick piers
+    pier=q(RIGHT,zc,zc+0.04*zc,-180,G)
+    st.poly(pier,W2 if zc<1.6 else W3,True)
+    shade(st,[quadpt(pier,0,0),quadpt(pier,0.5,0),quadpt(pier,0.5,1),quadpt(pier,0,1)])
+for a_,b_ in zip(PIERS,PIERS[1:]):
+    za=a_+0.04*a_; zb=b_; zm=(za+zb)/2; dz=(zb-za)
+    # arched opening on the ground floor, with a recessed door in shade
+    op_=q(RIGHT,za+dz*0.12,zb-dz*0.12,60,G)
+    tl,tr,br,bl=op_; m_=mix(tl,tr,0.5); rise=(bl[1]-tl[1])*0.16
+    st.curve(f"M{bl[0]} {bl[1]}L{tl[0]} {tl[1]+rise}Q{tl[0]} {m_[1]-rise*0.2} {m_[0]} {m_[1]-rise*0.2}Q{tr[0]} {m_[1]-rise*0.2} {tr[0]} {tr[1]+rise}L{br[0]} {br[1]}",W2 if a_<2 else W3)
+    shade(st,[quadpt(op_,0.75,0.15),quadpt(op_,1,0.15),quadpt(op_,1,1),quadpt(op_,0.75,1)])
+    # a sash window on the upper floor
+    sash(st,q(RIGHT,zm-dz*0.2,zm+dz*0.2,-560,-300),2,3,0.3,side="left",reveal=0.16)
+st.line(*op.P(RIGHT,RZ0,-200),*op.P(RIGHT,RZ1,-200),W3); shade(st,q(RIGHT,RZ0,RZ1,-200,-178),deep=True)
+st.line(*op.P(RIGHT,RZ0,-224),*op.P(RIGHT,RZ1,-224),W4)
+bricks(st,q(RIGHT,RZ0,RZ1,-700,-230),20,24,lambda u,v: 0.55 if u<0.12 else 0.0,seed=6)
+# a lantern on a bracket over the pavement
+lp=op.P(RIGHT,1.6,-120); s_=1/1.6
+st.curve(f"M{lp[0]} {lp[1]}Q{lp[0]-46*s_} {lp[1]-8*s_} {lp[0]-58*s_} {lp[1]+20*s_}",W3)
+st.line(lp[0],lp[1]-14*s_,lp[0],lp[1]+14*s_,W3)
+lt=[(lp[0]-74*s_,lp[1]+22*s_),(lp[0]-42*s_,lp[1]+22*s_),(lp[0]-46*s_,lp[1]+80*s_),(lp[0]-70*s_,lp[1]+80*s_)]
+st.poly(lt,W2,True,occ=True); st.line(lp[0]-58*s_,lp[1]+22*s_,lp[0]-58*s_,lp[1]+80*s_,W4)
+st.poly([(lp[0]-80*s_,lp[1]+22*s_),(lp[0]-36*s_,lp[1]+22*s_),(lp[0]-58*s_,lp[1]+4*s_)],W3,True)
+shade(st,[(lp[0]-58*s_,lp[1]+22*s_),(lp[0]-42*s_,lp[1]+22*s_),(lp[0]-46*s_,lp[1]+80*s_),(lp[0]-58*s_,lp[1]+80*s_)])
 save(st,"london")
