@@ -28,7 +28,7 @@ WORLDBOUND: NOMAD is a mobile-first browser travel game built with Vite, React a
 
 **The game (PRD §1):** you leave Bergen with €1,500 and 30 days, travel between eight world destinations by plane, train or bus, and have to collect five passport stamps and be home before the days run out. Every choice trades time against money. A journey takes one sitting and is not saved. It is made for players on the phone they already carry, and for the course: the rules are small, deterministic and tested, and the content is reviewable data.
 
-**Status:** the rules for the whole core game are done and tested. The screens are being built story by story; what is merged and what is in review is tracked in [`sprint-status.yaml`](.docs/implementation-artifacts/sprint-status.yaml).
+**Status:** the rules for the whole core game are done and tested. The screens are being built story by story; what is done is tracked in [`sprint-status.yaml`](.docs/implementation-artifacts/sprint-status.yaml) (updated on `main` after each merge), and work in review is in the open pull requests.
 
 ### Prerequisites
 
@@ -47,7 +47,7 @@ On macOS 13, Playwright has no Chromium build, so `npx playwright install chromi
 
 npm 11 may print `npm warn install-scripts … approve <pkg>`. No action is needed: the app, the tests and the build do not depend on those scripts.
 
-Checked on 2026-11-28 from a fresh clone of `main` on macOS 13 (Node 24.21.0, npm 11.19.0): `npm install`, `npm test`, `npm run build`, `npm run lint` and `PW_CHANNEL=chrome npm run test:e2e` all pass in about a minute with a warm npm cache.
+Checked on 2026-11-29 from a fresh clone of `main` (`d0201cb`) on macOS 13 (Node 24.21.0, npm 11.19.0): `npm install`, `npm test` (519), `npm run build`, `npm run lint` and `PW_CHANNEL=chrome npm run test:e2e` (20) all pass in about 75 seconds with a warm npm cache. Checked by Claude Code; a run by someone outside the team is still to come (Story 4.5, AC1).
 
 ### Scripts
 
@@ -62,17 +62,21 @@ Checked on 2026-11-28 from a fresh clone of `main` on macOS 13 (Node 24.21.0, np
 
 ### Project structure
 
-Folders that only contain `.gitkeep` are placeholders that later stories fill in.
-
 ```text
 content/         game data as JSON (places, routes, sights, values)
-public/assets/   images and icons
+public/assets/   images (sight drawings)
 src/rules/       pure game rules; imports nothing outside itself (enforced by ESLint)
 src/content/     content schema and loader
 src/app/         state store and browser storage adapter
 src/ui/          React screens, sheets, components, copy.ts and styles/tokens.css
-tests/           rules, content, balance, ui, e2e and fixtures
+tests/           rules, content, balance, app, ui, e2e and fixtures
+tools/           the scripts that draw the sight images (see the credits below)
+.docs/           planning (brief, PRD, UX, architecture, epics), story specs and test reports
+.logs/           one folder per team member with the log of every AI session
+_bmad/           the BMAD method's configuration; the BMAD skills are in .claude/skills/
 ```
+
+The UX folder keeps the team's earlier pitch deck (`.docs/planning-artifacts/ux-designs/…/imports/*.pptx`): the logo and colours of the design were taken from it, and the UX documents link to it.
 
 ### Tests
 
@@ -81,9 +85,10 @@ tests/           rules, content, balance, ui, e2e and fixtures
 | `tests/rules/`               | Every testable rule consequence of the PRD, named by FR id (`describe("FR-8 …")`)                 | `npm test`         |
 | `tests/balance/`             | The balance requirement SM-3: which journeys can reach the goal with the real content             | `npm test`         |
 | `tests/content/`             | The real content files against their schemas                                                      | `npm test`         |
+| `tests/app/`                 | The journey store and the browser storage adapter (intro flag, last name)                         | `npm test`         |
 | `tests/ui/`                  | Screens and sheets with Testing Library, through the real store and rules                         | `npm test`         |
 | `tests/traceability.test.ts` | That every FR in the [FR test map](.docs/test-report/fr-test-map.md) points at a test that exists | `npm test`         |
-| `tests/e2e/`                 | The app in a browser (Playwright) at 375 × 812                                                    | `npm run test:e2e` |
+| `tests/e2e/`                 | The app in a browser (Playwright), mainly at 375 × 812, plus 320 px and 200 % text                | `npm run test:e2e` |
 
 Run one file with `npx vitest run tests/rules/travel.test.ts`, or one e2e spec with `npx playwright test travel`. `npm run test:e2e` builds the app first and serves it on port 4173, so stop any running `npm run preview` before you start it.
 
