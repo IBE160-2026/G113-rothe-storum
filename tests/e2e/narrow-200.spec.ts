@@ -96,14 +96,13 @@ test("320 px with 200 % text: the destination chips stay within the screen", asy
       page.getByRole("dialog", { name: new RegExp(`${to}$`) }),
     ).toHaveCount(0);
   }
-  // With Story 3.2 (#114) call home is offered here: the city-day card has a
-  // "Call home" button, and the sheet opens by itself once; "Not now".
-  if ((await page.getByRole("button", { name: "Call home" }).count()) > 0) {
-    await page
-      .getByRole("dialog", { name: "Call home" })
-      .getByRole("button", { name: "Not now" })
-      .click();
-  }
+  // Story 3.2: call home is offered here, and its sheet opens by itself once
+  // for this stay. Wait for it explicitly (Christian's note on #127: a
+  // count() was a snapshot), then "Not now".
+  await page
+    .getByRole("dialog", { name: "Call home" })
+    .getByRole("button", { name: "Not now" })
+    .click();
   await expect(page.getByRole("dialog")).toHaveCount(0);
   const chip = page.getByRole("button", { name: /^Copenhagen/ });
   await expect(chip).toContainText("Not enough money");
