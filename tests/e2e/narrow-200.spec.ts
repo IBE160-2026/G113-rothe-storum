@@ -92,8 +92,19 @@ test("320 px with 200 % text: the destination chips stay within the screen", asy
       .getByRole("button", { name: `Take the plane · €${price}` })
       .click();
     await page.getByRole("button", { name: "Just passing through" }).click();
-    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(
+      page.getByRole("dialog", { name: new RegExp(`${to}$`) }),
+    ).toHaveCount(0);
   }
+  // With Story 3.2 (#114) call home is offered here: the city-day card has a
+  // "Call home" button, and the sheet opens by itself once; "Not now".
+  if ((await page.getByRole("button", { name: "Call home" }).count()) > 0) {
+    await page
+      .getByRole("dialog", { name: "Call home" })
+      .getByRole("button", { name: "Not now" })
+      .click();
+  }
+  await expect(page.getByRole("dialog")).toHaveCount(0);
   const chip = page.getByRole("button", { name: /^Copenhagen/ });
   await expect(chip).toContainText("Not enough money");
   expect(await sideways(page)).toEqual([]);
