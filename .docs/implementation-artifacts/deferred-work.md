@@ -43,3 +43,6 @@
 - source_spec: `.docs/implementation-artifacts/spec-3-3-journey-summary-and-new-journey.md`
   summary: No automated test pins that the Journey summary renders polaroids with `size="summary"` (D1, 118 px print); only the manual 375 px screenshots would catch a regression.
   evidence: Story 3.3 review R19 (Verification Gap); fix would be a `data-size` attribute on `Polaroid` and one assertion.
+- source_spec: `.docs/implementation-artifacts/spec-gh-92-days-used-after.md`
+  summary: `cityDayPlan()` does not say whether the city day would end the journey (the out-of-days end rule that `apply` runs through `withEnd`), as `travelPreview()` does with `outcome`/`failReason`.
+  evidence: An ok plan on the last day at a destination ends the journey as `failed`/`outOfDays` (`src/rules/apply.ts` `withEnd`, `src/rules/end.ts`). The City day screen (#91) would show the day box without saying that "End the day" ends the run. Not part of #92, which asked only for `daysUsedAfter`; whether the UI needs it is a Story 2.4 / EXPERIENCE question for Thomas.
