@@ -3,7 +3,9 @@
 // - a sheet's title next to its × must wrap, not push the × off the screen or
 //   make the sheet scroll sideways (the route sheet's × ended at 333 px);
 // - a destination chip with its reason ("Not enough money") must stay within
-//   the panel (it ended at 321 px).
+//   the panel (it ended at 321 px);
+// - the Can't-continue headline ("You're out of days in Copenhagen.") must
+//   wrap inside the sheet (it ended at 326 px, Story 3.2).
 import { expect, test, type Page } from "@playwright/test";
 
 /** Text wider than its box, or a scroll container that scrolls sideways. */
@@ -109,4 +111,30 @@ test("320 px with 200 % text: the destination chips stay within the screen", asy
   expect(await sideways(page)).toEqual([]);
   const box = await chip.boundingBox();
   expect(box && box.x + box.width).toBeLessThanOrEqual(320);
+});
+
+test("320 px with 200 % text: the Can't-continue headline wraps inside the sheet", async ({
+  page,
+}) => {
+  // Out of days in Copenhagen, as in journeys.spec.ts: a bus to Copenhagen,
+  // 13 buses Paris ↔ Copenhagen, then the last bus uses Days 29–30.
+  await startBig(page);
+  const bus = async (to: string) => {
+    await page.getByRole("button", { name: new RegExp(`^${to}`) }).click();
+    await page
+      .locator("label")
+      .filter({ has: page.getByRole("radio", { name: /^Bus/ }) })
+      .click();
+    await page.getByRole("button", { name: "Take the bus · €70" }).click();
+  };
+  await bus("Copenhagen");
+  for (let i = 0; i <= 13; i++) {
+    await page.getByRole("button", { name: "Just passing through" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
+    await bus(i === 13 ? "Copenhagen" : i % 2 === 0 ? "Paris" : "Copenhagen");
+  }
+  await expect(
+    page.getByRole("dialog", { name: "You're out of days in Copenhagen." }),
+  ).toBeVisible();
+  expect(await sideways(page)).toEqual([]);
 });

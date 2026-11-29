@@ -24,6 +24,14 @@
   line-height: var(--font-headline-sm-line-height);
 }
 
+/* 4.3: a flex item does not shrink below its longest word by default, so at
+   320 px with 200 % text "Copenhagen." pushed the headline 6 px past the
+   sheet and the sheet scrolled sideways. With min-width 0 the text wraps
+   (body breaks a word that cannot fit, #110). */
+.title > span {
+  min-width: 0;
+}
+
 .title:focus {
   outline: none;
 }
