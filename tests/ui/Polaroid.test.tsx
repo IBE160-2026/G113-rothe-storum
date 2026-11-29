@@ -124,6 +124,14 @@ describe("Polaroid empty tile", () => {
       screen.queryByRole("button", { name: copy.polaroid.empty }),
     ).not.toBeInTheDocument();
   });
+
+  it("shows the caller's text instead of the default when given one (Story 3.3, D7)", () => {
+    render(<EmptyPolaroid text="No photos this time. Sights are optional." />);
+    expect(
+      screen.getByText("No photos this time. Sights are optional."),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(copy.polaroid.empty)).not.toBeInTheDocument();
+  });
 });
 
 describe("unknown sight", () => {

@@ -5,6 +5,9 @@
 // mockups and are listed in spec-1-5 (intro steps from screens-core S2, the
 // passport help line from screens-ext-1 X1a).
 // Story 1.6 adds `map.*` (panel, chips, key), `status.*` and `route.*`.
+// Story 3.3 adds `sum.*` (Journey summary) and the menu's "New journey" row,
+// and removes the temporary `end.*` strings of Story 1.7: EXPERIENCE uses the
+// `end.*` keys for the Can't-continue sheet, which Story 3.2 adds.
 
 /** `{money}`, `{price}`: "€" + whole euros with a thousands comma. */
 function euros(amount: number): string {
@@ -14,6 +17,11 @@ function euros(amount: number): string {
 /** `{days}`: "1 day" / "{n} days". */
 function dayCount(n: number): string {
   return n === 1 ? "1 day" : `${n} days`;
+}
+
+/** `{stamps}`: "No stamps" / "1 stamp" / "{n} stamps". */
+function stampCount(n: number): string {
+  return n === 0 ? "No stamps" : n === 1 ? "1 stamp" : `${n} stamps`;
 }
 
 export const copy = {
@@ -66,6 +74,9 @@ export const copy = {
     open: "Menu",
     title: "Menu",
     howToPlay: "How to play",
+    // Only after the journey has ended (Story 3.3, D5): no confirm, since
+    // nothing can be lost. The in-journey row with its confirm comes later.
+    newJourney: "New journey",
     close: "Close",
   },
   // Polaroid and Polaroid sheet (shared by Stories 2.4, 2.5 and 3.3). The meta
@@ -214,18 +225,70 @@ export const copy = {
     primary: (verb: string, price: number) => `${verb} · ${euros(price)}`,
     notNow: "Not now",
   },
-  // Temporary journey end (Story 1.7) until Stories 3.2 and 3.3: headlines and
-  // labels from EXPERIENCE → sum.*; the full summary is Story 3.3.
-  end: {
-    reached: "What an adventure.",
-    notReached: "Almost there.",
-    failed: "The adventure ends here.",
-    stranded: (city: string) => `Stranded in ${city} — no way home in time.`,
-    outOfDays: (city: string) => `Out of days in ${city}.`,
-    goalReached: "Goal reached",
-    goalNotReached: "Goal not reached",
-    calledHome: "Called home",
-    newJourney: "New journey",
+  // Journey summary (Story 3.3; EXPERIENCE → Copy templates → sum.*). The
+  // numbers (days, stamps, money, the goal, call-home days) come from the game
+  // state and content.config; the UI only formats them.
+  sum: {
+    eyebrow: {
+      home: "Journey complete · home in Bergen",
+      failed: (city: string) => `Journey over · in ${city}`,
+    },
+    reached: {
+      headline: (name: string | null) =>
+        name === null ? "What an adventure." : `What an adventure, ${name}.`,
+      lede: (daysUsed: number, stamps: number, modeWord: string) =>
+        `${dayCount(daysUsed)}, ${stampCount(stamps)}, safely home — a true ${modeWord}.`,
+      goal: "Goal reached",
+    },
+    notReached: {
+      headline: "Almost there.",
+      lede: (stamps: number, toGo: number) =>
+        `${stampCount(stamps)}, safely home — next time, ${toGo} more.`,
+      // Decision N (#66): no "next time" clause after call home; the tag and
+      // the tip carry the lesson. 0 stamps reads "No stamps, safely home." (D9).
+      calledHomeLede: (stamps: number) => `${stampCount(stamps)}, safely home.`,
+      goal: "Goal not reached",
+      calledHome: "Called home",
+    },
+    failed: {
+      headline: "The adventure ends here.",
+      lede: (reason: string) =>
+        `${reason} Every route teaches something — try again?`,
+      stranded: (city: string) => `Stranded in ${city} — no way home in time.`,
+      outOfDays: (city: string) => `Out of days in ${city}.`,
+    },
+    modeWord: { explorer: "explorer", nomad: "nomad" },
+    stats: {
+      // "{daysUsed} days used" · "of {N}", split as in the J1 mockup ("16
+      // days" over "used of 30") so the value fits its tile at 375 px. Read
+      // together it is the same sentence.
+      daysUsed: (n: number) => dayCount(n),
+      ofTotal: (total: number) => `used of ${total}`,
+      money: (amount: number) => euros(amount),
+      leftOver: "left over",
+      // The summary's accessible name (D8; EXPERIENCE → `{name}`): "{name}'s
+      // journey" only when a name was given, otherwise "Your journey".
+      journey: (name: string | null) =>
+        name === null ? "Your journey" : `${name}'s journey`,
+    },
+    passport: {
+      mode: { explorer: "EXPLORER PASSPORT", nomad: "NOMAD PASSPORT" },
+      count: (n: number, goal: number) => `${n}/${goal}`,
+      // EXPERIENCE → a11y: stamp image "{city} stamp".
+      stamp: (city: string) => `${city} stamp`,
+    },
+    album: "No photos this time. Sights are optional.",
+    tip: {
+      calledHome:
+        "Next time, keep enough for a ticket out before your last city day.",
+      stranded: (callHomeDays: number, lastDay: number) =>
+        `Calling home takes ${dayCount(callHomeDays)}. If you're low on money, call by Day ${lastDay} so you still make it.`,
+    },
+    footer: {
+      line: (startMoney: number) =>
+        `Every journey starts fresh from Bergen with ${euros(startMoney)}.`,
+      newJourney: "New journey",
+    },
   },
   // Before/after boxes (#89): read between the two values instead of "→".
   beforeAfter: {

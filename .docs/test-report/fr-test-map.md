@@ -9,9 +9,9 @@ links here.
 `tests/traceability.test.ts` keeps this map honest: it fails when an SM-1 FR
 has no row, or when a named test file does not exist or no longer contains
 every title in the row's `describe › it` path. Titles are written exactly as
-in the source, so an `it.each` row shows its template (`$name`, `%s`). The
-marker `pending Story 3.3` in the file column is allowed only for FR-14 (spec
-4.1, decision CSE 2026-11-25); Story 3.3 must replace those rows with tests.
+in the source, so an `it.each` row shows its template (`$name`, `%s`). Story
+3.3 replaced the last `pending Story 3.3` rows (FR-14) with tests and removed
+the guard's exception for that marker, so every row must now name a test.
 The number of rows per FR is pinned in `EXPECTED_ROWS` in the guard, so a
 deleted row fails by name; change the count together with the map.
 
@@ -33,6 +33,7 @@ with the story that owns them.
 | FR-1 | Without a name, "Traveller" is used | `tests/rules/startJourney.test.ts` | FR-1 start a journey › traveller name › uses Traveller for %j |
 | FR-1 | The name never affects the rules | `tests/rules/startJourney.test.ts` | FR-1 start a journey › traveller name › never affects the rules: the same actions give the same journey |
 | FR-1 | The name field caps input at 14 and shows the name on the passport preview | `tests/ui/NameField.test.tsx` | FR-1 name rule in the field › updates the counter and the passport preview as the player types |
+| FR-1 | The name is shown in the journey summary, on its passport cover (UI part) | `tests/ui/JourneySummary.test.tsx` | FR-14 FR-1 traveller name › shows the name on the passport cover |
 | FR-4 | Only routes in the route data are shown, with each mode's price and days | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › route query › lists Copenhagen's routes from the real content |
 | FR-4 | A place with no route from here cannot be a travel target | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › rejected › $position → $to by $mode: NO_ROUTE |
 | FR-4 | Unaffordable modes and modes longer than the days remaining are unavailable with the reason | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › rejected › $name: $reason in query and apply |
@@ -54,6 +55,7 @@ with the story that owns them.
 | FR-7 | The travel preview agrees with `apply` on every trip, including the outcome and fail reason (AD-3) | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › travel preview (#71, AD-3) › agrees with apply on every trip, including every outcome and fail reason |
 | FR-7 | Before travel home, the game shows the stamp count and asks for confirmation; "Not now" changes nothing (UI part) | `tests/ui/Travel.test.tsx` | Story 1.7 AC2 / FR-7 travel home › Not now returns to the route sheet and nothing changes |
 | FR-7 | Before travel home, the game shows whether the goal will be reached, from `travelPreview()` (UI part) | `tests/ui/RouteSheet.test.tsx` | Story 1.7 / FR-6 FR-7 travelPreview in the route sheet › says the goal will be reached when travelPreview says so |
+| FR-7 | Arriving home shows the journey summary (UI part) | `tests/ui/JourneySummary.test.tsx` | FR-7 FR-13 FR-14 summary in the app › arriving home shows the journey summary |
 | FR-8 | A city day deducts base × cost factor, rounded halves up | `tests/rules/money.test.ts` | FR-8 AD-5 accommodationPrice › accommodationPrice(%d, %s) is %d |
 | FR-8 | The real stays match PRD addendum §2 | `tests/rules/money.test.ts` | FR-8 AD-5 accommodationPrice › gives the stays of PRD addendum §2 for the real content |
 | FR-8 | A city day deducts the stay and adds 1 day | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › stay and stamp › spends a city day in Paris with the real content |
@@ -61,6 +63,8 @@ with the story that owns them.
 | FR-8 | Money equal to the stay is allowed | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › stay and stamp › allows money equal to the stay |
 | FR-8 | Fixed order: the stay first, then the sights from the money left | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › sights › rejects a sight the money left cannot pay |
 | FR-8 | A draft charges nothing until the day is confirmed; the plan says what `apply` would decide | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › query and apply agree (AD-3) › agrees in every cell of the grid over %s |
+| FR-8 | A city-day plan gives the day after the city day from `apply`, also on the last day (#92) | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › queries › gives the day after the city day, with or without sights |
+| FR-8 | A rejected city-day plan keeps today's day (#92) | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › queries › keeps today's day when the plan is rejected: %s |
 | FR-8 | A city day that makes home unreachable in time warns, and is never blocked (Decision M, rules part) | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › home-unreachable warning › warns but does not block when home is out of reach after the day |
 | FR-9 | No action takes money below €0: money equal to the cost reaches exactly €0 | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › travel › allows money equal to the price |
 | FR-9 | No action takes money below €0: a stay and both sights equal to the money | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › sights › allows money equal to the stay and both sights |
@@ -108,10 +112,11 @@ with the story that owns them.
 | FR-14 | The end state holds everything the summary reads: name, stamps, album, days used, money, outcome, `calledHome` (rules part, UJ-1) | `tests/rules/journeys.test.ts` | FR-6 FR-8 FR-10 FR-11 FR-21 FR-22 UJ-1 Ingrid reaches the goal (real content) › ends home after 16 days with €423, 5 stamps, 2 photos and the goal reached |
 | FR-14 | The end state holds `calledHome` and goal not reached after call home (rules part, UJ-2) | `tests/rules/end.test.ts` | FR-11 FR-12 FR-13 UJ-2 Jonas calls home from Rome (real content) › calls home at 10 days: 17 days, 3 stamps, €20, goal not reached |
 | FR-14 | A new journey can be started from an ended one (rules part of "New journey") | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › rejected › rejects everything but startJourney after the journey ended |
-| FR-14 | The summary shows the traveller name, stamps with destination names, the photo album, days used and money left | pending Story 3.3 | — |
-| FR-14 | The summary shows "Goal reached" or "Goal not reached", and "Called home" when relevant (also FR-12) | pending Story 3.3 | — |
-| FR-14 | The summary names the failure reason, "Stranded in {city} …" or "Out of days in {city}." (copy part of FR-13) | pending Story 3.3 | — |
-| FR-14 | The summary offers "New journey" | pending Story 3.3 | — |
+| FR-14 | The summary shows the traveller name, stamps with destination names, the photo album, days used and money left (UJ-1) | `tests/ui/JourneySummary.test.tsx` | FR-14 UJ-1 summary, goal reached › shows the headline, the lede, Goal reached, five named stamps and the album, with no tip or tag |
+| FR-14 | The summary shows "Goal reached" or "Goal not reached", and "Called home" when relevant (also FR-12, UJ-2) | `tests/ui/JourneySummary.test.tsx` | FR-14 FR-12 UJ-2 summary, called home › shows Almost there, the lede with no next-time clause, the tag, two empty slots and the called-home tip |
+| FR-14 | The summary names the failure reason, "Stranded in {city} …" (copy part of FR-13) | `tests/ui/JourneySummary.test.tsx` | FR-13 FR-14 failed summary, stranded and out of days › stranded: the failed eyebrow with the city, the reason, Goal not reached and the stranded tip |
+| FR-14 | The summary names the failure reason, "Out of days in {city}." (copy part of FR-13) | `tests/ui/JourneySummary.test.tsx` | FR-13 FR-14 failed summary, stranded and out of days › out of days: the reason with the city and no tip |
+| FR-14 | The summary offers "New journey", which opens Start with the last name prefilled | `tests/ui/JourneySummary.test.tsx` | FR-7 FR-13 FR-14 summary in the app › New journey opens Start with the last name prefilled |
 | FR-21 | A sight deducts its ticket price and adds no days | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › sights › pays both sights and adds them to the album in order |
 | FR-21 | A sight is unavailable when the money left after the stay is below its price | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › sights › rejects a sight the money left cannot pay |
 | FR-21 | The draft shows the money left for each sight | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › queries › measures moneyLeft from the other selected sights |
@@ -133,9 +138,8 @@ and removes the entry here.
 
 | FR | Consequence | Owner |
 | --- | --- | --- |
-| FR-1 | The name is shown on the passport and in the journey summary (the start-screen preview is mapped above) | Stories 2.5, 3.3 |
+| FR-1 | The name is shown on the Passport screen (the start-screen preview and the journey summary are mapped above) | Story 2.5 |
 | FR-1 | Starting a new journey discards one in progress after the player confirms | [EXT] saved journeys |
-| FR-7 | Arriving home shows the journey summary | Story 3.3 |
 | FR-8 | The City day screen shows the home-unreachable warning from `cityDayStatus().homeUnreachable` (UI part) | Story 2.4 |
 | FR-8 | The UI lets the player pick sights before "End the day" | Story 2.4 |
 | FR-9 | Every city day, sight or call home whose cost exceeds money is shown as unavailable with the reason on screen (travel is mapped above) | Stories 2.4, 3.2 |

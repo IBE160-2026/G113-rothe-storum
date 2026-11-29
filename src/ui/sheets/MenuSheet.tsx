@@ -1,7 +1,9 @@
 // Menu sheet, Story 1.5 part (EXPERIENCE → IA → Menu sheet; Component Patterns
-// → Modal sheet). Only the "How to play" row (FR-2): "Album" and "New journey"
-// with its confirm come with the stories that own the album and the running
-// journey. Modal semantics: role="dialog", aria-modal, labelled by its title;
+// → Modal sheet). The "How to play" row (FR-2), plus, after the journey has
+// ended, "New journey" with no confirm (Story 3.3, D5: the reduced menu of the
+// Journey summary, FR-13; nothing can be lost). "Album" and the in-journey
+// "New journey" with its confirm come with the stories that own the album and
+// the running journey. Modal semantics: role="dialog", aria-modal, labelled by its title;
 // initial focus on the title; Tab wraps inside over every focusable element
 // (focusTrap.ts, #49); Esc, × and the scrim close it.
 // The opener returns focus to its trigger and makes the background inert.
@@ -14,9 +16,14 @@ import styles from "./MenuSheet.module.css";
 interface Props {
   onClose: () => void;
   onHowToPlay: () => void;
+  /**
+   * Shown only once the journey has ended (D5): goes straight to Start. The
+   * caller passes it only then.
+   */
+  onNewJourney?: () => void;
 }
 
-export function MenuSheet({ onClose, onHowToPlay }: Props) {
+export function MenuSheet({ onClose, onHowToPlay, onNewJourney }: Props) {
   const sheetRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
 
@@ -72,6 +79,11 @@ export function MenuSheet({ onClose, onHowToPlay }: Props) {
         <button type="button" className={styles.row} onClick={onHowToPlay}>
           {copy.menu.howToPlay}
         </button>
+        {onNewJourney && (
+          <button type="button" className={styles.row} onClick={onNewJourney}>
+            {copy.menu.newJourney}
+          </button>
+        )}
       </div>
     </div>
   );
