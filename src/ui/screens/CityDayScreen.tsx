@@ -65,10 +65,10 @@ export function CityDayScreen({ game, onBack, onEnd }: Props) {
     .filter((v) => v.selected && !v.inAlbum)
     .map((v) => sightOf(v.id))
     .filter((s) => s !== undefined);
-  // A core city day is one day (FR-8). The plan has no day field yet, so the
-  // UI adds it here until #92 gives `daysUsedAfter` (spec-2-4, deviation).
+  // The day after comes from the rules (#92, `daysUsedAfter`): the UI adds no
+  // day itself (AD-3). Away from home it is never null.
   const dayBefore = dayLabel(game.daysUsed, total);
-  const dayAfter = dayLabel(game.daysUsed + 1, total);
+  const dayAfter = dayLabel(plan.daysUsedAfter ?? game.daysUsed, total);
 
   function toggle(view: SightPlanView) {
     if (view.selected) {
