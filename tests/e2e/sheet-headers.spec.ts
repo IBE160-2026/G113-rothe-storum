@@ -1,0 +1,71 @@
+// Story 4.3 (#97; epic-4-context: "the layout survives 200 % text"): at
+// 320 px with 200 % text a sheet's title next to its × must wrap, not push
+// the × off the screen or make the sheet scroll sideways. Found in the 4.3
+// regression audit of 2026-11-29 (the route sheet's × ended at 333 px of 320).
+import { expect, test, type Page } from "@playwright/test";
+
+/** Text wider than its box, or a scroll container that scrolls sideways. */
+async function sideways(page: Page) {
+  return page.evaluate(() => {
+    const out: string[] = [];
+    const root = document.documentElement;
+    if (root.scrollWidth > root.clientWidth) out.push("page");
+    for (const el of document.querySelectorAll<HTMLElement>("body *")) {
+      if (!(el instanceof HTMLElement) || el.clientWidth === 0) continue;
+      const style = getComputedStyle(el);
+      const scrolls =
+        style.overflowX === "auto" || style.overflowX === "scroll";
+      if (scrolls && el.scrollWidth > el.clientWidth + 1) {
+        out.push(`${el.tagName} ${el.scrollWidth} > ${el.clientWidth}`);
+      }
+    }
+    return out;
+  });
+}
+
+async function startBig(page: Page) {
+  await page.setViewportSize({ width: 320, height: 640 });
+  await page.goto("/");
+  await page.evaluate(() =>
+    window.localStorage.setItem("worldbound.introSeen", "1"),
+  );
+  await page.reload();
+  await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+  await page.getByRole("button", { name: "New journey" }).click();
+}
+
+test("320 px with 200 % text: the route sheet's × stays on screen", async ({
+  page,
+}) => {
+  await startBig(page);
+  await page.getByRole("button", { name: /^Copenhagen/ }).click();
+  const sheet = page.getByRole("dialog", { name: "Bergen → Copenhagen" });
+  await expect(sheet).toBeVisible();
+  expect(await sideways(page)).toEqual([]);
+  const close = sheet.getByRole("button", { name: "Close" });
+  const box = await close.boundingBox();
+  expect(box && box.x + box.width).toBeLessThanOrEqual(320);
+  await close.click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("320 px with 200 % text: the arrival card and the menu fit", async ({
+  page,
+}) => {
+  await startBig(page);
+  await page.getByRole("button", { name: /^Copenhagen/ }).click();
+  await page
+    .locator("label")
+    .filter({ has: page.getByRole("radio", { name: /^Bus/ }) })
+    .click();
+  await page.getByRole("button", { name: "Take the bus · €70" }).click();
+  await expect(
+    page.getByRole("dialog", { name: "Welcome to Copenhagen" }),
+  ).toBeVisible();
+  expect(await sideways(page)).toEqual([]);
+  await page.getByRole("button", { name: "Just passing through" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button", { name: "Menu" }).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  expect(await sideways(page)).toEqual([]);
+});
