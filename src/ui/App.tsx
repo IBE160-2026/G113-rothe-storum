@@ -8,7 +8,11 @@
 // flag and the last name are kept on the device (AD-8).
 // - Starting a journey goes to the Map only when the store shows that
 //   `startJourney` was accepted; on a rejection the player stays on Start (#50).
-import { useRef, useState } from "react";
+// - Story 3.3: once the rules end the journey, the Journey summary replaces
+//   the Map. Its "New journey" (and the reduced menu's, D5) goes to Start with
+//   the last name prefilled from this component's own `name` state. The ended
+//   game stays in the store until the next accepted `startJourney`.
+import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ContentProvider } from "../app/content";
 import { createDeviceStorage, type DeviceStorage } from "../app/storage";
@@ -16,9 +20,11 @@ import { JourneyProvider, useJourney } from "../app/store";
 import { startJourney } from "../rules/apply";
 import { normalizeName } from "../rules/journey";
 import { IntroScreen, type IntroVariant } from "./screens/IntroScreen";
+import { CityDayFlow } from "./screens/CityDayFlow";
 import { MapScreen } from "./screens/MapScreen";
+import { JourneySummary } from "./screens/JourneySummary";
 import { StartScreen } from "./screens/StartScreen";
-import { TemporaryJourneyEnd } from "./screens/TemporaryJourneyEnd";
+import { useBackToClose } from "./hooks/useBackToClose";
 import { MenuSheet } from "./sheets/MenuSheet";
 
 type Screen =
@@ -26,7 +32,9 @@ type Screen =
   | { name: "intro"; variant: IntroVariant }
   /** `startJourney` was dispatched; resolved to "map" or "start" next render. */
   | { name: "starting" }
-  | { name: "map" };
+  | { name: "map" }
+  /** Story 2.4: City day → Day complete, opened by "Plan the day". */
+  | { name: "cityDay" };
 
 function Screens({ storage }: { storage: DeviceStorage }) {
   const { state, dispatch } = useJourney();
@@ -34,6 +42,32 @@ function Screens({ storage }: { storage: DeviceStorage }) {
   const [name, setName] = useState(() => storage.lastName());
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  // Story 2.4: City day and Day complete are screens with one history entry,
+  // so browser Back and Esc return to the Map (EXPERIENCE → Back navigation).
+  const cityDayBack = useBackToClose(() => setScreen({ name: "map" }));
+
+  function openCityDay() {
+    cityDayBack.open();
+    setScreen({ name: "cityDay" });
+  }
+
+  function leaveCityDay() {
+    cityDayBack.close({ silent: true });
+    setScreen({ name: "map" });
+  }
+
+  // #91 review (Christian, finding 1): a city day can end the journey (out of
+  // days, or stranded). The end screen then replaces the flow, but City day's
+  // history entry was still there: the next Back (on the end screen, on Start
+  // or in the next journey) ran `setScreen("map")`. Pop it silently, as a
+  // confirmed trip pops its sheet's entry (#65). A second call is a no-op.
+  const ended = state.game !== null && state.game.outcome !== null;
+  const closeCityDayBack = cityDayBack.close;
+  useEffect(() => {
+    if (screen.name === "cityDay" && ended) {
+      closeCityDayBack({ silent: true });
+    }
+  }, [screen.name, ended, closeCityDayBack]);
 
   function beginJourney() {
     dispatch(startJourney({ name }));
@@ -91,35 +125,49 @@ function Screens({ storage }: { storage: DeviceStorage }) {
         />
       );
     case "map":
-      // Story 1.7: once the rules end the journey, show the TEMPORARY end
-      // screen until Stories 3.2 and 3.3 (spec-1-7). "New journey" goes to
-      // Start, where the last name is prefilled.
-      if (state.game !== null && state.game.outcome !== null) {
-        return (
-          <TemporaryJourneyEnd
-            game={state.game}
-            onNewJourney={() => setScreen({ name: "start" })}
-          />
-        );
+    case "cityDay": {
+      const howToPlay = () => {
+        setMenuOpen(false);
+        setScreen({ name: "intro", variant: "inJourney" });
+      };
+      const toStart = () => {
+        setMenuOpen(false);
+        setScreen({ name: "start" });
+      };
+      // Story 2.4: "‹ Map" and "Back to the map" return to the Map, which
+      // focuses its headline when it mounts. Once the rules end the journey
+      // (also by a city day), the Journey summary replaces both (Story 3.3).
+      if (screen.name === "cityDay" && !ended) {
+        return <CityDayFlow onDone={leaveCityDay} />;
       }
       return (
         <>
-          <MapScreen
-            onOpenMenu={() => setMenuOpen(true)}
-            menuButtonRef={menuButtonRef}
-            inert={menuOpen}
-          />
+          {state.game !== null && ended ? (
+            <JourneySummary
+              game={state.game}
+              onNewJourney={toStart}
+              onOpenMenu={() => setMenuOpen(true)}
+              menuButtonRef={menuButtonRef}
+              inert={menuOpen}
+            />
+          ) : (
+            <MapScreen
+              onOpenMenu={() => setMenuOpen(true)}
+              menuButtonRef={menuButtonRef}
+              inert={menuOpen}
+              onPlanDay={openCityDay}
+            />
+          )}
           {menuOpen && (
             <MenuSheet
               onClose={closeMenu}
-              onHowToPlay={() => {
-                setMenuOpen(false);
-                setScreen({ name: "intro", variant: "inJourney" });
-              }}
+              onHowToPlay={howToPlay}
+              onNewJourney={ended ? toStart : undefined}
             />
           )}
         </>
       );
+    }
   }
 }
 

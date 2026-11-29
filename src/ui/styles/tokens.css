@@ -340,4 +340,9 @@ body {
   font-family: var(--font-body-family);
   font-size: var(--font-body-size);
   line-height: var(--font-body-line-height);
+  /* Story 4.3 (#97): at 320 px with 200 % text a long word ("Copenhagen" in
+     a headline, the day chip) is wider than its box. Break such a word
+     rather than letting it run out of its box or off the screen; words that
+     fit are never broken. */
+  overflow-wrap: break-word;
 }

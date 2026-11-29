@@ -391,6 +391,7 @@ describe("FR-8 FR-9 FR-10 FR-21 FR-22 city day", () => {
         stay: 50,
         total: 50,
         moneyAfter: 50,
+        daysUsedAfter: 1,
         sights: [
           {
             id: "alpha-one",
@@ -500,9 +501,48 @@ describe("FR-8 FR-9 FR-10 FR-21 FR-22 city day", () => {
         stay: null,
         total: null,
         moneyAfter: null,
+        daysUsedAfter: null,
         sights: [],
       });
     });
+
+    // #92: the day after a city day comes from the rules, not the UI (AD-3).
+    it("gives the day after the city day, with or without sights", () => {
+      const { content, state } = atAlpha({ money: 200, daysUsed: 3 });
+      expect(planFrozen(state, [], content)).toMatchObject({
+        ok: true,
+        daysUsedAfter: 4,
+      });
+      expect(
+        planFrozen(state, ["alpha-one", "alpha-two"], content),
+      ).toMatchObject({ ok: true, daysUsedAfter: 4 });
+      // The last day (10 in valid-small): the city day uses it.
+      const last = atAlpha({ money: 200, daysUsed: 9 });
+      expect(planFrozen(last.state, [], last.content)).toMatchObject({
+        ok: true,
+        daysUsedAfter: 10,
+      });
+    });
+
+    it.each<[string, Partial<GameState>, string[]]>([
+      ["NOT_ENOUGH_DAYS", { daysUsed: 10 }, []],
+      ["NOT_ENOUGH_MONEY", { money: 10, daysUsed: 3 }, []],
+      ["INVALID_SIGHTS", { daysUsed: 3 }, ["beta-town-one"]],
+      [
+        "ALREADY_IN_ALBUM",
+        { daysUsed: 3, album: [{ id: "alpha-one", day: 1 }] },
+        ["alpha-one"],
+      ],
+      ["JOURNEY_ENDED", { daysUsed: 3, outcome: "goalNotReached" }, []],
+    ])(
+      "keeps today's day when the plan is rejected: %s",
+      (reason, patch, sightIds) => {
+        const { content, state } = atAlpha(patch);
+        const plan = planFrozen(state, sightIds, content);
+        expect(plan.reason).toBe(reason);
+        expect(plan.daysUsedAfter).toBe(patch.daysUsed);
+      },
+    );
   });
 
   describe("query and apply agree (AD-3)", () => {
@@ -608,6 +648,15 @@ describe("FR-8 FR-9 FR-10 FR-21 FR-22 city day", () => {
             expect(plan.moneyAfter).toBe(result.state.money);
             expect(result.state.money).toBeGreaterThanOrEqual(0);
           }
+          // #92: the day after is what apply leaves; today's day when the
+          // city day is rejected; null only at home.
+          expect(plan.daysUsedAfter).toBe(
+            state.position === content.home.id
+              ? null
+              : result.ok
+                ? result.state.daysUsed
+                : state.daysUsed,
+          );
           if (status.available && plan.reason !== "INVALID_SIGHTS") {
             const selected = plan.sights.filter((s) => s.selected);
             expect(plan.ok).toBe(selected.every((s) => s.available));

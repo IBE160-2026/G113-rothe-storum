@@ -279,6 +279,13 @@ export interface CityDayPlan {
   total: number | null;
   /** `money − total`; negative only when `ok` is false. */
   moneyAfter: number | null;
+  /**
+   * Days used after the city day, as `apply(spendCityDay({ sightIds }))`
+   * leaves them (`daysUsed + 1` in the core, FR-8). When `ok` is false, today's
+   * `daysUsed`, since the day does not happen (as `travelPreview`). `null` only
+   * at home. The UI shows the label `min(daysUsedAfter + 1, N)` (#92).
+   */
+  daysUsedAfter: number | null;
   /** This destination's sights in content order; empty at home. */
   sights: SightPlanView[];
 }

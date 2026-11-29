@@ -88,15 +88,13 @@ for (const scheme of ["light", "dark"] as const) {
     expect(await lowContrast(page), "the route sheet").toEqual([]);
     await page.getByRole("radio", { name: /^Bus/ }).check({ force: true });
     await page.getByRole("button", { name: "Take the bus · €70" }).click();
-    // Story 2.3 (#83): check and close the arrival card when there is one
-    // (Christian's review of #98, the same applies here).
+    // Story 2.3 (#83, merged): the arrival card opens after the trip. Wait
+    // for it, measure it and close it (Christian's review of #99).
     const arrival = page.getByRole("dialog", { name: "Welcome to Copenhagen" });
-    if ((await arrival.count()) > 0) {
-      expect(await lowContrast(page), "the arrival card").toEqual([]);
-      await arrival
-        .getByRole("button", { name: "Just passing through" })
-        .click();
-    }
+    await expect(arrival).toBeVisible();
+    expect(await lowContrast(page), "the arrival card").toEqual([]);
+    await arrival.getByRole("button", { name: "Just passing through" }).click();
+    await expect(arrival).toHaveCount(0);
     await page.getByRole("button", { name: /^Bergen/ }).click();
     await page.getByRole("radio", { name: /^Train/ }).check({ force: true });
     await page.getByRole("button", { name: "Continue · €110" }).click();

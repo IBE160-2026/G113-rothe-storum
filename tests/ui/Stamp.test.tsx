@@ -49,11 +49,17 @@ describe("Stamp", () => {
     }
   });
 
-  it("has a fixed angle of 0°: no rotation until stampAngle exists (D3)", () => {
+  it("keeps 0° without an angle: no rotation (D3)", () => {
     render(<Stamp code="PAR" label="Paris stamp" />);
     const stamp = screen.getByRole("img", { name: "Paris stamp" });
     expect(stamp).not.toHaveAttribute("transform");
     expect(stamp).not.toHaveAttribute("style");
+  });
+
+  it("rotates by the angle it is given, in degrees (D3, #78)", () => {
+    render(<Stamp code="CPH" label="Copenhagen stamp" angle={-10} />);
+    const stamp = screen.getByRole("img", { name: "Copenhagen stamp" });
+    expect(stamp.style.transform).toBe("rotate(-10deg)");
   });
 });
 
