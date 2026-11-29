@@ -5,6 +5,7 @@
 // shows the stamp, and "Back to the map" returns to a Map that shows it.
 // "‹ Map" changes nothing. UJ-1, steps 4–5 (EXPERIENCE → Key flows).
 import {
+  act,
   fireEvent,
   render,
   screen,
@@ -32,6 +33,23 @@ function travelToCopenhagen() {
     screen.getByRole("button", {
       name: copy.route.primary(copy.route.verb.bus, 70),
     }),
+  );
+}
+
+/** A bus to `city` from the route sheet, then "Just passing through". */
+async function busAndPassThrough(city: string) {
+  fireEvent.click(screen.getByRole("button", { name: new RegExp(`^${city}`) }));
+  fireEvent.click(screen.getByRole("radio", { name: /^Bus/ }));
+  fireEvent.click(
+    screen.getByRole("button", {
+      name: copy.route.primary(copy.route.verb.bus, 70),
+    }),
+  );
+  fireEvent.click(
+    await screen.findByRole("button", { name: copy.arrival.passThrough }),
+  );
+  await waitFor(() =>
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
   );
 }
 
@@ -224,6 +242,62 @@ describe("Story 2.4 in the app / UJ-1 steps 4–5", () => {
     window.history.back();
     expect(
       await screen.findByRole("heading", { level: 1, name: copy.map.heading }),
+    ).toBeInTheDocument();
+  });
+
+  it("a city day that ends the journey pops City day's history entry (#91 review)", async () => {
+    // Out of days in Paris (the pre-playtest e2e script): 14 buses reach Day
+    // 29 with €520; the second city day there uses the last day.
+    const push = vi.spyOn(window.history, "pushState");
+    const back = vi.spyOn(window.history, "back");
+    startOnMap();
+    await busAndPassThrough("Copenhagen");
+    for (let i = 0; i < 13; i++) {
+      await busAndPassThrough(i % 2 === 0 ? "Paris" : "Copenhagen");
+    }
+    expect(screen.getByText(copy.status.day(29, 30))).toBeInTheDocument();
+    const planDay = () =>
+      fireEvent.click(
+        within(
+          screen.getByRole("region", {
+            name: copy.map.card.title("Paris", 80),
+          }),
+        ).getByRole("button", { name: copy.map.card.planDay }),
+      );
+
+    planDay();
+    fireEvent.click(
+      await screen.findByRole("button", { name: copy.cityDay.endDay(80) }),
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: copy.dayComplete.backToMap }),
+    );
+    await screen.findByRole("heading", { level: 1, name: copy.map.heading });
+    planDay();
+    fireEvent.click(
+      await screen.findByRole("button", { name: copy.cityDay.endDay(80) }),
+    );
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: copy.end.failed }),
+    ).toBeInTheDocument();
+    // Every entry pushed for a sheet or City day is popped again.
+    await waitFor(() =>
+      expect(back.mock.calls.length).toBe(push.mock.calls.length),
+    );
+
+    // Back on Start no longer jumps to the Map (or the old end screen).
+    fireEvent.click(screen.getByRole("button", { name: copy.end.newJourney }));
+    expect(
+      screen.getByRole("button", { name: copy.start.newJourney }),
+    ).toBeInTheDocument();
+    // A Back arrives (synchronously, so nothing is left to chance): no
+    // instance owns an entry any more, so nothing reacts.
+    act(() => {
+      window.dispatchEvent(new PopStateEvent("popstate"));
+    });
+    expect(
+      screen.getByRole("button", { name: copy.start.newJourney }),
     ).toBeInTheDocument();
   });
 });
