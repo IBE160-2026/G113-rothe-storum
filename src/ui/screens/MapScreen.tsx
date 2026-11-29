@@ -40,6 +40,7 @@ import { WorldMap } from "../components/WorldMap";
 import { copy } from "../copy";
 import { dayLabel } from "../dayLabel";
 import { useBackToClose } from "../hooks/useBackToClose";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { ArrivalSheet, type ArrivalTrip } from "../sheets/ArrivalSheet";
 import { RouteSheet } from "../sheets/RouteSheet";
 import controls from "../styles/controls.module.css";
@@ -86,6 +87,7 @@ export function MapScreen({
   useEffect(() => {
     headingRef.current?.focus();
   }, []);
+  useDocumentTitle(copy.titles.map);
 
   if (game === null) return null;
 

@@ -294,6 +294,18 @@ export const copy = {
   beforeAfter: {
     to: "to",
   },
+  // Story 4.3: `document.title` per screen, "<screen name> — Worldbound"
+  // (EXPERIENCE → Focus on change). The names are the screens of EXPERIENCE
+  // → IA ("City day", "Journey summary"), not their headlines. Start keeps
+  // the game's name (start.title). Sheets set no title.
+  titles: {
+    intro: "How to play — Worldbound",
+    map: "Map — Worldbound",
+    cityDay: (city: string) => `City day in ${city} — Worldbound`,
+    dayComplete: "Day complete — Worldbound",
+    journeySummary: "Journey summary — Worldbound",
+    error: "Travel interrupted — Worldbound",
+  },
   error: {
     title: "Travel interrupted",
     // #37: a reload cannot fix invalid content (it is bundled at build time),
@@ -370,6 +382,5 @@ export const copy = {
     backToMap: "Back to the map",
     amount: (amount: number) => euros(amount),
     day: (n: number) => `Day ${n}`,
-    pageTitle: "Day complete — Worldbound",
   },
 } as const;

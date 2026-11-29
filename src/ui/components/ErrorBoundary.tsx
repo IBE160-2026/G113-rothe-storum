@@ -5,6 +5,7 @@
 import { Component, type ReactNode } from "react";
 import { ContentError } from "../../app/content";
 import { copy } from "../copy";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import styles from "./ErrorBoundary.module.css";
 
 interface Props {
@@ -15,6 +16,21 @@ interface Props {
 
 interface State {
   hasError: boolean;
+}
+
+/** The fallback screen, a function component so it can set the title. */
+function ErrorFallback({ onReload }: { onReload: () => void }) {
+  // #105 review, finding 2: the title of the screen that failed must not stay.
+  useDocumentTitle(copy.titles.error);
+  return (
+    <main className={styles.screen}>
+      <h1 className={styles.title}>{copy.error.title}</h1>
+      <p className={styles.body}>{copy.error.body}</p>
+      <button type="button" className={styles.reload} onClick={onReload}>
+        {copy.error.reload}
+      </button>
+    </main>
+  );
 }
 
 export class ErrorBoundary extends Component<Props, State> {
@@ -35,14 +51,6 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (!this.state.hasError) return this.props.children;
     const onReload = this.props.onReload ?? (() => location.reload());
-    return (
-      <main className={styles.screen}>
-        <h1 className={styles.title}>{copy.error.title}</h1>
-        <p className={styles.body}>{copy.error.body}</p>
-        <button type="button" className={styles.reload} onClick={onReload}>
-          {copy.error.reload}
-        </button>
-      </main>
-    );
+    return <ErrorFallback onReload={onReload} />;
   }
 }

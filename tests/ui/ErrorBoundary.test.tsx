@@ -93,6 +93,16 @@ describe("AR-10 error boundary", () => {
     );
   });
 
+  it("sets the error title, not the failed screen's (#105 review)", () => {
+    document.title = "City day in Copenhagen — Worldbound";
+    render(
+      <ErrorBoundary>
+        <Thrower />
+      </ErrorBoundary>,
+    );
+    expect(document.title).toBe(copy.titles.error);
+  });
+
   it("calls onReload when Reload is pressed", () => {
     const onReload = vi.fn();
     render(
