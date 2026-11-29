@@ -144,7 +144,8 @@ for (const reducedMotion of ["reduce", "no-preference"] as const) {
       .getByRole("button", { name: "Plan the day" })
       .click();
     await page.getByRole("button", { name: "End the day — €90" }).click();
-    const stamp = page.locator("svg[viewBox='0 0 50 50']").first();
+    // The 96 px landing stamp (the strip's stamps are small).
+    const stamp = page.locator("svg[viewBox='0 0 50 50'][width='96']");
     await expect(stamp).toBeVisible();
     const animation = await stamp.evaluate(
       (el) => getComputedStyle(el.parentElement as Element).animationName,

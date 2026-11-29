@@ -12,6 +12,7 @@ import {
   expectStatus,
   noHorizontalScroll,
   passThrough,
+  passport,
   pickMode,
   start,
   startsWith,
@@ -104,8 +105,6 @@ test.describe("Story 4.4 preparation at 375 × 812", () => {
     await expect(page.getByLabel(/Your name/)).toHaveValue("Ada");
     await page.getByRole("button", { name: "New journey" }).click();
     await expectStatus(page, 1, "€1,500");
-    await expect(
-      page.getByRole("img", { name: "Explorer passport, 0 of 5 stamps" }),
-    ).toBeVisible();
+    await expect(passport(page, 0, [])).toBeVisible();
   });
 });

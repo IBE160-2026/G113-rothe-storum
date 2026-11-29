@@ -144,10 +144,13 @@ export async function cityDay(
   ).toBeFocused();
 }
 
-/** The passport strip's accessible name. */
+/**
+ * The passport strip by its accessible name: an image on City day and Day
+ * complete, a button that opens the Passport on the Map (Story 2.5).
+ */
 export const passport = (page: Page, n: number, cities: string[]) =>
-  page.getByRole("img", {
-    name:
-      `Explorer passport, ${n} of 5 stamps` +
+  page.getByLabel(
+    `Explorer passport, ${n} of 5 stamps` +
       (cities.length ? `: ${cities.join(", ")}` : ""),
-  });
+    { exact: true },
+  );
