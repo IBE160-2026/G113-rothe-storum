@@ -50,20 +50,32 @@
   list-style: none;
 }
 
+/* 4.3: at 320 px with 200 % text "Copenhagen" with "Not enough money" was
+   wider than the panel (the chip ended past the screen edge). A chip is never
+   wider than the panel; its reason wraps under the city name instead. */
+.chips > li {
+  max-width: 100%;
+}
+
 .chip {
   composes: focusRing from "../styles/controls.module.css";
   display: inline-flex;
+  flex-wrap: wrap;
+  max-width: 100%;
   align-items: baseline;
   gap: var(--space-2);
   box-sizing: border-box;
   min-height: var(--space-touch-min);
   padding: 0 var(--space-3);
   border: 1px solid var(--color-rule);
-  border-radius: var(--radius-full);
+  /* Half the one-line height: the same pill on one line, a rounded box when
+     the reason wraps (200 % text). */
+  border-radius: calc(var(--space-touch-min) / 2);
   background: var(--color-surface-row);
   color: var(--color-ink);
   font: inherit;
   line-height: var(--space-touch-min);
+  text-align: start;
   cursor: pointer;
 }
 
