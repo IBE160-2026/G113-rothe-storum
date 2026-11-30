@@ -76,3 +76,16 @@
   stroke: var(--color-background);
   stroke-width: 1.4px;
 }
+
+/* Story 2.5, D2: "stamped" under a stamped place's name, in ink-muted with
+   the same paper halo (DESIGN → Map → Markers). 7 units ≈ 11 px at 375 px
+   (NFR-5). */
+.subLabel {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-map-label-family);
+  font-size: 7px;
+  font-weight: 400;
+  paint-order: stroke;
+  stroke: var(--color-background);
+  stroke-width: 1.4px;
+}

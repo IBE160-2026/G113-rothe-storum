@@ -20,12 +20,24 @@
 // sheets share one useBackToClose, so the late popstate of the route sheet
 // that a trip closes cannot close the arrival card that replaces it (the
 // deferred push from the #73 review, finding 1).
+// Story 2.5: the passport strip is a button that opens the Passport on the
+// Stamps tab (`onOpenPassport`); the App returns focus to it on the way back.
+// Story 3.2 (FR-12, spec-3-2): while callHomeStatus().offered holds, the Call
+// home sheet opens by itself once per stay (App keeps "done for this stay",
+// the place id, so it survives remounts), never over another sheet: after the
+// arrival card closes, or when the Map mounts with the offer pending (back
+// from City day). It reopens from "Call home" on the city-day card (its own
+// sheet, focus returns to the button) and in the route sheet (swapped
+// content, D1). Confirming dispatches `callHome` (apply decides) and the
+// Journey summary replaces the Map. A trip that ends the journey away from
+// home opens no arrival card (D4); App shows the Can't-continue sheet.
 import { useEffect, useRef, useState, type Ref } from "react";
 import { flushSync } from "react-dom";
 import { useContent } from "../../app/content";
 import { useJourney } from "../../app/store";
-import { apply, travel } from "../../rules/apply";
+import { apply, callHome, travel } from "../../rules/apply";
 import {
+  callHomeStatus,
   cityDayStatus,
   daysTotal,
   routesFrom,
@@ -42,6 +54,8 @@ import { dayLabel } from "../dayLabel";
 import { useBackToClose } from "../hooks/useBackToClose";
 import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { ArrivalSheet, type ArrivalTrip } from "../sheets/ArrivalSheet";
+import type { StampView } from "../sheets/CallHome";
+import { CallHomeSheet } from "../sheets/CallHomeSheet";
 import { RouteSheet } from "../sheets/RouteSheet";
 import controls from "../styles/controls.module.css";
 import styles from "./MapScreen.module.css";
@@ -54,19 +68,35 @@ interface Props {
   inert: boolean;
   /** "Plan the day": opens City day (Story 2.4). */
   onPlanDay?: () => void;
+  /** The passport strip: opens the Passport on the Stamps tab (Story 2.5). */
+  onOpenPassport?: () => void;
+  /** The strip button, so focus can return to it from the Passport. */
+  passportButtonRef?: Ref<HTMLButtonElement>;
+  /**
+   * The place where the Call home sheet already opened by itself during this
+   * stay (Story 3.2), kept by App so it survives the Map's remounts.
+   */
+  callHomeAutoShownAt: PlaceId | null;
+  /** Called when the Call home sheet opens by itself at `place`. */
+  onCallHomeAutoShown: (place: PlaceId) => void;
 }
 
 /** The one sheet open over the Map, if any. */
 type Sheet =
   | { kind: "route"; to: PlaceId }
   | { kind: "arrival"; trip: ArrivalTrip }
-  | { kind: "about" };
+  | { kind: "about" }
+  | { kind: "callHome" };
 
 export function MapScreen({
   onOpenMenu,
   menuButtonRef,
   inert,
   onPlanDay,
+  onOpenPassport,
+  passportButtonRef,
+  callHomeAutoShownAt,
+  onCallHomeAutoShown,
 }: Props) {
   const content = useContent();
   const { state, dispatch } = useJourney();
@@ -89,6 +119,29 @@ export function MapScreen({
   }, []);
   useDocumentTitle(copy.titles.map);
 
+  const position = game?.position ?? null;
+  const offered = game !== null && callHomeStatus(game, content).offered;
+  const autoPending =
+    offered && position !== null && callHomeAutoShownAt !== position;
+  const openBack = back.open;
+
+  // Story 3.2: the once-per-stay auto-open. It waits until no sheet is open
+  // (the arrival card closes first, D4) and the menu is closed. The push is
+  // deferred to a timer that the cleanup cancels, so StrictMode's double
+  // effect pushes one history entry, not two, and never right before the
+  // hook's own unmount cleanup pops it (useBackToClose: never push from an
+  // effect without a guard).
+  useEffect(() => {
+    if (!autoPending || position === null || sheet !== null || inert) return;
+    const timer = window.setTimeout(() => {
+      openerRef.current = headingRef.current;
+      openBack();
+      setSheet({ kind: "callHome" });
+      onCallHomeAutoShown(position);
+    }, 0);
+    return () => window.clearTimeout(timer);
+  }, [autoPending, position, sheet, inert, openBack, onCallHomeAutoShown]);
+
   if (game === null) return null;
 
   const routes = routesFrom(game, content);
@@ -104,6 +157,17 @@ export function MapScreen({
   const cityDay = cityDayStatus(game, content);
   const stampedHere = game.stamps.some((s) => s.id === game.position);
   const total = daysTotal(game, content);
+  const callStatus = callHomeStatus(game, content);
+  const destinationsById = new Map(content.destinations.map((d) => [d.id, d]));
+  const stampViews: StampView[] = game.stamps.map((s) => {
+    const dest = destinationsById.get(s.id);
+    return {
+      id: s.id,
+      name: dest?.name ?? s.id,
+      code: dest?.iata ?? s.id.slice(0, 3).toUpperCase(),
+      angle: dest?.stampAngle ?? 0,
+    };
+  });
 
   function open(to: PlaceId, opener: HTMLElement | null) {
     openerRef.current = opener;
@@ -115,6 +179,28 @@ export function MapScreen({
     openerRef.current = opener;
     back.open();
     setSheet({ kind: "about" });
+  }
+
+  /** "Call home" on the city-day card: the Call home sheet (Story 3.2). */
+  function openCallHome(opener: HTMLElement) {
+    openerRef.current = opener;
+    back.open();
+    setSheet({ kind: "callHome" });
+  }
+
+  /**
+   * Confirms call home (FR-12). The button is usable only when
+   * callHomeStatus().available, the same check as apply (AD-3). The journey
+   * ends, so the Journey summary replaces the Map; the sheet's entry is
+   * popped silently first, as for a confirmed trip (#65, #73).
+   */
+  function confirmCallHome() {
+    if (!callStatus.available) return;
+    back.close({ silent: true });
+    flushSync(() => {
+      dispatch(callHome());
+      setSheet(null);
+    });
   }
 
   /**
@@ -144,9 +230,13 @@ export function MapScreen({
     // (apply, AD-3), so the arrival card opens only for a trip the rules
     // accept. A rejected trip must not leave the Map inert with no sheet, or
     // show an arrival card for a trip that did not happen.
-    const accepted = apply(game, travel({ to, mode }), content).ok;
+    const result = apply(game, travel({ to, mode }), content);
+    const accepted = result.ok;
+    // Story 3.2, D4: a trip that ends the journey away from home has no
+    // arrival; App shows the Can't-continue sheet instead.
+    const ends = result.ok && result.state.outcome !== null;
     const arrival: ArrivalTrip | null =
-      accepted && !toHome && option !== undefined
+      accepted && !ends && !toHome && option !== undefined
         ? { mode, from: here, days: option.days, price: option.price }
         : null;
     openerRef.current = headingRef.current;
@@ -160,8 +250,9 @@ export function MapScreen({
       // Story 2.3: a trip to a destination opens the arrival card at once.
       setSheet(arrival ? { kind: "arrival", trip: arrival } : null);
     });
-    // A trip that ends the journey has replaced the Map (refs are null).
-    if (headingRef.current === null) return;
+    // A trip that ends the journey has replaced the Map (refs are null), or
+    // App shows the Can't-continue sheet over it, which takes the focus.
+    if (ends || headingRef.current === null) return;
     if (arrival === null) headingRef.current.focus();
     // The arrival card's entry; pushed after the route sheet's popstate.
     else back.open();
@@ -198,7 +289,11 @@ export function MapScreen({
           {copy.map.heading}
         </h1>
         <p className={controls.visuallyHidden}>{copy.map.srWhere(here)}</p>
-        <StatusBar game={game} />
+        <StatusBar
+          game={game}
+          onOpenPassport={onOpenPassport}
+          passportButtonRef={passportButtonRef}
+        />
         <WorldMap
           content={content}
           game={game}
@@ -220,6 +315,7 @@ export function MapScreen({
             money={game.money}
             onPlanDay={onPlanDay}
             onAbout={openAbout}
+            onCallHome={offered ? openCallHome : undefined}
           />
         )}
         <RestingPanel
@@ -246,6 +342,29 @@ export function MapScreen({
           goalStamps={content.config.goalStamps}
           onRequestClose={requestClose}
           onConfirm={(mode) => confirmTravel(openRoute.to, mode)}
+          callHome={
+            offered
+              ? {
+                  status: callStatus,
+                  stamps: stampViews,
+                  homeName: content.home.name,
+                  onConfirm: confirmCallHome,
+                }
+              : undefined
+          }
+        />
+      )}
+      {sheet?.kind === "callHome" && offered && (
+        <CallHomeSheet
+          status={callStatus}
+          daysUsed={game.daysUsed}
+          daysTotal={total}
+          stamps={stampViews}
+          goalStamps={content.config.goalStamps}
+          homeName={content.home.name}
+          money={game.money}
+          onClose={requestClose}
+          onConfirm={confirmCallHome}
         />
       )}
       {destination &&

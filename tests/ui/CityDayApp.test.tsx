@@ -110,7 +110,7 @@ describe("Story 2.4 in the app / UJ-1 steps 4–5", () => {
     expect(screen.getByText(copy.status.day(4, 30))).toBeInTheDocument();
     expect(screen.getByText("€1,340")).toBeInTheDocument();
     expect(
-      screen.getByRole("img", {
+      screen.getByRole("button", {
         name: copy.status.stripLabel(1, 5, ["Copenhagen"]),
       }),
     ).toBeInTheDocument();
@@ -278,8 +278,15 @@ describe("Story 2.4 in the app / UJ-1 steps 4–5", () => {
       await screen.findByRole("button", { name: copy.cityDay.endDay(80) }),
     );
 
+    // Story 3.2 (D4): Can't-continue first, then the Journey summary.
+    fireEvent.click(
+      await screen.findByRole("button", { name: copy.end.seeJourney }),
+    );
     expect(
-      screen.getByRole("heading", { level: 1, name: copy.sum.failed.headline }),
+      await screen.findByRole("heading", {
+        level: 1,
+        name: copy.sum.failed.headline,
+      }),
     ).toBeInTheDocument();
     // Every entry pushed for a sheet or City day is popped again.
     await waitFor(() =>

@@ -78,3 +78,23 @@
   color: var(--color-ink-muted);
   font-size: var(--font-meta-size);
 }
+
+/* Story 3.2: DESIGN → City-day card, Call home variant: button-secondary
+   with an ochre phone icon. */
+.secondary {
+  composes: focusRing from "../styles/controls.module.css";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--space-button-height-secondary);
+  padding: 0 var(--space-4);
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-button-family);
+  font-size: var(--font-button-size);
+  font-weight: var(--font-button-weight);
+  cursor: pointer;
+}

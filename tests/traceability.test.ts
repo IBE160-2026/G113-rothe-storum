@@ -33,19 +33,19 @@ const SM1_FRS = [
  * a UI story that moves a Flagged consequence into the table adds 1 here.
  */
 const EXPECTED_ROWS: Record<string, number> = {
-  "FR-1": 8,
+  "FR-1": 9,
   "FR-4": 9,
   "FR-6": 5,
   "FR-7": 8,
   "FR-8": 12,
-  "FR-9": 6,
+  "FR-9": 7,
   "FR-10": 6,
   "FR-11": 8,
-  "FR-12": 12,
-  "FR-13": 11,
+  "FR-12": 19,
+  "FR-13": 16,
   "FR-14": 8,
   "FR-21": 6,
-  "FR-22": 4,
+  "FR-22": 8,
 };
 
 interface MapRow {

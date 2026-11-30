@@ -6,6 +6,10 @@
 // region data and viaCities. Europe's markers sit a few px apart, so per Tap
 // rule 2 they are decorative; the destination chips are the full path.
 // The SVG is aria-hidden (EXPERIENCE → Map); pointer-only marker targets.
+// Story 2.5, D2 (FR-3): where a name label is drawn (the current position or
+// a pointer target), a stamped place gets a second, muted line "stamped"
+// (DESIGN → Map → Markers). Overlapping Europe markers have no label.
+import { copy } from "../copy";
 import type { Content, GameState, PlaceId, RouteView } from "../../rules/types";
 import styles from "./WorldMap.module.css";
 
@@ -135,6 +139,15 @@ export function WorldMap({ content, game, routes, onSelect }: Props) {
       {places.map((place) => {
         const state = markerState(place, game, routedIds, content.home.id);
         const target = isTarget(place, places, state);
+        const stamped = game.stamps.some((s) => s.id === place.id);
+        const labelY = place.y + MARKER_RADIUS + 5;
+        // Below the name, unless that leaves the view (Sydney): then above
+        // the marker.
+        const subBelow = labelY + 7;
+        const subLabelY =
+          subBelow > VIEW.y + VIEW.height
+            ? place.y - MARKER_RADIUS - 2
+            : subBelow;
         return (
           <g
             key={place.id}
@@ -157,10 +170,21 @@ export function WorldMap({ content, game, routes, onSelect }: Props) {
               <text
                 className={styles.label}
                 x={place.x}
-                y={place.y + MARKER_RADIUS + 5}
+                y={labelY}
                 textAnchor={labelAnchor(place.x)}
               >
                 {place.name}
+              </text>
+            )}
+            {(state === "current" || target) && stamped && (
+              <text
+                className={styles.subLabel}
+                x={place.x}
+                y={subLabelY}
+                textAnchor={labelAnchor(place.x)}
+                data-sublabel="stamped"
+              >
+                {copy.map.stampedLabel}
               </text>
             )}
           </g>
