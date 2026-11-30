@@ -7,8 +7,8 @@
 - Date:
 - Build (commit hash):
 - Facilitator / note-taker:
-- Counting rules confirmed by (both, before the test): Thomas ☐ Christian ☐
-- Questions asked in: Norwegian, fixed wording in `playtest-plan.md` (approved by both, before the test): Thomas ☐ Christian ☐
+- Counting rules confirmed by (both, before the test): Thomas ☐ Christian ☑ (2026-11-29, on #109)
+- Questions asked in: Norwegian, fixed wording in `playtest-plan.md` (approved by both, before the test): Thomas ☐ Christian ☑ (2026-11-30, author of #131, incl. question 4 in the past tense)
 - Discarded sessions (and why):
 
 ## Results
