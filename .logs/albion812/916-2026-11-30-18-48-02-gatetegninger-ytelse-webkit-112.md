@@ -104,3 +104,79 @@ Christian ba Claude merge PR-ene som var godkjent.
 
 ### Åpne punkter
 - #124 og #112 venter på Thomas. Det er sporet i PR-ene.
+
+## 2026-11-30 kl. 19:07 — Albion812
+
+### Oppgave
+Christian ba Claude reviewe Thomas' to nye PR-er: #133 (#117, opplest tekst med 1 dag igjen) og #132 (EC5, Esc etter klikk i menyen og rute-arket, og kanten i mørk modus). Reviewene skulle postes etter godkjenning.
+
+### Plan
+- Lese diff og beskrivelse, og sjekke konflikter mot `main` (og mot #124 for #132).
+- Kjøre tsc, eslint, Prettier og vitest på hodet av PR-en. For #132 også på `main` med #132 merget inn, siden grenen var laget før #114.
+- Mutasjonstest: fjerne rettelsen og se at den nye testen feiler.
+- For #132: lete etter andre dialoger med samme feil, og prøve dem med en midlertidig e2e-test som ikke er committet.
+
+### Resultat
+- **#133:** APPROVE er postet på `136a9cb`.
+  - Logikken er riktig for 2 eller flere, 1 og 0 dager igjen.
+  - tsc, eslint og Prettier er ok, og vitest består 564/564. Den nye testen feiler uten rettelsen.
+  - Merknad som ikke blokkerer: `spec-3-2` (linje 112) beskriver `barLabelNone`, men ikke `barLabelOne`.
+- **#132:** kommentar-review er postet på `5f1fda1`: https://github.com/IBE160-2026/G113-rothe-storum/pull/132#pullrequestreview-6117736153
+  - **I orden:** `tabIndex={-1}` på menyen og de to visningene av rute-arket, og kanten i mørk modus. `sheet-focus.spec.ts` består 4/4 i Chromium og WebKit, og menytesten feiler uten `tabIndex`.
+  - **Funn:** etter merge med `main` har `RouteSheet.tsx` en tredje dialog, Call home-visningen fra #114 (D1), uten `tabIndex`. Den midlertidige testen viste at fokuset havner på BODY etter et klikk på vanlig tekst, og at Esc da ikke lukker arket. Kontrollen uten klikk lukket arket.
+  - **Samme feil i `CallHomeSheet`** (3.2), prøvd på samme måte. `ArrivalSheet` og `CantContinueSheet` mangler også `tabIndex`, men de er ikke prøvd.
+  - Christian godkjenner når Call home-visningen i rute-arket er med.
+
+### Åpne punkter
+- #132: Thomas legger til `tabIndex` i Call home-visningen i rute-arket, og tar eventuelt med de andre arkene. Det er sporet i reviewen.
+- #133: klar til merge.
+
+## 2026-11-30 kl. 19:09 — Albion812
+
+### Oppgave
+Christian ba Claude merge #133.
+
+### Plan
+- Sjekke godkjenning, CI, konflikter mot `main` og om andre PR-er bygger på grenen. Deretter merge med merge-commit og `--match-head-commit`.
+
+### Resultat
+- **#133** er merget som `34cb924` på `136a9cb`. Christian hadde godkjent den, CI var grønn, og det var ingen konflikter.
+- **#117** ble lukket automatisk av «Closes #117».
+- Grenen `fix-117-one-day-label` er ikke slettet.
+
+### Åpne punkter
+Ingen nye.
+
+## 2026-11-30 kl. 19:11 — Albion812
+
+### Oppgave
+Christian ba Claude merge #124 (Story 2.5, Passport og album) etter at Thomas hadde godkjent `d30fd84` kl. 19:08.
+
+### Plan
+- Sjekke godkjenning, CI, konflikter og om andre PR-er bygger på grenen.
+- Siden `d30fd84` hadde `main` fått kode fra #128 og #133. Derfor ble `main` og #124 merget på prøve i en midlertidig worktree, og tsc, eslint og vitest ble kjørt på resultatet før merge.
+
+### Resultat
+- **Prøvemergen** hadde ingen konflikter. `tsc -b` og eslint var ok, og vitest besto 591/591.
+- **#124** er merget som `c2b11db`. #79 og #123 ble lukket automatisk av «Closes».
+- Grenen `story-2-5-passport-album` og worktreen `../Worldbound-2-5` er ikke slettet.
+
+### Åpne punkter
+- `sprint-status.yaml`: 2.5 kan settes til `done` på `main` (#104). Epic 2 er ikke ferdig, fordi 2.3 venter på #112.
+- #120 og #121: Thomas har bekreftet beslutningene, men issuene er fortsatt åpne. Christian må godkjenne at de lukkes.
+
+## 2026-11-30 kl. 19:12 — Albion812
+
+### Oppgave
+Christian godkjente to ting: å sette 2.5 til `done` i `sprint-status.yaml`, og å lukke #120 og #121.
+
+### Plan
+- Gjøre endringen i sprint-status på `main` i en egen docs-commit (#104).
+- Lukke issuene med en kommentar som viser til Thomas' bekreftede beslutning og til #124.
+
+### Resultat
+- **`66c502b`:** 2.5 er satt til `done`, og `last_updated` er oppdatert. Epic 2 står fortsatt som `in-progress`, fordi 2.3 venter på #112.
+- **#120 og #121** er lukket med kommentar.
+
+### Åpne punkter
+Ingen nye.

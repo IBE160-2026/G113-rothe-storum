@@ -15,6 +15,11 @@
   padding: var(--space-2) var(--space-gutter) 0;
 }
 
+/* Story 2.5: hidden while the Passport is shown over it. */
+.screen[hidden] {
+  display: none;
+}
+
 .landed {
   display: flex;
   flex-direction: column;
@@ -33,6 +38,10 @@
 .stamp {
   color: var(--color-ochre);
   animation: land 600ms ease-out both;
+}
+
+.stampLanded {
+  color: var(--color-ochre);
 }
 
 @keyframes land {
@@ -146,7 +155,16 @@
 .foot {
   position: sticky;
   bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   margin-top: auto;
   padding: var(--space-3) 0 var(--space-4);
   background: var(--color-background);
+}
+
+/* Story 2.5: the text-link "View album" under the primary button (DESIGN →
+   Day complete). */
+.viewAlbum {
+  margin-top: var(--space-1);
 }

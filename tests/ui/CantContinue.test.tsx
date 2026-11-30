@@ -154,6 +154,23 @@ describe("FR-13 can't-continue sheet, stranded", () => {
     expect(bar).toHaveTextContent("Call home needs 7");
   });
 
+  it("1 day left: the bar is read as 'Only Day 6 is left', not 'Days 6 to 6' (#117)", async () => {
+    // Istanbul (1) + Sydney (2) + Istanbul (2) uses 5 of 6 days.
+    journey.totalDays = 6;
+    startOnMap();
+    await playStranded();
+
+    const sheet = screen.getByRole("dialog", {
+      name: copy.end.stranded.headline(7, 1),
+    });
+    const bar = within(sheet).getByRole("img", {
+      name: "Only Day 6 is left. Calling home needs 7 days, 6 days too many.",
+    });
+    expect(bar.getAttribute("aria-label")).not.toMatch(/Days \d+ to \d+/);
+    expect(bar.querySelectorAll('[data-cell="left"]')).toHaveLength(1);
+    expect(bar.querySelectorAll('[data-cell="over"]')).toHaveLength(6);
+  });
+
   it("stranded on the last day: 0 days left, no solid cells, 7 too many", async () => {
     // Istanbul (1) + Sydney (2) + Istanbul (2) uses all 5 days.
     journey.totalDays = 5;

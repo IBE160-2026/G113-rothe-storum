@@ -82,6 +82,8 @@ export const copy = {
     open: "Menu",
     title: "Menu",
     howToPlay: "How to play",
+    // Story 2.5: opens the Passport on the Album tab (EXPERIENCE → menu).
+    album: "Album",
     // Only after the journey has ended (Story 3.3, D5): no confirm, since
     // nothing can be lost. The in-journey row with its confirm comes later.
     newJourney: "New journey",
@@ -127,6 +129,9 @@ export const copy = {
       // EXPERIENCE → Copy → map.card.callHome: shown while FR-12 holds.
       callHome: "Call home",
     },
+    // Story 2.5, D2: the muted second line under a stamped place's name
+    // label (DESIGN → Map → Markers: "stamped" underneath in ink-muted).
+    stampedLabel: "stamped",
     key: {
       here: "You're here",
       home: "Home",
@@ -293,6 +298,10 @@ export const copy = {
       overCell: (n: number) => `+${n}`,
       barLabel: (first: number, lastDay: number, days: number, over: number) =>
         `Days ${first} to ${lastDay} are left. Calling home needs ${dayCount(days)}, ${dayCount(over)} too many.`,
+      // 1 day left: not "Days 30 to 30 are left" (#117, Thomas 2026-11-30:
+      // must be fixed before delivery).
+      barLabelOne: (lastDay: number, days: number, over: number) =>
+        `Only Day ${lastDay} is left. Calling home needs ${dayCount(days)}, ${dayCount(over)} too many.`,
       // 0 days left (arrived on the last day): no "Days … to …" (approved by
       // Christian 2026-11-28, #116).
       barLabelNone: (days: number) =>
@@ -459,7 +468,45 @@ export const copy = {
       n <= 0 ? "No days left" : n === 1 ? "1 day left" : `${n} days left`,
     newInAlbum: "New in album",
     backToMap: "Back to the map",
+    // Story 2.5: opens the Passport on the Album tab (EXPERIENCE → dc.actions).
+    viewAlbum: "View album",
     amount: (amount: number) => euros(amount),
     day: (n: number) => `Day ${n}`,
+  },
+  // Story 2.5: the Passport screen (EXPERIENCE → Passport, Stamp page, Tabs,
+  // Empty album, Empty stamps; mockups screens-core P1, P2). "Empty", "Next
+  // city day" and "Your next photo goes here" are EXPERIENCE strings.
+  // [ASSUMPTION] (spec-2-5 D3, copy from the P1/P2 mockups, pending approval
+  // in an issue): the status line, the goal line, "Stamps {n}/{goal}", the
+  // tab names, "{k} to go", "{n} photos · one per sight", the rule note, the
+  // second line of the empty album and the page title. Also [ASSUMPTION],
+  // with no mockup string: the tab list's name and the slot names.
+  passport: {
+    pageTitle: "Passport — Worldbound",
+    back: "Map",
+    statusLine: (day: number, total: number, money: number) =>
+      `Day ${day} of ${total} · ${euros(money)}`,
+    // Shown in caps by CSS, so screen readers do not spell it out.
+    mode: { explorer: "Explorer passport", nomad: "Nomad passport" },
+    count: "Stamps",
+    countValue: (n: number, goal: number) => `${n}/${goal}`,
+    goal: (stamps: number, home: string, lastDay: number) =>
+      `Collect ${stamps} and get home to ${home} by Day\u00a0${lastDay}`,
+    tabList: "Passport pages",
+    tab: { stamps: "Stamps", album: "Album" },
+    stampsTitle: "Stamps",
+    toGo: (k: number) => `${Math.max(k, 0)} to go`,
+    // EXPERIENCE → a11y: stamp image "{city} stamp".
+    stampLabel: (city: string) => `${city} stamp`,
+    stampDay: (day: number) => `Day\u00a0${day}`,
+    slotLabel: (n: number) => `Slot ${n}`,
+    empty: "Empty",
+    next: "Next city day",
+    rule: "Every new city gives one stamp. Spend a full day there to get it. A second visit to the same city doesn't add one.",
+    albumTitle: "Album",
+    photos: (n: number) =>
+      `${n === 1 ? "1 photo" : `${n} photos`} · one per sight`,
+    emptyAlbumHint:
+      "Add a sight on a city day, and its photo and fact land in your album.",
   },
 } as const;
