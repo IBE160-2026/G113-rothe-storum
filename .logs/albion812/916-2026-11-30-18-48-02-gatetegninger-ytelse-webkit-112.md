@@ -198,3 +198,25 @@ Christian ba Claude merge `main` inn i #112. Thomas hadde reviewet ytelsesrettel
 ### Åpne punkter
 - **#112:** venter på den formelle godkjenningen fra Thomas og på hans UX-beslutning om landemerkene. Det er sporet i PR-en.
 - **Forslag fra Thomas:** `callHome.test.ts` («query and apply agree») fikk tidsavbrudd under last. Han foreslår en tidsgrense på 30 000, som i #88. Det er ikke laget noe issue, fordi Christian ikke har bedt om det.
+
+## 2026-11-30 kl. 19:29 — Albion812
+
+### Oppgave
+Christian ba Claude reviewe #132 på nytt etter Thomas' rettelse (`c8c8597`) og poste reviewen. Underveis kom CI-resultatet for #112 etter at `main` var merget inn.
+
+### Plan
+- Se på det PR-en selv endrer sammenlignet med `main`, og sjekke at alle dialogene i `src` er dekket.
+- Kjøre tsc, eslint, Prettier og vitest, og `sheet-focus.spec.ts` i Chromium og WebKit.
+- Mutasjonstest: fjerne linjen i ett ark om gangen og se at riktig test feiler.
+
+### Resultat
+- **#112:** CI er grønn på `e5a2539`, med e2e 51/51. UJ-1 i WebKit tok 15,7 s, mot 27,7 s i forrige kjøring.
+- **#132:** APPROVE er postet på `c8c8597`.
+  - Alle åtte dialogene har `tabIndex={-1}`.
+  - `sheet-focus.spec.ts` består 8/8 i Chromium og WebKit.
+  - Uten linjen i `CantContinueSheet`, `ArrivalSheet` eller `CallHomeSheet` feiler akkurat én test.
+  - tsc, eslint og Prettier er ok, og vitest består 591/591. Det er ingen konflikter mot `main`.
+
+### Åpne punkter
+- #132 er klar til merge.
+- #112 venter på den formelle godkjenningen fra Thomas og på UX-beslutningen hans om landemerkene. Det er sporet i PR-en.
