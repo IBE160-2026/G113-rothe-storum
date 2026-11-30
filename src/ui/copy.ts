@@ -294,11 +294,93 @@ export const copy = {
   beforeAfter: {
     to: "to",
   },
+  // Story 4.3: `document.title` per screen, "<screen name> — Worldbound"
+  // (EXPERIENCE → Focus on change). The names are the screens of EXPERIENCE
+  // → IA ("City day", "Journey summary"), not their headlines. Start keeps
+  // the game's name (start.title). Sheets set no title.
+  titles: {
+    intro: "How to play — Worldbound",
+    map: "Map — Worldbound",
+    cityDay: (city: string) => `City day in ${city} — Worldbound`,
+    dayComplete: "Day complete — Worldbound",
+    journeySummary: "Journey summary — Worldbound",
+    error: "Travel interrupted — Worldbound",
+  },
   error: {
     title: "Travel interrupted",
     // #37: a reload cannot fix invalid content (it is bundled at build time),
     // so the text does not promise that it will.
     body: "Something went wrong. Reload the page, or try again later.",
     reload: "Reload",
+  },
+  // Story 2.4 (EXPERIENCE → Copy templates: cityday, cityday.repeat,
+  // cityday.sightUnavailable, cityday.warning, dc.*, a11y running total and
+  // Day complete focus). `cityday.tight` is not here: it needs a rules query
+  // for the cheapest fare out (spec-2-4).
+  cityDay: {
+    eyebrow: "City day · planning",
+    title: (city: string) => `A day in ${city}`,
+    titleRepeat: (city: string) => `Back in ${city}`,
+    repeatLine: "No new stamp this time",
+    back: "Map",
+    stay: "Guesthouse, one night",
+    stayNote: "Always part of a city day",
+    sights: "Sights · optional",
+    sightsNote: "Pick up to 2",
+    add: "Add",
+    added: "Added",
+    // The toggle's name includes the price (EXPERIENCE → Sight card).
+    toggleLabel: (sight: string, price: number) => `${sight}, ${euros(price)}`,
+    inAlbum: (sight: string) => `${sight} — in your album`,
+    inAlbumOpen: (sight: string) => `${sight}, in your album. Open the photo.`,
+    sightUnavailable: (moneyLeft: number) =>
+      `Not enough left after your stay — you'd have ${euros(moneyLeft)}`,
+    unavailable: "Not available",
+    warning: "Heads up: after today you can't get home in time.",
+    sum: (stay: number, sights: readonly { name: string; price: number }[]) =>
+      [
+        `Today: stay ${euros(stay)}`,
+        ...sights.map((s) => `${s.name} ${euros(s.price)}`),
+      ].join(" + "),
+    price: (amount: number) => euros(amount),
+    endDay: (total: number) => `End the day — ${euros(total)}`,
+    totalLive: (total: number, moneyAfter: number) =>
+      `Total ${euros(total)}, money after ${euros(moneyAfter)}`,
+    day: (n: number) => `Day ${n}`,
+    ofTotal: (total: number) => `of ${total}`,
+  },
+  dayComplete: {
+    eyebrowFirst: (city: string) => `${city} stamp added to your passport`,
+    titleFirst: (city: string) => `${city}, stamped.`,
+    // a11y: the focused headline announces the stamp.
+    titleFirstSr: (city: string, n: number, goal: number) =>
+      ` ${city} stamp added to your passport. ${n} of ${goal}.`,
+    ledeFirst: (n: number, goal: number) => {
+      const words = ["No", "One", "Two", "Three", "Four", "Five"];
+      const toGo = goal - n;
+      return `A full day, well spent. That's ${n} of ${goal} in your passport. ${words[toGo] ?? toGo} to go.`;
+    },
+    ledeFifth: (goal: number) =>
+      `A full day, well spent. That's ${goal} of ${goal} — now get home to Bergen.`,
+    eyebrowRepeat: "Day complete",
+    titleRepeat: (city: string) => `Another day in ${city}.`,
+    ledeRepeat: "A full day, well spent. No new stamp this time.",
+    spent: "Spent today",
+    spentDetail: (
+      stay: number,
+      sights: readonly { name: string; price: number }[],
+    ) =>
+      [
+        `Stay ${euros(stay)}`,
+        ...sights.map((s) => `${s.name} ${euros(s.price)}`),
+      ].join(" + "),
+    moneyLeft: "Money left",
+    now: "It's now",
+    daysLeft: (n: number) =>
+      n <= 0 ? "No days left" : n === 1 ? "1 day left" : `${n} days left`,
+    newInAlbum: "New in album",
+    backToMap: "Back to the map",
+    amount: (amount: number) => euros(amount),
+    day: (n: number) => `Day ${n}`,
   },
 } as const;
