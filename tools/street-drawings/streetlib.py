@@ -295,8 +295,48 @@ def citybike(st, x, yg, r, facing=1, basket=True):
     st.line(*bb,*P(0.68,1.06),mg)                                                            # kickstand
     if big: st.circle(*P(2.0,-2.13),r*0.08,W4)                                              # bell
 
+def flat_svg(d):
+    """Same picture as lib.D.svg(), with flat masks instead of nested ones.
+
+    lib.D.svg() wraps everything drawn so far in a new mask for every layer with
+    occluders, so a street with many layers nests its masks that deep
+    (Copenhagen: 77). WebKit without a GPU (CI, Linux) renders each nesting level
+    offscreen, and an Arrival card then took 5-14 s to settle (#112, 2026-11-30).
+    Here each layer's strokes get one mask: the occluders of every layer drawn
+    after it. Masking with their union equals the nested masks (each hides the
+    same shapes), so the picture is the same. Each layer's occluders are
+    defined once in <defs> (id o<layer>) and used by every mask that needs
+    them, so the files grow by 5-27 % instead of up to 11 times.
+    """
+    def strokes(name):
+        out = ""
+        for w in (W1, W2, W3, W4):
+            ps = d.layers[name].get(w)
+            if ps:
+                out += (f'<g fill="none" stroke="currentColor" stroke-width="{f(w*d.k)}" '
+                        f'stroke-linecap="round" stroke-linejoin="round"><path d="{"".join(ps)}"/></g>')
+        return out
+    defs, content = [], ""
+    for j, name in enumerate(d.order):
+        if d.occs[name]:
+            defs.append(f'<path id="o{j}" d="{"".join(d.occs[name])}" fill="#000" stroke="#000" stroke-width="{f(6*d.k)}"/>')
+    for i, name in enumerate(d.order):
+        body = strokes(name)
+        if not body:
+            continue
+        later = [j for j in range(i+1, len(d.order)) if d.occs[d.order[j]]]
+        if later:
+            defs.append(f'<mask id="m{i}" maskUnits="userSpaceOnUse" x="0" y="0" width="{d.W}" height="{d.H}">'
+                        f'<rect width="{d.W}" height="{d.H}" fill="#fff"/>'
+                        + "".join(f'<use href="#o{j}"/>' for j in later) + '</mask>')
+            body = f'<g mask="url(#m{i})">{body}</g>'
+        content += body
+    head = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {d.W} {d.H}" width="{d.W}" height="{d.H}">' + lib.THEME
+    return head + (f"<defs>{''.join(defs)}</defs>" if defs else "") + content + "</svg>"
+
 def save(st, name):
-    lib.save(st.d, name, OUT)
+    with open(os.path.join(OUT, name + ".svg"), "w") as fh:
+        fh.write(flat_svg(st.d))
 
 class OnePoint:
     """One-point perspective toward a vanishing point VP, in photo pixels.

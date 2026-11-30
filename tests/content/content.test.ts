@@ -274,16 +274,40 @@ describe("NFR-7 AR-6 content", () => {
             fill,
           );
         }
-        // The only references are to the drawing's own masks.
+        // The occluders are defined once in <defs> (`<path id="o…">`) and used
+        // by every mask that needs them (#112: flat masks instead of nested
+        // ones, tools/street-drawings/streetlib.py flat_svg). They paint only
+        // black, like the mask bodies.
+        const occluders = [
+          ...svg.matchAll(/<path\b(?=[^>]*\bid="o\d+")[^>]*>/g),
+        ];
+        for (const [tag] of occluders) {
+          const paints = [...tag.matchAll(/(?:fill|stroke)="([^"]*)"/g)].map(
+            (m) => m[1]?.toLowerCase(),
+          );
+          for (const paint of paints) {
+            expect(["#000"], `${d.id} occluder paint ${paint}`).toContain(
+              paint,
+            );
+          }
+        }
+        // The only references are to the drawing's own masks and occluders.
         const refs = [...svg.matchAll(/url\(([^)]*)\)/g)].map((m) => m[1]);
         for (const ref of refs) {
           expect(ref, `${d.id} url(${ref})`).toMatch(/^#m\d+$/);
         }
-        expect(svg, d.id).not.toMatch(
-          /<(text|script|image|foreignObject|use)\b/i,
+        const hrefs = [...svg.matchAll(/href\s*=\s*["']([^"']*)["']/gi)].map(
+          (m) => m[1],
         );
+        for (const href of hrefs) {
+          expect(href, `${d.id} href ${href}`).toMatch(/^#o\d+$/);
+        }
+        // <use> only inside a mask, so an occluder never paints itself.
+        const masksOnly = svg.replace(/<mask\b[\s\S]*?<\/mask>/g, "");
+        expect(masksOnly, d.id).not.toMatch(/<use\b/i);
+        expect(svg, d.id).not.toMatch(/<(text|script|image|foreignObject)\b/i);
         expect(svg, d.id).not.toMatch(/@import/i);
-        expect(svg, d.id).not.toMatch(/href\s*=/i);
+        expect(svg, d.id).not.toMatch(/xlink:href/i);
       }
     });
 
