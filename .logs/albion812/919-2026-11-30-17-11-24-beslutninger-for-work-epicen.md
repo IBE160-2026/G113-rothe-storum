@@ -67,3 +67,24 @@ Pushe loggen til #130 og ta punkt 2: si fra i #9 at Story 5.3 trenger en ny UI-t
 
 ### Åpne punkter
 - Ingen nye. Fortsatt åpent fra over: review av #130, oppdatering av `epics.md` etter merge, og spørsmålet til Thomas om polaroid-høyden (logg 917, punkt 3).
+
+## 2026-11-30 kl. 17:50 — Albion812
+
+### Oppgave
+Pushe loggen til #130 og ta punkt 3: legge spørsmålet om polaroid-høyden fra logg 917 fram for Thomas.
+
+### Plan
+- Loggen (`f457533`) ble pushet til `gh-6-7-8-epic-5-decisions` etter brukerens ja.
+- Claude anbefalte en kommentar på #129 i stedet for en egen issue, fordi bevisene ligger i den PR-en og Thomas reviewer den uansett.
+- Tallene ble hentet fra `measurements.json` på `gh-86-46-visual-check`:
+  - Print i appen: 118 × 171 px, med foto 104 × 78.
+  - Mockupen: bredde 118, foto 106 × 62. Hele printen i mockupen ble ikke målt.
+- Utkastet ble vist med attribusjonslinje, og brukeren svarte «Ja».
+
+### Resultat
+- Kommentar på PR #129 (issuecomment-7285227580). Den spør om 4:3-høyden er ok, og gir to alternativer hvis Thomas vil ha J1-høyden: beskjære fotoet bare i summary, eller en smalere print. Begge ville blitt en egen issue og blokkerer ikke #129.
+- Kommentaren oppgir ikke hvor mye høyere printen er i piksler, fordi den ikke er målt i mockupen.
+
+### Åpne punkter
+- Thomas svarer på polaroid-spørsmålet i #129. Det opprettes en issue bare hvis han vil ha en endring.
+- Fortsatt åpent: review av #128, #129 og #130, og oppdatering av `epics.md` etter at #130 er merget.
