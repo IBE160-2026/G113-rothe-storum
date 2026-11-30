@@ -257,3 +257,19 @@ Christian spurte hvor langt unna dere er. Etter statusgjennomgangen godkjente ha
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-11-30 kl. 19:39 — Albion812
+
+### Oppgave
+Christian spurte hva som må krysses av i rapporten før testøkten, og ba Claude krysse av for ham.
+
+### Plan
+- To linjer i `playtest-report.md` (tellereglene og den norske ordlyden) har én boks per person. Christian krysser bare av sine egne.
+- Endringen gjøres på en egen gren med PR, siden 4.4 er delt, og Thomas legges til som reviewer.
+
+### Resultat
+- **PR #134** (`story-4-4-confirm-christian`): Christians to bokser er krysset av (☑). Tellereglene ble bekreftet på #109 (29.11), og den norske ordlyden kommer fra #131. Thomas' bokser er tomme, og han er bedt om å krysse av sine.
+- **Worktreen** for #131 (`.claude/worktrees/story-4-4-norsk`) er fjernet, siden PR-en er merget.
+
+### Åpne punkter
+- **#134:** Thomas krysser av sine to bokser og godkjenner. Det er sporet i PR-en.
