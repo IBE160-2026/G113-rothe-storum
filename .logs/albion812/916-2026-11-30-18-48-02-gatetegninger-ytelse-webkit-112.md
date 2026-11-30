@@ -130,3 +130,19 @@ Christian ba Claude reviewe Thomas' to nye PR-er: #133 (#117, opplest tekst med 
 ### Åpne punkter
 - #132: Thomas legger til `tabIndex` i Call home-visningen i rute-arket, og tar eventuelt med de andre arkene. Det er sporet i reviewen.
 - #133: klar til merge.
+
+## 2026-11-30 kl. 19:09 — Albion812
+
+### Oppgave
+Christian ba Claude merge #133.
+
+### Plan
+- Sjekke godkjenning, CI, konflikter mot `main` og om andre PR-er bygger på grenen. Deretter merge med merge-commit og `--match-head-commit`.
+
+### Resultat
+- **#133** er merget som `34cb924` på `136a9cb`. Christian hadde godkjent den, CI var grønn, og det var ingen konflikter.
+- **#117** ble lukket automatisk av «Closes #117».
+- Grenen `fix-117-one-day-label` er ikke slettet.
+
+### Åpne punkter
+Ingen nye.
