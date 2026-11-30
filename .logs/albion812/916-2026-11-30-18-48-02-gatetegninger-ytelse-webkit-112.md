@@ -220,3 +220,111 @@ Christian ba Claude reviewe #132 på nytt etter Thomas' rettelse (`c8c8597`) og 
 ### Åpne punkter
 - #132 er klar til merge.
 - #112 venter på den formelle godkjenningen fra Thomas og på UX-beslutningen hans om landemerkene. Det er sporet i PR-en.
+
+## 2026-11-30 kl. 19:30 — Albion812
+
+### Oppgave
+Christian ba Claude merge #132.
+
+### Plan
+- Sjekke godkjenning, CI, konflikter og om andre PR-er bygger på grenen. Deretter merge med merge-commit og `--match-head-commit`.
+
+### Resultat
+- **#132** er merget som `3661fba` på `c8c8597`. Christian hadde godkjent den, CI var grønn, og det var ingen konflikter.
+- Grenen `fix-a11y-sheet-focus` er ikke slettet.
+
+### Åpne punkter
+Ingen nye.
+
+## 2026-11-30 kl. 19:36 — Albion812
+
+### Oppgave
+Christian spurte hvor langt unna dere er. Etter statusgjennomgangen godkjente han å sette Epic 1 til `done` og lukke #115.
+
+### Plan
+- Status ut fra `sprint-status.yaml`, åpne issues og `sprint-plan.md`. Kodefrysen er 13.12, og innleveringen er 15.12.
+- Gjøre endringen i sprint-status på `main` i en egen docs-commit (#104), og lukke #115 med en kommentar.
+
+### Resultat
+- **Statusen** ble gitt i chatten. Det som gjenstår i kjernen:
+  - playtesten 4.4, 3.–5.12;
+  - #112, som gjør 2.3 og Epic 2 ferdig;
+  - at Thomas bekrefter status for 4.2 og 4.3;
+  - 4.5 (#102);
+  - refleksjonsrapporten (#126).
+- **`26ae040`:** `epic-1` er satt til `done`. Alle storiene 1.1–1.7 var allerede `done`.
+- **#115** er lukket med en kommentar om at D1 er bekreftet av Thomas og er på `main` med #114.
+
+### Åpne punkter
+Ingen nye.
+
+## 2026-11-30 kl. 19:39 — Albion812
+
+### Oppgave
+Christian spurte hva som må krysses av i rapporten før testøkten, og ba Claude krysse av for ham.
+
+### Plan
+- To linjer i `playtest-report.md` (tellereglene og den norske ordlyden) har én boks per person. Christian krysser bare av sine egne.
+- Endringen gjøres på en egen gren med PR, siden 4.4 er delt, og Thomas legges til som reviewer.
+
+### Resultat
+- **PR #134** (`story-4-4-confirm-christian`): Christians to bokser er krysset av (☑). Tellereglene ble bekreftet på #109 (29.11), og den norske ordlyden kommer fra #131. Thomas' bokser er tomme, og han er bedt om å krysse av sine.
+- **Worktreen** for #131 (`.claude/worktrees/story-4-4-norsk`) er fjernet, siden PR-en er merget.
+
+### Åpne punkter
+- **#134:** Thomas krysser av sine to bokser og godkjenner. Det er sporet i PR-en.
+
+## 2026-11-30 kl. 20:03 — Albion812
+
+### Oppgave
+Christian ba Claude merge #112 etter at Thomas hadde godkjent `e5a2539` og tatt UX-beslutningen om landemerkene på #106.
+
+### Plan
+- Sjekke godkjenning, CI, konflikter og om andre PR-er bygger på grenen.
+- `main` hadde fått #132 (`tabIndex` på ankomstkortet) etter godkjenningen. Derfor ble `main` og #112 merget på prøve, og testene ble kjørt før merge.
+
+### Resultat
+- **Prøvemergen:** ingen konflikter. `tsc -b` og eslint var ok, vitest besto 602/602, og e2e besto 59/59 med WebKit.
+- **#112** er merget som `549bc3a`. #106 ble lukket automatisk av «Closes».
+
+### Åpne punkter
+- **Story 2.3:** Thomas leder storyen og bekrefter at den er ferdig. Etter det kan 2.3 og Epic 2 settes til `done` i `sprint-status.yaml`.
+- **#113**, gatetegninger etter referansefoto, er fortsatt åpen. Tegningene ble laget på nytt i #112, så issuet kan trolig lukkes. Christian må godkjenne det.
+
+## 2026-11-30 kl. 20:19 — Albion812
+
+### Oppgave
+Christian bestemte at 2.3 og Epic 2 skal settes til `done` nå, uten å vente på at Thomas bekrefter 2.3 separat. Han godkjente også å lukke #113.
+
+### Plan
+- Gjøre endringen i sprint-status på `main` i en egen docs-commit (#104).
+- Lukke #113 med en kommentar som viser til #112 og til krediteringen.
+
+### Resultat
+- **`4de253a`:** `2-3-arrival-fact-card-ui` og `epic-2` er satt til `done`. Commit-meldingen sier at dette er Christians beslutning, tatt før Thomas har bekreftet 2.3 separat.
+- **#113** er lukket med en kommentar. Gatetegningene er laget på nytt etter referansefoto og er på `main` med #112. Krediteringen står i `content/destinations.json` og `public/assets/streets/README.md`, som begge ble sjekket.
+
+### Åpne punkter
+Ingen nye.
+
+## 2026-11-30 kl. 20:23 — Albion812
+
+### Oppgave
+Christian spurte om alt var pushet før han kjører `/clear`, og ba Claude rydde worktrees.
+
+### Plan
+- Sjekke grener som ikke er pushet, og worktrees med endringer som ikke er committet.
+- For hver worktree: er PR-en merget, er grenen med i `main`, finnes det endringer som ikke er committet, og bruker en prosess den (`lsof`)?
+
+### Resultat
+- **Alt fra økten var pushet.** Den eneste lokale grenen uten kopi på GitHub er `worktree-pr-124-merge` med `bf0f753`, fra en annen økt. Arbeidet er allerede på `main` gjennom #124.
+- **Fjernet 11 worktrees.** Alle hadde merget PR, grenen var med i `main`, og de var rene og ikke i bruk:
+  - `../Worldbound-2-5`, `-3-2`, `-gh-106`, `-gh-11`, `-gh-6-7-8`, `-gh-86-46`, `-gh-88`, `-gh-92`, `-polaroid` og `-stamp`;
+  - `.claude/worktrees/gh-104-sprint-status-on-main`.
+  - Grenene er ikke slettet.
+- **Beholdt:**
+  - `reflection-report`, fordi #126 er åpen.
+  - `pr-124-merge`, fordi commiten bare finnes lokalt.
+
+### Åpne punkter
+- ~~Om `worktree-pr-124-merge` (`bf0f753`) skal slettes, må Christian bestemme.~~ Christian sa ja, og både worktreen og den lokale grenen er slettet. Arbeidet er allerede på `main` gjennom #124.

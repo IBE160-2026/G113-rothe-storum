@@ -373,6 +373,7 @@ export function MapScreen({
             mode={sheet.kind === "arrival" ? "arrival" : "read"}
             city={destination.name}
             fact={destination.fact}
+            streetDrawing={destination.streetDrawing}
             cityDay={cityDay}
             stamped={stampedHere}
             day={dayLabel(game.daysUsed, total)}

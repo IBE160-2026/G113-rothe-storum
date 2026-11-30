@@ -55,10 +55,10 @@ Owner: Thomas (team split, PR #76 / #11).
 
 ## Dependencies (not done; no workaround in code)
 
-Summary: **#73** for all wiring into the Map; **Christian's `streetDrawing` schema and data** for the drawing; **#77 / #80** only for Story 2.4, not for 2.3; **Story 3.2** for the card's "Call home" button.
+Summary: **#73** for all wiring into the Map; ~~Christian's `streetDrawing` schema and data~~ (done, #106); **#77 / #80** only for Story 2.4, not for 2.3; **Story 3.2** for the card's "Call home" button.
 
 1. ~~Opening after travel~~ and 2. ~~City-day card on the Map~~: done (see Map integration).
-3. **Street drawings** (`assets/streets/{destId}.svg`, 8 SVGs, plus a `streetDrawing` field): decided: Christian adds the schema and data (after #81, merged 2026-11-28; not started as of this update), Thomas renders the drawing. The rendering is done (`streetDrawing` prop); integration passes `destination.streetDrawing` once the field exists. Until then the sheet sits on plain paper.
+3. ~~**Street drawings**~~: done in #106 (`spec-gh-106-street-drawings.md`): a required `streetDrawing` field (`assets/streets/<id>.svg`) on every destination, 8 AI-generated SVG line drawings in `public/assets/streets/` (script in `tools/street-drawings/`), and `MapScreen` passes `destination.streetDrawing` to `ArrivalSheet`. Christian's NFR-8 check of the drawings is recorded in `public/assets/streets/README.md`.
 4. **"Plan the day"** opens City day, which is Story 2.4. In 2.3 the caller decides; the component only reports the tap.
 
 ## Not in 2.3
