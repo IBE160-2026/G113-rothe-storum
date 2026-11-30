@@ -8,7 +8,7 @@
 // that opens the Passport on the Stamps tab (`onOpenPassport`); on City day
 // and Day complete it is not a button. Either way its name lists the
 // stamped cities (EXPERIENCE → a11y), and the slots are hidden from screen
-// readers. Stamps at 0° until #101 adds the angle.
+// readers. Each stamp is drawn at its destination's `stampAngle` (#123).
 import type { Ref } from "react";
 import { useContent } from "../../app/content";
 import { daysRemaining, daysTotal } from "../../rules/queries";
@@ -58,6 +58,7 @@ export function StatusBar({ game, onOpenPassport, passportButtonRef }: Props) {
                 code={destination.iata}
                 label={copy.passport.stampLabel(destination.name)}
                 size={30}
+                angle={destination.stampAngle}
               />
             ) : (
               <StampSlot key={i} numeral={i + 1} size={28} />

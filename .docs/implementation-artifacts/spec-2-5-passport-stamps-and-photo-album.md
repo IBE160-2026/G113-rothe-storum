@@ -128,6 +128,17 @@ Implemented 2026-11-28 by an implementation subagent from this spec, on `story-2
 
 ## Spec Change Log
 
+**2026-11-30 — merge of `main` (after #91 and #101) and #123 (Christian: "kjør på").**
+- Merge conflicts resolved in `App.tsx`, `copy.ts`, `MenuSheet.tsx` and `fr-test-map.md`:
+  - Menu order "How to play", "Album" (while the journey runs), "New journey" (only after it has ended, 3.3 D5), per EXPERIENCE → menu.
+  - The Passport is never shown once the journey has ended; the Journey summary (3.3) takes the place of the temporary end screen, which `main` removed. The I/O row "Journey ended" holds: the reduced menu has no "Album".
+  - `fr-test-map.md`: both FR-1 rows kept (Passport cover, Journey summary); the "Flagged" row each branch left for the other is gone. `EXPECTED_ROWS` FR-1 is 9 (7 + one per branch; the auto-merge kept 8).
+- Auto-merged but broken, fixed by hand: `Icon.tsx` had `compass` and `info` twice (one each from 2.5 and 3.3). Kept 2.5's `compass` (same path as `i-compass` in the mockup) and 3.3's `info`. The Journey summary cover therefore uses 2.5's compass.
+- `PassportApp.test.tsx` "journey ended" test rewritten for the Journey summary: no strip, the Menu has "New journey" and no "Album".
+- #123: the **Never** clause on `angle` applied "until #101 merges". #101 is merged, so `PassportScreen.tsx` (80 px) and `StatusBar.tsx` (30 px) now pass `angle={destination.stampAngle}` (DESIGN → Stamp → Angle, NFR-1). Day complete's 96 px landing stamp stays at 0°, as on `main` (DayCompleteScreen header). Tests in `Passport.test.tsx` check the rotation; mutation check by Claude: removing either `angle` fails 1 test each.
+- Screenshots retaken with a scratch Playwright spec (deleted after use), same state and 2× size as before: `map-strip-2-stamps-*`, `p1-stamps-filled-*`, `day-complete-view-album-*`.
+- Verified after the merge and #123: lint ok, `npm test` 571/571, build ok, `PW_CHANNEL=chrome npm run test:e2e` 44/44.
+
 ## Review Triage Log
 
 Pass 1 (Blind Hunter, Edge Case Hunter, Verification Gap; verified by Claude against the tree).

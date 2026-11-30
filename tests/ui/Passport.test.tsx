@@ -155,6 +155,11 @@ describe("Story 2.5 AC1 / FR-3 stamps on the Passport", () => {
         name: copy.passport.stampLabel(city),
       });
       expect(img).toHaveAttribute("width", "80");
+      // #123: the destination's fixed angle (DESIGN → Stamp → Angle, NFR-1).
+      const angle = content.destinations.find(
+        (d) => d.id === stamp.id,
+      )?.stampAngle;
+      expect(img.style.transform).toBe(`rotate(${angle}deg)`);
       expect(within(cell).getByText(city)).toBeInTheDocument();
       // "Day" and its number are joined by a no-break space.
       expect(cell.textContent).toContain(copy.passport.stampDay(stamp.day));
@@ -183,7 +188,15 @@ describe("Story 2.5 AC1 / FR-3 stamps on the Passport", () => {
     });
     expect(strip).toHaveTextContent(copy.status.strip(2, 5));
     // Two 30 px stamps and three 28 px slots, hidden from screen readers.
-    expect(strip.querySelectorAll("svg[width='30']")).toHaveLength(2);
+    const stamps = strip.querySelectorAll<SVGElement>("svg[width='30']");
+    expect(stamps).toHaveLength(2);
+    // #123: each strip stamp at its destination's fixed angle (NFR-1).
+    STAMPS.forEach((stamp, i) => {
+      const angle = content.destinations.find(
+        (d) => d.id === stamp.id,
+      )?.stampAngle;
+      expect(stamps[i]!.style.transform).toBe(`rotate(${angle}deg)`);
+    });
     const slots = strip.querySelectorAll<HTMLElement>("span[style]");
     expect(slots).toHaveLength(3);
     slots.forEach((slot) => expect(slot.style.width).toBe("28px"));

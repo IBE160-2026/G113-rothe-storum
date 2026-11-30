@@ -210,6 +210,7 @@ export function PassportScreen({ game, initialTab, onBack }: Props) {
                       code={destination?.iata ?? ""}
                       label={copy.passport.stampLabel(city)}
                       size={80}
+                      angle={destination?.stampAngle ?? 0}
                     />
                     <span className={styles.city}>{city}</span>
                     <span className={styles.day}>
