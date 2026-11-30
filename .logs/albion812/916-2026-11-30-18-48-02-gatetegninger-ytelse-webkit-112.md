@@ -180,3 +180,21 @@ Christian godkjente to ting: å sette 2.5 til `done` i `sprint-status.yaml`, og 
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-11-30 kl. 19:24 — Albion812
+
+### Oppgave
+Christian ba Claude merge `main` inn i #112. Thomas hadde reviewet ytelsesrettelsen på nytt kl. 19:13: regresjonen i WebKit var løst, og ingen funn blokkerte. Han ba om at `main` ble merget inn, slik at CI kjører på nytt.
+
+### Plan
+- Bruke worktreen `../Worldbound-gh-106`. Den var ren, men én commit bak, så den ble først spolt frem til `7b2d70a`.
+- Merge `origin/main` inn, gi merge-commiten en tydelig melding og kjøre hele kontrollen før push.
+
+### Resultat
+- **Merge-commit `e5a2539`** er pushet uten konflikter.
+- **Lokalt:** `tsc -b`, eslint og Prettier er ok. Vitest består 602/602, build er ok, og e2e består 51/51 med WebKit.
+- **CI på `main`** er grønn på `ed5818f`, som tester alt som ble merget i kveld (#114, #124, #128–#131 og #133). De tidligere kjøringene på `main` ble avbrutt av nyere pusher.
+
+### Åpne punkter
+- **#112:** venter på den formelle godkjenningen fra Thomas og på hans UX-beslutning om landemerkene. Det er sporet i PR-en.
+- **Forslag fra Thomas:** `callHome.test.ts` («query and apply agree») fikk tidsavbrudd under last. Han foreslår en tidsgrense på 30 000, som i #88. Det er ikke laget noe issue, fordi Christian ikke har bedt om det.
