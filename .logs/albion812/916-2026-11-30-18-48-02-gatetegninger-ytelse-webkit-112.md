@@ -1,0 +1,63 @@
+# Gatetegninger: ytelse i WebKit (#112), og merge av #114
+
+## 2026-11-30 kl. 18:48 — Albion812
+
+### Oppgave
+Christian ba Claude finne ut hvorfor e2e-testen på #112 var rød, og så å rette det (alternativ 1: gjøre SVG-ene lettere). Etter Thomas' review og godkjenning av #114 ba Christian om å merge #114 og pushe rettelsen til #112, og deretter om å poste en kommentar på #112. Underveis lagde Claude også en prioritert oversikt over hva Thomas måtte gjøre, men den ble ikke postet.
+
+### Plan
+- Diagnose fra loggene i CI og trace-filen: hvilke steg som er trege.
+- Gjenskape problemet lokalt. Mac-WebKit med skjermkort viste det ikke. Christian valgte Docker med Playwright-bildet for Linux (v1.65.1).
+- Finne årsaken med varianter: tomme tegninger, tegninger uten indre masker og `will-change` på tegningslaget.
+- Rette det i generatoren, ikke i SVG-filene: `flat_svg()` i `tools/street-drawings/streetlib.py`.
+- Sjekke at bildet er det samme, at testene og lint er ok, og at CI er grønn.
+
+### Resultat
+- **Diagnose:** UJ-1 på WebKit gikk over 60 s på `af68219`, og samme kildekode besto med 52,5 s på `d2ee25d`. Endringen mellom dem gjaldt bare Python-verktøyet. Trace-filen viste at ankomstkortene var trege: København 26,7 s, Paris 9,1 s og London over 7,5 s. Det andre forsøket, startet av Albion812, feilet på samme sted.
+- **Årsak, målt i Docker:** `lib.D.svg()` legger maskene inni hverandre, opptil 83 nivåer dypt (Istanbul). Uten indre masker tok UJ-1 15,1 s, nesten som med tomme tegninger (14,7 s), mot 59,6 s før. `will-change` ga 50,8 s og hjalp altså ikke.
+  - **Forkastet første versjon:** de flate maskene gjentok hindringene i hver maske, og København ble 3,6 MB.
+  - **Endelig versjon:** hver hindring er definert én gang i `<defs>` og hentes med `<use href="#o…">`. Filene ble 5–27 % større.
+- **Samme bilde:** pikselsammenligning i WebKit og Chromium i 2x viser at høyst 0,6 % av pikslene er endret, og bare i kantutjevning. Det verste tilfellet ble forstørret og sett på. Generatoren gir like filer hver gang.
+- **NFR-7-testen** (`tests/content/content.test.ts`): `<use>` er tillatt bare inni masker og bare mot `#o<nr>`, og hindringene kan bare være svarte. Testen fanget alle tre feilene som ble lagt inn med vilje.
+- **Commit `7b2d70a`** er pushet til `gh-106-street-drawings` (#112). Lint og Prettier er ok, og vitest består 555/555.
+  - **CI** (run 46476520683) er grønn: check, og e2e 48/48.
+  - **WebKit:** UJ-1 tok 27,7 s, UJ-2 7,7 s og 30-dagersgrensen 7,5 s. Det er under grensen Thomas satte på 30 s, men over målet hans på 15–20 s.
+- **Kommentar på #112** er postet etter Christians ja: https://github.com/IBE160-2026/G113-rothe-storum/pull/112#issuecomment-7286861244
+- **#114 er merget** med merge-commit `9b67279` på `3c828be`, som Thomas hadde godkjent. CI var grønn, og D1 var bekreftet i #115. Grenene `story-3-2-call-home` og `fix-114-cant-continue-200` er ikke slettet.
+- **Lokale endringer:**
+  - Playwright-WebKit er installert i `~/Library/Caches/ms-playwright/webkit-2388`.
+  - Docker Desktop er startet, og bildet `mcr.microsoft.com/playwright:v1.65.1-noble` er lastet ned.
+  - Måleskript og bilder ligger i `/private/tmp/claude-501/svgbench`. De er ikke en del av repoet.
+- **Oversikten til Thomas** ble laget i chatten, men ikke postet. Thomas laget sin egen samlede overlevering på #114 kl. 18:27.
+
+### Åpne punkter
+- **#112:** Thomas må gå gjennom PR-en igjen og ta stilling til om UJ-1 på 27,7 s er godt nok. Ellers må linjene klippes geometrisk. Han tar også stilling til at tegningene viser kjente landemerker. Det er sporet i PR-en.
+- **#124:** `main` må merges inn etter #114, og konfliktene i `App.tsx`, `MapScreen.tsx` og `fr-test-map.md` må løses slik Thomas beskrev på #114. Det er sporet i PR-en.
+- **`sprint-status.yaml`:** 3.2 kan settes til `done` på `main` nå som #114 er merget, slik prosessen i #104 sier. Det er ikke gjort, og Christian har ikke bedt om det.
+- **#131:** Thomas foreslo spørsmål 4 i fortid, «Hvor gjerne ville du spilt igjen?». Den norske PDF-en må lages på nytt hvis det tas inn.
+
+## 2026-11-30 kl. 18:52 — Albion812
+
+### Oppgave
+Christian ba Claude pushe loggen, merge `main` inn i #124 nå som #114 er merget, og lukke prosesser på Mac-en som ikke trengs lenger.
+
+### Plan
+- Sjekke hvilke commits som ikke var pushet, og pushe loggen (`f58aba2`).
+- Merge `origin/main` inn i `story-2-5-passport-album` i den eksisterende worktreen `../Worldbound-2-5`, som var ren og hadde samme commit som på GitHub. Konfliktene løses etter del 2 i Thomas' integrasjonsoverlevering på #114.
+- Kjøre hele kontrollen lokalt før push.
+
+### Resultat
+- **Loggen er pushet.** Den eneste commiten som ikke var pushet, var `f58aba2`.
+- **#124:** merge-commit `d30fd84` er pushet. Det var konflikter i tre filer:
+  - **`App.tsx`:** `case "passport"` er sammen med map og cityDay under 3.2-reglene. Kartet får både propsene for Passport og for Call home, og deretter Can't-continue-arket.
+  - **`MapScreen.tsx`:** begge sider beholdes.
+  - **`fr-test-map.md`, «Flagged»:** Claudes første løsning beholdt FR-12 og FR-22. De var allerede dekket av 3.2 og 2.5, så Claude rettet det før commit. Nå står bare FR-9 igjen, med ordlyden fra `main`.
+- **Kjørt lokalt:** `tsc -b`, eslint og Prettier er ok. Vitest består 590/590, `EXPECTED_ROWS` inkludert, build er ok, og e2e består 51/51 med WebKit.
+- **Prosesser:**
+  - Docker Desktop er avsluttet. Ingen containere kjørte.
+  - Playwright-test-serveren tilhører VS Code-utvidelsen, og `caffeinate` er Christians egen. Begge er latt være.
+  - De midlertidige målefilene i `/private/tmp/claude-501` er slettet.
+  - Docker-bildet og Playwright-WebKit ligger fortsatt på disken.
+
+### Åpne punkter
+- #124 venter på grønn CI og på at Thomas godkjenner merge-commiten, slik han varslet på #114.
