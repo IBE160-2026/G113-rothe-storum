@@ -88,3 +88,37 @@ Pushe loggen til #130 og ta punkt 3: legge spørsmålet om polaroid-høyden fra 
 ### Åpne punkter
 - Thomas svarer på polaroid-spørsmålet i #129. Det opprettes en issue bare hvis han vil ha en endring.
 - Fortsatt åpent: review av #128, #129 og #130, og oppdatering av `epics.md` etter at #130 er merget.
+
+## 2026-11-30 kl. 18:20 — Albion812
+
+### Oppgave
+Brukeren ba om tre ting: en oversikt over hva Thomas må gjøre, en vurdering av om #112 kunne merges, og en samlet liste over det som må fikses, laget som en side brukeren kan dele med Thomas.
+
+### Plan
+- Oversikten bygger på `gh pr list`, `gh issue list`, team-fordelingen i `sprint-plan.md`, `sprint-status.yaml` og de punktene i `deferred-work.md` som ikke er merket som gjort.
+- **#112:** Claude frarådet merge. Thomas godkjente `cbb56cb` (28.11.), og alle 8 gatetegningene er tegnet på nytt etterpå. I tillegg var e2e rød på `af68219`. Brukeren sa ja til å kjøre jobben på nytt og be om ny review, og kommentaren ble vist før den ble postet.
+- Siden ble laget fra Docs-typen (Claude Docs), med én skriveoperasjon per seksjon.
+
+### Resultat
+- **#112:**
+  - Kommentar til Thomas (issuecomment-7285470353) om at tegningene er nye, at NFR-8 er godkjent (`d2ee25d`), og at avviket «kjente gater» i stedet for «no landmark clichés» trenger ja fra UX-eieren.
+  - Ny review er forespurt (`gh pr edit --add-reviewer`).
+  - Den feilede jobben ble kjørt på nytt (run 46429087605) og **feilet igjen**: UJ-1 på WebKit fikk tidsavbrudd på «Plan the day» i London-kortet, og 44 av 45 tester besto.
+- **Funn om #112, ikke bekreftet:**
+  - Appkoden er lik i `d2ee25d` (grønn) og `af68219`, og `main` har bare fått nye logger.
+  - UJ-1 på WebKit tok 14,7 s på `main`, 52,5 s på `d2ee25d` og over 60 s på `af68219`. Gatetegningene er 116–391 kB per SVG.
+  - Trolig årsak er at WebKit bruker lang tid på å tegne de tunge SVG-ene. Etter brukerens beskjed tar den andre økten over feilsøkingen, og Claude endret ingenting.
+- **Siden «Worldbound – hva som gjenstår før innlevering»** (https://claude.ai/artifact/PDyFnnyd4cQeunTtMCMBCu) har seks seksjoner:
+  - Thomas først;
+  - åpne PR-er (tabell);
+  - feil som må rettes;
+  - manuelle sjekker og playtest;
+  - kodekvalitet, med 8 utsatte punkter;
+  - sprint og innlevering (tabell).
+  Siden er privat til brukeren deler den.
+
+### Åpne punkter
+- Kommentaren på #112 sier «jobben kjøres på nytt». Den er utdatert nå som den nye kjøringen feilet, og den andre økten følger opp.
+- #113 ser ut til å være løst av #112, men #112 lukker bare #106. Det er ikke endret uten ja.
+- Det utsatte punktet om MenuSheet/RouteSheet (Esc etter klikk, EC5) er en tastaturfeil uten egen issue. Det er foreslått som issue, men ikke opprettet.
+- Ingen nye GitHub-issues er opprettet.
