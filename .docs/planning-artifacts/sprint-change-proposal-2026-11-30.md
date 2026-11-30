@@ -23,7 +23,7 @@ Two more gaps came out of the research:
 **Evidence:**
 - `playtest-plan.md`, "Observation sheet": 8 of the 19 fields are game facts.
 - `src/rules/types.ts:154-170`: `GameState` has no leg history, so the summary cannot show the legs either.
-- `content/routes.json`: every route option has a unique (price, days) pair (21 routes, 30 options, 0 duplicates), so the mode of each leg can be worked out from the state before and after.
+- `content/routes.json`: within each route, every option has a unique (price, days) pair (21 routes, 30 options, 0 duplicates within a route). Across routes, 9 pairs repeat, so the recorder first finds the route from `from` and `to` and then the option by price and days. Thomas checked and corrected this in his review of #135.
 - Scratch build (Vite 8.3.8): a build-time gate kept all playtest code out of the normal bundle (+12 bytes, no playtest strings).
 
 **Rejected in the research (not part of this proposal):**
@@ -34,7 +34,7 @@ Two more gaps came out of the research:
 
 ## 2. Impact analysis
 
-- **Epic 4:** a new **Story 4.6 Playtest build** (test instrument). Story 4.4's acceptance criteria are unchanged; its plan and report gain a few lines (section 4). Stories 4.2, 4.3 and 4.5 are not affected, except that Story 4.5's README gains one command.
+- **Epic 4:** a new **Story 4.6 Playtest build** (test instrument). Story 4.4's acceptance criteria are unchanged; its plan and report gain a few lines (section 4). Two of those lines touch what both confirmed before the test: the consent sentence (part of the Norwegian wording, #131) and one counting rule. Both ticks in `playtest-report.md` are therefore renewed for the new lines (section 4.4). Stories 4.2, 4.3 and 4.5 are not affected, except that Story 4.5's README gains one command.
 - **Epics 1–3 and 5:** not affected. No rule, content file or existing screen changes.
 - **PRD:** NFR-9 gains one sentence for the playtest build. SM-2 and SM-2b are unchanged. A new Decision Q in §9.10. SM-C1 is respected: this is a test instrument that players of the delivered game never see, not a feature.
 - **Architecture:** AD-8 is kept as written (only `src/app/storage.ts` touches storage); the playtest log gets its functions there. A note on the build mode goes under AD-10 or the Deferred list. Hosting stays deferred.
@@ -123,6 +123,8 @@ NEW:
 ### 4.4 Playtest plan and report (Story 4.4)
 
 These edits are made in the Story 4.6 code PR, after #102 is merged, because #102 also changes both files.
+
+**The confirmations are renewed.** Item 6 (a new counting rule) and item 7 (a new consent sentence) change text that both confirmed before the test: the counting rules (#109, #134, #102) and the Norwegian wording (#131, #134, #102). The SM-2b question itself is unchanged. The code PR therefore adds a line under each tick in `playtest-report.md` ("renewed for the 2026-11-30 additions: Thomas ☐ Christian ☐"), and both tick it in that PR before the first session (Thomas's review of #135).
 
 `playtest-plan.md`:
 1. **Status line:** the playtest build is used if it is merged and checked on a phone by Wed 2 Dec; otherwise paper only.
