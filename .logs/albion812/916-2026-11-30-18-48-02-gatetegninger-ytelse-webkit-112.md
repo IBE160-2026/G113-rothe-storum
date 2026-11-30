@@ -164,3 +164,19 @@ Christian ba Claude merge #124 (Story 2.5, Passport og album) etter at Thomas ha
 ### Åpne punkter
 - `sprint-status.yaml`: 2.5 kan settes til `done` på `main` (#104). Epic 2 er ikke ferdig, fordi 2.3 venter på #112.
 - #120 og #121: Thomas har bekreftet beslutningene, men issuene er fortsatt åpne. Christian må godkjenne at de lukkes.
+
+## 2026-11-30 kl. 19:12 — Albion812
+
+### Oppgave
+Christian godkjente to ting: å sette 2.5 til `done` i `sprint-status.yaml`, og å lukke #120 og #121.
+
+### Plan
+- Gjøre endringen i sprint-status på `main` i en egen docs-commit (#104).
+- Lukke issuene med en kommentar som viser til Thomas' bekreftede beslutning og til #124.
+
+### Resultat
+- **`66c502b`:** 2.5 er satt til `done`, og `last_updated` er oppdatert. Epic 2 står fortsatt som `in-progress`, fordi 2.3 venter på #112.
+- **#120 og #121** er lukket med kommentar.
+
+### Åpne punkter
+Ingen nye.
