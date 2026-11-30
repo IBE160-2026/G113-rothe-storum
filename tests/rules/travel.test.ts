@@ -641,6 +641,8 @@ describe("FR-4 FR-6 FR-7 FR-9 travel", () => {
                     stamps,
                     outcome,
                   });
+                  // Depends only on the state, so once per state is enough.
+                  const views = routesFrom(state, content);
                   for (const { between, modes } of content.routes)
                     for (const to of between)
                       for (const { mode } of modes) {
@@ -665,7 +667,7 @@ describe("FR-4 FR-6 FR-7 FR-9 travel", () => {
                         expect(preview.stampsAfter).toBe(stamps.length);
                         if (!preview.ok) expect(preview.outcome).toBeNull();
                         // The query agrees with the route view too.
-                        const viewed = routesFrom(state, content)
+                        const viewed = views
                           .find((v) => v.to === to)
                           ?.options.find((o) => o.mode === mode);
                         if (viewed !== undefined) {
@@ -704,10 +706,12 @@ describe("FR-4 FR-6 FR-7 FR-9 travel", () => {
           "rejected/NO_ROUTE",
         ].sort(),
       );
-      // Over 10,000 combinations against the real content: about 1.5 s
-      // locally, but close to the default 5 s on a loaded CI runner, where
-      // it timed out on PR #80. The extra time only lifts the limit; the
-      // test checks the same cases.
+      // Over 10,000 combinations against the real content. Before #88 it took
+      // 6.3-6.7 s in CI (runs 46140599879 and 46142075142), over the default
+      // 5 s, and 1.5-4.9 s locally depending on the machine. Computing the
+      // route view once per state (#88) cut it by about a quarter, but keep
+      // the 30 s limit: CI runners vary. The extra time only lifts the
+      // limit; the test checks the same cases.
     }, 30_000);
   });
 
