@@ -16,24 +16,24 @@ An examiner can run the game and the tests from the README alone, and the reposi
 
 ## Acceptance Criteria (epics.md, Story 4.5)
 
-| AC | Status (2026-11-28) |
+| AC | Status (2026-11-30) |
 |---|---|
-| 1 A clean machine or folder: someone outside the team follows only the README; the game runs and the tests pass in under 10 minutes; gaps fixed | ⏳ **Equivalent check done** (a fresh clone of `main` in an empty folder on this Mac, following the README only): install, `npm test` 474/474, build, lint, e2e 4/4 with `PW_CHANNEL=chrome`, in about 50 s with a warm npm cache. **Not done:** a person outside the team; a machine without a warm cache. Gap found and documented: npm 11's install-scripts warning |
-| 2 The repository: no secrets, build output or `node_modules`; the README describes the app, the folder structure and links to planning and process; external references labelled; photo credits | ✅ for `main` today: no tracked `dist/`, `node_modules/` or `.env` files, none in the history, no key-like strings in files or history; `.gitignore` covers them. README: the game (PRD §1), status, prerequisites, scripts, structure, tests, the AI and review workflow, documentation links; `architecture/technology.md` labelled as an external reference; photo credits table (Christian, 2.2) |
+| 1 A clean machine or folder: someone outside the team follows only the README; the game runs and the tests pass in under 10 minutes; gaps fixed | ⏳ **Equivalent check done** (a fresh clone of #102 `2812fdc`, the code of `main` `a52157b`, in an empty folder on this Mac, following the README only): `npm install`, `npm test` 602/602, build, lint, e2e 55/55 with `PW_CHANNEL=chrome`, in 152 s with a warm npm cache. **Not done:** a person outside the team; a machine without a warm cache. Gap found and documented: npm 11's install-scripts warning |
+| 2 The repository: no secrets, build output or `node_modules`; the README describes the app, the folder structure and links to planning and process; external references labelled; photo credits | ✅ for #102 `2812fdc`: no tracked `dist/`, `node_modules/` or `.env`, no keys or tokens found by a pattern search; `.gitignore` covers them. README: the game (PRD §1), what it is built with, status, prerequisites, scripts, structure, tests, adding a destination, credits for sight and street drawings, the playtest build, the AI and review workflow, documentation links; `architecture/technology.md` labelled as an external reference. To be repeated on the final commit |
 
-## Changes in this pass (README)
+## Changes in this story (README)
 
-- The game in three sentences (from PRD §1) and a status line that points at `sprint-status.yaml` instead of claiming unmerged screens.
+- The game in three sentences (from PRD §1), what it is built with, and a status line (core on `main`; playtest, the outside run and the reflection report still to come) that links `sprint-status.yaml` and `release-readiness.md`.
 - Node 24.21.0 added to the tested versions; the npm 11 install-scripts warning explained; the fresh-clone check recorded.
-- A **Tests** section: what each test folder checks, the FR test map and the traceability guard, how to run one file.
-- A **How we work (AI and review)** section: BMAD planning, one spec and PR per story, review by the other member, CI, session logs, `CLAUDE.md`.
-- Documentation links: UX, sprint status and specs, FR test map, the assessment guide, and `architecture/technology.md` labelled as not about this project.
+- A **Tests** section: what each test folder checks, the FR test map and the traceability guard, how to run one file; the e2e job with WebKit in CI.
+- Adding a destination: step 7 for the fixed id tables in the content test.
+- A **Playtest build** section and a **How we work (AI and review)** section.
+- Documentation links: UX, sprint status and specs, FR test map, the accessibility report, the playtest plan and report, release readiness, the assessment guide, and `architecture/technology.md` labelled as not about this project.
 
 ## Still to do (before the deadline)
 
-- The CI sentence ("e2e is not part of CI yet") changes when #95 is merged; #95 updates it.
-- A screenshot and a short "how to play" once the core screens are merged.
-- The final run by someone outside the team, and the playtest and test reports (4.4).
+- The final run by someone outside the team (AC1), and the repository check again on the final commit (AC2).
+- "How to play" is covered by the game description; a screenshot is not required by the acceptance criteria and is not added.
 
 ## AI Involvement
 

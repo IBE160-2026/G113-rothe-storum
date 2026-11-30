@@ -90,7 +90,7 @@ The players are expected to speak Norwegian. The game itself stays in English (t
 
 ## Recruitment message (Norwegian, ready to send)
 
-Drafted by Claude Code for Thomas (2026-11-30); both approve it before it is sent. Fill in the times and the place. It tells the players that the game is in English, as the Language section below expects.
+Drafted by Claude Code for Thomas (2026-11-30); both approve it before it is sent. Fill in the times and the place. It tells the players that the game is in English, as the Language section above expects.
 
 > Hei! Vi er to studenter i IBE160 ved Høgskolen i Molde som har laget et lite reisespill i nettleseren, Worldbound: Nomad. Vi ser etter fem personer som aldri har sett eller spilt det, og som vil prøve det én gang på sin egen mobil mellom 3. og 5. desember. Det tar omtrent 30 minutter. Spillet er på engelsk, men vi snakker norsk med deg. Vi tester spillet, ikke deg: vi noterer bare hva som skjer på skjermen og svarene dine, ikke navnet ditt, og du kan stoppe når som helst. Passer det for deg? Svar med hvilket tidspunkt som passer: [tidspunkter] på [sted].
 
