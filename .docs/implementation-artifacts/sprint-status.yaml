@@ -33,7 +33,7 @@
 #   touch it (neither story lines nor last_updated); state the intended status in the PR
 #   description instead. Enforced for bmad-build and bmad-code-review via _bmad/custom/*.toml.
 generated: 11-13-2026 15:53
-last_updated: 11-30-2026 19:35
+last_updated: 11-30-2026 20:18
 project: Worldbound Nomad
 project_key: NOKEY
 tracking_system: file-system
@@ -49,10 +49,10 @@ development_status:
   1-7-travel-and-travel-home-ui: done
   epic-1-retrospective: optional
 
-  epic-2: in-progress
+  epic-2: done
   2-1-city-day-stamps-and-sights-rules: done
   2-2-fact-cards-and-sight-content-content: done
-  2-3-arrival-fact-card-ui: in-progress
+  2-3-arrival-fact-card-ui: done
   2-4-city-day-screen-and-day-complete-ui: done
   2-5-passport-stamps-and-photo-album-ui: done
   epic-2-retrospective: optional
