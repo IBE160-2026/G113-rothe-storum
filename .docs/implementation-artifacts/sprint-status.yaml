@@ -33,13 +33,13 @@
 #   touch it (neither story lines nor last_updated); state the intended status in the PR
 #   description instead. Enforced for bmad-build and bmad-code-review via _bmad/custom/*.toml.
 generated: 11-13-2026 15:53
-last_updated: 11-30-2026 19:11
+last_updated: 11-30-2026 19:35
 project: Worldbound Nomad
 project_key: NOKEY
 tracking_system: file-system
 story_location: .docs/implementation-artifacts
 development_status:
-  epic-1: in-progress
+  epic-1: done
   1-1-project-scaffold-and-tooling: done
   1-2-core-content-data-and-validation: done
   1-3-game-state-and-starting-a-journey-rules: done
