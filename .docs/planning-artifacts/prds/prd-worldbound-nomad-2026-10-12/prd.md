@@ -265,8 +265,8 @@ The player can call home when they cannot afford any travel out of the current d
 
 **Consequences (testable):**
 - The journey ends when the player arrives home (by travel or call home), or away from home in one of two cases (§9.6, Decision H):
-  - **Stranded:** the player cannot afford any travel out of the current destination (FR-12) and call home does not fit days remaining. In the MVP core no action can raise money, so the journey ends at once, even if a city day is still affordable. [EXT, ASSUMPTION: once work exists, the journey is not stranded while a shift is available; confirm when the Work epic starts.]
-  - **Out of days:** the player has no available action: no affordable travel that fits days remaining, no affordable city day, and no call home that fits days remaining.
+  - **Stranded:** the player cannot afford any travel out of the current destination (FR-12) and call home does not fit days remaining. In the MVP core no action can raise money, so the journey ends at once, even if a city day is still affordable. [EXT] Once work exists, the journey is not stranded while a shift is available at the current destination (FR-15). A city day that would first unlock a shift does not count (§9.9, Decision P).
+  - **Out of days:** the player has no available action: no affordable travel that fits days remaining, no affordable city day, no call home that fits days remaining, and [EXT] no available shift (§9.9, Decision P).
 - A journey that ends away from home is failed, and the summary names the reason ("Stranded in {city} — no way home in time." or "Out of days in {city}.").
 - When the journey ends, no further actions are possible except viewing the summary and starting a new journey.
 
@@ -288,6 +288,7 @@ The player can work a shift at the current destination.
 
 **Consequences (testable):**
 - A shift presents the next 3 questions (budget tier) or 5 questions (comfort tier) from the destination's question sequence. Until accommodation tiers exist (§9.2), every shift presents 5 questions. The tier of the player's most recent city day at this destination applies. If that city day ended with a night departure (no tier chosen), the shift counts as budget tier (§9.5, Decision E).
+- Work is offered only at a destination whose full question sequence (FR-16) is merged and reviewed (NFR-8). A destination without one has no work, and the game says so (§9.9, Decision O).
 - Work is unavailable at a destination where the player has not spent a city day in this journey (§9.5, Decision C).
 - Each question is multiple choice with 4 options and exactly one correct answer; the correct answer is shown after each question.
 - A shift adds 1 day to days used and pays €24 per correct answer (example value — see addendum).
@@ -296,7 +297,7 @@ The player can work a shift at the current destination.
 #### FR-16: Question sequence
 
 **Consequences (testable):**
-- Each destination has exactly 15 questions in a fixed order; 2 of them are about the destination's sights, and their answers appear in those sights' facts.
+- Each destination with work (FR-15, Decision O) has exactly 15 questions in a fixed order; 2 of them are about the destination's sights, and their answers appear in those sights' facts.
 - Within a journey, each question is asked at most once; the next shift starts where the previous one stopped.
 - When the sequence is used up, the game states that there is no more work at that destination.
 
@@ -468,6 +469,11 @@ Proposed on 2026-11-13 in response to `tilbakemelding-prd.md` (2026-11-12). The 
 - **M. City day warns when home becomes unreachable.** A city day uses a day just like travel, so it can make home unreachable in time without the player noticing. The City day screen therefore shows the same kind of warning as the route sheet (FR-4), and the city day is never blocked (FR-8). The rules query is added in Story 2.4, next to "Money's tight", and reuses the FR-4 rule. Decided by Christian Storum (issue #39), found in the elicitation of the Story 2.1 spec. **Rejected:** adding the flag in Story 2.1 (it would reopen an approved spec) and keeping FR-4's scope (the player would only see the warning after the day was spent). **Update 2026-11-25 (#68):** the rules query was added ahead of Story 2.4, as `cityDayStatus().homeUnreachable`; Story 2.4 only shows it.
 - **N. Call home never reaches the goal (2026-11-25).** With call home counting towards the goal, a player could reach 6 stamps away from home, call home for free, keep Tokyo and win without work, which contradicts addendum §6 and §4.7 ("never better than buying a ticket"). A journey that ends by call home is now always "Goal not reached", whatever the stamps left. This supersedes the brief's "A player with 6 or more stamps can still reach the goal this way" and spec-3-1's literal reading of FR-11. Proposed by Thomas Rothe in the PR #70 review comments and agreed by Christian Storum (issue #66). **Rejected:** a two-stamp penalty (chosen first by CSE, then replaced: it depends on today's prices and days, and work can reopen the loophole), call home at €100 (it only works at today's prices), and 21 days (that is the §9.3 lever and depends on SM-2b).
 
+### 9.9 Decisions Before the Work Epic (2026-11-30)
+
+- **O. Work only where the question sequence is ready.** Work is offered only at a destination whose full 15-question sequence is merged and reviewed (FR-15, FR-16). Instructor suggestion (`tilbakemelding-prd.md` §4.3, Open Question 6). Eight destinations × 15 questions is 120 questions, and each one goes through the three NFR-8 steps; S4 is one week (`sprint-plan.md`). With this rule work can ship one destination at a time, and tests can use small sequences (NFR-7). Proposed by Christian Storum with Claude Code (issue #6), to be confirmed by Thomas Rothe in the PR review. **Rejected:** all eight destinations at once (does not fit S4) and partial sequences (a destination with fewer than 15 questions would change shift counts per tier, FR-15 and addendum §5).
+- **P. A shift prevents "stranded", strict reading.** Confirms the FR-13 [EXT] assumption. The journey is not stranded while a shift is available at the current destination (FR-15: a city day here, enough questions left, days remaining above 0). A city day that would first unlock a shift does not count: a player who arrives without money for any travel or a city day here, and cannot fit call home, is stranded as in the core. "Out of days" also requires that no shift is available, otherwise the journey could end while the player can still work. Every shift uses a day and questions, so the journey still always ends (§4.8). Proposed by Christian Storum with Claude Code (issue #8), to be confirmed by Thomas Rothe in the PR review. **Rejected:** the wider reading (an affordable city day that would unlock a shift also prevents "stranded"): fairer to the player, but it makes the end rule depend on a two-step lookahead and is harder to test.
+
 ## 10. Success Metrics
 
 **Primary**
@@ -492,8 +498,8 @@ Proposed on 2026-11-13 in response to `tilbakemelding-prd.md` (2026-11-12). The 
 3. ~~Team split~~ — resolved 2026-11-16: content ownership is settled (Decision I); the implementation split and review pairs were agreed in Thomas Rothe's review of PR #4, with UI work starting in Sprint 1 and both team members testing and reviewing the rules logic. See the sprint plan (`.docs/implementation-artifacts/sprint-plan.md`).
 4. **AI travel assistant.** Reserve architectural room for it now, or treat it as fully deferred? Currently fully deferred.
 5. ~~UJ-3 balance~~ — resolved 2026-11-13: UJ-3 now uses two shifts (§2.4).
-6. **Work offered per destination [EXT].** Instructor suggestion (§4.3): "Work is only offered at a destination whose full question sequence is merged and reviewed," so work can ship destination by destination. Not yet decided; decide before the Work epic.
-7. **Night-departure direction [EXT].** Routes are bidirectional; addendum §5 lists one direction per night departure. UX assumes night departures exist only in the listed direction. Decide before the Night departures item.
+6. ~~Work offered per destination [EXT]~~ — resolved 2026-11-30: the instructor's suggestion is adopted (§9.9, Decision O; issue #6).
+7. **Night-departure direction [EXT].** Routes are bidirectional; addendum §5 lists one direction per night departure. UX assumes night departures exist only in the listed direction. Deferred 2026-11-30 (issue #7): the night departures item (Epic 7) is not expected before the deadline. Until it is decided, the listed direction applies, as UX assumes. Decide if the Night departures item starts.
 
 ## 12. Assumptions Index
 
@@ -501,7 +507,7 @@ Proposed on 2026-11-13 in response to `tilbakemelding-prd.md` (2026-11-12). The 
 - FR-2 — "first visit" is detected via browser storage; without storage, the intro shows every time.
 - FR-12 — call home removes the most recently earned stamp.
 - ~~FR-22 — an already visited sight is not offered again~~ — replaced by Decision G (2026-11-13).
-- FR-13 — [EXT] a possible shift prevents "stranded" once work exists.
+- ~~FR-13 — [EXT] a possible shift prevents "stranded" once work exists~~ — confirmed with a strict reading, 2026-11-30 (§9.9, Decision P; issue #8).
 - §9.2 — until accommodation tiers exist, every shift has 5 questions.
 - FR-15 — partial shifts are not offered when too few questions remain.
 - Addendum — all prices, days, cost factors, the base accommodation price, sight names and ticket prices, night departure routes, tier multipliers, and Nomad values are proposals to be confirmed by the balance test and playtests.
@@ -515,5 +521,6 @@ Proposed on 2026-11-13 in response to `tilbakemelding-prd.md` (2026-11-12). The 
 - **2026-11-17 — follow-up to Thomas Rothe's approval of PR #4.** Changed: §9.6 intro dates his review to 2026-11-15 (approved 2026-11-16). Not changed: all rules and addendum values.
 - **2026-11-23 — city-day home-unreachable warning** (issue #39, Decision M). Changed: FR-8 gains a warning consequence; §9.8 added. Not changed: FR-4, addendum values, the Story 2.1 spec.
 - **2026-11-25 — call home never reaches the goal** (issue #66, Decision N). Changed: FR-11 (goal only when arriving home by travel); FR-12 (the offer states that the goal will not be reached); the comparison table in §1.1; §9.8 gains Decision N; addendum §6 gains a note. The summary copy for a called-home journey lives in EXPERIENCE.md (`sum.notReached`) and the Story 3.3 AC; FR-14's list of what the summary shows is unchanged. Not changed: FR-12 (7 days, one stamp, €0), addendum values. Sprint change proposal: `sprint-change-proposal-2026-11-25.md`.
+- **2026-11-30 — decisions before the Work epic** (issues #6, #7, #8). Changed: FR-13 (a shift prevents "stranded", strict reading; "out of days" also requires no available shift); FR-15 (work only where the question sequence is ready); FR-16 (15 questions per destination with work); §9.9 added with Decisions O and P; §11 Open Question 6 resolved, Open Question 7 deferred; §12 FR-13 assumption confirmed. Not changed: addendum values, the core rules (FR-13 core behaviour is the same), EXPERIENCE.md (the "no work here" string belongs to Story 5.3). Decision note: `.docs/implementation-artifacts/decision-proposal-epic-5.md`.
 
 **FR index:** FR-1 §4.1 · FR-2 §4.1 · FR-3 §4.2 · FR-4 §4.2 · FR-5 §4.2 · FR-6 §4.3 · FR-7 §4.3 · FR-8 §4.4 · FR-9 §4.4 · FR-10 §4.6 · FR-11 §4.6 · FR-12 §4.7 · FR-13 §4.8 · FR-14 §4.8 · FR-15 §4.9 · FR-16 §4.9 · FR-17 §4.10 · FR-18 §4.12 · FR-19 §4.13 · FR-20 §4.14 · FR-21 §4.5 · FR-22 §4.5 · FR-23 §4.11 · FR-24 §4.15
