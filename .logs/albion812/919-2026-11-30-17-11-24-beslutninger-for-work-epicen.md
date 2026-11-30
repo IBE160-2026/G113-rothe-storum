@@ -1,0 +1,33 @@
+# Beslutninger før Work-epicen (#6, #7, #8)
+
+## 2026-11-30 kl. 17:11 — Albion812
+
+### Oppgave
+Brukeren ba meg lese logg 921 og 922 og spurte hva som var neste frie issue. Status var at PR #128 (#88) og #129 (#86, #46) venter på Thomas, at #125 venter på #112, #114 og #124, og at den andre sesjonen har #124 og #123. Ingen issue var helt fri. Brukeren valgte avklaringene for Epic 5, #6, #7 og #8, og sa «Ja til alt. #8 streng lesing».
+
+### Plan
+- Logg 921 og 922 lå ikke på `main`, men på PR-grenene (`gh-86-46-visual-check` og `gh-88-travel-preview-test`). Det finnes to filer med nummer 921: én på #129 og én på #124 (`921-…-story-2-5-merge-main-og-123.md`).
+- Alle 22 åpne issuer ble sjekket mot filene i de åpne PR-ene og mot avhengighetene sine. Ingen var både fri og klar. #100, #122 og #79 overlapper #114 eller #124. #52, #120 og #121 venter på Thomas. #9 hører til Story 5.3. #6, #7 og #8 er rene dokumentavklaringer som ingen PR rører.
+- Grunnlaget var PRD-en (FR-13, FR-15, FR-16, FR-23, §9.2, §11 OQ6/OQ7, §12), `epics.md` → Epic 5/7, addendum §5, `sprint-plan.md` (S4 7.–13. des.) og `src/rules/end.ts`.
+- Utkastet ble vist i chatten før noe ble skrevet. Brukeren godkjente alt og valgte streng lesing for #8.
+- Arbeidet ble gjort i worktreen `../Worldbound-gh-6-7-8` på branchen `gh-6-7-8-epic-5-decisions`, laget fra `origin/main` (`ba125a2`). Upstream til `main` ble fjernet.
+
+### Resultat
+- **Commit `34d7f32`**, PR **#130** (Closes #6, #7, #8). Thomas sin review er det som bekrefter beslutningene.
+  - **`prd.md`:**
+    - Ny §9.9 med Decision O: arbeid tilbys bare der hele sekvensen på 15 spørsmål er merget og reviewet.
+    - Decision P: et skift som er tilgjengelig her og nå hindrer «stranded», og en bydag som først må låse opp et skift teller ikke.
+    - FR-13 «Out of days» krever nå også at ingen skift er tilgjengelig. Hullet ble funnet under gjennomgangen.
+    - FR-15 og FR-16 er justert.
+    - OQ6 er løst og OQ7 er utsatt (retningen som er oppført gjelder).
+    - §12-antakelsen er bekreftet, og revisjonsloggen har fått en oppføring.
+  - **Ny fil `.docs/implementation-artifacts/decision-proposal-epic-5.md`:** alternativer, avviste valg, konsekvenser og testtilfeller for Story 5.1.
+- Anbefalingene er Claudes. Valget av streng lesing er brukerens. Den utvidede lesingen er ført som avvist, fordi den er vanskeligere å teste.
+- Det er ikke kjørt noen tester. Ingen tester eller lint leser `.docs/`, og Prettier ignorerer mappa. Ingen av de åpne PR-ene endrer PRD-en, sjekket med `gh pr diff --name-only`.
+
+### Åpne punkter
+- Thomas må reviewe #130. Ved endringer i reviewen må PRD-en og notatet oppdateres.
+- Når #130 er merget, bør Epic 5-teksten i `epics.md` peke til Decision O og P, i stedet for «Decide OQ6 first» og «confirm the FR-13 assumption». Det er ikke gjort, fordi det ikke var med i den godkjente lista.
+- Story 5.3 (#9) trenger en ny `work.unavailable`-tekst for «no work in this city» (Decision O). Det står i notatet, men er ikke kommentert i #9.
+- Nummer 921 finnes to ganger (på #124 og #129). Ingen av dem er omdøpt.
+- Ingen nye GitHub-issues er opprettet.
