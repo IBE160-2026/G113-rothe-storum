@@ -6,8 +6,10 @@
 // (FR-5). When the city day is unavailable (FR-8), "Plan the day" is
 // unavailable with its reason. Availability, reason and price come from
 // `cityDayStatus()` (AD-3); "stamped" is the game state.
-// Not here: the "Call home" button while FR-12 holds (Story 3.2) and the
-// [EXT] work variant.
+// Story 3.2: while FR-12 holds (`callHomeStatus().offered`, decided by the
+// caller), a secondary "Call home" button with a phone icon reopens the Call
+// home sheet (DESIGN → City-day card, Call home variant); the button is
+// passed so focus can return to it. Not here: the [EXT] work variant.
 import type { CityDayStatus } from "../../rules/types";
 import { cityDayReason } from "../cityDayReason";
 import { copy } from "../copy";
@@ -25,6 +27,8 @@ interface Props {
   onPlanDay?: () => void;
   /** Reopens the fact card; the button is passed so focus can return to it. */
   onAbout: (opener: HTMLButtonElement) => void;
+  /** Set only while call home is offered: shows the "Call home" button. */
+  onCallHome?: (opener: HTMLButtonElement) => void;
 }
 
 export function CityDayCard({
@@ -34,6 +38,7 @@ export function CityDayCard({
   money,
   onPlanDay,
   onAbout,
+  onCallHome,
 }: Props) {
   if (cityDay.stayPrice === null) return null;
   const reason = cityDayReason(cityDay, money);
@@ -75,6 +80,17 @@ export function CityDayCard({
         <p id="city-day-card-reason" className={styles.reason}>
           {reason}
         </p>
+      )}
+      {onCallHome && (
+        <button
+          type="button"
+          className={styles.secondary}
+          aria-haspopup="dialog"
+          onClick={(event) => onCallHome(event.currentTarget)}
+        >
+          <Icon name="phone" size={18} className={styles.hintIcon} />
+          {copy.map.card.callHome}
+        </button>
       )}
     </section>
   );
