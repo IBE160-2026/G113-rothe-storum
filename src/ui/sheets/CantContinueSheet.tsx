@@ -73,6 +73,9 @@ export function CantContinueSheet({ end, onSeeJourney }: Props) {
         aria-labelledby={titleId}
         data-sheet="cant-continue"
         data-reason={end.reason}
+        // EC5: focusable, so a click on its text keeps focus in the sheet,
+        // and Esc and Tab still reach onKeyDown (as PolaroidSheet).
+        tabIndex={-1}
         onKeyDown={onKeyDown}
       >
         {stranded && (
