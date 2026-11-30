@@ -328,3 +328,21 @@ Christian spurte om alt var pushet før han kjører `/clear`, og ba Claude rydde
 
 ### Åpne punkter
 - ~~Om `worktree-pr-124-merge` (`bf0f753`) skal slettes, må Christian bestemme.~~ Christian sa ja, og både worktreen og den lokale grenen er slettet. Arbeidet er allerede på `main` gjennom #124.
+
+## 2026-11-30 kl. 20:30 — Albion812
+
+### Oppgave
+Christian ba Claude fjerne Docker-bildet og Playwright-WebKit som lå igjen på disken etter feilsøkingen av #112.
+
+### Plan
+- Sjekke først at prosjektet ikke trenger dem lokalt. WebKit kjører lokalt bare med `PW_WEBKIT=1` (`playwright.config.ts:13`), og CI laster ned sin egen. Worldbound har ingen Dockerfile eller compose-fil.
+- Slette `webkit-2388`, starte Docker Desktop, se på bildene og slette bare Playwright-bildet. Christian godkjente planen.
+
+### Resultat
+- **Playwright-WebKit:** `~/Library/Caches/ms-playwright/webkit-2388` (319 MB) er slettet. Chromium, headless shell og ffmpeg er beholdt, siden lokale tester bruker Chromium.
+- **Docker:** `mcr.microsoft.com/playwright:v1.65.1-noble` (3,63 GB) er slettet med `docker rmi`. `hello-world` og to avsluttede containere fra to måneder siden er latt være. Docker Desktop er avsluttet igjen.
+- Docker-datamappen gikk fra 3,6 GB til 2,2 GB. `Docker.raw` krymper ikke mer av seg selv.
+- Ingen endringer i repoet.
+
+### Åpne punkter
+Ingen.
