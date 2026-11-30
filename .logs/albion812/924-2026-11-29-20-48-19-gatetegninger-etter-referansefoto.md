@@ -141,6 +141,9 @@ Christian vurderte de seks nye tegningene og ga rettelser over flere runder. Han
 - **Verifisert av hovedøkten etter mergen:** lint ren, 555/555 enhetstester, build OK og e2e 41/41.
 - **Pushet** `ae31be4..d2ee25d`. PR #112 står på `d2ee25d` og er MERGEABLE. Kommentaren der ber Thomas om ny review: https://github.com/IBE160-2026/G113-rothe-storum/pull/112#issuecomment-7279857673
 
+- **`curve()`-feilen er rettet i stedet for å bli en issue** (Christians valg): `curve()` gir nå `ValueError` når stien inneholder noe annet enn absolutte M/L/Q/C/Z-kommandoer og vanlige tall. Før ble relative kommandoer, buer og eksponenttall lest feil uten beskjed. Alle åtte SVG-ene genereres byte-identisk, og feilmeldingen er prøvd med `l`, `A` og `1e-05`. Commit `af68219`, pushet til #112 (`d2ee25d..af68219`).
+- **Hovedmappen:** loggcommitene er lagt oppå `origin/main` med rebase og pushet (`8f3ba6d..643e029`).
+
 ### Åpne punkter
 - Thomas må reviewe #112 på nytt før merge.
 - Svakheter som subagentene selv har nevnt, og som Christian har akseptert:
@@ -148,5 +151,3 @@ Christian vurderte de seks nye tegningene og ga rettelser over flere runder. Han
   - pubskiltet i London er tomt;
   - pavevåpenet i Roma er bare små skjold;
   - himmelen i Tokyo er travel.
-- `curve()` i `streetlib.py` tolker fortsatt relative SVG-kommandoer feil. Ikke rettet ennå. Kandidat til issue hvis Christian vil.
-- Hovedmappen `Worldbound` på `main` ligger bak origin og har lokale loggcommits som ikke er pushet.
