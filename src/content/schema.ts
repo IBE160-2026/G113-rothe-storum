@@ -93,26 +93,44 @@ const homeSchema = z.strictObject({
   lon: longitude,
 }) satisfies z.ZodType<Home>;
 
-const destinationSchema = z.strictObject({
-  id: placeId,
-  name,
-  iata: z.string().regex(/^[A-Z]{3}$/, "must be three capital letters"),
-  lat: latitude,
-  lon: longitude,
-  // At most two decimals, so accommodationPrice() can convert it exactly to
-  // whole hundredths (AD-5, #26).
-  costFactor: z
-    .number()
-    .positive()
-    .multipleOf(0.01, "must have at most two decimals"),
-  // Whole degrees in the range DESIGN → Stamp allows (−12° to +9°, NFR-1).
-  stampAngle: z
-    .number()
-    .int("must be a whole number of degrees")
-    .min(-12, "must be at least -12 degrees")
-    .max(9, "must be at most 9 degrees"),
-  fact: fact(2, 3, 320),
-}) satisfies z.ZodType<Destination>;
+// The street drawing behind the Arrival fact card is a repo file named after
+// the destination id (never a URL), as for sight images (EXPERIENCE → Content
+// Assets, #106).
+const destinationSchema = z
+  .strictObject({
+    id: placeId,
+    name,
+    iata: z.string().regex(/^[A-Z]{3}$/, "must be three capital letters"),
+    lat: latitude,
+    lon: longitude,
+    // At most two decimals, so accommodationPrice() can convert it exactly to
+    // whole hundredths (AD-5, #26).
+    costFactor: z
+      .number()
+      .positive()
+      .multipleOf(0.01, "must have at most two decimals"),
+    // Whole degrees in the range DESIGN → Stamp allows (−12° to +9°, NFR-1).
+    stampAngle: z
+      .number()
+      .int("must be a whole number of degrees")
+      .min(-12, "must be at least -12 degrees")
+      .max(9, "must be at most 9 degrees"),
+    fact: fact(2, 3, 320),
+    streetDrawing: text,
+    streetSource: text,
+    streetAuthor: text,
+    streetLicence: text,
+  })
+  .superRefine((destination, ctx) => {
+    if (typeof destination.id !== "string") return;
+    if (destination.streetDrawing !== `assets/streets/${destination.id}.svg`) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["streetDrawing"],
+        message: "must be assets/streets/<id>.svg",
+      });
+    }
+  }) satisfies z.ZodType<Destination>;
 
 export const destinationsFileSchema = z.strictObject({
   home: homeSchema,

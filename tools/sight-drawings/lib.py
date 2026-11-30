@@ -1,12 +1,16 @@
-"""Small helper for hand-built line drawings (800x600, currentColor)."""
+"""Small helper for hand-built line drawings (800x600 by default, currentColor).
+
+The sight drawings use the defaults. The street drawings (tools/street-drawings/)
+use D(375, 520, scale=0.5): a smaller canvas with thinner strokes."""
 import math, os
 OUT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","..","public","assets","sights")
-HEAD=('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">'
-      '<style>:root{color:#0a1826}@media (prefers-color-scheme:dark){:root{color:#f4efe1}}</style>')
+THEME=('<style>:root{color:#0a1826}@media (prefers-color-scheme:dark){:root{color:#f4efe1}}</style>')
 W1, W2, W3, W4 = 4.5, 2.6, 1.6, 1   # outline, structure, detail, texture
 def f(v): return f"{v:.1f}".rstrip("0").rstrip(".")
 class D:
-    def __init__(s): s.layers={'back':{},'front':{}}; s.order=['back','front']; s.occs={'back':[],'front':[]}; s.layer='front'
+    def __init__(s, width=800, height=600, scale=1.0):
+        s.W, s.H, s.k = width, height, scale   # canvas size; scale multiplies every stroke width
+        s.layers={'back':{},'front':{}}; s.order=['back','front']; s.occs={'back':[],'front':[]}; s.layer='front'
     def new_layer(s, name):
         """Add a depth layer in front of all existing ones (it hides everything drawn earlier)."""
         s.layers[name]={}; s.order.append(name); s.occs[name]=[]; s.layer=name
@@ -58,15 +62,16 @@ class D:
             out=""
             for w in (W1,W2,W3,W4):
                 ps=s.layers[name].get(w)
-                if ps: out+=f'<g fill="none" stroke="currentColor" stroke-width="{f(w)}" stroke-linecap="round" stroke-linejoin="round"><path d="{"".join(ps)}"/></g>'
+                if ps: out+=f'<g fill="none" stroke="currentColor" stroke-width="{f(w*s.k)}" stroke-linecap="round" stroke-linejoin="round"><path d="{"".join(ps)}"/></g>'
             return out
         for i,name in enumerate(s.order):
             if i>0 and s.occs[name] and content:
-                defs.append(f'<mask id="m{i}" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="600"><rect width="800" height="600" fill="#fff"/>'
-                            f'<path d="{"".join(s.occs[name])}" fill="#000" stroke="#000" stroke-width="6"/></mask>')
+                defs.append(f'<mask id="m{i}" maskUnits="userSpaceOnUse" x="0" y="0" width="{s.W}" height="{s.H}"><rect width="{s.W}" height="{s.H}" fill="#fff"/>'
+                            f'<path d="{"".join(s.occs[name])}" fill="#000" stroke="#000" stroke-width="{f(6*s.k)}"/></mask>')
                 content=f'<g mask="url(#m{i})">{content}</g>'
             content+=strokes(name)
-        return HEAD+(f"<defs>{''.join(defs)}</defs>" if defs else "")+content+"</svg>"
+        head=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {s.W} {s.H}" width="{s.W}" height="{s.H}">'+THEME
+        return head+(f"<defs>{''.join(defs)}</defs>" if defs else "")+content+"</svg>"
 
 def tree(d, x, base, h, r, w=W2, bumps=7):
     """Leafy tree: bumpy round canopy on a short trunk; base is ground y. Hides the back layer."""
@@ -186,6 +191,6 @@ def leafy(d, cx, cy, rx, ry, seed=1, w=None):
         d.path(f"M{f(x-5)} {f(y)}a5 4 0 0 1 10 0",W4)
     d.hatch(cx,cy-ry*0.2,cx+rx,cy+ry,gap=4,w=W4,angle=70,clip=lambda x,y:((x-cx)/rx)**2+((y-cy)/ry)**2<0.8 and x>cx+rx*0.1)
 
-def save(d, name):
-    """Write the drawing to public/assets/sights/<name>.svg."""
-    with open(os.path.join(OUT,name+".svg"),"w") as fh: fh.write(d.svg())
+def save(d, name, out=OUT):
+    """Write the drawing to <out>/<name>.svg (default public/assets/sights/)."""
+    with open(os.path.join(out,name+".svg"),"w") as fh: fh.write(d.svg())

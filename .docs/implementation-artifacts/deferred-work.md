@@ -52,3 +52,6 @@
 - source_spec: `.docs/implementation-artifacts/spec-gh-92-days-used-after.md`
   summary: `cityDayPlan()` does not say whether the city day would end the journey (the out-of-days end rule that `apply` runs through `withEnd`), as `travelPreview()` does with `outcome`/`failReason`.
   evidence: An ok plan on the last day at a destination ends the journey as `failed`/`outOfDays` (`src/rules/apply.ts` `withEnd`, `src/rules/end.ts`). The City day screen (#91) would show the day box without saying that "End the day" ends the run. Not part of #92, which asked only for `daysUsedAfter`; whether the UI needs it is a Story 2.4 / EXPERIENCE question for Thomas.
+- source_spec: `.docs/implementation-artifacts/spec-gh-106-street-drawings.md`
+  summary: On short viewports (375 × 667) the arrival sheet starts at y ≈ 111, so only the rooftops of the street drawing show; on wide screens the drawing is a centred 375 px strip.
+  evidence: Checked in Chrome at 375 × 667 (GH-106 review, finding 11). The cause is the sheet height and the `.street` layer (`height: min(520px, 70vh)`, `contain`) in `ArrivalSheet.module.css`, Thomas's layout, not the SVGs.
