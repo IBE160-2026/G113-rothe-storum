@@ -22,6 +22,8 @@ const PATHS = {
   phone:
     "M6 3h3l2 5-2.5 1.5a11 11 0 006 6L16 13l5 2v3a2 2 0 01-2 2A16 16 0 014 5a2 2 0 012-2z",
   info: "M12 3a9 9 0 110 18 9 9 0 010-18zM12 11v6m0-9.5v.5",
+  // Story 3.2 Call home cost block: "Fly home to Bergen".
+  home: "M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5",
   stamp:
     "M12 3a9 9 0 110 18 9 9 0 010-18zM12 6.5a5.5 5.5 0 110 11 5.5 5.5 0 010-11zM9.5 12l1.8 1.8 3.2-3.6",
   // Story 2.5: the Explorer glyph on the passport and the Journey summary

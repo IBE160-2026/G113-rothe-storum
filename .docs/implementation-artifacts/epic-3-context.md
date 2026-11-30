@@ -43,6 +43,6 @@ Every journey ends in exactly one clearly explained way, either home with or wit
 ## Cross-Story Dependencies
 
 - 3.1 builds on the journey state (1.3), travel and route queries (1.4) and the city day check (2.1). Arriving home by travel already sets the goal outcome; 3.1 adds call home, stranded and out of days, and must stay consistent with it.
-- 3.2 needs 3.1's queries plus the Map screen, city-day card and route sheet (1.6, 2.4), which are still in the backlog.
+- 3.2 needs 3.1's queries plus the Map screen and route sheet (1.6, 1.7) and the city-day card (2.3, #83), all on `main`, and the Journey summary (3.3, PR #101): the 3.2 branch is stacked on `story-3-3-summary` and targets `main` once #101 is merged (spec-3-2, D3; updated from #94). City day (2.4) is not on `main` yet; the Map's auto-open on mount covers the return from it, tested by mounting the Map with the offer pending.
 - 3.3 needs 3.1's outcome and reason, the stamp and polaroid components from 2.5, the Start screen (1.5) and the storage adapter's last traveller name. Travel home (1.7) also ends on this summary.
 - Epic 4 (4.1, 4.2) adds the UJ-2 journey test and the e2e test on top of this epic.

@@ -8,6 +8,8 @@
 // Story 3.3 adds `sum.*` (Journey summary) and the menu's "New journey" row,
 // and removes the temporary `end.*` strings of Story 1.7: EXPERIENCE uses the
 // `end.*` keys for the Can't-continue sheet, which Story 3.2 adds.
+// Story 3.2 adds `call` / `call.noStamps` (Call home sheet), `end.stranded` /
+// `end.outOfDays` (Can't-continue sheet) and `map.card.callHome`.
 
 /** `{money}`, `{price}`: "€" + whole euros with a thousands comma. */
 function euros(amount: number): string {
@@ -22,6 +24,12 @@ function dayCount(n: number): string {
 /** `{stamps}`: "No stamps" / "1 stamp" / "{n} stamps". */
 function stampCount(n: number): string {
   return n === 0 ? "No stamps" : n === 1 ? "1 stamp" : `${n} stamps`;
+}
+
+/** "7 days and one stamp" (EXPERIENCE → call; stampPenalty is 1). */
+function callCost(days: number, stampsLost: number): string {
+  const stamps = stampsLost === 1 ? "one stamp" : `${stampsLost} stamps`;
+  return `${dayCount(days)} and ${stamps}`;
 }
 
 export const copy = {
@@ -118,6 +126,8 @@ export const copy = {
       hintRepeat: (city: string) => `You already have your ${city} stamp.`,
       planDay: "Plan the day",
       about: (city: string) => `About ${city}`,
+      // EXPERIENCE → Copy → map.card.callHome: shown while FR-12 holds.
+      callHome: "Call home",
     },
     // Story 2.5, D2: the muted second line under a stamped place's name
     // label (DESIGN → Map → Markers: "stamped" underneath in ink-muted).
@@ -229,6 +239,75 @@ export const copy = {
     ends: "Your journey ends when you land.",
     primary: (verb: string, price: number) => `${verb} · ${euros(price)}`,
     notNow: "Not now",
+  },
+  // Call home sheet (Story 3.2, FR-12; EXPERIENCE → Copy → call,
+  // call.noStamps). The numbers come from callHomeStatus() and the game state
+  // (AD-3); the UI only formats them. `{city}` is the most recent stamp.
+  call: {
+    title: "Call home",
+    // "This costs **7 days and one stamp**. No money needed." (mockup CH1b
+    // sets the cost in bold, so the sentence is split around it.)
+    costLead: "This costs",
+    costStrong: callCost,
+    costTail: "No money needed.",
+    /** The whole sentence, as read (the sheet renders it in three parts). */
+    cost: (days: number, stampsLost: number) =>
+      `This costs ${callCost(days, stampsLost)}. No money needed.`,
+    endsWithoutGoal: "Calling home ends your journey without the goal.",
+    day: (day: number) => `Day ${day}`,
+    stamps: (n: number) => `Stamps ${n}`,
+    removed: (city: string) => `(${city} removed)`,
+    // "Slot {n} empties", with "empties" in bold (mockup CH1b).
+    slot: (n: number) => `Slot ${n}`,
+    empties: "empties",
+    // "Fly home to **Bergen**".
+    flyHome: "Fly home to",
+    notNow: "Not now",
+    primary: "Call home",
+    close: "Close",
+    // callHomeStatus() reasons (approved by Christian 2026-11-28, #116); with
+    // callHome.price 0 an offered
+    // call home that fits is always available (spec-3-2, Design Notes).
+    unavailable: (reason: string | null, money: number) =>
+      reason === "NOT_ENOUGH_MONEY"
+        ? `Not enough money (you have ${euros(money)})`
+        : "Not available",
+    // call.noStamps [ASSUMPTION] (EXPERIENCE → Copy).
+    noStamps: {
+      cost: (days: number) =>
+        `This costs ${dayCount(days)}. You have no stamp to lose, and no money is needed.`,
+      stamps: "Stamps 0 — nothing to remove",
+    },
+  },
+  // Can't-continue sheet (Story 3.2, FR-13; EXPERIENCE → Copy → end.stranded,
+  // end.outOfDays). Left = daysRemaining(), over = callHomeStatus().days −
+  // daysRemaining() (display only), last day = daysTotal().
+  end: {
+    stranded: {
+      // D5 [ASSUMPTION]: eyebrow, day-bar labels and the bar's spoken label
+      // from mockup CH2.
+      eyebrow: "Call home",
+      headline: (callHomeDays: number, left: number) =>
+        `Calling home takes ${dayCount(callHomeDays)} — you only have ${dayCount(left)} left.`,
+      daysLeft: "Days left",
+      needs: "Call home needs",
+      // "Day {N} is the **last day**".
+      lastDayLead: (lastDay: number) => `Day ${lastDay} is the`,
+      lastDay: "last day",
+      tooMany: (over: number) => `${dayCount(over)} too many`,
+      overCell: (n: number) => `+${n}`,
+      barLabel: (first: number, lastDay: number, days: number, over: number) =>
+        `Days ${first} to ${lastDay} are left. Calling home needs ${dayCount(days)}, ${dayCount(over)} too many.`,
+      // 0 days left (arrived on the last day): no "Days … to …" (approved by
+      // Christian 2026-11-28, #116).
+      barLabelNone: (days: number) =>
+        `No days are left. Calling home needs ${dayCount(days)}, ${dayCount(days)} too many.`,
+    },
+    outOfDays: {
+      headline: (city: string) => `You're out of days in ${city}.`,
+    },
+    cantComplete: "This journey can't be completed.",
+    seeJourney: "See your journey",
   },
   // Journey summary (Story 3.3; EXPERIENCE → Copy templates → sum.*). The
   // numbers (days, stamps, money, the goal, call-home days) come from the game

@@ -7,8 +7,8 @@
 //   reduced menu (D5). No travel, city-day or call-home control.
 // - Back is not trapped (D4): it leaves the page, as on the Map, until the
 //   navigation story gives both one history strategy.
-// - Failed journeys show this screen directly until Story 3.2 puts the
-//   Can't-continue sheet in front of it (D6).
+// - Failed journeys show the Can't-continue sheet first (Story 3.2, App);
+//   its "See your journey" opens this screen (D6).
 import { useEffect, useRef, type Ref } from "react";
 import { useContent } from "../../app/content";
 import { daysTotal } from "../../rules/queries";
