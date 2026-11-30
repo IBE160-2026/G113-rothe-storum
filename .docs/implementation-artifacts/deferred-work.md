@@ -26,7 +26,7 @@
   summary: Move `MenuSheet` and `RouteSheet` to the shared `src/ui/sheets/sheet.module.css` shell, once PR #73 is merged.
   evidence: The Polaroid sheet spec adds the shared shell but leaves the two other sheets alone, because PR #73 changes them. Without the move, `.layer`, `.scrim` and `.sheet` exist in three copies, and Story 4.3 and 3.2 would have to change each one (elicitation 2026-11-27, Second-Order Thinking). The shell's `.sheet` follows RouteSheet (flex column, gap, 90dvh with scroll), so MenuSheet must override `gap: 0` to keep its rows tight.
 - source_spec: `.docs/implementation-artifacts/spec-polaroid-and-polaroid-sheet.md`
-  summary: Give MenuSheet and RouteSheet the dark-mode 1 px rule top edge and `tabIndex={-1}` on the dialog, as PolaroidSheet now has.
+  summary: Give MenuSheet and RouteSheet the dark-mode 1 px rule top edge and `tabIndex={-1}` on the dialog, as PolaroidSheet now has. → Done 2026-11-30 (`fix-a11y-sheet-focus`, e2e `sheet-focus.spec.ts`). The move to the shared shell (entry above) is still open.
   evidence: DESIGN.md → Elevation ("Sheets … get a 1 px rule top edge" in dark), and the review finding EC5: without a focusable dialog, a click on sheet text moves focus to the page, and Esc no longer closes the sheet. Both existed before this change and are not fixed here, because PR #73 changes those sheets. The move to `sheet.module.css` above fixes the edge.
 - source_spec: `.docs/implementation-artifacts/spec-polaroid-and-polaroid-sheet.md`
   summary: Settle whether DESIGN.md's "album strip of 118 px polaroids" (Journey summary) is the photo height or the whole print, before Story 3.3 uses `Polaroid size="large"`. → Settled 2026-11-27 (Story 3.3, D1): the whole print is 118 px (`size="summary"`).
@@ -38,7 +38,7 @@
   summary: Back on the Journey summary should do nothing (EXPERIENCE → IA → Back navigation), but today it leaves the page, as on the Map. Trap Back on both screens with one shared history strategy in the navigation story.
   evidence: Deviation D4 (Christian, 2026-11-27): trapping Back on one screen only would be inconsistent with the Map (Story 1.6 made the same call).
 - source_spec: `.docs/implementation-artifacts/spec-3-3-journey-summary-and-new-journey.md`
-  summary: The open MenuSheet item (dark-mode 1 px top edge, `tabIndex={-1}` on the dialog, EC5) still gives "PR #73 is changing the sheets" as its reason, but #73 is merged.
+  summary: The open MenuSheet item (dark-mode 1 px top edge, `tabIndex={-1}` on the dialog, EC5) still gives "PR #73 is changing the sheets" as its reason, but #73 is merged. → Done 2026-11-30: the item itself is fixed (`fix-a11y-sheet-focus`).
   evidence: Story 3.3 review R14 (Blind Hunter); pre-existing item, not caused by 3.3.
 - source_spec: `.docs/implementation-artifacts/spec-3-3-journey-summary-and-new-journey.md`
   summary: No automated test pins that the Journey summary renders polaroids with `size="summary"` (D1, 118 px print); only the manual 375 px screenshots would catch a regression.
