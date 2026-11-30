@@ -53,9 +53,9 @@
       "stampAngle": -3,
       "fact": "According to legend, Rome was founded in 753 BC by Romulus. The city became the capital of a unified Italy in 1871.",
       "streetDrawing": "assets/streets/rome.svg",
-      "streetSource": "https://commons.wikimedia.org/wiki/File:Via_della_Scala_Trastevere.jpg",
-      "streetAuthor": "Claude (AI), after a photo by Jensens",
-      "streetLicence": "CC0 1.0 (AI-generated; any rights waived by the Worldbound team)"
+      "streetSource": "https://commons.wikimedia.org/wiki/File:Rom_%E2%80%93_Via_die_Condotti_-_Piazza_di_Spagna_-_Santa_Trinit%C3%A0_dei_Monti_-_panoramio.jpg",
+      "streetAuthor": "Claude (AI), after a photo by Edgar El",
+      "streetLicence": "CC BY-SA 4.0"
     },
     {
       "id": "istanbul",
