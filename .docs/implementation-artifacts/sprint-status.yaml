@@ -28,8 +28,12 @@
 # - Developer typically creates the next story after the previous one is 'done' to incorporate learnings
 # - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
 # - Retrospective appends its action items to action_items; the status view surfaces open ones
+# - PROJECT RULE (#104): edit this file only on main, after a PR is merged, in a separate
+#   "docs: sprint status, <story> done (#<PR> merged)" commit. Story/PR branches must not
+#   touch it (neither story lines nor last_updated); state the intended status in the PR
+#   description instead. Enforced for bmad-build and bmad-code-review via _bmad/custom/*.toml.
 generated: 11-13-2026 15:53
-last_updated: 11-28-2026 19:34
+last_updated: 11-30-2026 15:05
 project: Worldbound Nomad
 project_key: NOKEY
 tracking_system: file-system
@@ -49,21 +53,21 @@ development_status:
   2-1-city-day-stamps-and-sights-rules: done
   2-2-fact-cards-and-sight-content-content: done
   2-3-arrival-fact-card-ui: in-progress
-  2-4-city-day-screen-and-day-complete-ui: backlog
+  2-4-city-day-screen-and-day-complete-ui: done
   2-5-passport-stamps-and-photo-album-ui: backlog
   epic-2-retrospective: optional
 
   epic-3: in-progress
   3-1-goal-call-home-and-end-rules-rules: done
   3-2-call-home-and-can-t-continue-sheets-ui: backlog
-  3-3-journey-summary-and-new-journey-ui: backlog
+  3-3-journey-summary-and-new-journey-ui: done
   epic-3-retrospective: optional
 
   epic-4: in-progress
   4-1-journey-and-balance-tests-rules: done
-  4-2-end-to-end-tests-on-a-phone-viewport: backlog
+  4-2-end-to-end-tests-on-a-phone-viewport: in-progress
   4-3-accessibility-themes-and-responsive-pass: in-progress
-  4-4-playtest-and-test-report: backlog
+  4-4-playtest-and-test-report: in-progress
   4-5-readme-runnability-and-repository-check: backlog
   epic-4-retrospective: optional
 

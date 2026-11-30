@@ -64,7 +64,10 @@
   cursor: pointer;
 }
 
+/* DESIGN → button-unavailable: the dashed border marks it too, so the state
+   is not shown by colour alone (Christian's review of #96). */
 .small[aria-disabled="true"] {
+  border: 1.5px dashed var(--color-slot-dash);
   background: var(--color-unavailable);
   color: var(--color-on-unavailable);
   cursor: default;

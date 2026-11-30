@@ -12,6 +12,10 @@
 //   Menu → "Album" on the Album tab. "‹ Map", Esc and browser Back return to
 //   the Map, with focus on the strip or the Menu button. (From Day complete
 //   the Passport lives in CityDayFlow.)
+// - Story 3.3: once the rules end the journey, the Journey summary replaces
+//   the Map. Its "New journey" (and the reduced menu's, D5) goes to Start with
+//   the last name prefilled from this component's own `name` state. The ended
+//   game stays in the store until the next accepted `startJourney`.
 import { useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ContentProvider } from "../app/content";
@@ -22,9 +26,9 @@ import { normalizeName } from "../rules/journey";
 import { IntroScreen, type IntroVariant } from "./screens/IntroScreen";
 import { CityDayFlow } from "./screens/CityDayFlow";
 import { MapScreen } from "./screens/MapScreen";
+import { JourneySummary } from "./screens/JourneySummary";
 import { PassportScreen, type PassportTab } from "./screens/PassportScreen";
 import { StartScreen } from "./screens/StartScreen";
-import { TemporaryJourneyEnd } from "./screens/TemporaryJourneyEnd";
 import { useBackToClose } from "./hooks/useBackToClose";
 import { MenuSheet } from "./sheets/MenuSheet";
 
@@ -90,6 +94,19 @@ function Screens({ storage }: { storage: DeviceStorage }) {
     setScreen({ name: "map" });
   }
 
+  // #91 review (Christian, finding 1): a city day can end the journey (out of
+  // days, or stranded). The end screen then replaces the flow, but City day's
+  // history entry was still there: the next Back (on the end screen, on Start
+  // or in the next journey) ran `setScreen("map")`. Pop it silently, as a
+  // confirmed trip pops its sheet's entry (#65). A second call is a no-op.
+  const ended = state.game !== null && state.game.outcome !== null;
+  const closeCityDayBack = cityDayBack.close;
+  useEffect(() => {
+    if (screen.name === "cityDay" && ended) {
+      closeCityDayBack({ silent: true });
+    }
+  }, [screen.name, ended, closeCityDayBack]);
+
   function beginJourney() {
     dispatch(startJourney({ name }));
     setScreen({ name: "starting" });
@@ -147,25 +164,22 @@ function Screens({ storage }: { storage: DeviceStorage }) {
       );
     case "map":
     case "cityDay":
-    case "passport":
-      // Story 1.7: once the rules end the journey, show the TEMPORARY end
-      // screen until Stories 3.2 and 3.3 (spec-1-7). "New journey" goes to
-      // Start, where the last name is prefilled. This also holds after a
-      // city day that ends the journey (Story 2.4).
-      if (state.game !== null && state.game.outcome !== null) {
-        return (
-          <TemporaryJourneyEnd
-            game={state.game}
-            onNewJourney={() => setScreen({ name: "start" })}
-          />
-        );
-      }
+    case "passport": {
+      const howToPlay = () => {
+        setMenuOpen(false);
+        setScreen({ name: "intro", variant: "inJourney" });
+      };
+      const toStart = () => {
+        setMenuOpen(false);
+        setScreen({ name: "start" });
+      };
       // Story 2.4: "‹ Map" and "Back to the map" return to the Map, which
-      // focuses its headline when it mounts.
-      if (screen.name === "cityDay") {
+      // focuses its headline when it mounts. Once the rules end the journey
+      // (also by a city day), the Journey summary replaces both (Story 3.3).
+      if (screen.name === "cityDay" && !ended) {
         return <CityDayFlow onDone={leaveCityDay} />;
       }
-      if (screen.name === "passport" && state.game !== null) {
+      if (screen.name === "passport" && state.game !== null && !ended) {
         return (
           <PassportScreen
             game={state.game}
@@ -176,33 +190,42 @@ function Screens({ storage }: { storage: DeviceStorage }) {
       }
       return (
         <>
-          <MapScreen
-            onOpenMenu={() => setMenuOpen(true)}
-            menuButtonRef={menuButtonRef}
-            inert={menuOpen}
-            onPlanDay={openCityDay}
-            onOpenPassport={() => openPassport("stamps", "passport")}
-            passportButtonRef={passportButtonRef}
-          />
+          {state.game !== null && ended ? (
+            <JourneySummary
+              game={state.game}
+              onNewJourney={toStart}
+              onOpenMenu={() => setMenuOpen(true)}
+              menuButtonRef={menuButtonRef}
+              inert={menuOpen}
+            />
+          ) : (
+            <MapScreen
+              onOpenMenu={() => setMenuOpen(true)}
+              menuButtonRef={menuButtonRef}
+              inert={menuOpen}
+              onPlanDay={openCityDay}
+              onOpenPassport={() => openPassport("stamps", "passport")}
+              passportButtonRef={passportButtonRef}
+            />
+          )}
           {menuOpen && (
             <MenuSheet
               onClose={closeMenu}
+              onHowToPlay={howToPlay}
               onAlbum={
-                state.game !== null && state.game.outcome === null
+                state.game !== null && !ended
                   ? () => {
                       setMenuOpen(false);
                       openPassport("album", "menu");
                     }
                   : undefined
               }
-              onHowToPlay={() => {
-                setMenuOpen(false);
-                setScreen({ name: "intro", variant: "inJourney" });
-              }}
+              onNewJourney={ended ? toStart : undefined}
             />
           )}
         </>
       );
+    }
   }
 }
 

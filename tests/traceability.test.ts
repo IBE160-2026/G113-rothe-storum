@@ -2,16 +2,13 @@
 // in step with the tests. It fails, naming the problem, when an SM-1 FR has
 // no row, when a map row is malformed, or when a row names a test file that
 // does not exist or has no `describe`/`it`/`test` call for every title of the
-// row's `describe › it` path, in source order and not skipped. The marker
-// "pending Story 3.3" is allowed only for FR-14 (spec 4.1 decision). The
-// number of rows per FR is pinned in EXPECTED_ROWS, so a deleted row fails.
+// row's `describe › it` path, in source order and not skipped. The number of
+// rows per FR is pinned in EXPECTED_ROWS, so a deleted row fails.
 import { existsSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const ROOT = new URL("../", import.meta.url);
 const MAP_PATH = ".docs/test-report/fr-test-map.md";
-const PENDING = "pending Story 3.3";
-const PENDING_ALLOWED = new Set(["FR-14"]);
 
 /** The FR ids whose consequences SM-1 requires a test for. */
 const SM1_FRS = [
@@ -36,17 +33,17 @@ const SM1_FRS = [
  * a UI story that moves a Flagged consequence into the table adds 1 here.
  */
 const EXPECTED_ROWS: Record<string, number> = {
-  "FR-1": 8,
+  "FR-1": 9,
   "FR-4": 9,
   "FR-6": 5,
-  "FR-7": 7,
-  "FR-8": 10,
+  "FR-7": 8,
+  "FR-8": 12,
   "FR-9": 6,
   "FR-10": 6,
   "FR-11": 8,
   "FR-12": 12,
   "FR-13": 11,
-  "FR-14": 7,
+  "FR-14": 8,
   "FR-21": 6,
   "FR-22": 8,
 };
@@ -244,12 +241,6 @@ function checkMap(
     if (!SM1_FRS.includes(row.fr)) {
       problems.push(`${where}: ${row.fr} is not an SM-1 FR`);
     }
-    if (row.file === PENDING) {
-      if (!PENDING_ALLOWED.has(row.fr)) {
-        problems.push(`${where}: "${PENDING}" is allowed only for FR-14`);
-      }
-      continue;
-    }
     const source = read(row.file);
     if (source === undefined) {
       problems.push(`${where}: test file ${row.file} does not exist`);
@@ -303,7 +294,7 @@ describe("SM-1 FR → test map guard", () => {
     ]);
   });
 
-  it("names a missing FR, a renamed, skipped or misordered test, a missing file and a misplaced pending marker", () => {
+  it("names a missing FR, a renamed, skipped or misordered test, a missing file and a pending marker", () => {
     const file = "tests/rules/journeys.test.ts";
     const real =
       "FR-6 FR-8 FR-10 FR-11 FR-21 FR-22 UJ-1 Ingrid reaches the goal (real content) › ends home after 16 days with €423, 5 stamps, 2 photos and the goal reached";
@@ -333,8 +324,7 @@ describe("SM-1 FR → test map guard", () => {
       ),
       row("FR-6", "renamed", file, "no such title"),
       row("FR-6", "gone", "tests/nope.ts", "x"),
-      row("FR-8", "pending", PENDING, "—"),
-      row("FR-14", "pending ok", PENDING, "—"),
+      row("FR-14", "pending", "pending Story 3.3", "—"),
       row("FR-9", "each", fake, "outer › each %s"),
       row("FR-9", "typed", fake, "outer › typed %s"),
       row("FR-9", "skipped", fake, "outer › skipped"),
@@ -346,7 +336,7 @@ describe("SM-1 FR → test map guard", () => {
       "FR-4: no row",
       `FR-6 "renamed": ${file} has no test titled "no such title"`,
       'FR-6 "gone": test file tests/nope.ts does not exist',
-      `FR-8 "pending": "${PENDING}" is allowed only for FR-14`,
+      'FR-14 "pending": test file pending Story 3.3 does not exist',
       `FR-9 "skipped": ${fake} skips the test titled "skipped"`,
       `FR-9 "order": ${fake} has "each %s" out of source order`,
       `FR-9 "comment": ${fake} has no test titled "in a comment"`,

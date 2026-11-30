@@ -31,7 +31,8 @@ import { DayCompleteScreen } from "../../src/ui/screens/DayCompleteScreen";
 const content = loadContent();
 const sightsAt = (destId: string) =>
   content.sights.filter((s) => s.destId === destId);
-const [nyhavn, tivoli] = sightsAt("copenhagen");
+const [tivoli, nyhavn] = sightsAt("copenhagen");
+const istanbulSights = sightsAt("istanbul");
 const [eiffel, louvre] = sightsAt("paris");
 
 /** A running journey with overrides, as the other UI tests build states. */
@@ -249,7 +250,7 @@ describe("Story 2.4 AC4 / FR-10 FR-22 Day complete", () => {
       copy.dayComplete.titleFirst("Copenhagen") +
         copy.dayComplete.titleFirstSr("Copenhagen", 1, 5),
     );
-    expect(document.title).toBe(copy.dayComplete.pageTitle);
+    expect(document.title).toBe(copy.titles.dayComplete);
     // The stamp is decorative; the headline carries the meaning.
     const stamp = document.querySelector("svg[viewBox='0 0 50 50']");
     expect(stamp?.closest("[aria-hidden='true']")).not.toBeNull();
@@ -270,6 +271,82 @@ describe("Story 2.4 AC4 / FR-10 FR-22 Day complete", () => {
         name: copy.polaroid.label(nyhavn.name, "Copenhagen", after.daysUsed),
       }),
     ).toBeInTheDocument();
+  });
+
+  it("spends exactly the stay plus the chosen sights (Spent today, #91 review)", () => {
+    // Copenhagen on Day 3 with €1,430 (UJ-1): stay €90, Tivoli €20, Nyhavn
+    // €12, so €122 today and €1,308 left. Literal numbers, so reading the stay
+    // or the money from the wrong state fails here.
+    const before = journey({
+      position: "copenhagen",
+      money: 1430,
+      daysUsed: 2,
+    });
+    const result = apply(
+      before,
+      spendCityDay({ sightIds: [tivoli.id, nyhavn.id] }),
+      content,
+    );
+    if (!result.ok) throw new Error("city day rejected");
+    render(
+      <ContentProvider>
+        <DayCompleteScreen
+          before={before}
+          game={result.state}
+          onDone={vi.fn()}
+        />
+      </ContentProvider>,
+    );
+
+    const spentRow = screen.getByText(copy.dayComplete.spent).closest("div");
+    expect(spentRow).toHaveTextContent(
+      "Stay €90 + Tivoli Gardens €20 + Nyhavn canal tour €12",
+    );
+    expect(spentRow?.querySelector("dd")).toHaveTextContent("€122");
+    const moneyRow = screen
+      .getByText(copy.dayComplete.moneyLeft)
+      .closest("div");
+    expect(moneyRow?.querySelector("dd")).toHaveTextContent("€1,308");
+  });
+
+  it("the fifth stamp says to get home, not how many to go", () => {
+    // Four stamps, then a first city day in Istanbul: 5 of 5 (FR-10).
+    const before = journey({
+      position: "istanbul",
+      money: 900,
+      daysUsed: 12,
+      stamps: ["copenhagen", "paris", "london", "rome"].map((id, i) => ({
+        id,
+        day: i + 3,
+      })),
+    });
+    const result = apply(
+      before,
+      spendCityDay({ sightIds: [istanbulSights[0].id] }),
+      content,
+    );
+    if (!result.ok) throw new Error("city day rejected");
+    expect(result.state.stamps).toHaveLength(5);
+    expect(result.state.outcome).toBeNull();
+    render(
+      <ContentProvider>
+        <DayCompleteScreen
+          before={before}
+          game={result.state}
+          onDone={vi.fn()}
+        />
+      </ContentProvider>,
+    );
+
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
+      "Istanbul, stamped. Istanbul stamp added to your passport. 5 of 5.",
+    );
+    expect(
+      screen.getByText(
+        "A full day, well spent. That's 5 of 5 — now get home to Bergen.",
+      ),
+    ).toBeVisible();
+    expect(screen.queryByText(/to go\./)).not.toBeInTheDocument();
   });
 
   it("skips the landing animation with reduced motion", () => {

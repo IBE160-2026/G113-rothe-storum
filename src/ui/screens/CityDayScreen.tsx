@@ -24,6 +24,7 @@ import { StatusBar } from "../components/StatusBar";
 import { ToArrow } from "../components/ToArrow";
 import { copy } from "../copy";
 import { dayLabel } from "../dayLabel";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { usePolaroidSheet } from "../hooks/usePolaroidSheet";
 import controls from "../styles/controls.module.css";
 import styles from "./CityDayScreen.module.css";
@@ -54,6 +55,10 @@ export function CityDayScreen({ game, onBack, onEnd }: Props) {
   }, []);
 
   const destination = content.destinations.find((d) => d.id === game.position);
+  // #105 review: never an internal id in the title.
+  useDocumentTitle(
+    destination ? copy.titles.cityDay(destination.name) : copy.start.title,
+  );
   if (destination === undefined) return null;
   const city = destination.name;
   const plan = cityDayPlan(game, selected, content);
@@ -65,10 +70,10 @@ export function CityDayScreen({ game, onBack, onEnd }: Props) {
     .filter((v) => v.selected && !v.inAlbum)
     .map((v) => sightOf(v.id))
     .filter((s) => s !== undefined);
-  // A core city day is one day (FR-8). The plan has no day field yet, so the
-  // UI adds it here until #92 gives `daysUsedAfter` (spec-2-4, deviation).
+  // The day after comes from the rules (#92, `daysUsedAfter`): the UI adds no
+  // day itself (AD-3). Away from home it is never null.
   const dayBefore = dayLabel(game.daysUsed, total);
-  const dayAfter = dayLabel(game.daysUsed + 1, total);
+  const dayAfter = dayLabel(plan.daysUsedAfter ?? game.daysUsed, total);
 
   function toggle(view: SightPlanView) {
     if (view.selected) {

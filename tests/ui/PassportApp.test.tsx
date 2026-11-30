@@ -266,7 +266,7 @@ describe("Story 2.5 opener: Day complete → View album", () => {
 });
 
 describe("Story 2.5 / FR-13 journey ended", () => {
-  it("the ended journey shows the end screen: no Passport, no Menu, no Album", async () => {
+  it("the ended journey shows the Journey summary: no passport strip, and its Menu has no Album", async () => {
     startOnMap();
     fireEvent.click(screen.getByRole("button", { name: /^Copenhagen/ }));
     fireEvent.click(screen.getByRole("radio", { name: /^Bus/ }));
@@ -292,18 +292,26 @@ describe("Story 2.5 / FR-13 journey ended", () => {
       }),
     );
 
+    // Story 3.3: the Journey summary replaces the Map once the journey ends.
     expect(
-      await screen.findByRole("heading", { name: copy.end.notReached }),
+      await screen.findByRole("heading", {
+        name: copy.sum.notReached.headline,
+      }),
     ).toBeInTheDocument();
     expect(
       screen.queryByRole("button", { name: /^Explorer passport/ }),
     ).not.toBeInTheDocument();
     expect(
-      screen.queryByRole("button", { name: copy.menu.open }),
-    ).not.toBeInTheDocument();
-    expect(screen.queryByText(copy.menu.album)).not.toBeInTheDocument();
-    expect(
       screen.queryByRole("heading", { name: copy.passport.mode.explorer }),
+    ).not.toBeInTheDocument();
+    // The reduced menu (D5, FR-13): "How to play" and "New journey", no Album.
+    fireEvent.click(screen.getByRole("button", { name: copy.menu.open }));
+    const menu = await screen.findByRole("dialog", { name: copy.menu.title });
+    expect(
+      within(menu).getByRole("button", { name: copy.menu.newJourney }),
+    ).toBeInTheDocument();
+    expect(
+      within(menu).queryByRole("button", { name: copy.menu.album }),
     ).not.toBeInTheDocument();
   });
 });

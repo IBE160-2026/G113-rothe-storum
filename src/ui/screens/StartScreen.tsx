@@ -4,6 +4,7 @@
 import { Logo } from "../components/Logo";
 import { NameField } from "../components/NameField";
 import { copy } from "../copy";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import controls from "../styles/controls.module.css";
 import styles from "./StartScreen.module.css";
 
@@ -20,6 +21,8 @@ export function StartScreen({
   onNewJourney,
   onHowToPlay,
 }: Props) {
+  useDocumentTitle(copy.start.title);
+
   return (
     <main className={styles.screen}>
       <h1 className={styles.title}>

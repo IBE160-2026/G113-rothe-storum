@@ -28,6 +28,13 @@
   text-align: center;
 }
 
+/* 4.3: a centred column item is as wide as its longest word, so at 320 px with
+   200 % text "Copenhagen," ran 2 px past both edges. Capped at the column, a
+   word that cannot fit is broken instead (body, #110). */
+.landed > * {
+  max-width: 100%;
+}
+
 .stamp {
   color: var(--color-ochre);
   animation: land 600ms ease-out both;

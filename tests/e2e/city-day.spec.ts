@@ -18,6 +18,13 @@ test("arrival, City day, Day complete and back to the Map at 375 px", async ({
   page,
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
+  // Counts popstate events, so the test can wait for the arrival card's late
+  // one instead of a fixed time (#91 review, finding 6).
+  await page.addInitScript(() => {
+    const w = window as unknown as { pops: number };
+    w.pops = 0;
+    window.addEventListener("popstate", () => (w.pops += 1));
+  });
   await page.goto("/");
   await page.evaluate(() =>
     window.localStorage.setItem("worldbound.introSeen", "1"),
@@ -27,17 +34,24 @@ test("arrival, City day, Day complete and back to the Map at 375 px", async ({
   await page.getByRole("button", { name: /^Copenhagen/ }).click();
   await page.getByRole("radio", { name: /^Bus/ }).check({ force: true });
   await page.getByRole("button", { name: "Take the bus · €70" }).click();
-  await page
-    .getByRole("dialog", { name: "Welcome to Copenhagen" })
-    .getByRole("button", { name: "Plan the day" })
-    .click();
+  const arrival = page.getByRole("dialog", { name: "Welcome to Copenhagen" });
+  await expect(arrival).toBeVisible();
+  await page.evaluate(() => ((window as unknown as { pops: number }).pops = 0));
+  await arrival.getByRole("button", { name: "Plan the day" }).click();
 
   const cityDay = page.getByRole("heading", {
     level: 1,
     name: "A day in Copenhagen",
   });
   await expect(cityDay).toBeFocused();
-  await page.waitForTimeout(300);
+  // The arrival card's back() has popped (one popstate) and City day's own
+  // entry is on top; that late popstate did not send City day back.
+  await page.waitForFunction(
+    () =>
+      (window as unknown as { pops: number }).pops === 1 &&
+      (window.history.state as { worldboundSheet?: boolean } | null)
+        ?.worldboundSheet === true,
+  );
   await expect(cityDay).toBeVisible();
   await noHorizontalScroll(page);
 
@@ -77,7 +91,7 @@ test("arrival, City day, Day complete and back to the Map at 375 px", async ({
   await expect(page.getByText("€1,328")).toBeVisible();
 });
 
-test("City day at 320 px with 200 % text: no sideways scroll, every Add reachable", async ({
+test("City day and Day complete at 320 px with 200 % text: no sideways scroll, every Add reachable", async ({
   page,
 }) => {
   // Story 4.3: the sight prices used to push past the screen edge here.
@@ -106,7 +120,15 @@ test("City day at 320 px with 200 % text: no sideways scroll, every Add reachabl
     await add.click();
     await expect(add).toHaveAttribute("aria-pressed", "true");
   }
+  await page.getByRole("button", { name: "End the day — €122" }).click();
+
+  // Day complete: the centred headline ("Copenhagen, stamped.") used to run
+  // past both edges here.
+  await expect(page.getByRole("heading", { level: 1 })).toContainText(
+    "Copenhagen, stamped.",
+  );
+  await noHorizontalScroll(page);
   await expect(
-    page.getByRole("button", { name: "End the day — €122" }),
+    page.getByRole("button", { name: "Back to the map" }),
   ).toBeVisible();
 });

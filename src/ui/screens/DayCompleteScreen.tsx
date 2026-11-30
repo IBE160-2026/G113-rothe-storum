@@ -22,6 +22,7 @@ import { Stamp } from "../components/Stamp";
 import { StatusBar } from "../components/StatusBar";
 import { copy } from "../copy";
 import { dayLabel } from "../dayLabel";
+import { useDocumentTitle } from "../hooks/useDocumentTitle";
 import { usePolaroidSheet } from "../hooks/usePolaroidSheet";
 import controls from "../styles/controls.module.css";
 import styles from "./DayCompleteScreen.module.css";
@@ -58,12 +59,8 @@ export function DayCompleteScreen({
 
   useEffect(() => {
     headingRef.current?.focus();
-    const previous = document.title;
-    document.title = copy.dayComplete.pageTitle;
-    return () => {
-      document.title = previous;
-    };
   }, []);
+  useDocumentTitle(copy.titles.dayComplete);
 
   const destination = content.destinations.find((d) => d.id === game.position);
   if (destination === undefined) return null;
