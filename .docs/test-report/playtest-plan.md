@@ -4,6 +4,8 @@
 
 ## Facilitator card (read this on your phone during the session)
 
+Everything you say aloud (steps 2, 3, 4, 5 and 8) is read in **Norwegian**, from the table in "Language" below. The English here is the source.
+
 1. Build running, `git status` clean, commit written on the sheet. Test page opens on one phone.
 2. Ask: "Have you seen or played Worldbound before?" **Yes → thank them, do not test** (find another player).
 3. Read the consent line (below). **No → stop.**
@@ -71,7 +73,7 @@ Adopting 21 days is a content change in `content/config.json` (Christian's area)
 - **Players:** 5 people who have not seen or played Worldbound, ideally not programmers.
 - **One facilitator** (Thomas or Christian) and, if possible, one note-taker. Nothing is recorded but the notes: no audio, no video, no screenshots of the player.
 
-## Language: what is said aloud is in Norwegian (proposed 2026-11-30; both approve before the first session)
+## Language: what is said aloud is in Norwegian (approved by both on #131, 2026-11-30)
 
 The players are expected to speak Norwegian. The game itself stays in English (the recruitment message says so). Everything the facilitator says aloud is read in **Norwegian**, from the fixed wording below, the same for all five players. The English wording in this plan stays the source, so the Norwegian is a translation of it, not a new question. "Word for word" (SM-2b) means word for word in the Norwegian below. Answers are written down word for word in Norwegian; the report notes that the questions were asked in Norwegian. If a player has trouble with the English in the game, note it as a finding (not help).
 
