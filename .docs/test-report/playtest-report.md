@@ -8,6 +8,7 @@
 - Build (commit hash):
 - Facilitator / note-taker:
 - Counting rules confirmed by (both, before the test): Thomas ☐ Christian ☐
+- Questions asked in: Norwegian, fixed wording in `playtest-plan.md` (approved by both, before the test): Thomas ☐ Christian ☐
 - Discarded sessions (and why):
 
 ## Results

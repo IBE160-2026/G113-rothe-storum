@@ -35,3 +35,72 @@ Christian ba Claude finne ut hvorfor e2e-testen på #112 var rød, og så å ret
 - **#124:** `main` må merges inn etter #114, og konfliktene i `App.tsx`, `MapScreen.tsx` og `fr-test-map.md` må løses slik Thomas beskrev på #114. Det er sporet i PR-en.
 - **`sprint-status.yaml`:** 3.2 kan settes til `done` på `main` nå som #114 er merget, slik prosessen i #104 sier. Det er ikke gjort, og Christian har ikke bedt om det.
 - **#131:** Thomas foreslo spørsmål 4 i fortid, «Hvor gjerne ville du spilt igjen?». Den norske PDF-en må lages på nytt hvis det tas inn.
+
+## 2026-11-30 kl. 18:52 — Albion812
+
+### Oppgave
+Christian ba Claude pushe loggen, merge `main` inn i #124 nå som #114 er merget, og lukke prosesser på Mac-en som ikke trengs lenger.
+
+### Plan
+- Sjekke hvilke commits som ikke var pushet, og pushe loggen (`f58aba2`).
+- Merge `origin/main` inn i `story-2-5-passport-album` i den eksisterende worktreen `../Worldbound-2-5`, som var ren og hadde samme commit som på GitHub. Konfliktene løses etter del 2 i Thomas' integrasjonsoverlevering på #114.
+- Kjøre hele kontrollen lokalt før push.
+
+### Resultat
+- **Loggen er pushet.** Den eneste commiten som ikke var pushet, var `f58aba2`.
+- **#124:** merge-commit `d30fd84` er pushet. Det var konflikter i tre filer:
+  - **`App.tsx`:** `case "passport"` er sammen med map og cityDay under 3.2-reglene. Kartet får både propsene for Passport og for Call home, og deretter Can't-continue-arket.
+  - **`MapScreen.tsx`:** begge sider beholdes.
+  - **`fr-test-map.md`, «Flagged»:** Claudes første løsning beholdt FR-12 og FR-22. De var allerede dekket av 3.2 og 2.5, så Claude rettet det før commit. Nå står bare FR-9 igjen, med ordlyden fra `main`.
+- **Kjørt lokalt:** `tsc -b`, eslint og Prettier er ok. Vitest består 590/590, `EXPECTED_ROWS` inkludert, build er ok, og e2e består 51/51 med WebKit.
+- **Prosesser:**
+  - Docker Desktop er avsluttet. Ingen containere kjørte.
+  - Playwright-test-serveren tilhører VS Code-utvidelsen, og `caffeinate` er Christians egen. Begge er latt være.
+  - De midlertidige målefilene i `/private/tmp/claude-501` er slettet.
+  - Docker-bildet og Playwright-WebKit ligger fortsatt på disken.
+
+### Åpne punkter
+- #124 venter på grønn CI og på at Thomas godkjenner merge-commiten, slik han varslet på #114.
+
+## 2026-11-30 kl. 18:56 — Albion812
+
+### Oppgave
+Christian ba Claude sette 3.2 til `done` i `sprint-status.yaml` og bytte spørsmål 4 i #131 til fortid, slik Thomas foreslo. Den norske PDF-en skulle også lages på nytt.
+
+### Plan
+- Endre `sprint-status.yaml` på `main` etter merge, i en egen docs-commit (prosjektregelen i #104).
+- Rette spørsmål 4 i worktreen `.claude/worktrees/story-4-4-norsk` (#131) og pushe.
+- Oppdatere HTML-kilden i `~/Documents/Worldbound-playtest/` og lage PDF-en på nytt.
+
+### Resultat
+- **`b086979` på `main`:** `3-2-call-home-and-can-t-continue-sheets-ui` er satt til `done`, og `epic-3` også. Alle tre stories i Epic 3 er ferdige, og statusdefinisjonene i fila sier da at eposet er ferdig. Retrospektiven er fortsatt valgfri, og `last_updated` er oppdatert.
+- **`ad8156f` på #131:** spørsmål 4 er nå «Hvor gjerne ville du spilt igjen?» i `playtest-plan.md`, i fortid som den engelske kilden.
+- **`observasjonsskjema-no.pdf`** er laget på nytt med den nye ordlyden i alle fem skjemaene. Claude sjekket side 2 visuelt.
+
+### Åpne punkter
+- #131: Thomas må godkjenne PR-en på nytt hvis den nye commiten opphevet godkjenningen hans. Status da loggen ble skrevet: se GitHub.
+
+## 2026-11-30 kl. 19:00 — Albion812
+
+### Oppgave
+Christian ba Claude merge PR-ene som var godkjent.
+
+### Plan
+- Sjekke hver PR før merge: godkjenning, CI, konflikter mot `main` (`git merge-tree`) og om andre PR-er bygger på grenen.
+- Merge med merge-commit og `--match-head-commit`, og la grenene stå.
+
+### Resultat
+- **Merget** (godkjent av Thomas, grønn CI, ingen konflikter):
+  - #128 → `6550a43`
+  - #129 → `5b381b2`
+  - #130 → `84cf0ca`
+  - #131 → `3d7602e`
+- **#131:** Thomas godkjente `402d9b5`. Den siste commiten, `ad8156f`, er spørsmål 4 i fortid, som var hans eget forslag. CI ventet til den var grønn før merge.
+- **Lukket automatisk** gjennom «Closes» i PR-beskrivelsene:
+  - #88 (#128)
+  - #86 og #46 (#129)
+  - #6, #7 og #8 (#130). For #7 er OQ7 utsatt etter beslutning, og retningen i addendum §5 gjelder inntil videre.
+- **`sprint-status.yaml`** er ikke endret, siden ingen story ble ferdig med disse PR-ene. 4.4 er fortsatt `in-progress`.
+
+### Åpne punkter
+- #124 og #112 venter på Thomas. Det er sporet i PR-ene.

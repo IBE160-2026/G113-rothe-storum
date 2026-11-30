@@ -71,6 +71,21 @@ Adopting 21 days is a content change in `content/config.json` (Christian's area)
 - **Players:** 5 people who have not seen or played Worldbound, ideally not programmers.
 - **One facilitator** (Thomas or Christian) and, if possible, one note-taker. Nothing is recorded but the notes: no audio, no video, no screenshots of the player.
 
+## Language: what is said aloud is in Norwegian (proposed 2026-11-30; both approve before the first session)
+
+The players are expected to speak Norwegian. The game itself stays in English (the recruitment message says so). Everything the facilitator says aloud is read in **Norwegian**, from the fixed wording below, the same for all five players. The English wording in this plan stays the source, so the Norwegian is a translation of it, not a new question. "Word for word" (SM-2b) means word for word in the Norwegian below. Answers are written down word for word in Norwegian; the report notes that the questions were asked in Norwegian. If a player has trouble with the English in the game, note it as a finding (not help).
+
+| English (source) | Norwegian (read aloud) |
+|---|---|
+| "Have you seen or played Worldbound before?" | «Har du sett eller spilt Worldbound før?» |
+| Consent line | «Vi tester spillet, ikke deg. Du kan stoppe når som helst uten å si hvorfor. Vi skriver ned hva som skjer på skjermen og svarene dine, men ikke navnet ditt. Er det greit?» |
+| Script | «Dette er et reisespill. Spill én reise fra starten til spillet sier at den er over. Tenk gjerne høyt. Vi hjelper deg ikke og svarer ikke på spørsmål om spillet før du er ferdig.» |
+| "What would you try?" | «Hva ville du prøvd?» |
+| 1. "What was the goal of the game?" | «Hva var målet med spillet?» |
+| 2. SM-2b | «Valgte du minst én gang en raskere og dyrere (eller tregere og billigere) transportmåte på grunn av dagene?» — ja / nei / vet ikke (= nei). Etter et ja: «Når? Hvilken rute?» |
+| 3. "Was anything confusing or hard to find?" | «Var noe forvirrende eller vanskelig å finne?» |
+| 4. "How much did you want to play again?" | «Hvor gjerne ville du spilt igjen?» 1 (ikke i det hele tatt) – 5 (veldig gjerne) |
+
 ## Consent and privacy (read aloud before starting)
 
 > "We are testing the game, not you. You can stop at any time without giving a reason. We write down what happens on the screen and your answers, but not your name. Is that okay?"
