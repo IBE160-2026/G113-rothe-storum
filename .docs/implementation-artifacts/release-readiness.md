@@ -137,4 +137,6 @@ From the sprint plan and the acceptance criteria of 4.4 and 4.5. None of this ca
 - **Decided on 30.11 evening:** Thomas approved Decisions O and P (#130), #124 (`d30fd84`) and #112 (`e5a2539`), and accepted the recognisable street motifs as a documented deviation (#106). Christian merged #112 and #132.
 - **Review of #134 on `4c85ba5`** (30.11, COMMENT by Thomas, technical check by Claude Code): no blocking findings; the formal approval waits for Thomas's confirmation of that commit.
 - **Decided on 30.11 late evening:** Thomas confirmed the counting rules as written in `playtest-plan.md` (#134 review).
+- **#134 approved** by Thomas on `4c85ba5` (30.11).
+- **#135 (Story 4.6 playtest build, Christian), decided by Thomas on 30.11:** the package is accepted with five clarifications (the paper protocol stays authoritative and sufficient; players use their own phones where possible; only a recording or export failure can justify repeating an attempt, game failures stay in the results; no claim of anonymity; no-go on paper if not merged and checked on a real phone by 2 December). Changes requested on `2726a07` to match them. **The paper playtest goes ahead regardless of #135.**
 - **Decisions still open:** both: approve the recruitment message and freeze the playtest commit.
