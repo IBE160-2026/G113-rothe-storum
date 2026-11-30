@@ -2,9 +2,14 @@
 
 - **Date:** 2026-11-30
 - **Trigger:** preparing the Story 4.4 playtest (3–5 Dec). The observation sheet asks the facilitator to write down transport per leg, stamps, days, money and outcome by hand while also watching for help and the 3-minute rule. Three research passes with Claude Code subagents (hosting and questionnaire; method and privacy; technical design) were run on 2026-11-30 and are summarised in the session log `.logs/albion812/`.
-- **Decision asked for:** tier A only. A separate playtest build records the journey on the phone; the questions stay oral, exactly as approved in #131, #134 and #102. The game is played on the facilitator's phone (decided by CSE 2026-11-30), so the record never has to move between phones.
+- **Decision asked for:** tier A only. A separate playtest build records the journey on the phone; the questions stay oral, exactly as approved in #131, #134 and #102. The game is played on the facilitator's phone (decided by CSE 2026-11-30), and the record is sent automatically to the facilitator's laptop on the local network.
 - **Workflow:** `bmad-correct-course`, batch mode
 - **Status:** approved by CSE 2026-11-30 (tier A, facilitator's phone). To be confirmed by Thomas Rothe in the PR review, together with `spec-4-6-playtest-build.md` (Story 4.4 is shared, #11).
+
+## History
+
+1. **First:** CSE chose tier A, then the facilitator's phone instead of the players' own. The first version of PR #135 kept the record on the phone, with copy and paste as the only way out.
+2. **Then:** CSE asked for the record to be sent to the laptop automatically, and for a check for gaps. Claude added the send through the preview server (Vite's `configurePreviewServer`, checked in Vite 8.3.8) and found four gaps with the facilitator's phone. The main one: the intro flag would stay on the phone, so players 2–5 would skip the intro. The fixes are a new private tab for each player, "Delete" clearing every `worldbound.*` key, and the phone preparation in §4.4.
 
 ## 1. Issue summary
 
@@ -23,7 +28,7 @@ Two more gaps came out of the research:
 
 **Rejected in the research (not part of this proposal):**
 - **Tier B, question sheets in the app.** It would change the SM-2b instrument after both confirmed it, and players who do not finish never reach the sheets.
-- **A form service or a backend.** It sends data off the phone (NFR-9) and adds a data processor.
+- **A form service or a hosted backend.** It sends data to a third party over the internet (NFR-9) and adds a data processor. Sending to the facilitator's own laptop on the local network avoids both.
 - **An unmoderated link.** Nobody could count help, apply the 3-minute rule or discard invalid sessions, so SM-2 could not be measured.
 - **The player's own phone with a link.** It needs hosting, and the record would then sit on the player's phone; sending it to the facilitator (message, AirDrop) can link a name to the P-number, which the plan forbids. A QR code would avoid that but adds about a day and a dependency before the freeze.
 
@@ -34,13 +39,17 @@ Two more gaps came out of the research:
 - **PRD:** NFR-9 gains one sentence for the playtest build. SM-2 and SM-2b are unchanged. A new Decision Q in §9.10. SM-C1 is respected: this is a test instrument that players of the delivered game never see, not a feature.
 - **Architecture:** AD-8 is kept as written (only `src/app/storage.ts` touches storage); the playtest log gets its functions there. A note on the build mode goes under AD-10 or the Deferred list. Hosting stays deferred.
 - **UX (DESIGN.md, EXPERIENCE.md):** not affected. The facilitator screens exist only in the playtest build and reuse the existing tokens.
-- **Technical:** about 250–300 lines of source and 200 of tests, in `src/playtest/`, plus about 10–15 lines in `src/ui/App.tsx` and a few in `src/app/storage.ts`, `package.json`, the ignore files and `ci.yml`.
+- **Technical:** about 350–400 lines of source and 300 of tests:
+  - `src/playtest/`;
+  - a preview-server plugin in `vite.config.ts`, active only in playtest mode;
+  - `scripts/playtest-report.ts`;
+  - about 10–15 lines in `src/ui/App.tsx`, and a few in `src/app/storage.ts`, `package.json`, the ignore files and `ci.yml`.
 
 ## 3. Recommended approach
 
 **Direct adjustment, minor-to-moderate scope:** one new story in Epic 4, no rollback, no change to MVP scope.
 
-- **Effort:** about 0.5–1 day of build and tests, plus 1–2 hours of review each.
+- **Effort:** about 1 day of build and tests, plus 1–2 hours of review each.
 - **Risk:** low for the delivered game, because the default build contains none of it and all existing tests run unchanged. Medium for the schedule, because it must be merged before the frozen commit.
 - **Timeline:**
 
@@ -94,14 +103,14 @@ Rationale: the instrument gets its own story, spec, PR and review, so Story 4.4'
 
 ```
 OLD: - **NFR-9 No personal data:** the game collects and sends no personal data. Browser storage holds only game state, the intro flag, the optional traveller name (FR-1), and the sound setting (FR-24); none of it leaves the device.
-NEW: - **NFR-9 No personal data:** the game collects and sends no personal data. Browser storage holds only game state, the intro flag, the optional traveller name (FR-1), and the sound setting (FR-24); none of it leaves the device. The separate playtest build (Story 4.6) also stores an anonymous session record (player id P1–P5, the legs and the outcome, never the traveller name) on the device until the facilitator deletes it; it is not part of the delivered game.
+NEW: - **NFR-9 No personal data:** the game collects and sends no personal data. Browser storage holds only game state, the intro flag, the optional traveller name (FR-1), and the sound setting (FR-24); none of it leaves the device. The separate playtest build (Story 4.6) also keeps an anonymous session record (player id P1–P5, the legs and the outcome, never the traveller name) on the facilitator's phone and sends it only to the facilitator's laptop over the local network, never to the internet; it is not part of the delivered game.
 ```
 
 **New §9.10 Decisions Before the Playtest (2026-11-30):**
 
 ```
 NEW:
-- **Q. A playtest build records the journey; the questions stay oral.** A separate build (`vite build --mode playtest`) lets the facilitator choose P1–P5, records each leg, the outcome and any reload on the phone, and shows an export for the report. SM-2 and SM-2b are still decided by the facilitator, and the questions are still asked aloud in the approved Norwegian wording. The game is played on the facilitator's phone, so the record stays with the facilitator and is never sent between phones. The record is a test instrument (SM-C1), and the delivered build contains none of it. Proposed by Christian Storum with Claude Code (sprint change proposal 2026-11-30), to be confirmed by Thomas Rothe in the PR review. **Rejected:** question sheets in the app (they change the SM-2b instrument after it was confirmed, and non-finishers never reach them), a form service or backend (data leaves the phone, NFR-9), an unmoderated link (SM-2 cannot be observed), and the player's own phone with a link (the record would have to be sent from the player's phone).
+- **Q. A playtest build records the journey; the questions stay oral.** A separate build (`vite build --mode playtest`) lets the facilitator choose P1–P5, records each leg, the outcome and any reload on the phone, and shows an export for the report. SM-2 and SM-2b are still decided by the facilitator, and the questions are still asked aloud in the approved Norwegian wording. The game is played on the facilitator's phone, in a new private tab for each player, and the record is sent only to the facilitator's laptop over the local network (through the preview server), so it never leaves the facilitator's devices. The record is a test instrument (SM-C1), and the delivered build contains none of it. Proposed by Christian Storum with Claude Code (sprint change proposal 2026-11-30), to be confirmed by Thomas Rothe in the PR review. **Rejected:** question sheets in the app (they change the SM-2b instrument after it was confirmed, and non-finishers never reach them), a form service or hosted backend (the data would go to a third party over the internet, NFR-9), an unmoderated link (SM-2 cannot be observed), and the player's own phone with a link (the record would have to be sent from the player's phone).
 ```
 
 **§13 Revision log:** one entry for 2026-11-30 (Decision Q, NFR-9 sentence; not changed: SM-2, SM-2b, rules, content).
@@ -117,12 +126,13 @@ These edits are made in the Story 4.6 code PR, after #102 is merged, because #10
 
 `playtest-plan.md`:
 1. **Status line:** the playtest build is used if it is merged and checked on a phone by Wed 2 Dec; otherwise paper only.
-2. **Setup → Phones:** "the players' own phones if possible" becomes "the facilitator's phone (one or two of the group's phones), the same for all five". Phone kind and browser are still noted.
-3. **Setup → Build:** `npm run build:playtest` and `npm run preview:playtest`, at the frozen tag. Write the tag and the commit hash on every sheet.
-4. **Facilitator card:** new step "choose P_ on the setup screen, then hand over the phone"; the end step "open the export, copy the row, tap Delete".
-5. **Counting rules:** one new row. "The playtest build fails (crash in the record or export)" counts as a **discarded session**, not a failed player. One added sentence: SM-2b counts the spoken answer, not the record; a mismatch is reported as a finding. (A new journey can only be started after the journey has ended, `App.tsx:254`, so a restart mid-journey needs no rule.)
-6. **Consent and privacy:** the player is told their P-number, so they can ask to be removed by number. New consent sentence: «Spillet registrerer selv hvilke ruter du velger, men ikke navnet ditt, og ingenting sendes noe sted.» (English source line added too.) The record is deleted from the phone after each session; the raw JSON is never committed.
-7. **Observation sheet:** each field marked "app" or "facilitator".
+2. **Preparing the phone** (new, from the spec): a new private tab for each player, predictive text off, auto-lock off, the charger on, Do Not Disturb on, and Guided Access or app pinning. Fallback network: the phone's own hotspot.
+3. **Setup → Phones:** "the players' own phones if possible" becomes "the facilitator's phone (one or two of the group's phones), the same for all five". Phone kind and browser are still noted.
+4. **Setup → Build:** `npm run build:playtest` and `npm run preview:playtest`, at the frozen tag. Write the tag and the commit hash on every sheet.
+5. **Facilitator card:** new step "choose P_ on the setup screen, then hand over the phone"; the end step "open the export, copy the row, tap Delete".
+6. **Counting rules:** one new row. "The playtest build fails (crash in the record or export)" counts as a **discarded session**, not a failed player. One added sentence: SM-2b counts the spoken answer, not the record; a mismatch is reported as a finding. (A new journey can only be started after the journey has ended, `App.tsx:254`, so a restart mid-journey needs no rule.)
+7. **Consent and privacy:** the player is told their P-number, so they can ask to be removed by number. New consent sentence: «Spillet registrerer selv hvilke ruter du velger, men ikke navnet ditt. Det havner bare på testlederens maskin og slettes når rapporten er skrevet.» (English source line added too.) The record is deleted from the phone after each session, and the record files on the laptop when the report is written; the raw JSON is never committed.
+8. **Observation sheet:** each field marked "app" or "facilitator".
 
 `playtest-report.md`: a line for the build used (playtest build at tag `playtest-v1`, commit hash), and a note that players played the playtest bundle of that commit.
 
@@ -145,7 +155,8 @@ These edits are made in the Story 4.6 code PR, after #102 is merged, because #10
   - A full UJ-1 journey in the playtest build produces a record whose legs, stamps, days and money match the Journey summary.
   - The record never contains the traveller name.
   - A reload mid-journey shows the interrupted-session screen.
-  - Delete leaves no `worldbound.playtest.*` key and no stored traveller name.
+  - The record arrives on the laptop by itself, and the export says so; without the laptop, copy and paste still works.
+  - Delete leaves no `worldbound.*` key, so the next player sees the intro.
   - Checked on one real phone before go/no-go.
 
 ## Not part of this proposal

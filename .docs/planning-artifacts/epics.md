@@ -614,7 +614,11 @@ So that the observation sheet gets exact game facts and I can watch the player.
 
 **Given** the end of a session
 **When** the facilitator opens the export
-**Then** it shows the record and one row for the Players table in `playtest-report.md`, and "Delete" removes all playtest data and the stored traveller name from the phone
+**Then** it shows the record and one row for the Players table in `playtest-report.md`, and "Delete" removes every `worldbound.*` value from the phone, so the next player sees the intro
+
+**Given** the playtest preview running on the facilitator's laptop
+**When** an event is recorded
+**Then** the whole record is sent to the laptop over the local network and saved outside the repository; if the laptop cannot be reached, the game and the export work as before
 
 ## Epic 5: Work [EXT, planned]
 
