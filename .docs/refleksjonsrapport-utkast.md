@@ -1,6 +1,6 @@
 # Refleksjonsrapport – Programmering med KI (UTKAST)
 
-> **Om dette utkastet.** Laget med Claude Code (Opus 5.5) 2026-11-29 etter malen i [`.docs/reference/reflection-report-template.md`](reference/reflection-report-template.md). Fakta i kapittel 1–3 er hentet fra repoet, og kilden står i parentes. Kapittel 4–7 har bare **stikkord og eksempler fra repoet** og **spørsmål dere svarer på med egne ord**. Meningene og refleksjonene der skal være gruppens egne, og 7.4 er tom med vilje.
+> **Om dette utkastet.** Laget med Claude Code (Opus 5.5) 2026-11-29 etter malen i [`.docs/reference/reflection-report-template.md`](reference/reflection-report-template.md). Oppdatert 2026-11-30 med det som har skjedd siden (mergene 29.11, gatetegningene i #112 og Story 2.5). Fakta i kapittel 1–3 er hentet fra repoet, og kilden står i parentes. Kapittel 4–7 har bare **stikkord og eksempler fra repoet** og **spørsmål dere svarer på med egne ord**. Meningene og refleksjonene der skal være gruppens egne, og 7.4 er tom med vilje.
 >
 > **Før innlevering:** sjekk at emnet tillater KI-hjelp til utkastet. Skriv i så fall åpent i 5.2 at utkastet er laget med Claude Code. Fjern denne boksen og alle `TODO`-merker. Tall som endrer seg (tester, PR-er, commits) skal oppdateres på innleveringsdagen.
 
@@ -43,7 +43,7 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 **Samarbeid og verktøy:**
 
 - **Git og GitHub:** én story ga én branch og én PR, og PR-en ble reviewet av det andre medlemmet før merge.
-  - Per 2026-11-29 er 46 PR-er merget og 11 åpne. Det er opprettet 65 issues, og 40 av dem er lukket.
+  - Per 2026-11-30 er 54 PR-er merget og 6 åpne. Det er opprettet 66 issues, og 44 av dem er lukket.
   - Åpne punkter ble ført som GitHub-issues via `gh`, etter krav fra faglærer (`8fb9603`).
   - Parallelle økter jobbet i egne git-worktrees, så de ikke kom i veien for hverandre.
 - **GitHub Actions:** kjører lint, tester og build på hver PR (#25). E2e kommer med Story 4.2 (#95).
@@ -53,7 +53,7 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 
 - **Hva KI gjorde:** Claude Code skrev planleggingsdokumenter, kode, tester og reviews i BMAD-arbeidsflyten.
 - **Hva gruppen bestemte:** krav, systemvalg, prioritering, godkjenning og merge (addendum til briefen, «roles»).
-- **Sesjonslogger:** hver økt ble logget med `sesjonslogg`-skillen i `.logs/<bruker>/`, med oppgave, plan, resultat og åpne punkter. Per 2026-11-29 finnes det 83 sesjonslogger.
+- **Sesjonslogger:** hver økt ble logget med `sesjonslogg`-skillen i `.logs/<bruker>/`, med oppgave, plan, resultat og åpne punkter. Per 2026-11-30 finnes det 94 sesjonslogger på `main`.
 - **Regler for KI:** `CLAUDE.md` setter reglene. KI-en skal ikke dikte opp historikk, ikke påstå at noe er testet uten å ha kjørt testen, og skal få eksplisitt «ja» før den skriver filer, committer, pusher eller oppretter issues.
 
 ### 2.3 Teknologi og verktøy
@@ -100,6 +100,11 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
   - S0 ble forlenget (sprint-plan);
   - et sprint change proposal ble laget 25. november (`sprint-change-proposal-2026-11-25.md`);
   - arbeidsdelingen ble justert (#11).
+- **Status 30. november:**
+  - åtte PR-er ble merget 29. november, blant dem 2.4 (#91), 3.3 (#101), e2e-testene (#95) og planen for playtesten (#109);
+  - `sprint-status.yaml` ble oppdatert på `main` etterpå (`8fc67ba`, logg 923). Statusen for 4.2 og 4.4 ble satt ut fra Thomas sine egne PR-tekster og må bekreftes av ham;
+  - åpne PR-er til review: 2.3 med gatetegningene (#112), 2.5 (#124), 3.2 (#114) og #128. 4.5 (#102) og denne rapporten (#126) er draft;
+  - ingen playtest er kjørt ennå (4.4).
 - `TODO`: status ved innlevering, inkludert playtesten (Story 4.4) og om S4 (utvidelsen) ble gjennomført.
 
 ---
@@ -127,12 +132,20 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 - **Løsning:** hjelpefunksjonen ble gjort raskere. Skriftene ble flyttet til `rem` (#98), og testene ble laget slik at de **feiler uten rettelsen** («mutasjonssjekk»).
 - **KI sin rolle:** KI fant rotårsaken i begge tilfellene. Men KI hadde også skrevet sjekken av 200 % tekst som ikke testet noe. `TODO`: refleksjon.
 
+**Utfordring 4: En merge som Git løste feil uten å si fra** (30. november, logg 921 i #124)
+
+- **Problem:** da `main` ble merget inn i 2.5-grenen (#124), markerte Git fire konflikter. To feil til ble slått sammen automatisk, uten konflikt:
+  - begge grenene hadde hevet antall FR-1-rader i `EXPECTED_ROWS` fra 7 til 8, og Git beholdt 8. Riktig tall var 9;
+  - begge grenene hadde lagt til ikonene `compass` og `info` med ulike streker, så objektet fikk to like nøkler.
+- **Løsning:** TypeScript og sporbarhetstesten fant begge feilene før commit. Kompasset fra 2.5 ble beholdt fordi det er identisk med mockupen, og valget er ført i specens Spec Change Log.
+- **KI sin rolle:** KI løste konfliktene og kjørte testene, og fant de to feilene. Det viser at det er testene og typesjekken som fanger slike feil, ikke en gjennomlesning av konfliktene. `TODO`: refleksjon.
+
 ### 3.2 Samarbeidsutfordringer
 
 - **Konflikter i `sprint-status.yaml`:** feltet `last_updated` ga konflikter i nesten alle PR-er (logg 955, 940). Løsningen var at status bare endres på `main` etter merge (#104, #108).
 - **Avhengigheter mellom PR-er:** PR-er bygget på hverandre (#91 → #105, #95), og merge-rekkefølgen måtte koordineres (#108 → #111 → #101).
 - **Ujevn fordeling av storyer:** fordelingen ble justert i #11, slik at begge ble synlige som eiere av storyer.
-- **Review-køen:** per 29. november ventet elleve PR-er med grønn CI på review eller merge.
+- **Review-køen:** per 29. november ventet elleve PR-er med grønn CI på review eller merge. Etter mergene samme dag var det seks igjen 30. november, og flere av dem venter på review fra Thomas.
 - `TODO`: deres egen opplevelse. Hva fungerte, hva var vanskelig, og hvordan kommuniserte dere?
 
 ### 3.3 KI-spesifikke utfordringer
@@ -146,6 +159,11 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 - **Faktafeil i innhold:** i Story 2.2 ble 8 av 24 fakta endret etter faktasjekken med websøk. Fire av dem ble endret fordi faktasjekken krevde det: London, Tivoli, Topkapı og Senso-ji. Prompter og svar er lagret i `.docs/content-review/story-2-2-fact-check.md`.
 - **KI som overser noe:** i CI-oppsettet overså Claude først en advarsel om utdatert kode (`DEP0169`). Den ble bare funnet fordi loggsøket ble kjørt på nytt (logg 990).
 - **Påstander om testing:** PR-beskrivelser oppga testtall som ikke lenger stemte med koden (reviewen av #95).
+- **Gatetegningene (#106, #112):** KI tegnet de åtte gatetegningene som SVG-linjekunst med Python-skript, etter referansefoto fra Wikimedia Commons.
+  - Christian avviste første versjon etter NFR-8 29. november. Tegningene ble laget på nytt over fem runder med review-subagenter, og Christian ga rettelser by for by (logg 924, `gh-106-process/README.md` i #112).
+  - Christian: «bildene som er revidert av agent, er bedre enn dine første utkast».
+  - Feil KI ikke så selv, men som ble funnet ved gjennomgang: Roma «ligner for mye på Paris», Sydney «kunne vært hvor som helst», og i det tyrkiske flagget gikk en fold gjennom halvmånen. Senere pekte stjernen feil vei. Det siste ble funnet av hovedøkten i en forstørret sjekk.
+  - Prosessen er dokumentert med kontaktark for hver runde, inkludert ideer som ble forkastet.
 - **Hvordan det ble håndtert:**
   - hvert funn ble sjekket mot koden før det ble rettet;
   - en triage-logg med begrunnelse per funn;
@@ -165,7 +183,7 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 **Effektivitet og produktivitet:**
 
 - **Eksempler fra repoet:**
-  - 393 commits, 46 merget PR-er og 494 enhetstester (per 29. november) for to personer på omtrent tre uker med utvikling;
+  - 501 commits på `main`, 54 merget PR-er og 571 enhetstester på 2.5-grenen etter merge av `main` (per 30. november), for to personer på omtrent tre uker med utvikling;
   - specer, tester og review per story;
   - faktasjekk av innholdet med websøk.
 - **Spørsmål:** Hvilke oppgaver gikk raskest? Hvor sparte dere ikke tid, for eksempel fordi dere måtte sjekke review-funn eller løse merge-konflikter?
@@ -198,7 +216,9 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 
 - **Eksempler:**
   - Christian sto for alle ideene i idémyldringen om lagring. KI kom med ett forslag (en reisekode), og det ble avvist (logg 995);
-  - forslaget «CPH» på stempelet ble avvist til fordel for hele bynavnet (logg 948).
+  - forslaget «CPH» på stempelet ble avvist til fordel for hele bynavnet (logg 948);
+  - gatetegningene: regelen i EXPERIENCE var, fritt gjengitt, vanlige gater og ikke landemerker. Christian endret retningen til byenes kjente gater, med begrunnelsen at «brukerne måtte få en følelse av at de var i den byen de faktisk var der. Med den originale teksten, ble det bare åtte gangsk like gater». Den låste teksten ble stående, og avviket er dokumentert (spec-gh-106, NFR-8 i `public/assets/streets/README.md`);
+  - instruksen til tegne-agentene var Christians: «Tenk at dere er designere, arkitekter og turister på tur.»
 - **Spørsmål:** Styrte KI hvilke løsninger dere vurderte?
 
 ### 4.3 Sammenligning: Med og uten KI
@@ -225,7 +245,8 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 - **Opphavsrett:**
   - hver severdighet og hvert foto har feltene `source`, `author` og `licence` (AD-7);
   - README har en egen seksjon om kreditering av innhold og bilder;
-  - spillet skal være uavhengig av Backpacker 2, med inspirasjon, men uten kopiering.
+  - spillet skal være uavhengig av Backpacker 2, med inspirasjon, men uten kopiering;
+  - gatetegningene er tegnet etter fotografier fra Wikimedia Commons. Er fotoet CC BY eller CC BY-SA, er tegningen CC BY-SA 4.0. Er fotoet i det fri eller CC0, er tegningen CC0. Seks tegninger er CC BY-SA og to er CC0, og fotografen og lisensen står i `content/destinations.json` (#112). Underveis ble lisensen for København rettet fra CC0 til CC BY-SA.
 - **Spørsmål:** Hvem eier koden KI har skrevet?
 
 ### 5.2 Transparens
@@ -234,7 +255,8 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
   - sesjonslogger for hver økt;
   - «Co-Authored-By: Claude» på commits;
   - KI-styring nevnes i PR-beskrivelsene;
-  - tilbakemeldingene fra faglærer er merket «utarbeidet med KI-støtte».
+  - tilbakemeldingene fra faglærer er merket «utarbeidet med KI-støtte»;
+  - prosessen bak gatetegningene er lagt i repoet som kontaktark per runde, med det som ble forkastet og rettet (`gh-106-process/`, #112).
 - `TODO`: skriv at dette utkastet er laget med Claude Code, hvis emnet tillater det.
 - **Spørsmål:** Hva hadde skjedd om dere ikke var åpne om KI-bruken?
 
