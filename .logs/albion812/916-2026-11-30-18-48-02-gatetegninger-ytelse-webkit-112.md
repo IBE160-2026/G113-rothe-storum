@@ -306,3 +306,25 @@ Christian bestemte at 2.3 og Epic 2 skal settes til `done` nå, uten å vente p�
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-11-30 kl. 20:23 — Albion812
+
+### Oppgave
+Christian spurte om alt var pushet før han kjører `/clear`, og ba Claude rydde worktrees.
+
+### Plan
+- Sjekke grener som ikke er pushet, og worktrees med endringer som ikke er committet.
+- For hver worktree: er PR-en merget, er grenen med i `main`, finnes det endringer som ikke er committet, og bruker en prosess den (`lsof`)?
+
+### Resultat
+- **Alt fra økten var pushet.** Den eneste lokale grenen uten kopi på GitHub er `worktree-pr-124-merge` med `bf0f753`, fra en annen økt. Arbeidet er allerede på `main` gjennom #124.
+- **Fjernet 11 worktrees.** Alle hadde merget PR, grenen var med i `main`, og de var rene og ikke i bruk:
+  - `../Worldbound-2-5`, `-3-2`, `-gh-106`, `-gh-11`, `-gh-6-7-8`, `-gh-86-46`, `-gh-88`, `-gh-92`, `-polaroid` og `-stamp`;
+  - `.claude/worktrees/gh-104-sprint-status-on-main`.
+  - Grenene er ikke slettet.
+- **Beholdt:**
+  - `reflection-report`, fordi #126 er åpen.
+  - `pr-124-merge`, fordi commiten bare finnes lokalt.
+
+### Åpne punkter
+- Om `worktree-pr-124-merge` (`bf0f753`) skal slettes, må Christian bestemme. Arbeidet er allerede på `main`.
