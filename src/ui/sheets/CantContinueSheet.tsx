@@ -118,9 +118,11 @@ function DayBar({
   const over = callHomeDays - daysLeft;
   const first = lastDay - daysLeft + 1;
   const label =
-    daysLeft > 0
+    daysLeft > 1
       ? t.barLabel(first, lastDay, callHomeDays, over)
-      : t.barLabelNone(callHomeDays);
+      : daysLeft === 1
+        ? t.barLabelOne(lastDay, callHomeDays, over)
+        : t.barLabelNone(callHomeDays);
   return (
     <div className={styles.bar} role="img" aria-label={label}>
       <div className={styles.labels} aria-hidden="true">
