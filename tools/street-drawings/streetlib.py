@@ -39,6 +39,11 @@ class Street:
     def curve(s, d, w=W3):
         """Raw path in photo coordinates, absolute commands only (M L Q C Z), e.g. 'M1 2Q3 4 5 6'."""
         import re
+        bad=re.sub(r"[MLQCZ]|-?\d+(?:\.\d+)?|[\s,]", "", d)
+        if bad:
+            raise ValueError(f"curve() takes absolute M L Q C Z commands and plain numbers only; "
+                             f"found {bad[:20]!r} in {d[:60]!r} (relative commands, arcs or exponents "
+                             f"would otherwise be misread and draw stray lines)")
         out=[]; nums=[]
         for t in re.findall(r"[MLQCZ]|-?\d+(?:\.\d+)?", d):
             if t.isalpha(): out.append(t)
