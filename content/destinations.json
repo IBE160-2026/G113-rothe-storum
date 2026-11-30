@@ -39,9 +39,9 @@
       "stampAngle": -8,
       "fact": "The London Underground opened in 1863 as the world's first underground passenger railway. Much of the City of London was rebuilt after the Great Fire of 1666.",
       "streetDrawing": "assets/streets/london.svg",
-      "streetSource": "https://commons.wikimedia.org/wiki/File:Lancaster_Mews,_Paddington.jpg",
-      "streetAuthor": "Claude (AI), after a photo by Oxfordian Kissuth",
-      "streetLicence": "CC BY-SA 4.0"
+      "streetSource": "https://commons.wikimedia.org/wiki/File:James_Street_view_from_Covent_Garden1.jpg",
+      "streetAuthor": "Claude (AI), after a photo by Schlaier",
+      "streetLicence": "CC0 1.0 (AI-generated; any rights waived by the Worldbound team)"
     },
     {
       "id": "rome",
