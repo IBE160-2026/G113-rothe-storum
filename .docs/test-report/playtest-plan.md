@@ -1,6 +1,6 @@
 # Playtest plan (Story 4.4)
 
-**Status:** prepared by Claude Code for Thomas (2026-11-28) and revised after Christian's review of #109 (2026-11-29). **No human playtest has been run yet.** Story 4.4 is shared (Thomas and Christian, #11). The counting rules below were proposed by Christian in that review; **both confirm them before the first session** (tick the box in `playtest-report.md`; Christian confirmed them on #109, 2026-11-29), so SM-2 and SM-2b are never interpreted after the results are known.
+**Status:** prepared by Claude Code for Thomas (2026-11-28) and revised after Christian's review of #109 (2026-11-29). **No human playtest has been run yet.** Story 4.4 is shared (Thomas and Christian, #11). The counting rules below were proposed by Christian in that review; **both confirm them before the first session** (tick the box in `playtest-report.md`; Christian confirmed them on #109, 2026-11-29, and Thomas on #134, 2026-11-30), so SM-2 and SM-2b are never interpreted after the results are known.
 
 ## Facilitator card (read this on your phone during the session)
 
@@ -56,7 +56,7 @@ Adopting 21 days is a content change in `content/config.json` (Christian's area)
 
 - **Needed on `main`:** Story 2.4 City day (#91, with #111 for #92), Story 3.3 Journey summary (#101) and **Story 3.2** Call home and Can't-continue (#114). Without 3.2 a player who runs out of money (UJ-2: Rome with €20) cannot go on, and would count as "not finished" because of a missing screen, not the game.
 - **Nice to have:** Story 2.5 Passport and album (#124).
-- **Planned:** 3–5 December (sprint plan), on the `main` build once the needed PRs are merged. **Freeze that commit** for all five players.
+- **Planned:** 3–5 December (sprint plan), on the `main` build. All the needed PRs are merged (30.11). **Freeze that commit** for all five players.
 - **If 3.2 is not on `main` in time:** postpone; do not run without it. Running without 3.2 would measure a missing screen.
 
 ## Setup
@@ -67,10 +67,10 @@ Adopting 21 days is a content change in `content/config.json` (Christian's area)
   npm ci && npm run build && npm run preview -- --host --port 4173 --strictPort
   ```
 
-  The phones open `http://<laptop-ip>:4173`. Write the commit hash on every sheet.
+  The phones open `http://<laptop-ip>:4173`. **Record the tested commit:** `git rev-parse --short HEAD` gives the hash and `git status --short` must print nothing. Write the hash on every sheet and in the report; all five players use the same one.
 - **Network:** campus networks and eduroam often block traffic between devices. **Test from one phone the day before**, on the same network. **Fallback:** a hotspot from the laptop or a phone, with the laptop and the test phone on it.
 - **Phones:** the players' own phones if possible (any current iOS or Android browser). Note the kind (iPhone / Android) and the browser, **not** the model.
-- **Players:** 5 people who have not seen or played Worldbound, ideally not programmers.
+- **Players:** 5 people who have not seen or played Worldbound, ideally not programmers. Invite them with the message below.
 - **One facilitator** (Thomas or Christian) and, if possible, one note-taker. Nothing is recorded but the notes: no audio, no video, no screenshots of the player.
 
 ## Language: what is said aloud is in Norwegian (approved by both on #131, 2026-11-30)
@@ -87,6 +87,12 @@ The players are expected to speak Norwegian. The game itself stays in English (t
 | 2. SM-2b | «Valgte du minst én gang en raskere og dyrere (eller tregere og billigere) transportmåte på grunn av dagene?» — ja / nei / vet ikke (= nei). Etter et ja: «Når? Hvilken rute?» |
 | 3. "Was anything confusing or hard to find?" | «Var noe forvirrende eller vanskelig å finne?» |
 | 4. "How much did you want to play again?" | «Hvor gjerne ville du spilt igjen?» 1 (ikke i det hele tatt) – 5 (veldig gjerne) |
+
+## Recruitment message (Norwegian, ready to send)
+
+Drafted by Claude Code for Thomas (2026-11-30); both approve it before it is sent. Fill in the times and the place. It tells the players that the game is in English, as the Language section below expects.
+
+> Hei! Vi er to studenter i IBE160 ved Høgskolen i Molde som har laget et lite reisespill i nettleseren, Worldbound: Nomad. Vi ser etter fem personer som aldri har sett eller spilt det, og som vil prøve det én gang på sin egen mobil mellom 3. og 5. desember. Det tar omtrent 30 minutter. Spillet er på engelsk, men vi snakker norsk med deg. Vi tester spillet, ikke deg: vi noterer bare hva som skjer på skjermen og svarene dine, ikke navnet ditt, og du kan stoppe når som helst. Passer det for deg? Svar med hvilket tidspunkt som passer: [tidspunkter] på [sted].
 
 ## Consent and privacy (read aloud before starting)
 

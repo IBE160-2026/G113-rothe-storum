@@ -5,9 +5,9 @@
 **Outcome:** (one line: SM-2 pass/fail, SM-2b pass/fail, the lever decision if any)
 
 - Date:
-- Build (commit hash):
+- Build (commit hash, `git rev-parse --short HEAD`, clean `git status`):
 - Facilitator / note-taker:
-- Counting rules confirmed by (both, before the test): Thomas ☐ Christian ☑ (2026-11-29, on #109)
+- Counting rules confirmed by (both, before the test): Thomas ☑ (2026-11-30, on #134) Christian ☑ (2026-11-29, on #109)
 - Questions asked in: Norwegian, fixed wording in `playtest-plan.md` (approved by both, before the test): Thomas ☑ (2026-11-30, approved #131 on `402d9b5`; question 4 changed to his wording in `ad8156f`) Christian ☑ (2026-11-30, author of #131, incl. question 4 in the past tense)
 - Discarded sessions (and why):
 

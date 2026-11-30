@@ -28,7 +28,9 @@ WORLDBOUND: NOMAD is a mobile-first browser travel game built with Vite, React a
 
 **The game (PRD §1):** you leave Bergen with €1,500 and 30 days, travel between eight world destinations by plane, train or bus, and have to collect five passport stamps and be home before the days run out. Every choice trades time against money. A journey takes one sitting and is not saved. It is made for players on the phone they already carry, and for the course: the rules are small, deterministic and tested, and the content is reviewable data.
 
-**Status:** the rules for the whole core game are done and tested. The screens are being built story by story; what is done is tracked in [`sprint-status.yaml`](.docs/implementation-artifacts/sprint-status.yaml) (updated on `main` after each merge), and work in review is in the open pull requests.
+**Built with:** Vite, React 19 and TypeScript; Vitest and Testing Library for unit and component tests, Playwright for end-to-end tests, ESLint and Prettier, and GitHub Actions for CI. Developed with Claude Code and the BMAD method (see How we work below).
+
+**Status:** the core game (Epics 1–4: start, map, travel, arrival, city days, stamps, Passport and album, Call home, Can't-continue, Journey summary, new journey) is on `main` and tested. Still to come: the human playtest with five first-time players (Story 4.4, planned 3–5 December), the README run by someone outside the team (Story 4.5) and the reflection report. What is done is tracked in [`sprint-status.yaml`](.docs/implementation-artifacts/sprint-status.yaml) (updated on `main` after each merge); the current state, the known limitations and the steps to submission are in [`release-readiness.md`](.docs/implementation-artifacts/release-readiness.md).
 
 ### Prerequisites
 
@@ -64,13 +66,13 @@ Checked on 2026-11-29 from a fresh clone of `main` (`d0201cb`) on macOS 13 (Node
 
 ```text
 content/         game data as JSON (places, routes, sights, values)
-public/assets/   images (sight drawings)
+public/assets/   images (sight and street drawings)
 src/rules/       pure game rules; imports nothing outside itself (enforced by ESLint)
 src/content/     content schema and loader
 src/app/         state store and browser storage adapter
 src/ui/          React screens, sheets, components, copy.ts and styles/tokens.css
 tests/           rules, content, balance, app, ui, e2e and fixtures
-tools/           the scripts that draw the sight images (see the credits below)
+tools/           the scripts that draw the sight and street images (see the credits below)
 .docs/           planning (brief, PRD, UX, architecture, epics), story specs and test reports
 .logs/           one folder per team member with the log of every AI session
 _bmad/           the BMAD method's configuration; the BMAD skills are in .claude/skills/
@@ -175,6 +177,8 @@ The game is built with Claude Code under the team's control, following the BMAD 
 - [UX: experience](.docs/planning-artifacts/ux-designs/ux-worldbound-nomad-2026-10-13/EXPERIENCE.md) and [design](.docs/planning-artifacts/ux-designs/ux-worldbound-nomad-2026-10-13/DESIGN.md)
 - [Sprint status](.docs/implementation-artifacts/sprint-status.yaml) and story specs in [`.docs/implementation-artifacts/`](.docs/implementation-artifacts/)
 - [FR test map](.docs/test-report/fr-test-map.md) (every rule consequence → its test)
+- [Accessibility report](.docs/test-report/accessibility-report.md), [playtest plan](.docs/test-report/playtest-plan.md) and [playtest report](.docs/test-report/playtest-report.md)
+- [Release readiness](.docs/implementation-artifacts/release-readiness.md) (current state, known limitations, steps to submission)
 - [Session logs](.logs/) (one folder per team member)
 - [Assessment guide](.docs/reference/sensorveiledning-ibe160-del1.pdf) (course material)
 - External reference, **not about this project**: [`architecture/technology.md`](.docs/planning-artifacts/architecture/technology.md) holds notes on another website's stack (Pytagoras Forlag), kept only as background for the technology choice.
