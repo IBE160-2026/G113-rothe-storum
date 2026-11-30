@@ -33,6 +33,7 @@ with the story that owns them.
 | FR-1 | Without a name, "Traveller" is used | `tests/rules/startJourney.test.ts` | FR-1 start a journey › traveller name › uses Traveller for %j |
 | FR-1 | The name never affects the rules | `tests/rules/startJourney.test.ts` | FR-1 start a journey › traveller name › never affects the rules: the same actions give the same journey |
 | FR-1 | The name field caps input at 14 and shows the name on the passport preview | `tests/ui/NameField.test.tsx` | FR-1 name rule in the field › updates the counter and the passport preview as the player types |
+| FR-1 | The traveller name is shown on the Passport cover (Story 2.5) | `tests/ui/Passport.test.tsx` | Story 2.5 AC3 / FR-1 passport cover › shows the mode, the traveller name, the count and the goal line |
 | FR-1 | The name is shown in the journey summary, on its passport cover (UI part) | `tests/ui/JourneySummary.test.tsx` | FR-14 FR-1 traveller name › shows the name on the passport cover |
 | FR-4 | Only routes in the route data are shown, with each mode's price and days | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › route query › lists Copenhagen's routes from the real content |
 | FR-4 | A place with no route from here cannot be a travel target | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › rejected › $position → $to by $mode: NO_ROUTE |
@@ -74,6 +75,7 @@ with the story that owns them.
 | FR-9 | Every action whose cost exceeds money is unavailable with the reason (city day and sights) | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › query and apply agree (AD-3) › agrees in every cell of the grid over %s |
 | FR-9 | Every action whose cost exceeds money is unavailable with the reason (call home) | `tests/rules/callHome.test.ts` | FR-12 FR-11 call home › query and apply agree (AD-3) › gives the same availability and reason as apply in every case |
 | FR-9 | Travel the player cannot afford is shown as unavailable with the reason (Route sheet, UI part) | `tests/ui/RouteSheet.test.tsx` | Story 1.6 AC2 / FR-4 route sheet › marks modes the player cannot afford with the reason (NOT_ENOUGH_MONEY) |
+| FR-9 | A call home that is not available is shown as unavailable with the reason and cannot be confirmed (Call home sheet, UI part) | `tests/ui/CallHome.test.tsx` | FR-12 call home sheet content › an unavailable call home cannot be confirmed and says why |
 | FR-10 | The first city day at a destination adds one stamp | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › stay and stamp › spends a city day in Paris with the real content |
 | FR-10 | Later city days at the same destination add no stamp | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › stay and stamp › gives no new stamp on a repeat city day |
 | FR-10 | Later visits add no stamp (UJ-2: three New York city days, one stamp) | `tests/rules/end.test.ts` | FR-11 FR-12 FR-13 UJ-2 Jonas calls home from Rome (real content) › calls home at 10 days: 17 days, 3 stamps, €20, goal not reached |
@@ -100,6 +102,13 @@ with the story that owns them.
 | FR-12 | While offered, call home stays available after a rejected action and a city day, until used (rules part) | `tests/rules/callHome.test.ts` | FR-12 FR-11 call home › apply › stays offered after a rejected action and a city day until it is used |
 | FR-12 | The end state marks the journey as called home (rules part of the summary mark) | `tests/rules/end.test.ts` | FR-11 FR-12 FR-13 UJ-2 Jonas calls home from Rome (real content) › calls home at 10 days: 17 days, 3 stamps, €20, goal not reached |
 | FR-12 | The most recently earned stamp is removed | `tests/rules/callHome.test.ts` | FR-12 FR-11 call home › apply › removes the last stampPenalty stamps, or fewer if there are fewer |
+| FR-12 | The Call home sheet opens by itself once, after the arrival card closes, and shows the cost before the confirm (UI part; no-stamp copy) | `tests/ui/CallHome.test.tsx` | FR-12 call home sheet in the app › opens by itself once the arrival card closes, with the cost first (no stamps) |
+| FR-12 | "Not now" closes the sheet, it does not reopen by itself during the stay, and the offer stays (UI part) | `tests/ui/CallHome.test.tsx` | FR-12 call home sheet in the app › Not now closes it, focus goes to the Map headline, and it does not reopen by itself |
+| FR-12 | "Call home" on the city-day card reopens the sheet while the offer holds | `tests/ui/CallHome.test.tsx` | FR-12 call home sheet in the app › reopens from Call home on the city-day card, and focus returns to it |
+| FR-12 | In the route sheet "Call home" replaces the primary and swaps to the Call home content (D1) | `tests/ui/CallHome.test.tsx` | FR-12 call home sheet in the app › in the route sheet, Call home replaces the primary and swaps the content; Not now swaps back (D1) |
+| FR-12 | Confirming call home ends on the summary with "Called home" and "Goal not reached" (UI part) | `tests/ui/CallHome.test.tsx` | FR-12 call home sheet in the app › confirming shows the summary: Called home, Goal not reached |
+| FR-12 | The sheet shows 7 days and one stamp, the day after, the stamp that goes and the slot that empties (UJ-2, UI part) | `tests/ui/CallHome.test.tsx` | FR-12 call home sheet content › UJ-2: shows 7 days and one stamp, Day 11 → 18, Stamps 4 → 3 (Rome removed), Slot 4 empties |
+| FR-12 | The auto-open on Map mount pushes one history entry in StrictMode, and Back closes it | `tests/ui/CallHome.test.tsx` | FR-12 call home auto-open on Map mount › in StrictMode pushes one history entry on mount, and Back closes the sheet |
 | FR-13 | The journey ends when the player arrives home by travel | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › arriving home › ends the journey with goalNotReached and 0 stamps |
 | FR-13 | The journey ends when the player arrives home by call home | `tests/rules/callHome.test.ts` | FR-12 FR-11 call home › apply › goes home, uses the days, removes the last stamp and keeps the money |
 | FR-13 | Stranded: call home offered but not fitting ends the journey | `tests/rules/end.test.ts` | FR-13 FR-11 end rules › stranded › a city day that leaves call home offered but not fitting ends stranded |
@@ -111,6 +120,11 @@ with the story that owns them.
 | FR-13 | Not out of days while an affordable route still fits | `tests/rules/end.test.ts` | FR-13 FR-11 end rules › out of days › continues while an affordable route still fits |
 | FR-13 | A journey that ends away from home is failed with its reason (rules part; the copy is FR-14) | `tests/rules/end.test.ts` | FR-11 FR-12 FR-13 UJ-2 Jonas calls home from Rome (real content) › the same situation at 24 days used ends stranded with 4 stamps |
 | FR-13 | After the end, no action is possible except a new journey | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › rejected › rejects everything but startJourney after the journey ended |
+| FR-13 | A trip that ends the journey away from home opens the Can't-continue sheet, focus on its headline, with no arrival card (D4) | `tests/ui/CantContinue.test.tsx` | FR-13 can't-continue sheet, stranded › opens from the trip that ends the journey, with focus on its headline and no arrival card (D4) |
+| FR-13 | Stranded: the sheet says calling home does not fit the days left, with the day bar (UI part, UJ-2 edge case) | `tests/ui/CantContinue.test.tsx` | FR-13 can't-continue sheet, stranded › says why, with the day bar: 6 days left, Day 11 is the last day, 1 day too many |
+| FR-13 | The Can't-continue sheet cannot be dismissed; "See your journey" opens the summary | `tests/ui/CantContinue.test.tsx` | FR-13 can't-continue sheet, stranded › cannot be dismissed: no ×, Esc and the scrim do nothing; See your journey opens the summary |
+| FR-13 | A new journey that fails too shows the Can't-continue sheet again before the summary | `tests/ui/CantContinue.test.tsx` | FR-13 can't-continue sheet, stranded › a new journey that fails too shows the sheet again before the summary |
+| FR-13 | Out of days: the sheet names the city, shows no day bar, and opens the summary (UI part) | `tests/ui/CantContinue.test.tsx` | FR-13 can't-continue sheet, out of days › says You're out of days in Paris, with no day bar, then opens the summary |
 | FR-14 | The end state holds everything the summary reads: name, stamps, album, days used, money, outcome, `calledHome` (rules part, UJ-1) | `tests/rules/journeys.test.ts` | FR-6 FR-8 FR-10 FR-11 FR-21 FR-22 UJ-1 Ingrid reaches the goal (real content) › ends home after 16 days with €423, 5 stamps, 2 photos and the goal reached |
 | FR-14 | The end state holds `calledHome` and goal not reached after call home (rules part, UJ-2) | `tests/rules/end.test.ts` | FR-11 FR-12 FR-13 UJ-2 Jonas calls home from Rome (real content) › calls home at 10 days: 17 days, 3 stamps, €20, goal not reached |
 | FR-14 | A new journey can be started from an ended one (rules part of "New journey") | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › rejected › rejects everything but startJourney after the journey ended |
@@ -129,6 +143,10 @@ with the story that owns them.
 | FR-22 | A sight already in the album cannot be chosen again | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › sights › rejects a sight already in the album |
 | FR-22 | A sight in the album is marked and left out of the draft's total | `tests/rules/cityDay.test.ts` | FR-8 FR-9 FR-10 FR-21 FR-22 city day › queries › marks a sight in the album and leaves it out of the total |
 | FR-22 | The album is empty at the start of a journey | `tests/rules/startJourney.test.ts` | FR-1 start a journey › starts at home with the fixture's Explorer values |
+| FR-22 | The Album tab is empty at the start of a journey: one empty tile, no prints (Story 2.5) | `tests/ui/Passport.test.tsx` | Story 2.5 AC2 / FR-22 photo album › FR-22 the album is empty at the start: one wide empty tile and no prints |
+| FR-22 | The Album tab shows each visited sight exactly once, in album order, with its photo and fact (Story 2.5) | `tests/ui/Passport.test.tsx` | Story 2.5 AC2 / FR-22 photo album › FR-22 shows each visited sight exactly once, in album order, with photo and fact |
+| FR-22 | An album photo opens its Polaroid sheet and closes back to that print (Story 2.5) | `tests/ui/Passport.test.tsx` | Story 2.5 AC2 / FR-22 photo album › FR-22 a tap opens the Polaroid sheet; × returns focus to that print |
+| FR-22 | Opening an album photo costs nothing, and Back closes only the sheet (Story 2.5, through the app) | `tests/ui/PassportApp.test.tsx` | Story 2.5 opener: Day complete → View album › FR-22 Back with a Polaroid sheet open closes only the sheet; the photo costs nothing |
 
 ## Flagged: consequences with no test yet
 
@@ -140,8 +158,5 @@ and removes the entry here.
 
 | FR | Consequence | Owner |
 | --- | --- | --- |
-| FR-1 | The name is shown on the Passport screen (the start-screen preview and the journey summary are mapped above) | Story 2.5 |
 | FR-1 | Starting a new journey discards one in progress after the player confirms | [EXT] saved journeys |
-| FR-9 | Every city day, sight or call home whose cost exceeds money is shown as unavailable with the reason on screen (travel is mapped above) | Stories 2.4, 3.2 |
-| FR-12 | The Call home sheet shows the cost, says when it cannot bring the player home in time, and "Not now" does not remove the offer | Story 3.2 |
-| FR-22 | The album shows each sight's photo and fact, and an album sight opens for free | Story 2.5 |
+| FR-9 | Every city day or sight whose cost exceeds money is shown as unavailable with the reason on screen (travel and call home are mapped above) | Story 2.4 |

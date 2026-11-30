@@ -387,7 +387,10 @@ describe("Story 2.4 AC4 / FR-10 FR-22 Day complete", () => {
       }),
     ).toHaveFocus();
     expect(screen.getByText(copy.dayComplete.ledeRepeat)).toBeVisible();
-    expect(document.querySelector("svg[viewBox='0 0 50 50']")).toBeNull();
+    // The 96 px landing stamp; the strip draws its stamps at 30 px (2.5).
+    expect(
+      document.querySelector("svg[viewBox='0 0 50 50'][width='96']"),
+    ).toBeNull();
     expect(
       screen.queryByRole("region", { name: copy.dayComplete.newInAlbum }),
     ).not.toBeInTheDocument();

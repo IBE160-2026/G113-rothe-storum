@@ -20,8 +20,15 @@
 // primary and as the goal line and before/after boxes in Travel home.
 // Without `onConfirm` the primary stays unavailable in both cases (#73
 // review), so Travel home cannot be reached without a way to commit.
+// Story 3.2 (FR-12): while call home is offered (`callHome` is set by the
+// Map from callHomeStatus().offered), a "Call home" button replaces the
+// primary; offered means no row fits (callHome.ts, callHomeOffered), so the
+// route primary would never be usable. It swaps the content to Call home, as
+// Travel home does, and "Not now" there swaps back (spec-3-2, D1: no second
+// sheet over this one).
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import type {
+  CallHomeStatus,
   RouteView,
   TransportMode,
   TravelOption,
@@ -31,6 +38,7 @@ import { Icon } from "../components/Icon";
 import { copy } from "../copy";
 import { dayLabel } from "../dayLabel";
 import controls from "../styles/controls.module.css";
+import { CallHome, type StampView } from "./CallHome";
 import { wrapTab } from "./focusTrap";
 import styles from "./RouteSheet.module.css";
 import { TravelHome } from "./TravelHome";
@@ -55,6 +63,13 @@ interface Props {
   onRequestClose: () => void;
   /** Commits the trip. Without it the primary button stays unavailable. */
   onConfirm?: (mode: TransportMode) => void;
+  /** Set only while call home is offered (Story 3.2). */
+  callHome?: {
+    status: CallHomeStatus;
+    stamps: readonly StampView[];
+    homeName: string;
+    onConfirm: () => void;
+  };
 }
 
 function reasonText(option: TravelOption, money: number, total: number) {
@@ -84,20 +99,22 @@ export function RouteSheet({
   goalStamps,
   onRequestClose,
   onConfirm,
+  callHome,
 }: Props) {
   const id = useId();
   const titleId = `${id}-title`;
   const sheetRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
   const [selected, setSelected] = useState<TransportMode | null>(null);
-  const [view, setView] = useState<"route" | "home">("route");
+  const [view, setView] = useState<"route" | "home" | "call">("route");
   const chosen = route.options.find((o) => o.mode === selected && o.available);
   const noneFits = route.options.every((o) => !o.available);
   const showHome = view === "home" && chosen !== undefined;
+  const showCall = view === "call" && callHome !== undefined;
 
   useEffect(() => {
     titleRef.current?.focus();
-  }, [showHome]);
+  }, [showHome, showCall]);
 
   function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === "Escape") {
@@ -134,6 +151,45 @@ export function RouteSheet({
       <Icon name="close" size={22} />
     </button>
   );
+
+  if (showCall) {
+    return (
+      <div className={styles.layer}>
+        <div
+          className={styles.scrim}
+          aria-hidden="true"
+          onClick={onRequestClose}
+        />
+        <div
+          ref={sheetRef}
+          className={styles.sheet}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby={titleId}
+          data-view="call-home"
+          onKeyDown={onKeyDown}
+        >
+          <div className={styles.header}>
+            <span />
+            {closeButton}
+          </div>
+          <CallHome
+            status={callHome.status}
+            daysUsed={daysUsed}
+            daysTotal={daysTotal}
+            stamps={callHome.stamps}
+            goalStamps={goalStamps}
+            homeName={callHome.homeName}
+            money={money}
+            titleId={titleId}
+            titleRef={titleRef}
+            onConfirm={callHome.onConfirm}
+            onNotNow={() => setView("route")}
+          />
+        </div>
+      </div>
+    );
+  }
 
   if (showHome) {
     return (
@@ -293,16 +349,27 @@ export function RouteSheet({
           </p>
         )}
 
-        <button
-          type="button"
-          className={controls.primary}
-          aria-disabled={!primaryEnabled || undefined}
-          onClick={() => {
-            if (primaryEnabled) onPrimary();
-          }}
-        >
-          {primaryLabel}
-        </button>
+        {callHome ? (
+          <button
+            type="button"
+            className={styles.secondary}
+            onClick={() => setView("call")}
+          >
+            <Icon name="phone" size={18} className={styles.modeIcon} />
+            {copy.call.primary}
+          </button>
+        ) : (
+          <button
+            type="button"
+            className={controls.primary}
+            aria-disabled={!primaryEnabled || undefined}
+            onClick={() => {
+              if (primaryEnabled) onPrimary();
+            }}
+          >
+            {primaryLabel}
+          </button>
+        )}
         {preview && !toIsHome && (
           <p className={styles.consequence}>
             {copy.route.consequence(

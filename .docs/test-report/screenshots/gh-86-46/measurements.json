@@ -1,0 +1,580 @@
+{
+  "light:arrival": [],
+  "light:cityday-copenhagen": [
+    {
+      "src": "copenhagen-tivoli.svg",
+      "w": 109,
+      "h": 82,
+      "ratio": 1.329,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "copenhagen-nyhavn.svg",
+      "w": 109,
+      "h": 82,
+      "ratio": 1.329,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    }
+  ],
+  "light:cityday:inlineSightSvg": 0,
+  "light:daycomplete": [
+    {
+      "src": "paris-eiffel-tower.svg",
+      "w": 115,
+      "h": 86,
+      "ratio": 1.337,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "paris-louvre.svg",
+      "w": 115,
+      "h": 86,
+      "ratio": 1.337,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    }
+  ],
+  "light:daycomplete-print": [
+    {
+      "w": 129,
+      "h": 179
+    },
+    {
+      "w": 129,
+      "h": 179
+    }
+  ],
+  "light:summary": [
+    {
+      "src": "paris-eiffel-tower.svg",
+      "w": 104,
+      "h": 78,
+      "ratio": 1.333,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "paris-louvre.svg",
+      "w": 104,
+      "h": 78,
+      "ratio": 1.333,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    }
+  ],
+  "light:summary:inlineSightSvg": 0,
+  "light:summary-print": [
+    {
+      "offsetWidth": 118,
+      "offsetHeight": 171,
+      "cssWidth": "104px"
+    },
+    {
+      "offsetWidth": 118,
+      "offsetHeight": 171,
+      "cssWidth": "104px"
+    }
+  ],
+  "light:summary-stamps": [
+    {
+      "name": "Copenhagen stamp",
+      "w": 57.922794342041016
+    },
+    {
+      "name": "Paris stamp",
+      "w": 55.72077178955078
+    },
+    {
+      "name": "London stamp",
+      "w": 56.4720458984375
+    },
+    {
+      "name": "Rome stamp",
+      "w": 52.54827880859375
+    },
+    {
+      "name": "Istanbul stamp",
+      "w": 53.36602783203125
+    }
+  ],
+  "light:polaroid-sheet": [
+    {
+      "src": "paris-eiffel-tower.svg",
+      "w": 104,
+      "h": 78,
+      "ratio": 1.333,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "paris-louvre.svg",
+      "w": 104,
+      "h": 78,
+      "ratio": 1.333,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "paris-eiffel-tower.svg",
+      "w": 317,
+      "h": 238,
+      "ratio": 1.332,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    }
+  ],
+  "light:all-16": [
+    {
+      "src": "copenhagen-tivoli.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "copenhagen-nyhavn.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "paris-eiffel-tower.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "paris-louvre.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "london-tower-of-london.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "london-british-museum.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "rome-colosseum.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "rome-vatican-museums.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "istanbul-topkapi-palace.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "istanbul-galata-tower.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "new-york-statue-of-liberty.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "new-york-empire-state-building.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "tokyo-senso-ji.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "tokyo-skytree.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "sydney-opera-house.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "sydney-harbour-bridge.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    }
+  ],
+  "dark:arrival": [],
+  "dark:cityday-copenhagen": [
+    {
+      "src": "copenhagen-tivoli.svg",
+      "w": 109,
+      "h": 82,
+      "ratio": 1.329,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "copenhagen-nyhavn.svg",
+      "w": 109,
+      "h": 82,
+      "ratio": 1.329,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    }
+  ],
+  "dark:cityday:inlineSightSvg": 0,
+  "dark:daycomplete": [
+    {
+      "src": "paris-eiffel-tower.svg",
+      "w": 115,
+      "h": 86,
+      "ratio": 1.337,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "paris-louvre.svg",
+      "w": 115,
+      "h": 86,
+      "ratio": 1.337,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    }
+  ],
+  "dark:daycomplete-print": [
+    {
+      "w": 129,
+      "h": 179
+    },
+    {
+      "w": 129,
+      "h": 179
+    }
+  ],
+  "dark:summary": [
+    {
+      "src": "paris-eiffel-tower.svg",
+      "w": 104,
+      "h": 78,
+      "ratio": 1.333,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "paris-louvre.svg",
+      "w": 104,
+      "h": 78,
+      "ratio": 1.333,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    }
+  ],
+  "dark:summary:inlineSightSvg": 0,
+  "dark:summary-print": [
+    {
+      "offsetWidth": 118,
+      "offsetHeight": 171,
+      "cssWidth": "104px"
+    },
+    {
+      "offsetWidth": 118,
+      "offsetHeight": 171,
+      "cssWidth": "104px"
+    }
+  ],
+  "dark:summary-stamps": [
+    {
+      "name": "Copenhagen stamp",
+      "w": 57.922794342041016
+    },
+    {
+      "name": "Paris stamp",
+      "w": 55.72077178955078
+    },
+    {
+      "name": "London stamp",
+      "w": 56.4720458984375
+    },
+    {
+      "name": "Rome stamp",
+      "w": 52.54827880859375
+    },
+    {
+      "name": "Istanbul stamp",
+      "w": 53.36602783203125
+    }
+  ],
+  "dark:polaroid-sheet": [
+    {
+      "src": "paris-eiffel-tower.svg",
+      "w": 104,
+      "h": 78,
+      "ratio": 1.333,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "paris-louvre.svg",
+      "w": 104,
+      "h": 78,
+      "ratio": 1.333,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "paris-eiffel-tower.svg",
+      "w": 317,
+      "h": 238,
+      "ratio": 1.332,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    }
+  ],
+  "dark:all-16": [
+    {
+      "src": "copenhagen-tivoli.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "copenhagen-nyhavn.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "paris-eiffel-tower.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "paris-louvre.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "london-tower-of-london.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "london-british-museum.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "rome-colosseum.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "rome-vatican-museums.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "istanbul-topkapi-palace.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "istanbul-galata-tower.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "new-york-statue-of-liberty.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "new-york-empire-state-building.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "tokyo-senso-ji.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "tokyo-skytree.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "sydney-opera-house.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    },
+    {
+      "src": "sydney-harbour-bridge.svg",
+      "w": 178,
+      "h": 134,
+      "ratio": 1.328,
+      "natural": "800x600",
+      "loaded": true,
+      "visible": true
+    }
+  ],
+  "mockup:albumstrip-polaroid": [
+    {
+      "offsetWidth": 118,
+      "boxSizing": "border-box",
+      "imgHeight": 62,
+      "imgWidth": 106
+    },
+    {
+      "offsetWidth": 118,
+      "boxSizing": "border-box",
+      "imgHeight": 62,
+      "imgWidth": 106
+    }
+  ]
+}

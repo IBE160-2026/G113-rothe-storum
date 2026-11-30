@@ -83,6 +83,11 @@ for (const scheme of ["light", "dark"] as const) {
     expect(await lowContrast(page), "the Map").toEqual([]);
     await page.getByRole("button", { name: "Menu" }).click();
     expect(await lowContrast(page), "the menu").toEqual([]);
+    // Story 2.5: the Passport, both tabs (empty), from Menu → "Album".
+    await page.getByRole("button", { name: "Album" }).click();
+    expect(await lowContrast(page), "the Passport, Album").toEqual([]);
+    await page.getByRole("tab", { name: /^Stamps/ }).click();
+    expect(await lowContrast(page), "the Passport, Stamps").toEqual([]);
     await page.keyboard.press("Escape");
     await page.getByRole("button", { name: /^Copenhagen/ }).click();
     expect(await lowContrast(page), "the route sheet").toEqual([]);
