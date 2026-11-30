@@ -108,3 +108,45 @@ Christian syntes de nye tegningene var gode utkast, men at alle måtte «jobbes 
   - Thomas må reviewe på nytt.
 - `curve()` i `streetlib.py` tolker relative SVG-kommandoer feil. Det bør enten avvises eller rettes.
 - Ingen nye issues. Alt hører til #112.
+
+## 2026-11-30 kl. 14:26 — Albion812
+
+### Oppgave
+Christian vurderte de seks nye tegningene og ga rettelser over flere runder. Han ville ha nye motiver for London, Roma og Sydney, og deretter alle åtte løftet til samme nivå. Han ba om at subagenter gjorde arbeidet etter tydelige instruksjoner, at hovedøkten kontrollerte resultatet, og at han så hver runde på en nettside. Til slutt: ta vare på prosessen i repoet, merge `main`, oppdatere dokumentasjonen, få ny NFR-8-godkjenning, pushe og be Thomas om ny review.
+
+### Plan
+- **Nye motiver:** fotoer fra Commons, valgt av Claude. London: James Street med telefonkiosken (Schlaier, PD). Roma: Via Condotti mot Spanske trapp (Edgar El, CC BY 3.0). Sydney: Hickson Road under Harbour Bridge (qwesy qwesy, CC BY 3.0). Claude tegnet utkast i ettpunktsperspektiv, og en subagent gikk over dem.
+- **Rundene 3–5:** parallelle subagenter, hver med sine egne byskript. De fikk Christians tilbakemeldinger ordrett. Etter hver runde kjørte hovedøkten innholdstesten selv og laget en før/etter-side i Chrome.
+- **Sikkerhetskopier** mellom rundene i scratchpad (`backup-v3`, `-v4`, `-v5`).
+- Prosessbilder i repoet ble drøftet med Christian. Valget falt på ett kontaktark per runde pluss README, ikke alle mellombildene.
+
+### Resultat
+- **Rundene:**
+  - **Runde 2:** nye motiver for London, Roma og Sydney. Christian: «Helt magisk. kjempebra.»
+  - **Runde 3:** de åpne punktene ble løst. Istanbul, New York og Tokyo ble tegnet på nytt, og København og Paris fikk forsiktig finpuss.
+  - **Runde 4:** tilbakemeldinger by for by. København ble bygget fra bunnen med flere sykler og Christiania-sykkel. Paris fikk tak, mat og kaféfronter. London fikk én kiosk, færre pullerter og veiviser med tekst tegnet som streker. Roma fikk Vespaer og fikk trapp og fontene detaljert. Istanbul fikk flagg og trikk, New York og Tokyo ble finpusset, og i Sydney ble parasollene i veien fjernet.
+  - **Runde 5:** storker og fontene midt i bildet, og «christiania» på kassen. Paris fikk tilbake de gjennomgående balkongene. London fikk mindre skrift, og Roma står nå med to Vespaer. Trikken i Istanbul ble mer detaljert. New York fikk overgangsfelt og kumlokk. Christian: «Det ser bra ut.»
+- **Rettet av hovedøkten:**
+  - **Det tyrkiske flagget:** en foldelinje gikk gjennom halvmånen. Stjernen pekte også feil vei, med én spiss mot den løse enden. Begge deler er rettet og sjekket på zoom: én spiss opp mot halvmånen, to ned.
+  - **Paris:** markisene ble fjernet av en subagent, og det ble meldt til Christian.
+  - **Tokyo:** tegningen bruker nå fotoet friere. Kredittlinjen er beholdt.
+- **Commits på `gh-106-street-drawings`:**
+  - åtte by-commits: `12ab3bf`, `9f0f4b6`, `b180820`, `ee3243a`, `dbbcee9`, `50bff0a`, `2aac2ec`, `af9f36b`;
+  - prosessmappen: `7f5f988`;
+  - merge av `origin/main`: `370e44e`, uten konflikter;
+  - dokumentasjon og NFR-8: `d2ee25d`.
+
+  Lisensen for København er rettet fra CC0 til CC BY-SA 4.0, siden fotoet er CC BY 2.0. Seks tegninger er nå CC BY-SA 4.0, og to (London og Tokyo) er CC0.
+- **NFR-8 godkjent av Christian 2026-11-30.** Begrunnelse for kjente gater: brukerne må føle at de er i byen de har kommet til, og den opprinnelige regelen ga åtte nokså like gater. Avviket er dokumentert i endringsloggen i spec-en. Den låste teksten er ikke endret.
+- **Verifisert av hovedøkten etter mergen:** lint ren, 555/555 enhetstester, build OK og e2e 41/41.
+- **Pushet** `ae31be4..d2ee25d`. PR #112 står på `d2ee25d` og er MERGEABLE. Kommentaren der ber Thomas om ny review: https://github.com/IBE160-2026/G113-rothe-storum/pull/112#issuecomment-7279857673
+
+### Åpne punkter
+- Thomas må reviewe #112 på nytt før merge.
+- Svakheter som subagentene selv har nevnt, og som Christian har akseptert:
+  - storkene er små i appstørrelse;
+  - pubskiltet i London er tomt;
+  - pavevåpenet i Roma er bare små skjold;
+  - himmelen i Tokyo er travel.
+- `curve()` i `streetlib.py` tolker fortsatt relative SVG-kommandoer feil. Ikke rettet ennå. Kandidat til issue hvis Christian vil.
+- Hovedmappen `Worldbound` på `main` ligger bak origin og har lokale loggcommits som ikke er pushet.
