@@ -14,14 +14,14 @@ context:
 
 ## Intent
 
-A separate build that records each playtest journey on the phone. The facilitator gets exact game facts for the observation sheet, and can keep their eyes on the player. SM-2 and SM-2b are still decided by the facilitator, and the questions are still asked aloud (Decision Q, sprint change proposal 2026-11-30). Owner: Christian. Reviewer: Thomas (Story 4.4 is shared, #11).
+A separate, optional build that records each playtest journey on the phone and sends it to the facilitator's laptop. The approved paper protocol is what counts for Story 4.4; the record is support and a check of the game facts on the observation sheet. SM-2 and SM-2b are still decided by the facilitator, and the questions are still asked aloud (Decision Q, sprint change proposal 2026-11-30). Owner: Christian. Reviewer: Thomas (Story 4.4 is shared, #11).
 
 ## Boundaries
 
 - **The normal build is untouched.** `npm run build` contains no playtest code or strings, and every existing unit and e2e test passes without changes.
 - **No change to game behaviour.** Nothing in `src/rules/` or `content/` changes, and no screen the player sees during the journey changes.
 - **Nothing goes to the internet.** The record is sent only to the facilitator's laptop on the local network, through the preview server that already serves the game. No form service, no hosted backend (NFR-3, NFR-9). Copy and paste on the export screen stays as the fallback.
-- **The facilitator's phone.** The build is played on the facilitator's phone (decided by Christian 2026-11-30), opened from the laptop preview on the same network. The record never has to be sent from a player's phone.
+- **The phones.** The players use their own phones where possible, with the facilitator's phone as the alternative (Thomas's review of #135). Either phone opens the laptop preview on the same network, and the record reaches the laptop without anything being sent from phone to phone. The phone used is noted per player.
 - **Never recorded:** the traveller name, the user-agent or phone model, IP, location, free text.
 - **Not in scope:** question sheets in the app (tier B), hosting, QR codes in the app, a live view on the laptop, taps on greyed-out routes, time per screen.
 
@@ -35,7 +35,7 @@ A separate build that records each playtest journey on the phone. The facilitato
 
 ### Screens (facilitator only, in English like the rest of the app, NFR-6)
 
-1. **Setup:** five buttons P1–P5, phone kind (iPhone / Android) and browser (Safari / Chrome / Other), chosen by the facilitator. The commit hash is shown, and whether the laptop can be reached ("Laptop connected" or "Laptop not reachable: the record stays on this phone"). "Hand over" starts the normal Start screen.
+1. **Setup:** five buttons P1–P5, whose phone it is (own / facilitator's), phone kind (iPhone / Android) and browser (Safari / Chrome / Other), chosen by the facilitator. The commit hash is shown, and whether the laptop can be reached ("Laptop connected" or "Laptop not reachable: the record stays on this phone"). "Hand over" starts the normal Start screen.
 2. **The journey:** the normal game, unchanged.
 3. **Export:** reached from "New journey" on the Journey summary or in the menu after the end (both call `toStart` today, `App.tsx:219` and `App.tsx:254`). Shows the record as JSON and as one Markdown row with the same columns as the Players table in `playtest-report.md`. The game-fact columns are filled in; the facilitator columns are left empty. "Copy" uses the Clipboard API where it exists, with a selectable text area as the fallback (the laptop preview is plain HTTP). "Delete and finish" clears every `worldbound.*` key (the record, the stored traveller name and the intro flag), then returns to Setup.
 4. **Interrupted session:** if a record without an end exists when the page loads, Setup is replaced by "Session P_ was interrupted at [time] (last event: …)". The choices are "Export" (for a player who stopped, or a session the facilitator ended) and "Discard".
@@ -54,7 +54,9 @@ A separate build that records each playtest journey on the phone. The facilitato
 - **On the phone:** the export screen shows "Saved on the laptop ✓" with the time of the last successful send, or "Not sent: copy the row below" if sending fails. "Delete and finish" is always available.
 - **The report:** `npm run playtest:report` reads the record folder and prints one Players-table row per record, with the game-fact columns filled in, plus a count of "reached the Journey summary" and "goal reached". SM-2 and SM-2b are not counted, because they depend on what the facilitator saw and heard.
 
-### Preparing the facilitator's phone (goes into `playtest-plan.md`)
+### Preparing the phone (goes into `playtest-plan.md`)
+
+The first point applies to every phone; the rest apply to the facilitator's phone, and are asked of the player only where they agree.
 
 - **A new private tab for every player.** It starts with no intro flag, no stored name and no form history, and closing it removes them. This fixes a gap: in a normal tab the intro flag (`worldbound.introSeen`) would make players 2–5 skip the intro.
 - **Predictive text off.** The keyboard can learn the previous player's name even with `autoComplete="off"` (`NameField.tsx:77`).
@@ -69,6 +71,7 @@ interface PlaytestRecord {
   version: 1;
   sessionId: string;         // random, created on Setup
   player: "P1" | "P2" | "P3" | "P4" | "P5";
+  device: "own" | "facilitator";
   phone: "iPhone" | "Android";
   browser: "Safari" | "Chrome" | "Other";
   commit: string;

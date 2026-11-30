@@ -594,7 +594,7 @@ So that I can assess the work without asking the team.
 
 As the facilitator of the playtest,
 I want a separate build that records each journey on the phone,
-So that the observation sheet gets exact game facts and I can watch the player.
+So that the observation sheet can be checked against exact game facts.
 
 **Covers:** SM-2, SM-2b (support only; neither is decided by the app), NFR-9, Story 4.4. Added by the sprint change proposal of 2026-11-30 (Decision Q).
 
