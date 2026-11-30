@@ -590,6 +590,32 @@ So that I can assess the work without asking the team.
 **When** it is checked before the deadline
 **Then** it holds no secrets, build output or `node_modules`; the README describes the app, the folder structure and links to the planning and process documents; external references (e.g. `architecture/technology.md`) are labelled; and every photo whose licence requires attribution is credited in a credits list (README or in-game menu)
 
+### Story 4.6: Playtest build
+
+As the facilitator of the playtest,
+I want a separate build that records each journey on the phone,
+So that the observation sheet gets exact game facts and I can watch the player.
+
+**Covers:** SM-2, SM-2b (support only; neither is decided by the app), NFR-9, Story 4.4. Added by the sprint change proposal of 2026-11-30 (Decision Q).
+
+**Acceptance Criteria:**
+
+**Given** the normal build (`npm run build`)
+**When** the game runs
+**Then** it contains no playtest code and behaves exactly as before
+
+**Given** the playtest build and a facilitator who has chosen a player id (P1–P5)
+**When** the player plays one journey
+**Then** each leg (from, to, mode, price, days), city day, call home, outcome, stamps, days used and money left are recorded with times, and the traveller name is never recorded
+
+**Given** a reload during a session
+**When** the page loads again
+**Then** the facilitator sees that session P_ was interrupted and can export or discard it
+
+**Given** the end of a session
+**When** the facilitator opens the export
+**Then** it shows the record and one row for the Players table in `playtest-report.md`, and "Delete" removes all playtest data and the stored traveller name from the phone
+
 ## Epic 5: Work [EXT, planned]
 
 Outline. Acceptance criteria are written when the epic starts, after the core passes its tests and the playtest (PRD §9.2, SM-C1). Decide PRD Open Question 6 first.
