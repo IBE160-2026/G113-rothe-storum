@@ -1,6 +1,6 @@
 # Release readiness — core (Epics 1–4)
 
-**As of 2026-11-29 23:30**, `main` = `0be3f31` (#91, #95, #105 and #109 merged this evening). Compiled by Claude Code for Thomas from GitHub (PR states, reviews, CI) and a scratch trial integration (not pushed). This is a snapshot; it is brought up to date once more right before #102 is merged, so that the file on `main` describes `main`. Code freeze: Sunday 13 December; submission: Tuesday 15 December. **Planned human playtest:** 3–5 December (#109).
+**As of 2026-11-30 19:00**, `main` = `2ab98b8`. Compiled by Claude Code for Thomas from GitHub (PR states, reviews, CI) and scratch runs (not pushed). This is a snapshot; it is brought up to date once more right before #102 is merged. Code freeze: Sunday 13 December; submission: Tuesday 15 December. **Planned human playtest:** after #114 is on `main` (#109, #131).
 
 ## What a player can do today
 
@@ -22,9 +22,9 @@
 | Story | State | Where | Waiting for |
 |---|---|---|---|
 | 1.1–1.7, 2.1, 2.2, 2.4, 3.1, 3.3, 4.1, 4.2, 4.4 (plan); #92 (`daysUsedAfter`), #104 (process) | ✅ merged | `main` (#101, #108, #111, #127, #91, #95, #105, #109 on 29.11) | — |
-| 2.3 Arrival card | ✅ merged (#83); street drawings being redrawn after reference photos (Christian's NFR-8 review) | #112 (Christian) | the new drawings, then Thomas's review |
-| 2.5 Passport and album | 🟡 draft, functionally complete | #124 (Christian) | #114 merged; Thomas: copy #120, #121 |
-| 3.2 Call home and Can't-continue | 🟡 draft, functionally complete; the test changes for 3.2 are ready on `e2e-for-3-2` | #114 (Christian) | merge `main` and `e2e-for-3-2` (handoff on #114); Thomas: D1 #115, copy #116 |
+| 2.3 Arrival card | ✅ merged (#83); the redrawn street drawings (#112, `af68219`) **block on WebKit performance**: about 320 `<mask>` per SVG, 113–381 KB each; UJ-1 in WebKit 14.7 s → timeout at 60 s | #112 (Christian) | the drawings without masks (or raster), then Thomas's review and UX decision on the landmark deviation |
+| 2.5 Passport and album | 🟢 reviewed on `5e85824` (571/571, e2e 44/44, CI green, Passport fine at 320 px / 200 %); approval recommended | #124 (Christian) | #114 merged, then `main` merged in (conflicts in `App.tsx`, `MapScreen.tsx`, FR map; resolutions on #114); Thomas: #120, #121, #122 |
+| 3.2 Call home and Can't-continue | 🟢 **approved** on `3c828be` (30.11; incl. the Can't-continue headline fix at 200 %, D1 confirmed in #115); CI green | #114 (Christian) | Christian's merge |
 | 4.3 Accessibility pass | ✅ #96, #98, #99, #103, #107, #110, #127, #105 merged; open: the Passport's title with #124, Can't-continue's headline at 200 % in #114 | `main` | #114, #124 |
 | 4.4 Playtest | 🟡 plan, counting rules and report template merged (#109); Christian confirmed the counting rules, Thomas ticks them in the template. **No human playtest has been run** | `main` | #114 on `main`; five players, 3–5 December |
 | 4.5 README and repository | 🟡 README points from Christian's reviews done; fresh-clone check of `main` on 29.11 | #102 (Thomas, draft) | the last update of this file before merge; a run by someone outside the team |
