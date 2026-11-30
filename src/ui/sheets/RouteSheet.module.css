@@ -272,3 +272,11 @@
   font-weight: var(--font-button-weight);
   cursor: pointer;
 }
+
+/* DESIGN.md → Elevation: in dark mode, sheets get a 1 px rule top edge, as
+   in sheet.module.css (deferred-work, Polaroid sheet review). */
+@media (prefers-color-scheme: dark) {
+  .sheet {
+    border-top: 1px solid var(--color-rule);
+  }
+}

@@ -49,6 +49,9 @@ export function MenuSheet({ onClose, onHowToPlay, onNewJourney }: Props) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="menu-title"
+        // EC5: focusable, so a click on its text keeps focus in the sheet,
+        // and Esc and Tab still reach onKeyDown (as PolaroidSheet).
+        tabIndex={-1}
         onKeyDown={onKeyDown}
       >
         <div className={styles.header}>

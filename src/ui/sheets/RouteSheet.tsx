@@ -149,6 +149,9 @@ export function RouteSheet({
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
+          // EC5: focusable, so a click on its text keeps focus in the sheet,
+          // and Esc and Tab still reach onKeyDown (as PolaroidSheet).
+          tabIndex={-1}
           onKeyDown={onKeyDown}
         >
           <div className={styles.header}>
@@ -187,6 +190,9 @@ export function RouteSheet({
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
+        // EC5: focusable, so a click on its text keeps focus in the sheet,
+        // and Esc and Tab still reach onKeyDown (as PolaroidSheet).
+        tabIndex={-1}
         onKeyDown={onKeyDown}
       >
         <div className={styles.header}>
