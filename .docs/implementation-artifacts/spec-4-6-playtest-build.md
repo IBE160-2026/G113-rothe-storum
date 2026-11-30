@@ -64,6 +64,19 @@ The first point applies to every phone; the rest apply to the facilitator's phon
 - **Guided Access (iPhone) or app pinning (Android)**, so the player cannot leave the browser by accident.
 - **Network:** the laptop and the phone on the same network, checked the day before. If eduroam blocks traffic between devices, the fallback is the phone's own hotspot with the laptop connected to it.
 
+### Part 2 (optional): the observation sheet on the laptop
+
+Added at Christian's request after Thomas's review. It needs Thomas's decision (decision 8 in #135). Part 2 is built after part 1 and can be dropped without touching it.
+
+- **What it is:** the approved observation sheet as a page on the facilitator's laptop, `http://localhost:4174/__playtest/sheet?k=<token>`. It has the same fields in the same order with the same names as `playtest-plan.md` → "Observation sheet". The **medium** changes from paper to laptop; the protocol, the questions and the counting rules do not. Printed sheets stay in the bag as the fallback.
+- **Who fills in what:**
+  - **Typed by the facilitator, as on paper:** seen Worldbound before, session valid (and why not), finished, help given (what was said, on which screen), finished without help, where it stopped, actions not allowed, moments of hesitation, bugs or layout problems, Q1, the SM-2b answer word for word (and "When? Which route?"), Q3 and Q4.
+  - **Shown from the record, next to the facilitator's fields:** outcome, stamps, days used, money left, transport per leg, start and end time and reloads. The facilitator ticks "matches what I saw on the summary" or writes the difference, which is a finding (Thomas's clarification 1: the record is a check, not the source).
+- **Help for the 3-minute and 25-minute rules:** the page shows the time since the journey started and since the last recorded action. It is only on the laptop and never visible to the player. "No progress" is still the facilitator's judgement, because an action is not the same as progress.
+- **Saving:** every change is saved at once, as `<sessionId>.sheet.json` next to the record. `npm run playtest:report` merges the two files into one full Players row, facilitator columns included.
+- **Guards:** the page and its save endpoint answer only requests from the laptop itself (loopback address) and need the token. The phone and the rest of the network get 403. The body is checked with a zod schema and a size limit. Each free-text field says "No names". The sheet files are deleted with the records once the report is written.
+- **If the laptop fails mid-session:** the facilitator carries on on paper, and the session stays valid.
+
 ### The record
 
 ```ts
@@ -104,12 +117,21 @@ interface PlaytestRecord {
 11. **The report script:** `npm run playtest:report` on a folder with two fixture records prints two rows matching the Players table and the two counts.
 12. **The normal preview has no endpoint:** `npm run preview` answers `/__playtest/record` with 404.
 
+**Part 2 (optional, decision 8):**
+
+13. **Same sheet:** the page has the observation sheet's fields in the plan's order and with its names. A test compares them with the table in `playtest-plan.md`.
+14. **Record next to the sheet:** for a session after UJ-1 the page shows the record's outcome, stamps, days, money and legs. The facilitator can tick "matches" or write a difference, and the record's own values cannot be edited.
+15. **Saved and merged:** typing in a field saves `<sessionId>.sheet.json` within 2 seconds. `playtest:report` prints one full row, with the facilitator columns filled in from the sheet.
+16. **Laptop only:** the page and the save endpoint answer 403 to a request from another address or without the token, and 404 in a normal preview.
+17. **Times:** the page shows the minutes since the journey started and since the last action, and these are not shown on the phone.
+
 ## Tests
 
 - **Vitest:** `recorder` (scripted journeys give the expected events; the guard that (price, days) is unique within each route of `content/routes.json`; a leg whose pair also exists on another route is still mapped to the right mode; no name in the record), the storage functions with an injected backend and with blocked storage, and `PlaytestShell` in jsdom (`vi.stubEnv("MODE", "playtest")` with `vi.resetModules()`; `tests/ui/main.test.tsx:40` already uses `vi.resetModules()`).
 - **Playwright, flag off:** one new spec on the normal build: no playtest key after a journey, and the served JS has no `worldbound.playtest` string.
 - **Playwright, flag on:** a separate `playwright.playtest.config.ts` that builds `dist-playtest` and serves it with `preview:playtest` on 4174 with `PLAYTEST_DIR` set to a temporary folder. It covers AC 2–10 in Chromium and in WebKit on CI.
 - **Vitest for the plugin:** the middleware with a fake request: token, size, schema, file name, overwrite of the same session id, and 404 in a normal preview (AC 12). The report script on fixture records (AC 11).
+- **Part 2:** Vitest for the sheet schema, the loopback and token guard, and the merge in `playtest:report`. One Playwright case covers playing UJ-1 on the phone page, filling in the sheet on `localhost` and checking the merged row. A test reads the field table in `playtest-plan.md` (AC 13).
 - **CI:** one more step in `ci.yml` runs `test:e2e:playtest`; check that the e2e job stays within its 20-minute limit.
 - **Manual:** one real phone on the laptop preview before go/no-go (Wed 2 Dec), noted in `playtest-report.md`.
 
@@ -127,3 +149,7 @@ interface PlaytestRecord {
 - **The endpoint is open to the local network** while the preview runs. The token, the size limit, the schema and write-only mitigate this; the phone's own hotspot avoids a shared network entirely. Stop the preview after the last session.
 - **Private tabs and storage:** if a browser blocks storage in private tabs, AC 9 applies and the laptop copy still holds the record.
 - **The gate in `App.tsx`** is the only shared code. The test for AC 1 protects it.
+- **Part 2 risks:**
+  - Typing on a laptop while watching the player can pull the facilitator's eyes away, as paper does. A note-taker types while the facilitator watches, where possible.
+  - If the laptop shuts down, everything typed so far is on disk, and the rest goes on paper.
+  - Part 2 is built only once part 1 is green. If it is not ready by Wed 2 Dec, part 1 ships without it.
