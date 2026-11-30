@@ -61,3 +61,21 @@ Christian ba Claude pushe loggen, merge `main` inn i #124 nå som #114 er merget
 
 ### Åpne punkter
 - #124 venter på grønn CI og på at Thomas godkjenner merge-commiten, slik han varslet på #114.
+
+## 2026-11-30 kl. 18:56 — Albion812
+
+### Oppgave
+Christian ba Claude sette 3.2 til `done` i `sprint-status.yaml` og bytte spørsmål 4 i #131 til fortid, slik Thomas foreslo. Den norske PDF-en skulle også lages på nytt.
+
+### Plan
+- Endre `sprint-status.yaml` på `main` etter merge, i en egen docs-commit (prosjektregelen i #104).
+- Rette spørsmål 4 i worktreen `.claude/worktrees/story-4-4-norsk` (#131) og pushe.
+- Oppdatere HTML-kilden i `~/Documents/Worldbound-playtest/` og lage PDF-en på nytt.
+
+### Resultat
+- **`b086979` på `main`:** `3-2-call-home-and-can-t-continue-sheets-ui` er satt til `done`, og `epic-3` også. Alle tre stories i Epic 3 er ferdige, og statusdefinisjonene i fila sier da at eposet er ferdig. Retrospektiven er fortsatt valgfri, og `last_updated` er oppdatert.
+- **`ad8156f` på #131:** spørsmål 4 er nå «Hvor gjerne ville du spilt igjen?» i `playtest-plan.md`, i fortid som den engelske kilden.
+- **`observasjonsskjema-no.pdf`** er laget på nytt med den nye ordlyden i alle fem skjemaene. Claude sjekket side 2 visuelt.
+
+### Åpne punkter
+- #131: Thomas må godkjenne PR-en på nytt hvis den nye commiten opphevet godkjenningen hans. Status da loggen ble skrevet: se GitHub.
