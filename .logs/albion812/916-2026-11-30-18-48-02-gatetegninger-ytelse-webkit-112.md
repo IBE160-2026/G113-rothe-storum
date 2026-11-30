@@ -146,3 +146,21 @@ Christian ba Claude merge #133.
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-11-30 kl. 19:11 — Albion812
+
+### Oppgave
+Christian ba Claude merge #124 (Story 2.5, Passport og album) etter at Thomas hadde godkjent `d30fd84` kl. 19:08.
+
+### Plan
+- Sjekke godkjenning, CI, konflikter og om andre PR-er bygger på grenen.
+- Siden `d30fd84` hadde `main` fått kode fra #128 og #133. Derfor ble `main` og #124 merget på prøve i en midlertidig worktree, og tsc, eslint og vitest ble kjørt på resultatet før merge.
+
+### Resultat
+- **Prøvemergen** hadde ingen konflikter. `tsc -b` og eslint var ok, og vitest besto 591/591.
+- **#124** er merget som `c2b11db`. #79 og #123 ble lukket automatisk av «Closes».
+- Grenen `story-2-5-passport-album` og worktreen `../Worldbound-2-5` er ikke slettet.
+
+### Åpne punkter
+- `sprint-status.yaml`: 2.5 kan settes til `done` på `main` (#104). Epic 2 er ikke ferdig, fordi 2.3 venter på #112.
+- #120 og #121: Thomas har bekreftet beslutningene, men issuene er fortsatt åpne. Christian må godkjenne at de lukkes.
