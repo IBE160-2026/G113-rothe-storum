@@ -107,6 +107,7 @@ The content files are validated strictly, so a new destination (for example Madr
 3. `public/assets/sights/`: one image file per sight, named exactly as its `image` path. An SVG drawing uses `viewBox="0 0 800 600"`, starts with the theme `<style>` block and strokes in `currentColor`.
 4. `content/routes.json`: at least one route that connects the destination to the network.
 5. Facts and images go through the fact-check process (NFR-8, see below).
+6. `tests/content/content.test.ts`: two tests list the destinations by id ("loads home as Bergen and exactly 8 destinations" and the table of stamp angles). Add the new id to both, or `npm test` fails although every step above is done.
 
 ### Content and image credits
 
@@ -141,6 +142,16 @@ The British Museum drawing also follows the overall layout of [British Museum - 
 When a photo replaces a drawing, save it at the same path (or as `.webp` and update `image`), record its source page, author and licence in `sights.json`, and update this table. Photos must come from Wikimedia Commons, Unsplash or Pexels, or be AI-generated, and are never hotlinked.
 
 The destination and sight facts were drafted by one AI agent, fact-checked by a second AI agent with web sources (NFR-8), and then go through Christian's final check in the pull request. The fact-check report is in [`.docs/content-review/story-2-2-fact-check.md`](.docs/content-review/story-2-2-fact-check.md).
+
+### Playtest build
+
+The human playtest (Story 4.4) runs on a frozen commit of `main`, served from a laptop to the players' phones on the same network:
+
+```sh
+npm ci && npm run build && npm run preview -- --host --port 4173 --strictPort
+```
+
+The phones open `http://<laptop-ip>:4173`. The plan, the counting rules, the wording to read aloud (English and Norwegian) and the report template are in [`.docs/test-report/playtest-plan.md`](.docs/test-report/playtest-plan.md) and [`playtest-report.md`](.docs/test-report/playtest-report.md).
 
 ### How we work (AI and review)
 
