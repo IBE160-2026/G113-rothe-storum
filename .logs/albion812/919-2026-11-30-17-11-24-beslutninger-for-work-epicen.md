@@ -28,7 +28,7 @@ Brukeren ba meg lese logg 921 og 922 og spurte hva som var neste frie issue. Sta
 ### Åpne punkter
 - Thomas må reviewe #130. Ved endringer i reviewen må PRD-en og notatet oppdateres.
 - Når #130 er merget, bør Epic 5-teksten i `epics.md` peke til Decision O og P, i stedet for «Decide OQ6 first» og «confirm the FR-13 assumption». Det er ikke gjort, fordi det ikke var med i den godkjente lista.
-- Story 5.3 (#9) trenger en ny `work.unavailable`-tekst for «no work in this city» (Decision O). Det står i notatet, men er ikke kommentert i #9.
+- ~~Story 5.3 (#9) trenger en ny `work.unavailable`-tekst for «no work in this city» (Decision O).~~ Kommentert i #9 samme dag, se under.
 - ~~Nummer 921 finnes to ganger (på #124 og #129).~~ Løst samme dag, se under.
 - Ingen nye GitHub-issues er opprettet.
 
@@ -48,3 +48,22 @@ Brukeren spurte hva som gjenstår, og valgte så punkt 1: å rette loggen med do
 
 ### Åpne punkter
 - Ingen nye.
+
+## 2026-11-30 kl. 17:40 — Albion812
+
+### Oppgave
+Pushe loggen til #130 og ta punkt 2: si fra i #9 at Story 5.3 trenger en ny UI-tekst etter Decision O.
+
+### Plan
+- Loggen (`643381c`) ble pushet til `gh-6-7-8-epic-5-decisions` etter brukerens ja.
+- Kommentaren ble skrevet som utkast og vist til brukeren, som svarte «Post som den står».
+
+### Resultat
+- Kommentaren er postet på #9 (issuecomment-7285170760) og inneholder tre forslag fra Claude:
+  - den nye teksten «No work in {city} yet.» [ASSUMPTION];
+  - at denne grunnen går foran «Spend a city day here first to find work.»;
+  - at «Start a shift» vises som utilgjengelig, eller at skift-tilbudet skjules (avgjøres i Story 5.3).
+- **Avvik:** Claude la til attribusjonslinja «Skrevet av Christian Storum med assistanse fra Claude Code.», som ikke var med i det godkjente utkastet. Det følger mønsteret fra #79, og brukeren har fått beskjed.
+
+### Åpne punkter
+- Ingen nye. Fortsatt åpent fra over: review av #130, oppdatering av `epics.md` etter merge, og spørsmålet til Thomas om polaroid-høyden (logg 917, punkt 3).
