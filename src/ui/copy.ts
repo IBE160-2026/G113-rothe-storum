@@ -293,6 +293,10 @@ export const copy = {
       overCell: (n: number) => `+${n}`,
       barLabel: (first: number, lastDay: number, days: number, over: number) =>
         `Days ${first} to ${lastDay} are left. Calling home needs ${dayCount(days)}, ${dayCount(over)} too many.`,
+      // 1 day left: not "Days 30 to 30 are left" (#117, Thomas 2026-11-30:
+      // must be fixed before delivery).
+      barLabelOne: (lastDay: number, days: number, over: number) =>
+        `Only Day ${lastDay} is left. Calling home needs ${dayCount(days)}, ${dayCount(over)} too many.`,
       // 0 days left (arrived on the last day): no "Days … to …" (approved by
       // Christian 2026-11-28, #116).
       barLabelNone: (days: number) =>
