@@ -235,3 +235,25 @@ Christian ba Claude merge #132.
 
 ### Åpne punkter
 Ingen nye.
+
+## 2026-11-30 kl. 19:36 — Albion812
+
+### Oppgave
+Christian spurte hvor langt unna dere er. Etter statusgjennomgangen godkjente han å sette Epic 1 til `done` og lukke #115.
+
+### Plan
+- Status ut fra `sprint-status.yaml`, åpne issues og `sprint-plan.md`. Kodefrysen er 13.12, og innleveringen er 15.12.
+- Gjøre endringen i sprint-status på `main` i en egen docs-commit (#104), og lukke #115 med en kommentar.
+
+### Resultat
+- **Statusen** ble gitt i chatten. Det som gjenstår i kjernen:
+  - playtesten 4.4, 3.–5.12;
+  - #112, som gjør 2.3 og Epic 2 ferdig;
+  - at Thomas bekrefter status for 4.2 og 4.3;
+  - 4.5 (#102);
+  - refleksjonsrapporten (#126).
+- **`26ae040`:** `epic-1` er satt til `done`. Alle storiene 1.1–1.7 var allerede `done`.
+- **#115** er lukket med en kommentar om at D1 er bekreftet av Thomas og er på `main` med #114.
+
+### Åpne punkter
+Ingen nye.
