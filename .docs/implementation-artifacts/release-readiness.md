@@ -1,6 +1,6 @@
 # Release readiness — core (Epics 1–4)
 
-**As of 2026-11-30 22:00**, `main` = `ed5818f` (#114 `9b67279`, #133 `34cb924` and #124 `c2b11db` merged today). Compiled by Claude Code for Thomas from GitHub (PR states, reviews, CI) and scratch runs (not pushed). This is a snapshot; it is brought up to date once more right before #102 is merged. Code freeze: Sunday 13 December; submission: Tuesday 15 December. **Planned human playtest:** after #114 is on `main` (#109, #131).
+**As of 2026-11-30 22:30**, `main` = `e2235cd` (#114 `9b67279`, #133 `34cb924` and #124 `c2b11db` merged today; #112 approved on `e5a2539`). Compiled by Claude Code for Thomas from GitHub (PR states, reviews, CI) and scratch runs (not pushed). This is a snapshot; it is brought up to date once more right before #102 is merged. Code freeze: Sunday 13 December; submission: Tuesday 15 December. **Planned human playtest:** after #114 is on `main` (#109, #131).
 
 ## What a player can do today
 
@@ -15,14 +15,14 @@
 | Goal reached | ✅ (UJ-1 to the summary in e2e on CI) | — |
 | New journey after the end | ✅ (from the summary and its reduced menu) | — |
 
-**`main` has the whole core** (start → travel → arrival → city days → stamps → Passport and album → Call home / Can't-continue → Journey summary → new journey). The street drawings behind the arrival card (#112) are the only core content still open, and the arrival card works without them. No human playtest has been run.
+**`main` has the whole core** (start → travel → arrival → city days → stamps → Passport and album → Call home / Can't-continue → Journey summary → new journey). The street drawings behind the arrival card (#112) are approved and wait for Christian's merge; the arrival card works without them. No human playtest has been run.
 
 ## Stories
 
 | Story | State | Where | Waiting for |
 |---|---|---|---|
 | 1.1–1.7, 2.1, 2.2, 2.4, 3.1, 3.3, 4.1, 4.2, 4.4 (plan); #92 (`daysUsedAfter`), #104 (process) | ✅ merged | `main` (#101, #108, #111, #127, #91, #95, #105, #109 on 29.11) | — |
-| 2.3 Arrival card | ✅ merged (#83); street drawings #112: the WebKit regression is fixed in `7b2d70a` (flat masks; UJ-1 in WebKit 27.7 s vs 24.7 s on `main`); technical review without blocking findings | #112 (Christian) | Thomas's approval and his UX decision on the landmark deviation; `main` (with #114) merged in |
+| 2.3 Arrival card | ✅ merged (#83); street drawings #112 **approved** on `e5a2539` (30.11): WebKit back to normal (UJ-1 15.7 s in CI), CI green with 3.2 and 2.5; the recognisable street motifs accepted by Thomas as a documented deviation (#106) | #112 (Christian) | Christian's merge |
 | 2.5 Passport and album | ✅ merged (#124 `c2b11db`, approved by Thomas on `d30fd84`) | `main` | — |
 | 3.2 Call home and Can't-continue | ✅ merged (#114 `9b67279`); the 1-day spoken label (#117) merged (#133 `34cb924`) | `main` | — |
 | 4.3 Accessibility pass | ✅ #96, #98, #99, #103, #107, #110, #127, #105, #133 and the Can't-continue headline merged; #132 (focus in all sheets after a click, dark top edge; Christian's review points done in `c8c8597`) open | `main`; #132 | Christian's review of #132 |
@@ -66,8 +66,8 @@ None of these is a product defect.
 
 ## Recommended merge order
 
-1. **#132** (focus in the sheets, 4.3): Christian's review points are done.
-2. **#112** after Thomas's approval and the landmark decision; merge `main` in first (CI then runs with 3.2 and 2.5).
+1. **#112** (approved on `e5a2539`): Christian merges.
+2. **#132** (focus in every sheet after a click, 4.3): Christian's review of `c8c8597` (his points done).
 3. **#102** last, with this file brought up to date.
 
 ## Steps to a playable build for the playtest
@@ -108,4 +108,5 @@ None of these is a product defect.
 - Every test result in this file was run by Claude, not by a person. No human playtest has been run.
 - **Formal reviews by Thomas on 30.11** (technical check by Claude Code, decision by Thomas): APPROVE #114 `3c828be`, #128 `d87f2e2`, #129 `2549c11`, #131 `402d9b5`; REQUEST_CHANGES #112 `af68219` (WebKit performance). #124 `5e85824`: reviewed, approval after `main` with #114 is merged in and verified.
 - **Proposed UX decisions (Thomas, 30.11, for confirmation):** #120 Passport copy as in the approved spec ("0 to go" as a follow-up); #121 shortened Album fact accepted (full text in the Polaroid sheet); #116 both texts accepted; #122 a follow-up visual defect, not a playtest blocker; #117 the 1-day screen-reader label must be fixed before delivery; #52 no change to the illustration strategy before the playtest.
+- **Decided on 30.11 evening:** Thomas approved Decisions O and P (#130), #124 (`d30fd84`) and #112 (`e5a2539`), and accepted the recognisable street motifs as a documented deviation (#106).
 - **Decisions still open:** both: the playtest counting rules and the Norwegian wording ticked in the report template.
