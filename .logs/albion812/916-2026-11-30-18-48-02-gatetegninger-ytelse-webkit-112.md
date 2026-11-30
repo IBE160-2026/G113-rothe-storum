@@ -79,3 +79,28 @@ Christian ba Claude sette 3.2 til `done` i `sprint-status.yaml` og bytte spørsm
 
 ### Åpne punkter
 - #131: Thomas må godkjenne PR-en på nytt hvis den nye commiten opphevet godkjenningen hans. Status da loggen ble skrevet: se GitHub.
+
+## 2026-11-30 kl. 19:00 — Albion812
+
+### Oppgave
+Christian ba Claude merge PR-ene som var godkjent.
+
+### Plan
+- Sjekke hver PR før merge: godkjenning, CI, konflikter mot `main` (`git merge-tree`) og om andre PR-er bygger på grenen.
+- Merge med merge-commit og `--match-head-commit`, og la grenene stå.
+
+### Resultat
+- **Merget** (godkjent av Thomas, grønn CI, ingen konflikter):
+  - #128 → `6550a43`
+  - #129 → `5b381b2`
+  - #130 → `84cf0ca`
+  - #131 → `3d7602e`
+- **#131:** Thomas godkjente `402d9b5`. Den siste commiten, `ad8156f`, er spørsmål 4 i fortid, som var hans eget forslag. CI ventet til den var grønn før merge.
+- **Lukket automatisk** gjennom «Closes» i PR-beskrivelsene:
+  - #88 (#128)
+  - #86 og #46 (#129)
+  - #6, #7 og #8 (#130). For #7 er OQ7 utsatt etter beslutning, og retningen i addendum §5 gjelder inntil videre.
+- **`sprint-status.yaml`** er ikke endret, siden ingen story ble ferdig med disse PR-ene. 4.4 er fortsatt `in-progress`.
+
+### Åpne punkter
+- #124 og #112 venter på Thomas. Det er sporet i PR-ene.
