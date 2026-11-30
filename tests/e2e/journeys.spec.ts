@@ -149,6 +149,17 @@ test.describe("Story 4.2 whole journeys", () => {
     await pickMode(page, "Bus");
     await page.getByRole("button", { name: "Take the bus · €70" }).click();
 
+    // Story 3.2: the Can't-continue sheet first; it cannot be dismissed.
+    const cantContinue = page.getByRole("dialog", {
+      name: "You're out of days in Copenhagen.",
+    });
+    await expect(cantContinue).toBeVisible();
+    await noHorizontalScroll(page);
+    await page.keyboard.press("Escape");
+    await expect(cantContinue).toBeVisible();
+    await cantContinue
+      .getByRole("button", { name: "See your journey" })
+      .click();
     await expect(
       page.getByRole("heading", { level: 1, name: "The adventure ends here." }),
     ).toBeFocused();
@@ -194,7 +205,22 @@ test.describe("Story 4.2 whole journeys", () => {
     await travel(page, "London", "Train", 90);
     await cityDay(page, "London", 100);
     await travel(page, "Rome", "Plane", 140);
-    await cityDay(page, "Rome", 70);
+    // The last city day in Rome; back on the Map, Call home opens by itself,
+    // once for this stay (FR-12, Story 3.2). "Not now" keeps him in Rome.
+    await (
+      await arrived(page, "Rome")
+    )
+      .getByRole("button", { name: "Plan the day" })
+      .click();
+    await page.getByRole("button", { name: "End the day — €70" }).click();
+    await page.getByRole("button", { name: "Back to the map" }).click();
+    const autoCall = page.getByRole("dialog", { name: "Call home" });
+    await expect(autoCall).toBeVisible();
+    await expect(
+      autoCall.getByText("Calling home ends your journey without the goal."),
+    ).toBeVisible();
+    await autoCall.getByRole("button", { name: "Not now" }).click();
+    await expect(page.getByRole("dialog")).toHaveCount(0);
 
     await expectStatus(page, 11, "€20");
     // Every route out of Rome is unaffordable (FR-9), home included: short
@@ -229,7 +255,26 @@ test.describe("Story 4.2 whole journeys", () => {
     await expect(
       card.getByText("Not enough for a night here (you have €20)"),
     ).toBeVisible();
-    // Blocked: Call home (Story 3.2) would open here (FR-12). Not tested
-    // until it exists.
+
+    // Call home from the city-day card (FR-12): confirm it.
+    await card.getByRole("button", { name: "Call home" }).click();
+    const call = page.getByRole("dialog", { name: "Call home" });
+    await expect(call).toBeVisible();
+    await noHorizontalScroll(page);
+    await call.getByRole("button", { name: "Call home" }).click();
+
+    // The summary of UJ-2 (EXPERIENCE → UJ-2 climax): home with 3 stamps,
+    // 17 days used, €20 left over, goal not reached, the Called home tag.
+    await expect(
+      page.getByRole("heading", { level: 1, name: "Almost there." }),
+    ).toBeFocused();
+    await expect(page.getByText("3 stamps, safely home.")).toBeVisible();
+    await expect(
+      page.getByText("Goal not reached", { exact: true }),
+    ).toBeVisible();
+    await expect(page.getByText("Called home", { exact: true })).toBeVisible();
+    await expect(page.getByText("17 days used of 30")).toBeVisible();
+    await expect(page.getByText("€20 left over")).toBeVisible();
+    await noHorizontalScroll(page);
   });
 });

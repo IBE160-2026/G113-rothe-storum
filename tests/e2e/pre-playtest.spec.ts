@@ -64,10 +64,24 @@ test.describe("Story 4.4 preparation at 375 × 812", () => {
     await expect(end).not.toHaveAttribute("aria-disabled");
     await end.click();
 
+    // Story 3.2: the Can't-continue sheet first; it cannot be dismissed.
+    const cantContinue = page.getByRole("dialog", {
+      name: "You're out of days in Paris.",
+    });
+    await expect(cantContinue).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(cantContinue).toBeVisible();
+    await cantContinue
+      .getByRole("button", { name: "See your journey" })
+      .click();
     await expect(
       page.getByRole("heading", { level: 1, name: "The adventure ends here." }),
     ).toBeFocused();
-    await expect(page.getByText(/Out of days in Paris\./)).toBeVisible();
+    await expect(
+      page.getByText(
+        "Out of days in Paris. Every route teaches something — try again?",
+      ),
+    ).toBeVisible();
   });
 
   test("a reload ends the journey (no save in the core); New journey starts fresh", async ({

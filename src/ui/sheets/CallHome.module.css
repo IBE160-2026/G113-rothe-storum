@@ -1,0 +1,164 @@
+/* DESIGN.md → Call home sheet (mockup CH1b): ochre phone icon, headline,
+   cost sentence, a cost block of rows of at least 40 px in surface-inset,
+   the stamp that goes at 32% opacity inside a 2 px dashed ochre ring, then
+   "Not now" (secondary) and "Call home" (primary), both 50 px. No red, no
+   warning glyph, no animation. */
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-headline-family);
+  font-size: var(--font-headline-size);
+  font-weight: var(--font-headline-weight);
+  line-height: var(--font-headline-line-height);
+}
+
+.title:focus {
+  outline: none;
+}
+
+.icon {
+  flex: none;
+  color: var(--color-ochre);
+}
+
+.lede {
+  margin: 0;
+  color: var(--color-ink-body);
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line-height);
+}
+
+.lede b {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.ends {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-label-strong-family);
+  font-size: var(--font-label-strong-size);
+  font-weight: var(--font-label-strong-weight);
+}
+
+.cost {
+  padding: 2px var(--space-3);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-inset);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 40px;
+  margin: 0;
+  border-top: 1px solid var(--color-rule);
+  color: var(--color-ink);
+  font-size: var(--font-body-sm-size);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.row:first-child {
+  border-top: 0;
+}
+
+.row b {
+  font-weight: 700;
+}
+
+.stack {
+  flex-wrap: wrap;
+  row-gap: var(--space-2);
+  padding: var(--space-2) 0;
+}
+
+.text {
+  flex: 1;
+}
+
+.from {
+  color: var(--color-ink-muted);
+}
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding-left: 27px;
+}
+
+.slotRow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.kept,
+.out {
+  display: inline-grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-full);
+}
+
+/* The stamp that goes: faded inside a dashed ochre ring, and named in words
+   ("Rome removed", "Slot 4 empties"), so not by colour alone. Static. */
+.out {
+  border: 2px dashed var(--color-ochre);
+}
+
+.out svg {
+  opacity: 0.32;
+}
+
+.cap {
+  color: var(--color-ink-muted);
+  font-size: var(--font-caption-size);
+}
+
+.cap b {
+  color: var(--color-ink);
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: var(--space-3);
+}
+
+.secondary {
+  composes: focusRing from "../styles/controls.module.css";
+  min-height: var(--space-button-height);
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-button-family);
+  font-size: var(--font-button-size);
+  font-weight: var(--font-button-weight);
+  cursor: pointer;
+}
+
+.primaryIcon {
+  flex: none;
+  margin-right: var(--space-2);
+  color: var(--color-on-primary-accent);
+}
+
+.reason {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-size: var(--font-meta-size);
+  text-align: center;
+}

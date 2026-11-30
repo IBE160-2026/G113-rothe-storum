@@ -94,6 +94,10 @@ describe("Story 2.3 AC1 / FR-5 arrival card after travel", () => {
         name: copy.map.card.title("Copenhagen", 90),
       }),
     ).toBeInTheDocument();
+    // Story 3.2: no "Call home" while call home is not offered (FR-12).
+    expect(
+      screen.queryByRole("button", { name: copy.map.card.callHome }),
+    ).not.toBeInTheDocument();
   });
 
   it("closes on browser Back and leaves no history entry behind", async () => {
