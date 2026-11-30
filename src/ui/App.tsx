@@ -8,6 +8,10 @@
 // flag and the last name are kept on the device (AD-8).
 // - Starting a journey goes to the Map only when the store shows that
 //   `startJourney` was accepted; on a rejection the player stays on Start (#50).
+// - Story 2.5: the Map's passport strip opens the Passport on the Stamps tab,
+//   Menu → "Album" on the Album tab. "‹ Map", Esc and browser Back return to
+//   the Map, with focus on the strip or the Menu button. (From Day complete
+//   the Passport lives in CityDayFlow.)
 // - Story 3.3: once the rules end the journey, the Journey summary replaces
 //   the Map. Its "New journey" (and the reduced menu's, D5) goes to Start with
 //   the last name prefilled from this component's own `name` state. The ended
@@ -30,6 +34,7 @@ import { IntroScreen, type IntroVariant } from "./screens/IntroScreen";
 import { CityDayFlow } from "./screens/CityDayFlow";
 import { MapScreen } from "./screens/MapScreen";
 import { JourneySummary } from "./screens/JourneySummary";
+import { PassportScreen, type PassportTab } from "./screens/PassportScreen";
 import { StartScreen } from "./screens/StartScreen";
 import { useBackToClose } from "./hooks/useBackToClose";
 import {
@@ -45,7 +50,9 @@ type Screen =
   | { name: "starting" }
   | { name: "map" }
   /** Story 2.4: City day → Day complete, opened by "Plan the day". */
-  | { name: "cityDay" };
+  | { name: "cityDay" }
+  /** Story 2.5: opened from the strip (Stamps) or Menu → "Album" (Album). */
+  | { name: "passport"; tab: PassportTab };
 
 function Screens({ storage }: { storage: DeviceStorage }) {
   const { state, dispatch } = useJourney();
@@ -62,6 +69,37 @@ function Screens({ storage }: { storage: DeviceStorage }) {
   // Story 2.4: City day and Day complete are screens with one history entry,
   // so browser Back and Esc return to the Map (EXPERIENCE → Back navigation).
   const cityDayBack = useBackToClose(() => setScreen({ name: "map" }));
+  // Story 2.5: the Passport has one history entry too. Focus goes back to
+  // its opener once the Map is back; the Map focuses its headline when it
+  // mounts, and this effect runs after the Map's own.
+  const passportButtonRef = useRef<HTMLButtonElement>(null);
+  const returnFocus = useRef<"passport" | "menu" | null>(null);
+  const passportBack = useBackToClose(() => backToMap());
+
+  useEffect(() => {
+    if (screen.name !== "map" || returnFocus.current === null) return;
+    const target =
+      returnFocus.current === "menu"
+        ? menuButtonRef.current
+        : passportButtonRef.current;
+    returnFocus.current = null;
+    target?.focus();
+  }, [screen]);
+
+  function backToMap() {
+    setScreen({ name: "map" });
+  }
+
+  function openPassport(tab: PassportTab, from: "passport" | "menu") {
+    returnFocus.current = from;
+    passportBack.open();
+    setScreen({ name: "passport", tab });
+  }
+
+  function leavePassport() {
+    passportBack.close({ silent: true });
+    backToMap();
+  }
 
   function openCityDay() {
     cityDayBack.open();
@@ -144,7 +182,8 @@ function Screens({ storage }: { storage: DeviceStorage }) {
         />
       );
     case "map":
-    case "cityDay": {
+    case "cityDay":
+    case "passport": {
       const cantContinue =
         state.game !== null && !endSeen
           ? cantContinueOf(state.game, content)
@@ -163,6 +202,15 @@ function Screens({ storage }: { storage: DeviceStorage }) {
       if (screen.name === "cityDay" && !ended) {
         return <CityDayFlow onDone={leaveCityDay} />;
       }
+      if (screen.name === "passport" && state.game !== null && !ended) {
+        return (
+          <PassportScreen
+            game={state.game}
+            initialTab={screen.tab}
+            onBack={leavePassport}
+          />
+        );
+      }
       return (
         <>
           {state.game !== null && ended && cantContinue === null ? (
@@ -179,6 +227,8 @@ function Screens({ storage }: { storage: DeviceStorage }) {
               menuButtonRef={menuButtonRef}
               inert={menuOpen || cantContinue !== null}
               onPlanDay={openCityDay}
+              onOpenPassport={() => openPassport("stamps", "passport")}
+              passportButtonRef={passportButtonRef}
               callHomeAutoShownAt={callHomeAutoShownAt}
               onCallHomeAutoShown={setCallHomeAutoShownAt}
             />
@@ -193,6 +243,14 @@ function Screens({ storage }: { storage: DeviceStorage }) {
             <MenuSheet
               onClose={closeMenu}
               onHowToPlay={howToPlay}
+              onAlbum={
+                state.game !== null && !ended
+                  ? () => {
+                      setMenuOpen(false);
+                      openPassport("album", "menu");
+                    }
+                  : undefined
+              }
               onNewJourney={ended ? toStart : undefined}
             />
           )}

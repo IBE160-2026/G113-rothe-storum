@@ -20,6 +20,8 @@
 // sheets share one useBackToClose, so the late popstate of the route sheet
 // that a trip closes cannot close the arrival card that replaces it (the
 // deferred push from the #73 review, finding 1).
+// Story 2.5: the passport strip is a button that opens the Passport on the
+// Stamps tab (`onOpenPassport`); the App returns focus to it on the way back.
 // Story 3.2 (FR-12, spec-3-2): while callHomeStatus().offered holds, the Call
 // home sheet opens by itself once per stay (App keeps "done for this stay",
 // the place id, so it survives remounts), never over another sheet: after the
@@ -66,6 +68,10 @@ interface Props {
   inert: boolean;
   /** "Plan the day": opens City day (Story 2.4). */
   onPlanDay?: () => void;
+  /** The passport strip: opens the Passport on the Stamps tab (Story 2.5). */
+  onOpenPassport?: () => void;
+  /** The strip button, so focus can return to it from the Passport. */
+  passportButtonRef?: Ref<HTMLButtonElement>;
   /**
    * The place where the Call home sheet already opened by itself during this
    * stay (Story 3.2), kept by App so it survives the Map's remounts.
@@ -87,6 +93,8 @@ export function MapScreen({
   menuButtonRef,
   inert,
   onPlanDay,
+  onOpenPassport,
+  passportButtonRef,
   callHomeAutoShownAt,
   onCallHomeAutoShown,
 }: Props) {
@@ -281,7 +289,11 @@ export function MapScreen({
           {copy.map.heading}
         </h1>
         <p className={controls.visuallyHidden}>{copy.map.srWhere(here)}</p>
-        <StatusBar game={game} />
+        <StatusBar
+          game={game}
+          onOpenPassport={onOpenPassport}
+          passportButtonRef={passportButtonRef}
+        />
         <WorldMap
           content={content}
           game={game}
