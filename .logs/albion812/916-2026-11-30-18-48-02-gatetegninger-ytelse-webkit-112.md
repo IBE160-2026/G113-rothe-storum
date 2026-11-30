@@ -220,3 +220,18 @@ Christian ba Claude reviewe #132 på nytt etter Thomas' rettelse (`c8c8597`) og 
 ### Åpne punkter
 - #132 er klar til merge.
 - #112 venter på den formelle godkjenningen fra Thomas og på UX-beslutningen hans om landemerkene. Det er sporet i PR-en.
+
+## 2026-11-30 kl. 19:30 — Albion812
+
+### Oppgave
+Christian ba Claude merge #132.
+
+### Plan
+- Sjekke godkjenning, CI, konflikter og om andre PR-er bygger på grenen. Deretter merge med merge-commit og `--match-head-commit`.
+
+### Resultat
+- **#132** er merget som `3661fba` på `c8c8597`. Christian hadde godkjent den, CI var grønn, og det var ingen konflikter.
+- Grenen `fix-a11y-sheet-focus` er ikke slettet.
+
+### Åpne punkter
+Ingen nye.
