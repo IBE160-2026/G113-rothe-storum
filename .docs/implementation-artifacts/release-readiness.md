@@ -1,6 +1,6 @@
 # Release readiness — core (Epics 1–4)
 
-**As of 2026-11-30 19:00**, `main` = `2ab98b8`. Compiled by Claude Code for Thomas from GitHub (PR states, reviews, CI) and scratch runs (not pushed). This is a snapshot; it is brought up to date once more right before #102 is merged. Code freeze: Sunday 13 December; submission: Tuesday 15 December. **Planned human playtest:** after #114 is on `main` (#109, #131).
+**As of 2026-11-30 20:00**, `main` = `2ab98b8`. Compiled by Claude Code for Thomas from GitHub (PR states, reviews, CI) and scratch runs (not pushed). This is a snapshot; it is brought up to date once more right before #102 is merged. Code freeze: Sunday 13 December; submission: Tuesday 15 December. **Planned human playtest:** after #114 is on `main` (#109, #131).
 
 ## What a player can do today
 
@@ -22,7 +22,7 @@
 | Story | State | Where | Waiting for |
 |---|---|---|---|
 | 1.1–1.7, 2.1, 2.2, 2.4, 3.1, 3.3, 4.1, 4.2, 4.4 (plan); #92 (`daysUsedAfter`), #104 (process) | ✅ merged | `main` (#101, #108, #111, #127, #91, #95, #105, #109 on 29.11) | — |
-| 2.3 Arrival card | ✅ merged (#83); the redrawn street drawings (#112, `af68219`) **block on WebKit performance**: about 320 `<mask>` per SVG, 113–381 KB each; UJ-1 in WebKit 14.7 s → timeout at 60 s | #112 (Christian) | the drawings without masks (or raster), then Thomas's review and UX decision on the landmark deviation |
+| 2.3 Arrival card | ✅ merged (#83); the redrawn street drawings (#112, `af68219`): **changes requested** by Thomas for WebKit performance (about 320 `<mask>` per SVG, 113–381 KB each; UJ-1 in WebKit 14.7 s on `main` → timeout at 60 s) | #112 (Christian) | drawings without masks (or raster), WebKit job green at normal times; then the UX decision on the landmark deviation |
 | 2.5 Passport and album | 🟢 reviewed on `5e85824` (571/571, e2e 44/44, CI green, Passport fine at 320 px / 200 %); approval recommended | #124 (Christian) | #114 merged, then `main` merged in (conflicts in `App.tsx`, `MapScreen.tsx`, FR map; resolutions on #114); Thomas: #120, #121, #122 |
 | 3.2 Call home and Can't-continue | 🟢 **approved** on `3c828be` (30.11; incl. the Can't-continue headline fix at 200 %, D1 confirmed in #115); CI green | #114 (Christian) | Christian's merge |
 | 4.3 Accessibility pass | ✅ #96, #98, #99, #103, #107, #110, #127, #105 merged; open: the Passport's title with #124, Can't-continue's headline at 200 % in #114 | `main` | #114, #124 |
@@ -105,7 +105,8 @@ None of these is a product defect.
 ## AI contribution and human review
 
 - Code, tests and documents on Thomas's branches were written by Claude Code (Opus 5.5) on Thomas's instructions, and on Christian's branches by Claude Code on Christian's.
-- Every PR is reviewed by the other person before merge. Reviews written with AI help say so.
+- Every PR is reviewed by the other person before merge. Reviews written with AI help say so; a formal approval names who decided.
 - Every test result in this file was run by Claude, not by a person. No human playtest has been run.
-- **Human decisions taken on 29.11:** Thomas approved #108, #111, #101 and #112 (before the redraw); Christian approved #127 and confirmed the playtest counting rules.
-- **Human decisions still open:** Thomas: UX decisions #115, #116, #117, #120, #121; Thomas confirms the counting rules in the report template; Christian: the final reviews of #91, #95, #105, #109 and the NFR-8 review of the new street drawings (#112).
+- **Formal reviews by Thomas on 30.11** (technical check by Claude Code, decision by Thomas): APPROVE #114 `3c828be`, #128 `d87f2e2`, #129 `2549c11`, #131 `402d9b5`; REQUEST_CHANGES #112 `af68219` (WebKit performance). #124 `5e85824`: reviewed, approval after `main` with #114 is merged in and verified.
+- **Proposed UX decisions (Thomas, 30.11, for confirmation):** #120 Passport copy as in the approved spec ("0 to go" as a follow-up); #121 shortened Album fact accepted (full text in the Polaroid sheet); #116 both texts accepted; #122 a follow-up visual defect, not a playtest blocker; #117 the 1-day screen-reader label must be fixed before delivery; #52 no change to the illustration strategy before the playtest.
+- **Decisions still open:** Thomas: Decisions O and P (#130; recommendation: accept, both match the sources), the landmark deviation in #112; both: the playtest counting rules and the Norwegian wording ticked in the report template.
