@@ -327,4 +327,4 @@ Christian spurte om alt var pushet før han kjører `/clear`, og ba Claude rydde
   - `pr-124-merge`, fordi commiten bare finnes lokalt.
 
 ### Åpne punkter
-- Om `worktree-pr-124-merge` (`bf0f753`) skal slettes, må Christian bestemme. Arbeidet er allerede på `main`.
+- ~~Om `worktree-pr-124-merge` (`bf0f753`) skal slettes, må Christian bestemme.~~ Christian sa ja, og både worktreen og den lokale grenen er slettet. Arbeidet er allerede på `main` gjennom #124.
