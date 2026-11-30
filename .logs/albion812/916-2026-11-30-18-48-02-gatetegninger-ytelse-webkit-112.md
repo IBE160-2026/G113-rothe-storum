@@ -273,3 +273,20 @@ Christian spurte hva som må krysses av i rapporten før testøkten, og ba Claud
 
 ### Åpne punkter
 - **#134:** Thomas krysser av sine to bokser og godkjenner. Det er sporet i PR-en.
+
+## 2026-11-30 kl. 20:03 — Albion812
+
+### Oppgave
+Christian ba Claude merge #112 etter at Thomas hadde godkjent `e5a2539` og tatt UX-beslutningen om landemerkene på #106.
+
+### Plan
+- Sjekke godkjenning, CI, konflikter og om andre PR-er bygger på grenen.
+- `main` hadde fått #132 (`tabIndex` på ankomstkortet) etter godkjenningen. Derfor ble `main` og #112 merget på prøve, og testene ble kjørt før merge.
+
+### Resultat
+- **Prøvemergen:** ingen konflikter. `tsc -b` og eslint var ok, vitest besto 602/602, og e2e besto 59/59 med WebKit.
+- **#112** er merget som `549bc3a`. #106 ble lukket automatisk av «Closes».
+
+### Åpne punkter
+- **Story 2.3:** Thomas leder storyen og bekrefter at den er ferdig. Etter det kan 2.3 og Epic 2 settes til `done` i `sprint-status.yaml`.
+- **#113**, gatetegninger etter referansefoto, er fortsatt åpen. Tegningene ble laget på nytt i #112, så issuet kan trolig lukkes. Christian må godkjenne det.
