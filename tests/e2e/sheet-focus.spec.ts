@@ -50,6 +50,87 @@ test("menu: after a click inside, Esc still closes it", async ({ page }) => {
   await expect(page.getByRole("dialog")).toHaveCount(0);
 });
 
+/** Bergen → Istanbul → Sydney → Istanbul by plane: call home is offered. */
+async function toCallHomeOffer(page: Page) {
+  await start(page, "Ada");
+  await travel(page, "Istanbul", "Plane", 250);
+  await passThrough(page, "Istanbul");
+  await travel(page, "Sydney", "Plane", 600);
+  await passThrough(page, "Sydney");
+  await travel(page, "Istanbul", "Plane", 600);
+  await page.getByRole("button", { name: "Just passing through" }).click();
+  return page.getByRole("dialog", { name: "Call home" });
+}
+
+test("arrival card: after a click on its text, Esc still closes it", async ({
+  page,
+}) => {
+  await start(page, "Ada");
+  await travel(page, "Copenhagen", "Bus", 70);
+  const card = page.getByRole("dialog", { name: "Welcome to Copenhagen" });
+  await expect(card).toBeVisible();
+  await card.getByText(/capital of Denmark/).click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("Call home sheet that opens by itself: after a click on its text, Esc still closes it", async ({
+  page,
+}) => {
+  const sheet = await toCallHomeOffer(page);
+  await expect(sheet).toBeVisible();
+  await sheet
+    .getByText("Calling home ends your journey without the goal.")
+    .click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("route sheet, Call home view (D1): after a click on its text, Esc still closes it", async ({
+  page,
+}) => {
+  const auto = await toCallHomeOffer(page);
+  await auto.getByRole("button", { name: "Not now" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await page.getByRole("button", { name: /^Rome/ }).click();
+  await page
+    .getByRole("dialog")
+    .getByRole("button", { name: "Call home" })
+    .click();
+  const view = page.getByRole("dialog", { name: "Call home" });
+  await expect(view).toBeVisible();
+  await view
+    .getByText("Calling home ends your journey without the goal.")
+    .click();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("Can't-continue: after a click on its text, focus stays in the sheet", async ({
+  page,
+}) => {
+  // Out of days in Copenhagen (journeys.spec.ts). Esc does nothing here on
+  // purpose and the page behind is inert, so the check is the focus itself:
+  // without tabIndex a click moves it to <body>.
+  await start(page, "Ada");
+  await travel(page, "Copenhagen", "Bus", 70);
+  await passThrough(page, "Copenhagen");
+  for (let i = 0; i < 13; i++) {
+    const to = i % 2 === 0 ? "Paris" : "Copenhagen";
+    await travel(page, to, "Bus", 70);
+    await passThrough(page, to);
+  }
+  await travel(page, "Copenhagen", "Bus", 70);
+  const sheet = page.getByRole("dialog", {
+    name: "You're out of days in Copenhagen.",
+  });
+  await expect(sheet).toBeVisible();
+  await sheet.getByText("This journey can't be completed.").click();
+  expect(
+    await sheet.evaluate((el) => el.contains(document.activeElement)),
+  ).toBe(true);
+});
+
 test.describe("dark mode", () => {
   test.use({ colorScheme: "dark" });
 

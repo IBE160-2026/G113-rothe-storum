@@ -58,6 +58,9 @@ export function CallHomeSheet({ onClose, ...content }: Props) {
         aria-modal="true"
         aria-labelledby={titleId}
         data-sheet="call-home"
+        // EC5: focusable, so a click on its text keeps focus in the sheet,
+        // and Esc and Tab still reach onKeyDown (as PolaroidSheet).
+        tabIndex={-1}
         onKeyDown={onKeyDown}
       >
         <div className={styles.header}>
