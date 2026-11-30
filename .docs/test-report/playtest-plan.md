@@ -84,7 +84,7 @@ The players are expected to speak Norwegian. The game itself stays in English (t
 | 1. "What was the goal of the game?" | «Hva var målet med spillet?» |
 | 2. SM-2b | «Valgte du minst én gang en raskere og dyrere (eller tregere og billigere) transportmåte på grunn av dagene?» — ja / nei / vet ikke (= nei). Etter et ja: «Når? Hvilken rute?» |
 | 3. "Was anything confusing or hard to find?" | «Var noe forvirrende eller vanskelig å finne?» |
-| 4. "How much did you want to play again?" | «Hvor gjerne vil du spille igjen?» 1 (ikke i det hele tatt) – 5 (veldig gjerne) |
+| 4. "How much did you want to play again?" | «Hvor gjerne ville du spilt igjen?» 1 (ikke i det hele tatt) – 5 (veldig gjerne) |
 
 ## Consent and privacy (read aloud before starting)
 
