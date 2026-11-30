@@ -290,3 +290,19 @@ Christian ba Claude merge #112 etter at Thomas hadde godkjent `e5a2539` og tatt 
 ### Åpne punkter
 - **Story 2.3:** Thomas leder storyen og bekrefter at den er ferdig. Etter det kan 2.3 og Epic 2 settes til `done` i `sprint-status.yaml`.
 - **#113**, gatetegninger etter referansefoto, er fortsatt åpen. Tegningene ble laget på nytt i #112, så issuet kan trolig lukkes. Christian må godkjenne det.
+
+## 2026-11-30 kl. 20:19 — Albion812
+
+### Oppgave
+Christian bestemte at 2.3 og Epic 2 skal settes til `done` nå, uten å vente på at Thomas bekrefter 2.3 separat. Han godkjente også å lukke #113.
+
+### Plan
+- Gjøre endringen i sprint-status på `main` i en egen docs-commit (#104).
+- Lukke #113 med en kommentar som viser til #112 og til krediteringen.
+
+### Resultat
+- **`4de253a`:** `2-3-arrival-fact-card-ui` og `epic-2` er satt til `done`. Commit-meldingen sier at dette er Christians beslutning, tatt før Thomas har bekreftet 2.3 separat.
+- **#113** er lukket med en kommentar. Gatetegningene er laget på nytt etter referansefoto og er på `main` med #112. Krediteringen står i `content/destinations.json` og `public/assets/streets/README.md`, som begge ble sjekket.
+
+### Åpne punkter
+Ingen nye.
