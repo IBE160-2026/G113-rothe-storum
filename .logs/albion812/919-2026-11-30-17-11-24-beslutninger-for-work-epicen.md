@@ -29,5 +29,22 @@ Brukeren ba meg lese logg 921 og 922 og spurte hva som var neste frie issue. Sta
 - Thomas må reviewe #130. Ved endringer i reviewen må PRD-en og notatet oppdateres.
 - Når #130 er merget, bør Epic 5-teksten i `epics.md` peke til Decision O og P, i stedet for «Decide OQ6 first» og «confirm the FR-13 assumption». Det er ikke gjort, fordi det ikke var med i den godkjente lista.
 - Story 5.3 (#9) trenger en ny `work.unavailable`-tekst for «no work in this city» (Decision O). Det står i notatet, men er ikke kommentert i #9.
-- Nummer 921 finnes to ganger (på #124 og #129). Ingen av dem er omdøpt.
+- ~~Nummer 921 finnes to ganger (på #124 og #129).~~ Løst samme dag, se under.
 - Ingen nye GitHub-issues er opprettet.
+
+## 2026-11-30 kl. 17:30 — Albion812
+
+### Oppgave
+Brukeren spurte hva som gjenstår, og valgte så punkt 1: å rette loggen med dobbelt nummer 921.
+
+### Plan
+- Loggen på #129 (`921-2026-11-30-15-03-31-visuell-sjekk-86-46.md`) skulle få nytt nummer. Den på #124 hører til den andre sesjonen og ble ikke rørt.
+- Ingen filer og ingen PR-tekst viste til det gamle filnavnet.
+- 918 var foreslått, men er allerede tatt av en annen sesjon (`918-…-playtest-oppsett-4-4.md`). Derfor ble det 917, som ingen branch bruker.
+
+### Resultat
+- Commit `2549c11` på `gh-86-46-visual-check`: `git mv` 921 → 917, uten endringer i innholdet. Den er pushet etter brukerens ja og ligger nå i PR #129.
+- 917 kommer foran 919 og 920 selv om den er skrevet tidligere, så rekkefølgen er ikke helt kronologisk. Det er valgt fordi det viktigste er at numrene ikke kolliderer.
+
+### Åpne punkter
+- Ingen nye.
