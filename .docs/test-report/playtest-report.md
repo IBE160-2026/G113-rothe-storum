@@ -9,9 +9,9 @@
 - Playtest build: yes / no (tag `playtest-v1`, commit; the players played the playtest bundle of that commit)
 - Facilitator / note-taker:
 - Counting rules confirmed by (both, before the test): Thomas ☑ (2026-11-30, on #134) Christian ☑ (2026-11-29, on #109)
-  - Renewed for the 2026-11-30 additions (the playtest-build row and the SM-2b sentence, Story 4.6): Thomas ☐ Christian ☐
+  - Renewed for the 2026-11-30 additions (the playtest-build row and the SM-2b sentence, Story 4.6): Thomas ☐ Christian ☑ (2026-12-01, approved the text in this PR)
 - Questions asked in: Norwegian, fixed wording in `playtest-plan.md` (approved by both, before the test): Thomas ☑ (2026-11-30, approved #131 on `402d9b5`; question 4 changed to his wording in `ad8156f`) Christian ☑ (2026-11-30, author of #131, incl. question 4 in the past tense)
-  - Renewed for the 2026-11-30 additions (the two consent sentences, Story 4.6): Thomas ☐ Christian ☐
+  - Renewed for the 2026-11-30 additions (the two consent sentences, Story 4.6): Thomas ☐ Christian ☑ (2026-12-01, approved the text in this PR)
 - Discarded sessions (and why):
 - Phone check of the playtest build (2026-12-01, Christian, with Claude Code watching the laptop's record folder): iPhone, Vivaldi and Safari (private tab), build `95559b4`, home Wi-Fi. Laptop connected; the record arrived after every step and matched the journey; Export "Saved on the laptop ✓"; Delete and finish, then the intro showed for the next player. Finding: the Players row and record boxes on Export were too small to read on the phone (fixed in #136). The campus network is not checked yet. The three test records were deleted afterwards.
 
