@@ -620,7 +620,7 @@ So that the observation sheet can be checked against exact game facts.
 **When** an event is recorded
 **Then** the whole record is sent to the laptop over the local network and saved outside the repository; if the laptop cannot be reached, the game and the export work as before
 
-**Given** the optional laptop sheet (part 2, approved separately)
+**Given** the optional laptop sheet (part 2, approved by Thomas Rothe in #135, decision 8)
 **When** the facilitator fills in the observation sheet on the laptop
 **Then** it has the approved fields in the approved order, shows the record next to it as a check, saves every change, and paper stays as the fallback
 

@@ -66,7 +66,7 @@ The first point applies to every phone; the rest apply to the facilitator's phon
 
 ### Part 2 (optional): the observation sheet on the laptop
 
-Added at Christian's request after Thomas's review. It needs Thomas's decision (decision 8 in #135). Part 2 is built after part 1 and can be dropped without touching it.
+Added at Christian's request after Thomas's review. Thomas Rothe approved it as optional on 30 November (decision 8 in #135): the paper protocol still counts, the tool is optional, the counting rules, consent and privacy are unchanged, nothing new is required before the playtest, and the playtest on 3–5 December is not delayed. Part 2 is built after part 1 and can be dropped without touching it.
 
 - **What it is:** the approved observation sheet as a page on the facilitator's laptop, `http://localhost:4174/__playtest/sheet?k=<token>`. It has the same fields in the same order with the same names as `playtest-plan.md` → "Observation sheet". The **medium** changes from paper to laptop; the protocol, the questions and the counting rules do not. Printed sheets stay in the bag as the fallback.
 - **Who fills in what:**
