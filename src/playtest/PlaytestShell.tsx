@@ -14,6 +14,7 @@
 //   the review, 2026-12-01).
 import {
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -159,6 +160,14 @@ function Heading({ children }: { children: ReactNode }) {
 function CopyBox({ label, text }: { label: string; text: string }) {
   const ref = useRef<HTMLTextAreaElement>(null);
   const [copied, setCopied] = useState(false);
+  // As tall as the text, so the facilitator can read it on the phone (found
+  // in the phone check, 2026-12-01); the CSS caps it at 60% of the screen.
+  useLayoutEffect(() => {
+    const box = ref.current;
+    if (!box) return;
+    box.style.height = "auto";
+    box.style.height = `${box.scrollHeight + box.offsetHeight - box.clientHeight}px`;
+  }, [text]);
   async function copy() {
     try {
       await navigator.clipboard.writeText(text);

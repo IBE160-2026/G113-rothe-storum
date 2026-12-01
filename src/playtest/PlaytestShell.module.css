@@ -115,4 +115,7 @@
   font-size: 0.8125rem;
   font-weight: 400;
   resize: vertical;
+  /* CopyBox sets the height to the text; the record JSON scrolls past this. */
+  max-height: 60dvh;
+  overflow: auto;
 }

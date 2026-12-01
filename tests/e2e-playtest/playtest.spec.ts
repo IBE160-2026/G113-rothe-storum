@@ -151,6 +151,16 @@ test("AC 2, 3, 4, 7, 8, 10: UJ-1 is recorded, sent to the laptop, exported and d
     "Bergen → Copenhagen bus; Copenhagen → Paris bus; Paris → London bus; London → Rome plane; Rome → Istanbul bus; Istanbul → Bergen plane",
   );
   await layoutOk(page);
+  // The phone check (2026-12-01): the whole Players row shows without
+  // scrolling the box, and the record box is more than a few lines tall.
+  const box = (name: string) =>
+    page.getByRole("textbox", { name }).evaluate((e) => ({
+      scroll: e.scrollHeight,
+      client: e.clientHeight,
+    }));
+  const rowBox = await box("Players row");
+  expect(rowBox.scroll).toBeLessThanOrEqual(rowBox.client + 1);
+  expect((await box("Record")).client).toBeGreaterThan(200);
 
   // AC 4: no traveller name in the record.
   const record = await storedRecord(page);
