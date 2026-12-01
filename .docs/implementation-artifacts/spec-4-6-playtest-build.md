@@ -197,7 +197,7 @@ Built by Claude Code (Opus 5.5) for Christian after Thomas approved #135 on `f5c
 **Not done yet**
 
 - **The real phone** on the laptop preview before go/no-go (Wed 2 Dec). It must be done by a person and noted in `playtest-report.md`.
-- **`playtest-plan.md` and `playtest-report.md`** (proposal §4.4, including the renewed ticks) and **the README line**: after #102 is merged, since #102 changes those files.
+- ~~**`playtest-plan.md` and `playtest-report.md`** (proposal §4.4, including the renewed ticks) and **the README line**~~: done 2026-12-01 in #136 after #102 was merged. The two renewed ticks in `playtest-report.md` are still for Thomas and Christian to tick.
 - **Part 2** (AC 13–17).
 
 ## Review Findings (2026-12-01)

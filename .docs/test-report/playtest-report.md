@@ -6,9 +6,12 @@
 
 - Date:
 - Build (commit hash, `git rev-parse --short HEAD`, clean `git status`):
+- Playtest build: yes / no (tag `playtest-v1`, commit; the players played the playtest bundle of that commit)
 - Facilitator / note-taker:
 - Counting rules confirmed by (both, before the test): Thomas ☑ (2026-11-30, on #134) Christian ☑ (2026-11-29, on #109)
+  - Renewed for the 2026-11-30 additions (the playtest-build row and the SM-2b sentence, Story 4.6): Thomas ☐ Christian ☐
 - Questions asked in: Norwegian, fixed wording in `playtest-plan.md` (approved by both, before the test): Thomas ☑ (2026-11-30, approved #131 on `402d9b5`; question 4 changed to his wording in `ad8156f`) Christian ☑ (2026-11-30, author of #131, incl. question 4 in the past tense)
+  - Renewed for the 2026-11-30 additions (the two consent sentences, Story 4.6): Thomas ☐ Christian ☐
 - Discarded sessions (and why):
 
 ## Results

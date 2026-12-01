@@ -59,6 +59,6 @@
 ## Deferred from: code review of spec-4-6-playtest-build (2026-12-01)
 
 - No e2e assertion that `record.commit` is a real hash (`/^[0-9a-f]{7,}(-dirty)?$/`) and not "unknown". Low: the commit is shown on Setup and Export before every session (Verification Gap review).
-- The CI e2e job's 20-minute limit is not measured since the playtest step (build + Chromium + WebKit) was added. Check the job time on the first CI run of the 4.6 PR.
-- `playtest-plan.md`, `playtest-report.md` (proposal §4.4, with renewed ticks) and the README line for the four `playtest` scripts wait for #102 to be merged.
+- The CI e2e job's 20-minute limit is not measured since the playtest step (build + Chromium + WebKit) was added. Check the job time on the first CI run of the 4.6 PR. → Done 2026-12-01: 3 min 23 s on #136, WebKit included.
+- `playtest-plan.md`, `playtest-report.md` (proposal §4.4, with renewed ticks) and the README line for the four `playtest` scripts wait for #102 to be merged. → Done 2026-12-01 (#136, after #102 was merged).
 
