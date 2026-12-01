@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "sessionId": "a1b2c3d4e5f60718293a4b5c6d7e8f90",
+  "player": "P2",
+  "device": "own",
+  "phone": "Android",
+  "browser": "Chrome",
+  "commit": "abc1234",
+  "startedAt": "2026-12-03T10:00:00.000Z",
+  "journeyStartedAt": "2026-12-03T10:01:00.000Z",
+  "endedAt": "2026-12-03T10:09:00.000Z",
+  "reloads": 0,
+  "events": [
+    {
+      "type": "leg",
+      "t": 30,
+      "from": "home",
+      "to": "copenhagen",
+      "mode": "bus",
+      "price": 70,
+      "days": 2
+    },
+    {
+      "type": "leg",
+      "t": 60,
+      "from": "copenhagen",
+      "to": "home",
+      "mode": "train",
+      "price": 110,
+      "days": 1
+    }
+  ],
+  "result": {
+    "outcome": "goalNotReached",
+    "stamps": 0,
+    "daysUsed": 3,
+    "moneyLeft": 1320
+  }
+}

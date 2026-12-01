@@ -81,3 +81,62 @@ export function createDeviceStorage(
     setLastName: (name) => write(KEYS.lastName, name === "" ? null : name),
   };
 }
+
+/**
+ * Story 4.6: the playtest record on the phone (spec-4-6 → Storage). Only the
+ * playtest build calls this, so the normal bundle drops it and its key.
+ * The record is kept as raw JSON; the playtest code validates it.
+ */
+export interface PlaytestStorage {
+  /** True when the record survives a reload (AC 9). */
+  readonly persistent: boolean;
+  /** The stored record as JSON, or null. */
+  readPlaytestRecord(): string | null;
+  writePlaytestRecord(json: string): void;
+  /**
+   * Removes every `worldbound.*` key: the record, the stored traveller name
+   * and the intro flag, so the next player starts as a first visit (AC 7).
+   */
+  clearPlaytest(): void;
+}
+
+export function createPlaytestStorage(
+  backend: Storage | null = usableLocalStorage(),
+): PlaytestStorage {
+  const key = "worldbound.playtest.record";
+  let memory: string | null = null;
+  return {
+    persistent: backend !== null,
+    readPlaytestRecord() {
+      // What this page load wrote wins, as in createDeviceStorage.
+      if (memory !== null || !backend) return memory;
+      try {
+        return backend.getItem(key);
+      } catch {
+        return null;
+      }
+    },
+    writePlaytestRecord(json) {
+      memory = json;
+      try {
+        backend?.setItem(key, json);
+      } catch {
+        // Keep the in-memory copy; the laptop copy still holds the record.
+      }
+    },
+    clearPlaytest() {
+      memory = null;
+      if (!backend) return;
+      try {
+        const keys: string[] = [];
+        for (let i = 0; i < backend.length; i++) {
+          const k = backend.key(i);
+          if (k !== null && k.startsWith("worldbound.")) keys.push(k);
+        }
+        for (const k of keys) backend.removeItem(k);
+      } catch {
+        // Nothing more can be done; Setup shows that storage is blocked.
+      }
+    },
+  };
+}

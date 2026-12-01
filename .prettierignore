@@ -8,6 +8,7 @@ package-lock.json
 
 # Build output and test reports
 dist/
+dist-playtest/
 coverage/
 test-results/
 playwright-report/

@@ -1,0 +1,118 @@
+/* Story 4.6: the facilitator's screens (Setup, Export, Interrupted). Plain,
+   phone-first, 44 px targets (NFR-4, NFR-5). */
+
+.screen {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 100vh;
+  min-height: 100dvh;
+  max-width: var(--space-column-max);
+  margin: 0 auto;
+  padding: var(--space-gutter);
+}
+
+.heading {
+  margin: 0;
+  font-family: var(--font-headline-family, inherit);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.heading:focus {
+  outline: none;
+}
+
+.body,
+.status {
+  margin: 0;
+  color: var(--color-ink-body);
+  overflow-wrap: anywhere;
+}
+
+.status {
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.legend {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-weight: 600;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-height: var(--space-touch-min);
+  min-width: var(--space-touch-min);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-full, 999px);
+  background: var(--color-surface);
+  cursor: pointer;
+}
+
+.option:has(input:checked) {
+  border-color: var(--color-ink);
+  background: var(--color-surface-selected);
+}
+
+.option:has(input:focus-visible) {
+  outline: 2px solid var(--color-ochre);
+  outline-offset: 2px;
+}
+
+.option input {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--color-ink);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+}
+
+.copyBox {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.text {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  margin-top: var(--space-1);
+  padding: var(--space-2);
+  border: 1px solid var(--color-rule);
+  border-radius: 8px;
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 0.8125rem;
+  font-weight: 400;
+  resize: vertical;
+}

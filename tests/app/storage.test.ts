@@ -3,7 +3,10 @@
 // name (FR-1) are the only values kept on the device; a journey is never saved
 // (Decision L). Blocked or throwing storage never crashes the game.
 import { beforeEach, describe, expect, it } from "vitest";
-import { createDeviceStorage } from "../../src/app/storage";
+import {
+  createDeviceStorage,
+  createPlaytestStorage,
+} from "../../src/app/storage";
 
 /** A Storage whose every method throws, like Safari with storage disabled. */
 function throwingStorage(): Storage {
@@ -126,5 +129,45 @@ describe("AD-8 device storage (FR-1, FR-2)", () => {
     } finally {
       if (original) Object.defineProperty(window, "localStorage", original);
     }
+  });
+});
+
+describe("Story 4.6 playtest storage (AD-8, AC 7, AC 9)", () => {
+  it("keeps the record across a new adapter (a reload)", () => {
+    createPlaytestStorage(window.localStorage).writePlaytestRecord('{"a":1}');
+    const after = createPlaytestStorage(window.localStorage);
+    expect(after.persistent).toBe(true);
+    expect(after.readPlaytestRecord()).toBe('{"a":1}');
+  });
+
+  it("clears every worldbound.* key and nothing else", () => {
+    const device = createDeviceStorage(window.localStorage);
+    device.markIntroSeen();
+    device.setLastName("Ingrid");
+    window.localStorage.setItem("other.key", "kept");
+    const playtest = createPlaytestStorage(window.localStorage);
+    playtest.writePlaytestRecord("{}");
+    playtest.clearPlaytest();
+    expect(playtest.readPlaytestRecord()).toBeNull();
+    expect(
+      Object.keys(window.localStorage).filter((k) =>
+        k.startsWith("worldbound."),
+      ),
+    ).toEqual([]);
+    expect(window.localStorage.getItem("other.key")).toBe("kept");
+    const fresh = createDeviceStorage(window.localStorage);
+    expect(fresh.introSeen()).toBe(false);
+    expect(fresh.lastName()).toBe("");
+  });
+
+  it("works in memory when storage is blocked or throws", () => {
+    for (const backend of [null, throwingStorage()]) {
+      const playtest = createPlaytestStorage(backend);
+      playtest.writePlaytestRecord('{"b":2}');
+      expect(playtest.readPlaytestRecord()).toBe('{"b":2}');
+      expect(() => playtest.clearPlaytest()).not.toThrow();
+      expect(playtest.readPlaytestRecord()).toBeNull();
+    }
+    expect(createPlaytestStorage(null).persistent).toBe(false);
   });
 });

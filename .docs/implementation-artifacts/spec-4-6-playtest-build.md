@@ -2,7 +2,7 @@
 title: 'Story 4.6 — Playtest build'
 type: 'feature'
 created: '2026-11-30'
-status: 'ready-for-dev'
+status: 'in-review'
 baseline_commit: 'b97321c'
 route: 'direct'
 context:
@@ -153,3 +153,43 @@ interface PlaytestRecord {
   - Typing on a laptop while watching the player can pull the facilitator's eyes away, as paper does. A note-taker types while the facilitator watches, where possible.
   - If the laptop shuts down, everything typed so far is on disk, and the rest goes on paper.
   - Part 2 is built only once part 1 is green. If it is not ready by Wed 2 Dec, part 1 ships without it.
+
+## Implementation notes (part 1, 2026-12-01)
+
+Built by Claude Code (Opus 5.5) for Christian after Thomas approved #135 on `f5c9ec0`. Part 1 only (AC 1–12); part 2 is not started.
+
+**Code map**
+
+- `src/playtest/record.ts`: the zod schema of `PlaytestRecord` (strict, so unknown fields such as a name are refused), the Players columns and `playersRow`. Shared by the phone, the endpoint and the report script; no DOM or Node APIs.
+- `src/playtest/recorder.ts`: `diffEvents` (pure) and `useJourneyRecorder`.
+- `src/playtest/sender.ts`: sends the whole record after every event, one request at a time (only the newest waits), and a `HEAD` probe for "Laptop connected".
+- `src/playtest/PlaytestShell.tsx` (+ `.module.css`): Setup, Export and Interrupted.
+- `src/app/storage.ts`: `createPlaytestStorage()` with `readPlaytestRecord`, `writePlaytestRecord` and `clearPlaytest` (AD-8).
+- `src/ui/App.tsx`: the gate, and `onJourneyOver` for "New journey" after the end.
+- `tools/playtest/server.ts`: the Vite plugin and the endpoint. `tools/playtest/report.ts`: `npm run playtest:report`.
+- Tests: `tests/playtest/` (recorder, endpoint, report), `tests/app/storage.test.ts`, `tests/ui/PlaytestShell.test.tsx`, `tests/e2e/playtest-off.spec.ts`, `tests/e2e-playtest/playtest.spec.ts` with `playwright.playtest.config.ts`.
+
+**Deviations from the design above, and why**
+
+1. **The commit** is set in `vite.config.ts` (`define`, playtest mode only), not passed as `VITE_COMMIT` from the npm script, so the script works on every shell. It gets `-dirty` when the working tree has changes, so a build from an unfrozen tree is visible on Setup and in the record.
+2. **"Laptop connected"** needs a check, and the endpoint is write-only. A `HEAD` request with the token answers 204 and reads nothing.
+3. **A new device storage for every session.** `createDeviceStorage` keeps what it wrote in memory, so after "Delete and finish" the old instance would still say the intro was seen. The shell creates a new one at every hand-over.
+4. **The session id** comes from `crypto.getRandomValues`, since `crypto.randomUUID` needs a secure context and the laptop preview is plain HTTP.
+5. **AC 12:** the normal preview answers `PUT /__playtest/record` with 404. A `GET` gets `index.html` (200), as every unknown path does in Vite's preview, so there is still no endpoint.
+6. **Players row:** only Player, Phone kind / browser (with own or facilitator's phone), Outcome, the numbers and Transport per leg are filled in. "Finished?" and "Actions not allowed" are left to the facilitator; the record's `rejected` events stay in the JSON.
+7. **Node code** (the plugin and the report script) is in `tools/playtest/`, not `src/`, so the app's type check never sees Node APIs. The report runs with Node's own type stripping (`node tools/playtest/report.ts`); `tsconfig.node.json` and `tsconfig.test.json` gain `allowImportingTsExtensions`.
+8. **The playtest e2e specs** are in `tests/e2e-playtest/`, so `npm run test:e2e` never picks them up, and run with one worker because they share the server and the record folder.
+
+**Verified (2026-12-01, by Claude Code, not by a person)**
+
+- `npm run lint`, `npx tsc -b`, `npm test` (623, of which 21 new), `npm run build`.
+- `PW_CHANNEL=chrome npx playwright test`: 56 (55 before, plus `playtest-off.spec.ts`).
+- `PW_CHANNEL=chrome npm run test:e2e:playtest`: 5 in Chromium. WebKit runs on CI only (no WebKit for macOS 13 locally).
+- By hand with `curl` against `preview:playtest`: 403 without the token, 204 for `HEAD` and a valid record, 400 for an invalid one, 413 over 64 kB, 405 for `GET`; the file landed in `PLAYTEST_DIR`.
+- The normal `dist/` has no `worldbound.playtest`, `__playtest` or `PlaytestShell` string and no playtest chunk.
+
+**Not done yet**
+
+- **The real phone** on the laptop preview before go/no-go (Wed 2 Dec). It must be done by a person and noted in `playtest-report.md`.
+- **`playtest-plan.md` and `playtest-report.md`** (proposal §4.4, including the renewed ticks) and **the README line**: after #102 is merged, since #102 changes those files.
+- **Part 2** (AC 13–17).

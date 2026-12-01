@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "sessionId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+  "player": "P1",
+  "device": "facilitator",
+  "phone": "iPhone",
+  "browser": "Safari",
+  "commit": "abc1234",
+  "startedAt": "2026-12-03T09:00:00.000Z",
+  "journeyStartedAt": "2026-12-03T09:01:00.000Z",
+  "endedAt": "2026-12-03T09:20:00.000Z",
+  "reloads": 1,
+  "events": [
+    {
+      "type": "leg",
+      "t": 40,
+      "from": "home",
+      "to": "london",
+      "mode": "plane",
+      "price": 150,
+      "days": 1
+    },
+    { "type": "cityDay", "t": 90, "at": "london", "sights": 1 },
+    {
+      "type": "leg",
+      "t": 120,
+      "from": "london",
+      "to": "home",
+      "mode": "plane",
+      "price": 150,
+      "days": 1
+    }
+  ],
+  "result": {
+    "outcome": "goalReached",
+    "stamps": 5,
+    "daysUsed": 16,
+    "moneyLeft": 423
+  }
+}
