@@ -26,9 +26,15 @@ Hver PR reviewes av det andre medlemmet før merge, og hvert medlem logger sine 
 
 WORLDBOUND: NOMAD is a mobile-first browser travel game built with Vite, React and TypeScript. It runs locally; no `.env` file, API keys or accounts are needed.
 
+**The game (PRD §1):** you leave Bergen with €1,500 and 30 days, travel between eight world destinations by plane, train or bus, and have to collect five passport stamps and be home before the days run out. Every choice trades time against money. A journey takes one sitting and is not saved. It is made for players on the phone they already carry, and for the course: the rules are small, deterministic and tested, and the content is reviewable data.
+
+**Built with:** Vite, React 19 and TypeScript; Vitest and Testing Library for unit and component tests, Playwright for end-to-end tests, ESLint and Prettier, and GitHub Actions for CI. Developed with Claude Code and the BMAD method (see How we work below).
+
+**Status:** the core game (Epics 1–4: start, map, travel, arrival, city days, stamps, Passport and album, Call home, Can't-continue, Journey summary, new journey) is on `main` and tested. Still to come: the human playtest with five first-time players (Story 4.4, planned 3–5 December), the README run by someone outside the team (Story 4.5) and the reflection report. What is done is tracked in [`sprint-status.yaml`](.docs/implementation-artifacts/sprint-status.yaml) (updated on `main` after each merge); the current state, the known limitations and the steps to submission are in [`release-readiness.md`](.docs/implementation-artifacts/release-readiness.md).
+
 ### Prerequisites
 
-- Node.js `^22.22.2 || ^24.15.0 || >=26` (tested with 26.8.1)
+- Node.js `^22.22.2 || ^24.15.0 || >=26` (tested with 26.8.1 and 24.21.0)
 - npm (bundled with Node.js; tested with 11.19.0)
 - To play: a current browser (Chrome ≥ 107, Safari ≥ 16, Firefox ≥ 125). The floor comes from `Intl.Segmenter` (counts the traveller name in graphemes; Firefox ≥ 125) and Vite's default build target (baseline-widely-available; Chrome ≥ 107, Safari ≥ 16).
 
@@ -41,6 +47,10 @@ npx playwright install chromium   # one-time browser download for the end-to-end
 
 On macOS 13, Playwright has no Chromium build, so `npx playwright install chromium` fails. Install Google Chrome instead and run the end-to-end tests with `PW_CHANNEL=chrome npm run test:e2e`.
 
+npm 11 may print `npm warn install-scripts … approve <pkg>`. No action is needed: the app, the tests and the build do not depend on those scripts.
+
+Checked on 2026-11-30 from a fresh clone (`2812fdc`, the code of `main` `a52157b`) on macOS 13 (Node 24.21.0, npm 11.19.0): `npm install`, `npm test` (602), `npm run build`, `npm run lint` and `PW_CHANNEL=chrome npm run test:e2e` (55) all pass in about 2.5 minutes with a warm npm cache. Checked by Claude Code; a run by someone outside the team is still to come (Story 4.5, AC1).
+
 ### Scripts
 
 | Command            | What it does                                                         |
@@ -49,26 +59,42 @@ On macOS 13, Playwright has no Chromium build, so `npx playwright install chromi
 | `npm run build`    | Type-checks (`tsc -b`) and builds to `dist/`                         |
 | `npm run preview`  | Serves the built `dist/` at http://localhost:4173                    |
 | `npm test`         | Runs unit and component tests (Vitest)                               |
-| `npm run test:e2e` | Builds, serves and runs the Playwright tests at a 375 × 812 viewport |
+| `npm run test:e2e` | Builds, serves and runs the Playwright tests (mainly 375 × 812)      |
 | `npm run lint`     | Runs ESLint (zero warnings allowed) and checks formatting (Prettier) |
 
 ### Project structure
 
-Folders that only contain `.gitkeep` are placeholders that later stories fill in.
-
 ```text
 content/         game data as JSON (places, routes, sights, values)
-public/assets/   images and icons
+public/assets/   images (sight and street drawings)
 src/rules/       pure game rules; imports nothing outside itself (enforced by ESLint)
 src/content/     content schema and loader
 src/app/         state store and browser storage adapter
 src/ui/          React screens, sheets, components, copy.ts and styles/tokens.css
-tests/           rules, content, balance, ui, e2e and fixtures
+tests/           rules, content, balance, app, ui, e2e and fixtures
+tools/           the scripts that draw the sight and street images (see the credits below)
+.docs/           planning (brief, PRD, UX, architecture, epics), story specs and test reports
+.logs/           one folder per team member with the log of every AI session
+_bmad/           the BMAD method's configuration; the BMAD skills are in .claude/skills/
 ```
 
-`npm run test:e2e` builds the app first and serves it on port 4173, so stop any running `npm run preview` before you start it.
+The UX folder keeps the team's earlier pitch deck (`.docs/planning-artifacts/ux-designs/…/imports/*.pptx`): the logo and colours of the design were taken from it, and the UX documents link to it.
 
-GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs `npm run lint`, `npm test` and `npm run build` on every pull request and on pushes to `main`, and, in a separate `e2e` job, `npm run test:e2e` with Playwright's Chromium (Story 4.2).
+### Tests
+
+| Where                        | What                                                                                              | Run                |
+| ---------------------------- | ------------------------------------------------------------------------------------------------- | ------------------ |
+| `tests/rules/`               | Every testable rule consequence of the PRD, named by FR id (`describe("FR-8 …")`)                 | `npm test`         |
+| `tests/balance/`             | The balance requirement SM-3: which journeys can reach the goal with the real content             | `npm test`         |
+| `tests/content/`             | The real content files against their schemas                                                      | `npm test`         |
+| `tests/app/`                 | The journey store and the browser storage adapter (intro flag, last name)                         | `npm test`         |
+| `tests/ui/`                  | Screens and sheets with Testing Library, through the real store and rules                         | `npm test`         |
+| `tests/traceability.test.ts` | That every FR in the [FR test map](.docs/test-report/fr-test-map.md) points at a test that exists | `npm test`         |
+| `tests/e2e/`                 | The app in a browser (Playwright), mainly at 375 × 812, plus 320 px and 200 % text                | `npm run test:e2e` |
+
+Run one file with `npx vitest run tests/rules/travel.test.ts`, or one e2e spec with `npx playwright test travel`. `npm run test:e2e` builds the app first and serves it on port 4173, so stop any running `npm run preview` before you start it.
+
+GitHub Actions ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) runs `npm run lint`, `npm test` and `npm run build` on every pull request and on pushes to `main`, and, in a separate `e2e` job, `npm run test:e2e` with Playwright's Chromium (phone and desktop) and WebKit (the whole journeys on a phone); a failed run uploads its traces and screenshots (Story 4.2). WebKit runs locally only with `PW_WEBKIT=1` where Playwright supports it, not on macOS 13.
 
 ### Editing game content
 
@@ -84,6 +110,7 @@ The content files are validated strictly, so a new destination (for example Madr
 4. `public/assets/streets/<id>.svg`: the street drawing behind the Arrival fact card. It uses `viewBox="0 0 375 520"`, starts with the theme `<style>` block, strokes in `currentColor` and has no visible fills (fills only inside `<mask>`). Draw it after a reference photo with a script in [`tools/street-drawings/`](tools/street-drawings/), and add `streetSource`, `streetAuthor` and `streetLicence` to the destination.
 5. `content/routes.json`: at least one route that connects the destination to the network.
 6. Facts and images go through the fact-check process (NFR-8, see below).
+7. `tests/content/content.test.ts`: two tests list the destinations by id ("loads home as Bergen and exactly 8 destinations" and the table of stamp angles). Add the new id to both, or `npm test` fails although every step above is done.
 
 ### Content and image credits
 
@@ -121,10 +148,37 @@ The street drawings in `public/assets/streets/` (behind the Arrival fact card) a
 
 The destination and sight facts were drafted by one AI agent, fact-checked by a second AI agent with web sources (NFR-8), and then go through Christian's final check in the pull request. The fact-check report is in [`.docs/content-review/story-2-2-fact-check.md`](.docs/content-review/story-2-2-fact-check.md).
 
+### Playtest build
+
+The human playtest (Story 4.4) runs on a frozen commit of `main`, served from a laptop to the players' phones on the same network:
+
+```sh
+npm ci && npm run build && npm run preview -- --host --port 4173 --strictPort
+```
+
+The phones open `http://<laptop-ip>:4173`. The plan, the counting rules, the wording to read aloud (English and Norwegian) and the report template are in [`.docs/test-report/playtest-plan.md`](.docs/test-report/playtest-plan.md) and [`playtest-report.md`](.docs/test-report/playtest-report.md).
+
+### How we work (AI and review)
+
+The game is built with Claude Code under the team's control, following the BMAD method:
+
+1. Planning documents first: [product brief](.docs/planning-artifacts/briefs/brief-worldbound-nomad-2026-09-15/brief.md), [PRD](.docs/planning-artifacts/prds/prd-worldbound-nomad-2026-10-12/prd.md), [UX](.docs/planning-artifacts/ux-designs/ux-worldbound-nomad-2026-10-13/EXPERIENCE.md), [architecture](.docs/planning-artifacts/architecture/architecture-worldbound-nomad-2026-11-13/ARCHITECTURE-SPINE.md) and [epics](.docs/planning-artifacts/epics.md).
+2. One story at a time: a spec in [`.docs/implementation-artifacts/`](.docs/implementation-artifacts/) (decisions, acceptance criteria, test evidence), then one branch and one pull request.
+3. Every pull request is reviewed by the other team member before merge, and CI must be green. Review comments, found defects and the fixes are in the pull requests on GitHub.
+4. Every AI session is logged in [`.logs/`](.logs/) (one folder per member): the task, the plan, what the AI did, the human decisions and the tests. Open points become GitHub issues.
+5. The rules for working with Claude Code in this repository are in [`CLAUDE.md`](CLAUDE.md).
+
 ### Documentation
 
 - [Product requirements (PRD)](.docs/planning-artifacts/prds/prd-worldbound-nomad-2026-10-12/prd.md)
 - [Architecture spine](.docs/planning-artifacts/architecture/architecture-worldbound-nomad-2026-11-13/ARCHITECTURE-SPINE.md)
 - [Epics and stories](.docs/planning-artifacts/epics.md)
 - [Sprint plan](.docs/implementation-artifacts/sprint-plan.md)
+- [UX: experience](.docs/planning-artifacts/ux-designs/ux-worldbound-nomad-2026-10-13/EXPERIENCE.md) and [design](.docs/planning-artifacts/ux-designs/ux-worldbound-nomad-2026-10-13/DESIGN.md)
+- [Sprint status](.docs/implementation-artifacts/sprint-status.yaml) and story specs in [`.docs/implementation-artifacts/`](.docs/implementation-artifacts/)
+- [FR test map](.docs/test-report/fr-test-map.md) (every rule consequence → its test)
+- [Accessibility report](.docs/test-report/accessibility-report.md), [playtest plan](.docs/test-report/playtest-plan.md) and [playtest report](.docs/test-report/playtest-report.md)
+- [Release readiness](.docs/implementation-artifacts/release-readiness.md) (current state, known limitations, steps to submission)
 - [Session logs](.logs/) (one folder per team member)
+- [Assessment guide](.docs/reference/sensorveiledning-ibe160-del1.pdf) (course material)
+- External reference, **not about this project**: [`architecture/technology.md`](.docs/planning-artifacts/architecture/technology.md) holds notes on another website's stack (Pytagoras Forlag), kept only as background for the technology choice.
