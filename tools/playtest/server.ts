@@ -18,6 +18,7 @@ import {
   MAX_RECORD_BYTES,
   parseRecord,
   RECORD_PATH,
+  TOKEN_PATTERN,
 } from "../../src/playtest/record.ts";
 
 /** Where records land: outside the repo, so they cannot be committed. */
@@ -106,8 +107,9 @@ export function createRecordMiddleware({
     try {
       await mkdir(dir, { recursive: true });
       const file = join(dir, `${record.sessionId}.json`);
-      // Write then rename, so a crash never leaves half a record.
-      const temp = `${file}.${process.pid}.tmp`;
+      // Write then rename, so a crash never leaves half a record. A random
+      // temp name, so two requests for the same session never share one.
+      const temp = `${file}.${randomBytes(6).toString("hex")}.tmp`;
       await writeFile(temp, JSON.stringify(record, null, 2) + "\n");
       await rename(temp, file);
     } catch {
@@ -119,7 +121,13 @@ export function createRecordMiddleware({
 
 /** The token printed with the address; PLAYTEST_TOKEN fixes it for tests. */
 export function newToken(): string {
-  return process.env.PLAYTEST_TOKEN ?? randomBytes(16).toString("hex");
+  const fixed = process.env.PLAYTEST_TOKEN;
+  if (fixed === undefined) return randomBytes(16).toString("hex");
+  // The phone accepts only this format and would silently never send.
+  if (!TOKEN_PATTERN.test(fixed)) {
+    throw new Error("PLAYTEST_TOKEN must be 16–128 lowercase hex characters");
+  }
+  return fixed;
 }
 
 /** The Vite plugin: active in `vite preview` only. */

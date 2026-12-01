@@ -11,6 +11,9 @@ import { z } from "zod";
 export const PLAYERS = ["P1", "P2", "P3", "P4", "P5"] as const;
 export type PlayerId = (typeof PLAYERS)[number];
 
+/** The laptop's token in `?k=`: lowercase hex (the phone and the server agree). */
+export const TOKEN_PATTERN = /^[0-9a-f]{16,128}$/;
+
 /** Random, created on Setup; lowercase hex, so it is safe as a file name. */
 export const sessionIdSchema = z.string().regex(/^[0-9a-f]{16,64}$/);
 
@@ -45,6 +48,35 @@ const eventSchema = z.discriminatedUnion("type", [
 
 const isoTime = z.iso.datetime();
 
+/**
+ * At most this many events. 300 of the longest events stay well under
+ * MAX_RECORD_BYTES (a test checks it), so a valid record is never refused
+ * for its size.
+ */
+export const MAX_EVENTS = 300;
+/**
+ * Room kept for legs, city days and call home (a 30-day journey has at most
+ * about 61): "not allowed" taps are recorded only below this.
+ */
+const REJECTED_LIMIT = MAX_EVENTS - 100;
+
+/**
+ * Adds new events to a record's events within MAX_EVENTS. Repeated "not
+ * allowed" taps stop being recorded first, so the legs and city days that
+ * the record checks always fit.
+ */
+export function appendEvents<E extends { type: string }>(
+  events: readonly E[],
+  added: readonly E[],
+): E[] {
+  const next = [...events];
+  for (const event of added) {
+    const limit = event.type === "rejected" ? REJECTED_LIMIT : MAX_EVENTS;
+    if (next.length < limit) next.push(event);
+  }
+  return next;
+}
+
 export const playtestRecordSchema = z.strictObject({
   version: z.literal(1),
   sessionId: sessionIdSchema,
@@ -56,8 +88,10 @@ export const playtestRecordSchema = z.strictObject({
   startedAt: isoTime,
   journeyStartedAt: isoTime.optional(),
   endedAt: isoTime.optional(),
+  /** Export was opened from Interrupted: later page loads are not the player's. */
+  exportedAt: isoTime.optional(),
   reloads: whole.nonnegative(),
-  events: z.array(eventSchema).max(1000),
+  events: z.array(eventSchema).max(MAX_EVENTS),
   result: z
     .strictObject({
       outcome: z.enum(["goalReached", "goalNotReached", "failed"]),

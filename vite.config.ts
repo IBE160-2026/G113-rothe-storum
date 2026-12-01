@@ -1,7 +1,6 @@
 import { execSync } from "node:child_process";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
-import { playtestPreview } from "./tools/playtest/server.ts";
 
 /**
  * Story 4.6: the commit the playtest build was made from, shown on its
@@ -18,10 +17,16 @@ function commitOfBuild(): string {
   }
 }
 
-export default defineConfig(({ mode }) => ({
+export default defineConfig(async ({ mode }) => ({
   // Story 4.6: only `--mode playtest` loads the record endpoint and the
-  // commit; `build`, `dev` and `preview` are unchanged.
-  plugins: mode === "playtest" ? [react(), playtestPreview()] : [react()],
+  // commit; `build`, `dev`, `preview` and Vitest never import it.
+  plugins:
+    mode === "playtest"
+      ? [
+          react(),
+          (await import("./tools/playtest/server.ts")).playtestPreview(),
+        ]
+      : [react()],
   ...(mode === "playtest"
     ? {
         define: {

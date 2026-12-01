@@ -21,6 +21,9 @@ const phone = { width: 375, height: 812 };
 export default defineConfig({
   testDir: "tests/e2e-playtest",
   reporter: "list",
+  // Its own folder under test-results/, so the CI artifact keeps the results
+  // of both e2e runs (Playwright empties outputDir when a run starts).
+  outputDir: "test-results/playtest",
   forbidOnly: !!process.env.CI,
   retries: 0,
   // The specs share one record folder and one server: run them in order.

@@ -91,8 +91,9 @@ interface PlaytestRecord {
   startedAt: string;          // ISO time when the facilitator tapped "Hand over"
   journeyStartedAt?: string;  // the first state with a game
   endedAt?: string;           // the Journey summary or Can't-continue was shown
-  reloads: number;            // page loads while this record was open
-  events: PlaytestEvent[];    // each with `t`, seconds since journeyStartedAt
+  exportedAt?: string;        // Export was opened from Interrupted (review D1)
+  reloads: number;            // page loads during play: before endedAt and exportedAt (review D1)
+  events: PlaytestEvent[];    // each with `t`, seconds since journeyStartedAt; at most 300 (review P4)
   result?: { outcome: string; failReason?: string; stamps: number; daysUsed: number; moneyLeft: number };
 }
 // PlaytestEvent: leg {from, to, mode, price, days} · cityDay {at, sights: n} · callHome · rejected {code}
@@ -167,7 +168,7 @@ Built by Claude Code (Opus 5.5) for Christian after Thomas approved #135 on `f5c
 - `src/app/storage.ts`: `createPlaytestStorage()` with `readPlaytestRecord`, `writePlaytestRecord` and `clearPlaytest` (AD-8).
 - `src/ui/App.tsx`: the gate, and `onJourneyOver` for "New journey" after the end.
 - `tools/playtest/server.ts`: the Vite plugin and the endpoint. `tools/playtest/report.ts`: `npm run playtest:report`.
-- Tests: `tests/playtest/` (recorder, endpoint, report), `tests/app/storage.test.ts`, `tests/ui/PlaytestShell.test.tsx`, `tests/e2e/playtest-off.spec.ts`, `tests/e2e-playtest/playtest.spec.ts` with `playwright.playtest.config.ts`.
+- Tests: `tests/playtest/` (recorder, record limits, sender, endpoint, report), `tests/app/storage.test.ts`, `tests/ui/PlaytestShell.test.tsx`, `tests/e2e/playtest-off.spec.ts`, `tests/e2e-playtest/playtest.spec.ts` with `playwright.playtest.config.ts`.
 
 **Deviations from the design above, and why**
 
@@ -179,10 +180,15 @@ Built by Claude Code (Opus 5.5) for Christian after Thomas approved #135 on `f5c
 6. **Players row:** only Player, Phone kind / browser (with own or facilitator's phone), Outcome, the numbers and Transport per leg are filled in. "Finished?" and "Actions not allowed" are left to the facilitator; the record's `rejected` events stay in the JSON.
 7. **Node code** (the plugin and the report script) is in `tools/playtest/`, not `src/`, so the app's type check never sees Node APIs. The report runs with Node's own type stripping (`node tools/playtest/report.ts`); `tsconfig.node.json` and `tsconfig.test.json` gain `allowImportingTsExtensions`.
 8. **The playtest e2e specs** are in `tests/e2e-playtest/`, so `npm run test:e2e` never picks them up, and run with one worker because they share the server and the record folder.
+9. **Reloads (review D1, Christian 2026-12-01):** only page loads during play count. A record with `endedAt`, or with `exportedAt` (set when Export is opened from Interrupted), opens Export again on a reload, and `reloads` stays the same. This replaces "page loads while this record was open".
+10. **At most 300 events (review P4).** The body limit is 64 kB, and 300 of the longest valid events stay under it (`tests/playtest/record.test.ts`); 500 did not (83 kB). "Not allowed" taps stop being recorded at 200 events, so the legs and city days of a 30-day journey (at most about 61) always fit.
+11. **"Saved on the laptop ✓" (review P1)** shows only when the laptop confirmed the record on the screen. Until then Export says "Sending to the laptop…".
+12. **Setup without `?k=` (review P6)** says "No laptop link: open the address the laptop printed", not "Laptop not reachable". `PLAYTEST_TOKEN` must be 16–128 lowercase hex, or the preview refuses to start (P5).
 
 **Verified (2026-12-01, by Claude Code, not by a person)**
 
 - `npm run lint`, `npx tsc -b`, `npm test` (623, of which 21 new), `npm run build`.
+- After the review patches: `npm test` 638 (15 more), `npm run lint`, `npx tsc -b`, `npm run build` (no playtest string in `dist/`), `PW_CHANNEL=chrome npx playwright test` 56, `npm run test:e2e:playtest` 5 in Chromium. The new tests for P3 and P14 were checked by removing each fix: each test then failed. WebKit was tried locally and not run (the browser is not installed).
 - `PW_CHANNEL=chrome npx playwright test`: 56 (55 before, plus `playtest-off.spec.ts`).
 - `PW_CHANNEL=chrome npm run test:e2e:playtest`: 5 in Chromium. WebKit runs on CI only (no WebKit for macOS 13 locally).
 - By hand with `curl` against `preview:playtest`: 403 without the token, 204 for `HEAD` and a valid record, 400 for an invalid one, 413 over 64 kB, 405 for `GET`; the file landed in `PLAYTEST_DIR`.
@@ -193,3 +199,45 @@ Built by Claude Code (Opus 5.5) for Christian after Thomas approved #135 on `f5c
 - **The real phone** on the laptop preview before go/no-go (Wed 2 Dec). It must be done by a person and noted in `playtest-report.md`.
 - **`playtest-plan.md` and `playtest-report.md`** (proposal §4.4, including the renewed ticks) and **the README line**: after #102 is merged, since #102 changes those files.
 - **Part 2** (AC 13–17).
+
+## Review Findings (2026-12-01)
+
+BMAD code review of `62c643a` (part 1) with four independent reviewer subagents: Blind Hunter, Edge Case Hunter, Verification Gap and Acceptance Auditor. Christian approved running them. Each claim was checked against the code before triage. Christian chose option 1 for D1 and asked for every patch.
+
+- [x] [Review][Decision] What counts as a reload — An ended record's reload on Export was not counted, but a reload on Export after Interrupted was. Christian chose option 1: only reloads during play count (deviation 9).
+- [x] [Review][Patch] P1 "Saved on the laptop ✓" could belong to an earlier send [src/playtest/sender.ts, src/playtest/PlaytestShell.tsx]
+- [x] [Review][Patch] P2 No unit tests for the sender (order, noToken, failed, sent) [tests/playtest/sender.test.ts]
+- [x] [Review][Patch] P3 Same temp file name for two simultaneous PUTs from one session (500) [tools/playtest/server.ts]
+- [x] [Review][Patch] P4 The 1000-event limit exceeded the 64 kB body limit [src/playtest/record.ts]
+- [x] [Review][Patch] P5 `PLAYTEST_TOKEN` was not checked against the format the phone accepts [tools/playtest/server.ts]
+- [x] [Review][Patch] P6 Setup said "not reachable" when the page was opened without `?k=` [src/playtest/PlaytestShell.tsx]
+- [x] [Review][Patch] P7 Export did not show the build commit [src/playtest/PlaytestShell.tsx]
+- [x] [Review][Patch] P8 `vite.config.ts` imported the playtest server module in every normal build, dev and test run [vite.config.ts]
+- [x] [Review][Patch] P9 CI skipped the playtest e2e when the normal e2e failed, and both shared `test-results/` [.github/workflows/ci.yml, playwright.playtest.config.ts]
+- [x] [Review][Patch] P10 Fixture P1's events did not match its result; now the recorder's UJ-1 events [tests/fixtures/playtest/0f1e2d3c4b5a69788796a5b4c3d2e1f0.json]
+- [x] [Review][Patch] P11 The spine put the plugin in `vite.config.ts` [ARCHITECTURE-SPINE.md:217]
+- [x] [Review][Patch] P12 No test of a reload after the end [tests/ui/PlaytestShell.test.tsx]
+- [x] [Review][Patch] P13 `journeyStartedAt` and `t` were never asserted [tests/e2e-playtest/playtest.spec.ts]
+- [x] [Review][Patch] P14 No test of a large body without `Content-Length` [tests/playtest/server.test.ts]
+- [x] [Review][Patch] P15 `playtest:report` never ran as a Node command [tests/playtest/report.test.ts]
+- [x] [Review][Defer] No assertion that `record.commit` is a real hash and not "unknown" [tests/e2e-playtest/playtest.spec.ts] — deferred: low; the commit shows on Setup and Export before every session.
+- [x] [Review][Defer] The CI e2e job's 20-minute limit is not measured with the playtest step [.github/workflows/ci.yml] — deferred: check the time on the first CI run of the PR.
+- [x] [Review][Defer] `playtest-plan.md`, `playtest-report.md` and the README line [.docs/test-report/] — deferred: wait for #102 (see "Not done yet").
+
+**Rejected**
+
+- `GET /__playtest/record` gives 200 on the normal preview: documented as deviation 5; the fix would change the spec.
+- The AC 1 test reads only the scripts the page loads: `dist/assets` was checked by hand, and a leaked chunk would be named in the main bundle.
+- No Vitest test of the 404 on the normal preview: `tests/e2e/playtest-off.spec.ts` covers it against the real preview.
+- `tests/app/storage.test.ts` was edited: false; no existing assertion changed, only a block was added.
+- `persistent` stays true when `setItem` throws: the record is small, quota is unlikely, and the laptop keeps a copy.
+- "Reached the Journey summary" counts Can't continue: it follows the spec's definition of `endedAt`.
+- Two rows when a player restarts: that is real data; the facilitator sees both.
+- `App.tsx` ignores its `storage` prop in playtest mode: no caller passes it.
+- No jsdom test of the App's game wiring: the playtest e2e covers it on every CI run.
+- No "try again" for the laptop check on Setup: a reload does it.
+- An old `keepalive` PUT arriving after the next page's first send: rare, and the next send repairs it.
+- No 4-6 line in `sprint-status.yaml`: correct, by #104 it is added on `main` after merge.
+- "Actions not allowed" is left empty: deviation 6.
+
+Status after the review: part 1 is reviewed and patched. The spec stays `in-review` because Thomas's PR review and part 2 (AC 13–17) are still open. After merge, `sprint-status.yaml` on `main` gets 4-6 as `in-progress` until part 2 is done.

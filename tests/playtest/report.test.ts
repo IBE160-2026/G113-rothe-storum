@@ -1,6 +1,8 @@
 // Story 4.6: the Players row and `npm run playtest:report` (AC 7, AC 11).
-// The fixture records in tests/fixtures/playtest/ test the format only; they
-// are not real journeys.
+// The fixture records in tests/fixtures/playtest/ are not from real players:
+// P1 has the events and result the recorder gives for UJ-1, P2 is a short
+// trip home.
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
@@ -71,5 +73,18 @@ describe("Story 4.6 Players row and report", () => {
     expect(rows.map((r) => cells(r)[0])).toEqual(["P1", "P2"]);
     expect(out).toContain("Reached the Journey summary: 2 of 2");
     expect(out).toContain("Goal reached: 1 of 2");
+  });
+
+  it("AC 11: `npm run playtest:report` works as a Node command (P15)", () => {
+    const out = execFileSync(
+      process.execPath,
+      ["tools/playtest/report.ts", FIXTURES],
+      { encoding: "utf8" },
+    );
+    expect(out.split("\n").filter((l) => /^\| P\d /.test(l))).toHaveLength(2);
+    expect(out).toContain("Reached the Journey summary: 2 of 2");
+    expect(out).toContain(
+      "Bergen → Copenhagen bus; Copenhagen → Paris bus; Paris → London bus",
+    );
   });
 });

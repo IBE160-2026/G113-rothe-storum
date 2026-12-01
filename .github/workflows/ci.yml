@@ -50,8 +50,10 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e
-      # Story 4.6: the playtest build (its own config, port 4174).
-      - run: npm run test:e2e:playtest
+      # Story 4.6: the playtest build (its own config, port 4174). It also
+      # runs when the normal e2e fails, so both results are known.
+      - if: success() || failure()
+        run: npm run test:e2e:playtest
 
       - if: failure()
         uses: actions/upload-artifact@v7

@@ -161,6 +161,16 @@ test("AC 2, 3, 4, 7, 8, 10: UJ-1 is recorded, sent to the laptop, exported and d
     daysUsed: 16,
     moneyLeft: 423,
   });
+  // P13: the journey's start is set and the event times grow from it.
+  expect(Date.parse(record.journeyStartedAt)).toBeGreaterThanOrEqual(
+    Date.parse(record.startedAt),
+  );
+  const times: number[] = record.events.map((e: { t: number }) => e.t);
+  expect(times).toEqual([...times].sort((x, y) => x - y));
+  expect(times.at(-1)).toBeGreaterThan(0);
+  expect(
+    record.events.filter((e: { type: string }) => e.type === "leg"),
+  ).toHaveLength(6);
 
   // AC 10: the laptop's file equals the record on the phone.
   const onLaptop = JSON.parse(

@@ -3,14 +3,19 @@
 // at RECORD_PATH; nothing is sent anywhere else. After every event the whole
 // record is sent, so a lost request is repaired by the next one. Sends are
 // serialised: only the newest record waits while one is in flight, so an
-// older record never overwrites a newer one on the laptop.
-import { RECORD_PATH, type PlaytestRecord } from "./record";
+// older record never overwrites a newer one on the laptop. The state says
+// which record the laptop confirmed, so "Saved" is shown only for the record
+// on the screen (review finding P1).
+import { RECORD_PATH, TOKEN_PATTERN, type PlaytestRecord } from "./record";
 
 export type SendState =
   /** No token in the address: the page was not opened from the laptop's link. */
   | { kind: "noToken" }
   | { kind: "idle" }
-  | { kind: "sent"; at: Date }
+  /** A record is in flight or waiting. */
+  | { kind: "sending" }
+  /** The laptop confirmed this record (the same object that was sent). */
+  | { kind: "sent"; at: Date; record: PlaytestRecord }
   | { kind: "failed" };
 
 export interface Sender {
@@ -24,7 +29,7 @@ export interface Sender {
 /** The token `k` from the address the laptop printed (read on every load). */
 export function tokenFromLocation(search: string): string | null {
   const k = new URLSearchParams(search).get("k");
-  return k && /^[0-9a-f]{16,128}$/.test(k) ? k : null;
+  return k && TOKEN_PATTERN.test(k) ? k : null;
 }
 
 export function createSender(
@@ -54,11 +59,16 @@ export function createSender(
           body: JSON.stringify(record),
           keepalive: true,
         });
-        set(
-          response.ok ? { kind: "sent", at: new Date() } : { kind: "failed" },
-        );
+        // A newer record is waiting: its own result decides the state.
+        if (pending === null) {
+          set(
+            response.ok
+              ? { kind: "sent", at: new Date(), record }
+              : { kind: "failed" },
+          );
+        }
       } catch {
-        set({ kind: "failed" });
+        if (pending === null) set({ kind: "failed" });
       } finally {
         inFlight = false;
       }
@@ -69,6 +79,7 @@ export function createSender(
     send(record) {
       if (!token) return;
       pending = record;
+      if (current.kind !== "sending") set({ kind: "sending" });
       if (!inFlight) void flush();
     },
     async probe() {

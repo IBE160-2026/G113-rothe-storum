@@ -55,3 +55,10 @@
 - source_spec: `.docs/implementation-artifacts/spec-gh-106-street-drawings.md`
   summary: On short viewports (375 × 667) the arrival sheet starts at y ≈ 111, so only the rooftops of the street drawing show; on wide screens the drawing is a centred 375 px strip.
   evidence: Checked in Chrome at 375 × 667 (GH-106 review, finding 11). The cause is the sheet height and the `.street` layer (`height: min(520px, 70vh)`, `contain`) in `ArrivalSheet.module.css`, Thomas's layout, not the SVGs.
+
+## Deferred from: code review of spec-4-6-playtest-build (2026-12-01)
+
+- No e2e assertion that `record.commit` is a real hash (`/^[0-9a-f]{7,}(-dirty)?$/`) and not "unknown". Low: the commit is shown on Setup and Export before every session (Verification Gap review).
+- The CI e2e job's 20-minute limit is not measured since the playtest step (build + Chromium + WebKit) was added. Check the job time on the first CI run of the 4.6 PR.
+- `playtest-plan.md`, `playtest-report.md` (proposal §4.4, with renewed ticks) and the README line for the four `playtest` scripts wait for #102 to be merged.
+

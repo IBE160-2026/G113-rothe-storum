@@ -9,6 +9,9 @@
 //   record as JSON and as one Players row; "Delete and finish" clears every
 //   `worldbound.*` key and returns to Setup (AC 7).
 // - Interrupted: a record without an end at page load (a reload, AC 5).
+//   Only reloads during play are counted: after the end, or once Export was
+//   opened from Interrupted, a page load opens Export again (decision D1 in
+//   the review, 2026-12-01).
 import {
   useEffect,
   useMemo,
@@ -28,6 +31,7 @@ import type { Content } from "../rules/types";
 import controls from "../ui/styles/controls.module.css";
 import {
   PLAYERS,
+  appendEvents,
   parseRecord,
   playersRow,
   type PlaytestEvent,
@@ -218,7 +222,10 @@ export default function PlaytestShell({
       found = null;
     }
     if (!found) return { phase: "setup" as Phase, record: null };
-    if (found.endedAt) return { phase: "export" as Phase, record: found };
+    // Not the player's reload: the journey ended, or Export was opened.
+    if (found.endedAt || found.exportedAt) {
+      return { phase: "export" as Phase, record: found };
+    }
     const reloaded = { ...found, reloads: found.reloads + 1 };
     return { phase: "interrupted" as Phase, record: reloaded };
   });
@@ -295,7 +302,10 @@ export default function PlaytestShell({
     save({
       ...current,
       ...(journeyStartedAt ? { journeyStartedAt } : {}),
-      events: [...current.events, ...diff.events.map((e) => ({ ...e, t }))],
+      events: appendEvents(
+        current.events,
+        diff.events.map((e) => ({ ...e, t })),
+      ),
       ...(diff.ended
         ? { endedAt: new Date(now).toISOString(), result: diff.ended }
         : {}),
@@ -339,7 +349,10 @@ export default function PlaytestShell({
           <button
             type="button"
             className={controls.primary}
-            onClick={() => setPhase("export")}
+            onClick={() => {
+              save({ ...record, exportedAt: new Date().toISOString() });
+              setPhase("export");
+            }}
           >
             Export
           </button>
@@ -356,13 +369,17 @@ export default function PlaytestShell({
   }
 
   if (phase === "export" && record) {
+    // "Saved" only when the laptop confirmed this very record (P1).
     const sent =
-      sendState.kind === "sent"
+      sendState.kind === "sent" && sendState.record === record
         ? `Saved on the laptop ✓ (${sendState.at.toLocaleTimeString("en-GB")})`
-        : "Not sent: copy the row below";
+        : sendState.kind === "sending" || sendState.kind === "sent"
+          ? "Sending to the laptop…"
+          : "Not sent: copy the row below";
     return (
       <main className={styles.screen}>
         <Heading>Session {record.player}: export</Heading>
+        <p className={styles.body}>Build {record.commit}</p>
         <p className={styles.status} role="status">
           {sent}
         </p>
@@ -387,11 +404,13 @@ export default function PlaytestShell({
       <Heading>Playtest setup</Heading>
       <p className={styles.body}>Build {COMMIT}</p>
       <p className={styles.status} role="status">
-        {laptop === "checking"
-          ? "Checking the laptop…"
-          : laptop === "yes"
-            ? "Laptop connected"
-            : "Laptop not reachable: the record stays on this phone"}
+        {sendState.kind === "noToken"
+          ? "No laptop link: open the address the laptop printed. The record stays on this phone."
+          : laptop === "checking"
+            ? "Checking the laptop…"
+            : laptop === "yes"
+              ? "Laptop connected"
+              : "Laptop not reachable: the record stays on this phone"}
       </p>
       {!store.persistent && (
         <p className={styles.status}>
