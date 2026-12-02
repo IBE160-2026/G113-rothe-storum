@@ -1,0 +1,105 @@
+{
+  "version": 1,
+  "sessionId": "0f1e2d3c4b5a69788796a5b4c3d2e1f0",
+  "player": "P1",
+  "device": "facilitator",
+  "phone": "iPhone",
+  "browser": "Safari",
+  "commit": "abc1234",
+  "startedAt": "2026-12-03T09:00:00.000Z",
+  "journeyStartedAt": "2026-12-03T09:01:00.000Z",
+  "endedAt": "2026-12-03T09:20:00.000Z",
+  "reloads": 1,
+  "events": [
+    {
+      "type": "leg",
+      "t": 45,
+      "from": "home",
+      "to": "copenhagen",
+      "mode": "bus",
+      "price": 70,
+      "days": 2
+    },
+    {
+      "type": "cityDay",
+      "t": 90,
+      "at": "copenhagen",
+      "sights": 0
+    },
+    {
+      "type": "leg",
+      "t": 135,
+      "from": "copenhagen",
+      "to": "paris",
+      "mode": "bus",
+      "price": 70,
+      "days": 2
+    },
+    {
+      "type": "cityDay",
+      "t": 180,
+      "at": "paris",
+      "sights": 2
+    },
+    {
+      "type": "leg",
+      "t": 225,
+      "from": "paris",
+      "to": "london",
+      "mode": "bus",
+      "price": 50,
+      "days": 2
+    },
+    {
+      "type": "cityDay",
+      "t": 270,
+      "at": "london",
+      "sights": 0
+    },
+    {
+      "type": "leg",
+      "t": 315,
+      "from": "london",
+      "to": "rome",
+      "mode": "plane",
+      "price": 140,
+      "days": 1
+    },
+    {
+      "type": "cityDay",
+      "t": 360,
+      "at": "rome",
+      "sights": 0
+    },
+    {
+      "type": "leg",
+      "t": 405,
+      "from": "rome",
+      "to": "istanbul",
+      "mode": "bus",
+      "price": 80,
+      "days": 3
+    },
+    {
+      "type": "cityDay",
+      "t": 450,
+      "at": "istanbul",
+      "sights": 0
+    },
+    {
+      "type": "leg",
+      "t": 495,
+      "from": "istanbul",
+      "to": "home",
+      "mode": "plane",
+      "price": 250,
+      "days": 1
+    }
+  ],
+  "result": {
+    "outcome": "goalReached",
+    "stamps": 5,
+    "daysUsed": 16,
+    "moneyLeft": 423
+  }
+}

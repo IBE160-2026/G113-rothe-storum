@@ -2,7 +2,8 @@
 # on every pull request and on pushes to main (#25).
 # Story 4.2: the Playwright e2e tests run too, in a separate job with
 # Playwright's own Chromium (phone 375 × 812 and desktop 1280 × 800 projects)
-# and WebKit (the whole journeys on a phone, iOS Safari's engine). On failure
+# and WebKit (the whole journeys on a phone, iOS Safari's engine), then the
+# playtest build's specs (Story 4.6). On failure
 # the traces and screenshots are uploaded (#95 review, finding 8).
 name: CI
 
@@ -49,6 +50,10 @@ jobs:
       - run: npm ci
       - run: npx playwright install --with-deps chromium webkit
       - run: npm run test:e2e
+      # Story 4.6: the playtest build (its own config, port 4174). It also
+      # runs when the normal e2e fails, so both results are known.
+      - if: success() || failure()
+        run: npm run test:e2e:playtest
 
       - if: failure()
         uses: actions/upload-artifact@v7

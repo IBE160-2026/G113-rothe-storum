@@ -1,12 +1,12 @@
 # Playtest plan (Story 4.4)
 
-**Status:** prepared by Claude Code for Thomas (2026-11-28) and revised after Christian's review of #109 (2026-11-29). **No human playtest has been run yet.** Story 4.4 is shared (Thomas and Christian, #11). The counting rules below were proposed by Christian in that review; **both confirm them before the first session** (tick the box in `playtest-report.md`; Christian confirmed them on #109, 2026-11-29, and Thomas on #134, 2026-11-30), so SM-2 and SM-2b are never interpreted after the results are known.
+**Status:** prepared by Claude Code for Thomas (2026-11-28) and revised after Christian's review of #109 (2026-11-29). **No human playtest has been run yet.** Story 4.4 is shared (Thomas and Christian, #11). The counting rules below were proposed by Christian in that review; **both confirm them before the first session** (tick the box in `playtest-report.md`; Christian confirmed them on #109, 2026-11-29, and Thomas on #134, 2026-11-30), so SM-2 and SM-2b are never interpreted after the results are known. **The playtest build (Story 4.6, #136) is optional support.** The approved paper protocol below is what counts, and it is enough on its own. The build is used only if #136 is merged and checked on a real phone by Wed 2 December; otherwise the playtest runs on paper only (Thomas's clarification on #135).
 
 ## Facilitator card (read this on your phone during the session)
 
 Everything you say aloud (steps 2, 3, 4, 5 and 8) is read in **Norwegian**, from the table in "Language" below. The English here is the source.
 
-1. Build running, `git status` clean, commit written on the sheet. Test page opens on one phone.
+1. Build running, `git status` clean, commit written on the sheet. Test page opens on one phone. **With the playtest build:** on Setup choose P_, whose phone, the phone kind and the browser, then hand over the phone.
 2. Ask: "Have you seen or played Worldbound before?" **Yes → thank them, do not test** (find another player).
 3. Read the consent line (below). **No → stop.**
 4. Read the script word for word, start the timer, then stay silent.
@@ -14,7 +14,7 @@ Everything you say aloud (steps 2, 3, 4, 5 and 8) is read in **Norwegian**, from
 6. Anything else you say about a button, a rule or the goal **is help**: write it down.
 7. Watch the clock: **no progress on the same screen for 3 minutes → stop, "not finished"**. The player asks to stop → "not finished". **25 minutes in total → stop.**
 8. At the end screen: ask the questions **in the order below** (goal first, then SM-2b word for word).
-9. Fill in the sheet before the next player.
+9. Fill in the sheet before the next player. **With the playtest build:** tap "New journey" on the summary, check the export against what you saw, copy the Players row, then tap "Delete and finish".
 
 ## What the playtest decides (epics.md, Story 4.4; PRD §7)
 
@@ -50,7 +50,10 @@ Adopting 21 days is a content change in `content/config.json` (Christian's area)
 | Help outside the game (phone, Wi-Fi, zoom) | **not help**; note it |
 | The journey ends because of a bug or a crash | **not finished**; note it and open an issue for the bug |
 | An action the game does not allow (a greyed-out route, a city day they cannot afford) | **not help, not a failure**: note what they tried and whether the reason on screen was enough |
+| The playtest build fails (a crash in the record or the export) | **discard** the session, note why, and replace the player. Only an error in the record or the export justifies this. An error in the game itself is **not finished**, as above, and stays in the results, also in the playtest build. |
 | **Invalid session:** Wi-Fi drops, the phone locks and the game reloads, an accidental reload (no save in the core, Decision L, so the journey is lost), the player has to leave | **discard** the session, note why, and **replace the player**. A discarded session is not one of the five. |
+
+SM-2b counts the spoken answer, not the record. A difference between them is reported as a finding.
 
 ## When to run it
 
@@ -68,10 +71,21 @@ Adopting 21 days is a content change in `content/config.json` (Christian's area)
   ```
 
   The phones open `http://<laptop-ip>:4173`. **Record the tested commit:** `git rev-parse --short HEAD` gives the hash and `git status --short` must print nothing. Write the hash on every sheet and in the report; all five players use the same one.
+- **Or, with the playtest build** (only if #136 is merged and checked on a real phone): `npm ci && npm run build:playtest && npm run preview:playtest` at the frozen tag `playtest-v1`. The laptop prints the address with a token (`http://<laptop-ip>:4174/?k=…`): open exactly that address on the phone. Records are saved in `~/Documents/Worldbound-playtest/records/`, outside the repository. Write the tag and the commit on every sheet; Setup and Export show the commit too.
 - **Network:** campus networks and eduroam often block traffic between devices. **Test from one phone the day before**, on the same network. **Fallback:** a hotspot from the laptop or a phone, with the laptop and the test phone on it.
-- **Phones:** the players' own phones if possible (any current iOS or Android browser). Note the kind (iPhone / Android) and the browser, **not** the model.
+- **Phones:** the players' own phones if possible (any current iOS or Android browser). Alternative: the facilitator's phone with the playtest build. For each player, note whose phone was used (own or facilitator's), the kind (iPhone / Android) and the browser, **not** the model.
 - **Players:** 5 people who have not seen or played Worldbound, ideally not programmers. Invite them with the message below.
 - **One facilitator** (Thomas or Christian) and, if possible, one note-taker. Nothing is recorded but the notes: no audio, no video, no screenshots of the player.
+
+## Preparing the phone (Story 4.6)
+
+The first point applies to every phone; the rest apply to the facilitator's phone, and are asked of the player only where they agree.
+
+- **A new private tab for every player.** It starts with no intro flag, no stored name and no form history, and closing it removes them. In a normal tab the intro flag (`worldbound.introSeen`) would make players 2–5 skip the intro.
+- **Predictive text off.** The keyboard can learn the previous player's name even with `autoComplete="off"`.
+- **Auto-lock off, the charger on and Do Not Disturb on**, so the screen does not lock and the tab is not reloaded.
+- **Guided Access (iPhone) or app pinning (Android)**, so the player cannot leave the browser by accident.
+- **Network:** the laptop and the phone on the same network, checked the day before. If eduroam blocks traffic between devices, the fallback is the phone's own hotspot with the laptop connected to it.
 
 ## Language: what is said aloud is in Norwegian (approved by both on #131, 2026-11-30)
 
@@ -82,6 +96,8 @@ The players are expected to speak Norwegian. The game itself stays in English (t
 | "Have you seen or played Worldbound before?" | «Har du sett eller spilt Worldbound før?» |
 | Consent line | «Vi tester spillet, ikke deg. Du kan stoppe når som helst uten å si hvorfor. Vi skriver ned hva som skjer på skjermen og svarene dine, men ikke navnet ditt. Er det greit?» |
 | Script | «Dette er et reisespill. Spill én reise fra starten til spillet sier at den er over. Tenk gjerne høyt. Vi hjelper deg ikke og svarer ikke på spørsmål om spillet før du er ferdig.» |
+| "You are player number P_. You can ask to be left out later by giving the number." (every player, after the consent line) | «Du er spiller nummer P_. Du kan be om å bli tatt ut senere ved å oppgi nummeret.» |
+| "The game itself records which routes you choose, but not your name. It stays only on the facilitator's laptop and is deleted when the report is written." (only with the playtest build) | «Spillet registrerer selv hvilke ruter du velger, men ikke navnet ditt. Det havner bare på testlederens maskin og slettes når rapporten er skrevet.» |
 | "What would you try?" | «Hva ville du prøvd?» |
 | 1. "What was the goal of the game?" | «Hva var målet med spillet?» |
 | 2. SM-2b | «Valgte du minst én gang en raskere og dyrere (eller tregere og billigere) transportmåte på grunn av dagene?» — ja / nei / vet ikke (= nei). Etter et ja: «Når? Hvilken rute?» |
@@ -101,6 +117,9 @@ Drafted by Claude Code for Thomas (2026-11-30); both approve it before it is sen
 - In the repository players are **P1–P5** only: no names, initials, dates of birth or phone models. The facilitator keeps no list that links P1–P5 to people.
 - The paper or phone notes stay with the facilitator and are deleted once the report is written. Raw notes are not committed.
 - A player who says no, or later asks to be left out, is not tested or is removed from the report.
+- After the consent line, every player is told: "You are player number P_. You can ask to be left out later by giving the number." **With the playtest build**, also: "The game itself records which routes you choose, but not your name. It stays only on the facilitator's laptop and is deleted when the report is written." (Norwegian in "Language" below.)
+- The record is never called anonymous: the facilitator can link a P-number to a person until the report is written.
+- The record is deleted from the phone after each session ("Delete and finish"), and the record files on the laptop when the report is written. The raw JSON is never committed.
 
 ## Script (read aloud, then stay silent)
 
@@ -115,7 +134,7 @@ Drafted by Claude Code for Thomas (2026-11-30); both approve it before it is sen
 
 ## Observation sheet (one per player)
 
-The field names are the same as in the report.
+The field names are the same as in the report. Filled in on paper; printed sheets are always brought. The playtest build's record is a check, not the source: compare the game facts you saw with the export, and note any difference as a finding. Never correct the sheet silently.
 
 | Field | Note |
 |---|---|

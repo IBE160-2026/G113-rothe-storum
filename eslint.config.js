@@ -17,6 +17,7 @@ export default defineConfig(
   {
     ignores: [
       "dist/",
+      "dist-playtest/",
       "coverage/",
       "test-results/",
       "playwright-report/",

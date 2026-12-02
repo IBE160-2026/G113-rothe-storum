@@ -158,6 +158,8 @@ npm ci && npm run build && npm run preview -- --host --port 4173 --strictPort
 
 The phones open `http://<laptop-ip>:4173`. The plan, the counting rules, the wording to read aloud (English and Norwegian) and the report template are in [`.docs/test-report/playtest-plan.md`](.docs/test-report/playtest-plan.md) and [`playtest-report.md`](.docs/test-report/playtest-report.md).
 
+**Optional: the playtest build (Story 4.6).** `npm run build:playtest && npm run preview:playtest` serves a build on port 4174 that records each journey (routes, transport, money, days; not the name) and sends it to the laptop, where it is saved outside the repository. `npm run playtest:report` prints the report rows from the saved records, and `npm run test:e2e:playtest` tests the build. The paper protocol in the plan is what counts; the build is support.
+
 ### How we work (AI and review)
 
 The game is built with Claude Code under the team's control, following the BMAD method:

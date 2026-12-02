@@ -10,10 +10,14 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
+    "build:playtest": "tsc -b && vite build --mode playtest --outDir dist-playtest",
     "preview": "vite preview",
+    "preview:playtest": "vite preview --mode playtest --outDir dist-playtest --host --port 4174 --strictPort",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "lint": "eslint . --max-warnings 0 && prettier --check ."
+    "test:e2e:playtest": "playwright test -c playwright.playtest.config.ts",
+    "lint": "eslint . --max-warnings 0 && prettier --check .",
+    "playtest:report": "node tools/playtest/report.ts"
   },
   "dependencies": {
     "react": "~19.3.1",

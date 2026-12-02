@@ -21,7 +21,12 @@
 //   opens the summary. Kept here, so they survive the Map's remounts: whether
 //   "See your journey" was pressed, and where the Call home sheet already
 //   opened by itself during this stay. Both reset on every new journey.
-import { useEffect, useRef, useState } from "react";
+// - Story 4.6: in the playtest build only (`vite build --mode playtest`), a
+//   lazy-loaded PlaytestShell wraps the game, and "New journey" after the end
+//   goes to its Export screen instead of Start. Vite replaces
+//   `import.meta.env.MODE` at build time, so the normal bundle drops the
+//   branch and the src/playtest/ chunk (AC 1).
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ContentProvider, useContent } from "../app/content";
 import { createDeviceStorage, type DeviceStorage } from "../app/storage";
@@ -54,7 +59,19 @@ type Screen =
   /** Story 2.5: opened from the strip (Stamps) or Menu → "Album" (Album). */
   | { name: "passport"; tab: PassportTab };
 
-function Screens({ storage }: { storage: DeviceStorage }) {
+const PlaytestShell =
+  import.meta.env.MODE === "playtest"
+    ? lazy(() => import("../playtest/PlaytestShell"))
+    : null;
+
+function Screens({
+  storage,
+  onJourneyOver,
+}: {
+  storage: DeviceStorage;
+  /** Story 4.6: the playtest build's Export, instead of Start after the end. */
+  onJourneyOver?: () => void;
+}) {
   const { state, dispatch } = useJourney();
   const [screen, setScreen] = useState<Screen>({ name: "start" });
   const [name, setName] = useState(() => storage.lastName());
@@ -194,7 +211,8 @@ function Screens({ storage }: { storage: DeviceStorage }) {
       };
       const toStart = () => {
         setMenuOpen(false);
-        setScreen({ name: "start" });
+        if (onJourneyOver) onJourneyOver();
+        else setScreen({ name: "start" });
       };
       // Story 2.4: "‹ Map" and "Back to the map" return to the Map, which
       // focuses its headline when it mounts. Once the rules end the journey
@@ -287,6 +305,24 @@ function cantContinueOf(
 /** `storage` is injectable for tests; the app uses the browser's storage. */
 export function App({ storage }: { storage?: DeviceStorage }) {
   const [deviceStorage] = useState(() => storage ?? createDeviceStorage());
+  if (PlaytestShell) {
+    // A new JourneyProvider and device storage for every player, so nothing
+    // from the previous session (journey, name, intro flag) carries over.
+    return (
+      <ContentProvider>
+        <Suspense fallback={null}>
+          <PlaytestShell
+            renderGame={({ storage: gameStorage, onJourneyOver, recorder }) => (
+              <JourneyProvider>
+                {recorder}
+                <Screens storage={gameStorage} onJourneyOver={onJourneyOver} />
+              </JourneyProvider>
+            )}
+          />
+        </Suspense>
+      </ContentProvider>
+    );
+  }
   return (
     <ContentProvider>
       <JourneyProvider>
