@@ -25,6 +25,11 @@ test("AC 1, AC 12: no playtest key, string or endpoint in the normal build", asy
     expect(js).not.toContain("worldbound.playtest");
     expect(js).not.toContain("__playtest");
     expect(js).not.toContain("PlaytestShell");
+    // Part 2 (spec-4-6-digital-playtest): no phone screen or sheet string.
+    expect(js).not.toContain("Takk likevel");
+    expect(js).not.toContain("Vet ikke");
+    expect(js).not.toContain("Gi telefonen tilbake");
+    expect(js).not.toContain("__playtest/sheet");
   }
 
   expect((await request.put("/__playtest/record", { data: {} })).status()).toBe(

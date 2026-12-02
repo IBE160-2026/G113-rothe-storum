@@ -7,11 +7,15 @@
 - Date:
 - Build (commit hash, `git rev-parse --short HEAD`, clean `git status`):
 - Playtest build: yes / no (tag `playtest-v1`, commit; the players played the playtest bundle of that commit)
+- Method: digital (tag `playtest-v2`: consent, questions on the phone and the observation sheet on the laptop, `playtest-plan.md` → "Digital protocol") / part-1 build plus paper / paper only. Sessions finished on paper after a tooling fault:
+- Answer source per player (phone / paper; `npm run playtest:report` prints it): 
 - Facilitator / note-taker:
 - Counting rules confirmed by (both, before the test): Thomas ☑ (2026-11-30, on #134) Christian ☑ (2026-11-29, on #109)
   - Renewed for the 2026-11-30 additions (the playtest-build row and the SM-2b sentence, Story 4.6): Thomas ☑ (2026-12-01, on #136) Christian ☑ (2026-12-01, approved the text in this PR)
+  - Renewed for the digital test (SM-2b counts the phone answer; Q1 «Vet ikke» = not understood; a tooling fault is finished on paper and stays valid; `spec-4-6-digital-playtest.md`): Thomas ☐ Christian ☐
 - Questions asked in: Norwegian, fixed wording in `playtest-plan.md` (approved by both, before the test): Thomas ☑ (2026-11-30, approved #131 on `402d9b5`; question 4 changed to his wording in `ad8156f`) Christian ☑ (2026-11-30, author of #131, incl. question 4 in the past tense)
   - Renewed for the 2026-11-30 additions (the two consent sentences, Story 4.6): Thomas ☑ (2026-12-01, on #136) Christian ☑ (2026-12-01, approved the text in this PR)
+  - Renewed for the digital test's wording (the new consent sentence «Svarene dine …», the buttons on the phone, the Q3 list and the Q4 labels, `playtest-plan.md` → "Language"): Thomas ☐ Christian ☐
 - Discarded sessions (and why):
 - Phone check of the playtest build (2026-12-01, Christian, with Claude Code watching the laptop's record folder): iPhone, Vivaldi and Safari (private tab), build `95559b4`, home Wi-Fi. Laptop connected; the record arrived after every step and matched the journey; Export "Saved on the laptop ✓"; Delete and finish, then the intro showed for the next player. Finding: the Players row and record boxes on Export were too small to read on the phone (fixed in #136). Also checked the same day over the iPhone's own hotspot (build `efc9639`, laptop at `172.20.10.6`), with the hotspot phone also the playing phone (Vivaldi): Laptop connected, and the hand-over, two legs and a city day arrived. So the playtest can run on the hotspot alone if the campus network blocks traffic between devices. The campus network itself is not checked yet. All test records were deleted afterwards.
 

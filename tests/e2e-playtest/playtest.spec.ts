@@ -4,118 +4,19 @@
 // tests/e2e/journeys.spec.ts), played through the real UI.
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test } from "@playwright/test";
+import { passThrough, travel } from "../e2e/helpers";
 import {
-  cityDay,
-  expectStatus,
-  noHorizontalScroll,
-  passThrough,
-  pickMode,
-  startsWith,
-  travel,
-} from "../e2e/helpers";
-
-const TOKEN = process.env.PLAYTEST_TOKEN!;
-const DIR = process.env.PLAYTEST_DIR!;
-const KEY = "worldbound.playtest.record";
-
-/** Buttons, links and radio labels under 44 × 44 px (NFR-4, as touch-targets.spec). */
-async function smallTargets(page: Page) {
-  return page.evaluate(() =>
-    [...document.querySelectorAll("button, a, input[type=radio]")]
-      .filter((e) => (e as HTMLElement).offsetParent !== null)
-      .map((e) => {
-        const target = (
-          e.tagName === "INPUT" ? e.closest("label") : e
-        ) as HTMLElement;
-        const box = target.getBoundingClientRect();
-        return {
-          name: (e.textContent ?? "").trim().slice(0, 30),
-          w: Math.round(box.width),
-          h: Math.round(box.height),
-        };
-      })
-      .filter((t) => t.w > 0 && (t.w < 44 || t.h < 44))
-      .map((t) => `${t.name} ${t.w}×${t.h}`),
-  );
-}
-
-async function layoutOk(page: Page) {
-  await noHorizontalScroll(page);
-  expect(await smallTargets(page), "targets ≥ 44 px").toEqual([]);
-}
-
-async function storedRecord(page: Page) {
-  return page.evaluate(
-    (key) => JSON.parse(window.localStorage.getItem(key) ?? "null"),
-    KEY,
-  );
-}
-
-/** Setup: chooses everything and hands over; then New journey and the intro. */
-async function handOver(
-  page: Page,
-  { player = "P1", laptop = "Laptop connected" } = {},
-) {
-  await expect(
-    page.getByRole("heading", { level: 1, name: "Playtest setup" }),
-  ).toBeVisible();
-  await expect(page.getByText(laptop)).toBeVisible();
-  await layoutOk(page);
-  await page.getByText(player, { exact: true }).click();
-  await page.getByText("Facilitator's", { exact: true }).click();
-  await page.getByText("iPhone", { exact: true }).click();
-  await page.getByText("Safari", { exact: true }).click();
-  await page.getByRole("button", { name: "Hand over" }).click();
-  await page.getByLabel(/Your name/).fill("Testname");
-  await page.getByRole("button", { name: "New journey" }).click();
-  // A fresh session is a first visit: the intro shows (AC 7).
-  await expect(
-    page.getByRole("heading", { level: 1, name: "How to play" }),
-  ).toBeVisible();
-  await page.getByRole("button", { name: "Let's go" }).click();
-  await expectStatus(page, 1, "€1,500");
-}
-
-/** UJ-1 as in journeys.spec.ts: 16 days, 5 stamps, €423. */
-async function playUJ1(page: Page) {
-  await travel(page, "Copenhagen", "Bus", 70);
-  await cityDay(page, "Copenhagen", 90);
-  await travel(page, "Paris", "Bus", 70);
-  await cityDay(page, "Paris", 117, ["Eiffel Tower", "Louvre"]);
-  await travel(page, "London", "Bus", 50);
-  await cityDay(page, "London", 100);
-  await travel(page, "Rome", "Plane", 140);
-  await cityDay(page, "Rome", 70);
-  await travel(page, "Istanbul", "Bus", 80);
-  await cityDay(page, "Istanbul", 40);
-  await page.getByRole("button", { name: startsWith("Bergen") }).click();
-  await pickMode(page, "Plane");
-  await page.getByRole("button", { name: "Continue · €250" }).click();
-  await page
-    .getByRole("dialog", { name: "Fly home to Bergen?" })
-    .getByRole("button", { name: "Fly home · €250" })
-    .click();
-  await expect(
-    page.getByRole("heading", { level: 1, name: /What an adventure/ }),
-  ).toBeVisible();
-}
-
-/** London and straight home: a short journey, goal not reached. */
-async function playShort(page: Page) {
-  await travel(page, "London", "Plane", 150);
-  await passThrough(page, "London");
-  await page.getByRole("button", { name: startsWith("Bergen") }).click();
-  await pickMode(page, "Plane");
-  await page.getByRole("button", { name: "Continue · €150" }).click();
-  await page
-    .getByRole("dialog", { name: "Fly home to Bergen?" })
-    .getByRole("button", { name: "Fly home · €150" })
-    .click();
-}
-
-const players = (page: Page) =>
-  page.getByRole("textbox", { name: "Players row" });
+  DIR,
+  handOver,
+  layoutOk,
+  players,
+  playShort,
+  playUJ1,
+  storedRecord,
+  toExport,
+  TOKEN,
+} from "./helpers";
 
 test.beforeEach(async ({ page }) => {
   await page.goto(`/?k=${TOKEN}`);
@@ -137,7 +38,7 @@ test("AC 2, 3, 4, 7, 8, 10: UJ-1 is recorded, sent to the laptop, exported and d
 
   await handOver(page);
   await playUJ1(page);
-  await page.getByRole("button", { name: "New journey" }).click();
+  await toExport(page);
 
   // Export (AC 3, AC 7, AC 8).
   await expect(
@@ -242,7 +143,7 @@ test("AC 6: a journey that ends through Can't continue is recorded with its reas
     .getByRole("dialog", { name: "You're out of days in Copenhagen." })
     .getByRole("button", { name: "See your journey" })
     .click();
-  await page.getByRole("button", { name: "New journey" }).click();
+  await toExport(page);
 
   await expect(
     page.getByRole("heading", { level: 1, name: "Session P4: export" }),
@@ -275,7 +176,7 @@ test("AC 10: the endpoint's guards, and the game without the laptop", async ({
     laptop: "Laptop not reachable: the record stays on this phone",
   });
   await playShort(page);
-  await page.getByRole("button", { name: "New journey" }).click();
+  await toExport(page);
   await expect(page.getByText("Not sent: copy the row below")).toBeVisible();
   expect(await players(page).inputValue()).toContain(
     "| home, goal not reached | 0 · 2 · €1200 |",
@@ -297,6 +198,6 @@ test("AC 9: with storage blocked the build still works and says so", async ({
   ).toBeVisible();
   await handOver(page, { player: "P2" });
   await playShort(page);
-  await page.getByRole("button", { name: "New journey" }).click();
+  await toExport(page);
   await expect(page.getByText(/Saved on the laptop ✓/)).toBeVisible();
 });
