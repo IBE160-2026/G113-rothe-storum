@@ -31,7 +31,7 @@
 
 ## Players
 
-The rows come from `npm run playtest:report` (the phone record merged with the laptop sheet). The free text was checked for names before quoting; there were none. Vivaldi on iOS is recorded as browser "Other" and is written as Vivaldi here. "Q1 goal understood" quotes the answer; whether each answer counts as understanding the goal is judged by both (not yet done).
+The rows come from `npm run playtest:report` (the phone record merged with the laptop sheet). The free text was checked for names before quoting; there were none. Vivaldi on iOS is recorded as browser "Other" and is written as Vivaldi here. "Q1 goal understood" quotes the answer. Judged by Christian (2026-12-02, on #138; Thomas to confirm): P1 no, P2 no, P3 no, P4 partly (planning within money and time, but not the 5 stamps), P5 yes (5 stamps, within budget, home). So 1 of 5 understood the goal fully, 1 partly.
 
 | Player | Phone kind / browser | Finished? | Help given | Finished without help? | Where it stopped | Outcome | Stamps · days used · money left | Transport per leg | Actions not allowed | Q1 goal understood | SM-2b (word for word) | Q3 confusing | Q4 play again (1–5) |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
@@ -56,8 +56,8 @@ Bugs get an issue each; a UX problem gets one when at least 2 players met it. Is
 
 | Finding | Kind (bug / UX) | Players | Issue |
 |---|---|---|---|
-| How a city day gives stamps is not clear; the city is hard to read after a visit | UX | P1 (understood it only by the third city), P2 (never tried a city day), P3 (could not read the city after a visit); P3 and P5 also ticked «Bydagen» in Q3 | proposed |
-| The goal is not clear to everyone (Q1 answers are vague for P1, P2 and P3; P3: «litt forvirrende når man ikke vet meningen med spillet») | UX | P1, P2, P3 | proposed |
+| How a city day gives stamps is not clear; the city is hard to read after a visit | UX | P1 (understood it only by the third city), P2 (never tried a city day), P3 (could not read the city after a visit); P3 and P5 also ticked «Bydagen» in Q3 | proposed; approved by Christian (2026-12-02), awaiting Thomas on #138 |
+| The goal is not clear to everyone (Q1 answers are vague for P1, P2 and P3; P3: «litt forvirrende når man ikke vet meningen med spillet») | UX | P1, P2, P3 | proposed; approved by Christian (2026-12-02), awaiting Thomas on #138 |
 | The clock is not felt: 4 of 5 did not choose a faster, dearer route because of the days (SM-2b), and the far travellers used only 16–17 of 30 days | UX (balance) | P2, P3, P4, P5 | handled by the §9.3 decision, no separate issue |
 | Low wish to play again: Q4 = 1 for three players | UX | P2, P3, P5 | reported only (follows from the two findings above) |
 | Q3b: after the open answer «Nei», three players still ticked several categories (P4 three, P5 five), so the ticks read as "what the game was about", not "what was confusing". The open answer is the reliable one; the ticks are not counted as confusion | tooling (the question flow) | P1, P3, P4, P5 | no issue (note for a later test) |
