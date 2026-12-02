@@ -14,7 +14,9 @@ context:
 
 ## Intent
 
-A separate, optional build that records each playtest journey on the phone and sends it to the facilitator's laptop. The approved paper protocol is what counts for Story 4.4; the record is support and a check of the game facts on the observation sheet. SM-2 and SM-2b are still decided by the facilitator, and the questions are still asked aloud (Decision Q, sprint change proposal 2026-11-30). Owner: Christian. Reviewer: Thomas (Story 4.4 is shared, #11).
+> **Part 2 is specified and built in [`spec-4-6-digital-playtest.md`](spec-4-6-digital-playtest.md)** (2026-12-02): consent and the questions on the phone, the observation sheet on the laptop. For the digital test it replaces Decision Q ("questions asked aloud") and the "never free text" boundary below.
+
+A separate, optional build that records each playtest journey on the phone and sends it to the facilitator's laptop. The approved paper protocol is what counts for Story 4.4; the record is support and a check of the game facts on the observation sheet. SM-2 and SM-2b are still decided by the facilitator, and the questions are still asked aloud (Decision Q, sprint change proposal 2026-11-30; *replaced for the digital test by `spec-4-6-digital-playtest.md`: the player answers on the phone*). Owner: Christian. Reviewer: Thomas (Story 4.4 is shared, #11).
 
 ## Boundaries
 
@@ -22,8 +24,8 @@ A separate, optional build that records each playtest journey on the phone and s
 - **No change to game behaviour.** Nothing in `src/rules/` or `content/` changes, and no screen the player sees during the journey changes.
 - **Nothing goes to the internet.** The record is sent only to the facilitator's laptop on the local network, through the preview server that already serves the game. No form service, no hosted backend (NFR-3, NFR-9). Copy and paste on the export screen stays as the fallback.
 - **The phones.** The players use their own phones where possible, with the facilitator's phone as the alternative (Thomas's review of #135). Either phone opens the laptop preview on the same network, and the record reaches the laptop without anything being sent from phone to phone. The phone used is noted per player.
-- **Never recorded:** the traveller name, the user-agent or phone model, IP, location, free text.
-- **Not in scope:** question sheets in the app (tier B), hosting, QR codes in the app, a live view on the laptop, taps on greyed-out routes, time per screen.
+- **Never recorded:** the traveller name, the user-agent or phone model, IP, location, free text. *(Free text: replaced for the digital test by `spec-4-6-digital-playtest.md`, which allows it only in Q1, Q3 «Annet» and the laptop's notes.)*
+- **Not in scope:** question sheets in the app (tier B; *replaced for the digital test by `spec-4-6-digital-playtest.md`: the questions are on the phone*), hosting, QR codes in the app, a live view on the laptop, taps on greyed-out routes, time per screen.
 
 ## Design
 

@@ -2,16 +2,27 @@
 // Screens). Only the facilitator uses them; they are in English like the
 // rest of the app (NFR-6). Lazy-loaded from App.tsx, and only in the
 // playtest build.
-// - Setup: P1–P5, whose phone, phone kind and browser; "Hand over" starts
-//   the normal Start screen (AC 2).
-// - The journey: the normal game, unchanged, with the recorder beside it.
-// - Export: after "New journey" on the Journey summary or in the menu. The
-//   record as JSON and as one Players row; "Delete and finish" clears every
-//   `worldbound.*` key and returns to Setup (AC 7).
-// - Interrupted: a record without an end at page load (a reload, AC 5).
-//   Only reloads during play are counted: after the end, or once Export was
-//   opened from Interrupted, a page load opens Export again (decision D1 in
-//   the review, 2026-12-01).
+// - Setup: P1–P5, whose phone, phone kind and browser; "Hand over" opens
+//   the consent (AC 2).
+// - Consent (part 2, spec-4-6-digital-playtest): the player's «Ja» / «Nei»
+//   on the phone, then «Har du sett eller spilt Worldbound før?». A person
+//   who says no, or has seen the game, gets «Takk likevel» / «Takk!» and
+//   «Gi telefonen tilbake», then Export; there is no game.
+// - The journey: the normal game, unchanged, with the recorder beside it and
+//   the facilitator's "Stop session → questions" control.
+// - Questions (part 2): Q1–Q4 on the phone, after "New journey" on the
+//   Journey summary or in the menu, or after the facilitator stopped the
+//   session. Then the hand-back screen and Export.
+// - Export: the record as JSON and as one Players row, with the answers;
+//   "Delete and finish" clears every `worldbound.*` key (the record and its
+//   answers included) and returns to Setup (AC 7).
+// - Interrupted: a record during play at page load (a reload, AC 5). Only
+//   reloads during play are counted (decision D1 in the review, 2026-12-01):
+//   a page load on the consent, the seen-before question or the questions
+//   returns there, a page load on the hand-back screen returns to it until
+//   the facilitator taps through to Export, and after that, or once Export
+//   was opened from Interrupted, it opens Export (`resumePhase` in
+//   progress.ts).
 import {
   useEffect,
   useLayoutEffect,
@@ -32,12 +43,20 @@ import type { Content } from "../rules/types";
 import controls from "../ui/styles/controls.module.css";
 import {
   PLAYERS,
+  q3Text,
+  STOP_REASONS,
+  STOP_REASON_TEXT,
   appendEvents,
   parseRecord,
   playersRow,
+  type PlaytestAnswers,
   type PlaytestEvent,
   type PlaytestRecord,
+  type StopReason,
 } from "./record";
+import { Consent, HandBack } from "./Consent";
+import { resumePhase } from "./progress";
+import { Questions } from "./Questions";
 import { useJourneyRecorder, type JourneyDiff } from "./recorder";
 import { createSender, tokenFromLocation, type Sender } from "./sender";
 import styles from "./PlaytestShell.module.css";
@@ -51,7 +70,15 @@ export interface GameSlot {
   recorder: ReactNode;
 }
 
-type Phase = "setup" | "game" | "export" | "interrupted";
+type Phase =
+  | "setup"
+  | "consent"
+  | "seenBefore"
+  | "game"
+  | "questions"
+  | "handBack"
+  | "export"
+  | "interrupted";
 type Device = PlaytestRecord["device"];
 type Phone = PlaytestRecord["phone"];
 type Browser = PlaytestRecord["browser"];
@@ -201,6 +228,120 @@ function CopyBox({ label, text }: { label: string; text: string }) {
   );
 }
 
+/** The facilitator's control during the game: a small button, then a confirm. */
+function StopControl({ onStop }: { onStop: (reason: StopReason) => void }) {
+  const [open, setOpen] = useState(false);
+  const [reason, setReason] = useState<StopReason | null>(null);
+  if (!open) {
+    return (
+      <button
+        type="button"
+        className={styles.stopButton}
+        aria-label="Stop session → questions (facilitator)"
+        onClick={() => setOpen(true)}
+      >
+        <span aria-hidden="true">■</span>
+      </button>
+    );
+  }
+  return (
+    <div
+      className={styles.stopPanel}
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="playtest-stop-title"
+    >
+      <div className={styles.stopCard}>
+        <h2 id="playtest-stop-title" className={styles.heading}>
+          Stop session → questions?
+        </h2>
+        <p className={styles.body}>
+          Facilitator only. The journey ends here, without a result, and the
+          questions follow.
+        </p>
+        <Choice
+          legend="Why"
+          name="stopReason"
+          options={STOP_REASONS.map((r) => ({
+            value: r,
+            label: STOP_REASON_TEXT[r],
+          }))}
+          value={reason}
+          onChange={setReason}
+        />
+        <div className={styles.actions}>
+          <button
+            type="button"
+            className={controls.primary}
+            aria-disabled={reason === null}
+            onClick={() => {
+              if (reason) onStop(reason);
+            }}
+          >
+            Stop → questions
+          </button>
+          <button
+            type="button"
+            className={controls.textLink}
+            onClick={() => {
+              setOpen(false);
+              setReason(null);
+            }}
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** The player's answers on Export, in English for the facilitator. */
+function AnswersList({
+  record,
+  name,
+}: {
+  record: PlaytestRecord;
+  name: (id: string) => string;
+}) {
+  const a = record.answers ?? {};
+  const legs = (a.sm2bLegs ?? []).map((i) => {
+    const e = record.events[i];
+    return e?.type === "leg"
+      ? `${name(e.from)} → ${name(e.to)} ${e.mode}`
+      : "?";
+  });
+  const sm2b =
+    a.sm2b === "yes"
+      ? `yes${legs.length ? `; ${legs.join(", ")}` : ""}`
+      : a.sm2b === "no"
+        ? "no"
+        : a.sm2b === "dontKnow"
+          ? "don't know (= no)"
+          : "not answered";
+  const q3 = a.q3 || a.q3Open ? q3Text(a) : "not answered";
+  return (
+    <dl className={styles.answers} aria-label="Answers">
+      {record.stoppedEarly && (
+        <>
+          <dt>Stopped early</dt>
+          <dd>{STOP_REASON_TEXT[record.stoppedEarly]}</dd>
+        </>
+      )}
+      <dt>Q1 goal</dt>
+      <dd>
+        {a.q1DontKnow ? "don't know" : a.q1 ? `«${a.q1}»` : "not answered"}
+      </dd>
+      <dt>SM-2b</dt>
+      <dd>{sm2b}</dd>
+      <dt>Q3 confusing</dt>
+      <dd>{q3}</dd>
+      <dt>Q4 play again</dt>
+      <dd>{a.q4 ?? "not answered"}</dd>
+    </dl>
+  );
+}
+
 export default function PlaytestShell({
   renderGame,
   playtestStorage,
@@ -231,12 +372,11 @@ export default function PlaytestShell({
       found = null;
     }
     if (!found) return { phase: "setup" as Phase, record: null };
-    // Not the player's reload: the journey ended, or Export was opened.
-    if (found.endedAt || found.exportedAt) {
-      return { phase: "export" as Phase, record: found };
-    }
-    const reloaded = { ...found, reloads: found.reloads + 1 };
-    return { phase: "interrupted" as Phase, record: reloaded };
+    const { phase, countReload } = resumePhase(found);
+    const record = countReload
+      ? { ...found, reloads: found.reloads + 1 }
+      : found;
+    return { phase: phase as Phase, record };
   });
   const [phase, setPhase] = useState<Phase>(initial.phase);
   const [record, setRecord] = useState<PlaytestRecord | null>(initial.record);
@@ -296,7 +436,52 @@ export default function PlaytestShell({
     });
     setGameStorage(createDeviceStorage());
     setSession((s) => s + 1);
-    setPhase("game");
+    setPhase("consent");
+  }
+
+  /** The player's «Ja» / «Nei» on the consent screen. */
+  function onConsent(yes: boolean) {
+    const current = recordRef.current;
+    if (!current) return;
+    if (yes) {
+      save({ ...current, consentAt: new Date().toISOString() });
+      setPhase("seenBefore");
+    } else {
+      save({ ...current, excluded: "noConsent" });
+      setPhase("handBack");
+    }
+  }
+
+  /** «Har du sett eller spilt Worldbound før?» */
+  function onSeenBefore(yes: boolean) {
+    const current = recordRef.current;
+    if (!current) return;
+    save({
+      ...current,
+      seenBefore: yes,
+      ...(yes ? { excluded: "seenBefore" as const } : {}),
+    });
+    setPhase(yes ? "handBack" : "game");
+  }
+
+  /** "Stop session → questions": ends the session without a result. */
+  function stopSession(reason: StopReason) {
+    const current = recordRef.current;
+    if (!current || current.endedAt) return;
+    save({
+      ...current,
+      endedAt: new Date().toISOString(),
+      stoppedEarly: reason,
+    });
+    setPhase("questions");
+  }
+
+  /** One answer, saved and sent at once; after Q4, the hand-back. */
+  function onAnswer(patch: Partial<PlaytestAnswers>) {
+    const current = recordRef.current;
+    if (!current) return;
+    save({ ...current, answers: { ...current.answers, ...patch } });
+    if (patch.doneAt) setPhase("handBack");
   }
 
   function onDiff(diff: JourneyDiff) {
@@ -338,10 +523,36 @@ export default function PlaytestShell({
       <>
         {renderGame({
           storage: gameStorage,
-          onJourneyOver: () => setPhase("export"),
+          onJourneyOver: () => setPhase("questions"),
           recorder: <RecorderBridge key={session} onDiff={onDiff} />,
         })}
+        {!record.endedAt && <StopControl onStop={stopSession} />}
       </>
+    );
+  }
+
+  if ((phase === "consent" || phase === "seenBefore") && record) {
+    return (
+      <Consent
+        step={phase}
+        onAnswer={phase === "consent" ? onConsent : onSeenBefore}
+      />
+    );
+  }
+
+  if (phase === "questions" && record) {
+    return <Questions record={record} placeName={name} onAnswer={onAnswer} />;
+  }
+
+  if (phase === "handBack" && record) {
+    return (
+      <HandBack
+        thanks={record.excluded === "noConsent" ? "thanksAnyway" : "thanks"}
+        onExport={() => {
+          save({ ...record, handedBackAt: new Date().toISOString() });
+          setPhase("export");
+        }}
+      />
     );
   }
 
@@ -392,6 +603,17 @@ export default function PlaytestShell({
         <p className={styles.status} role="status">
           {sent}
         </p>
+        {record.excluded ? (
+          <p className={styles.status}>
+            Not tested, not counted as a player:{" "}
+            {record.excluded === "noConsent"
+              ? "no consent"
+              : "has seen or played Worldbound before"}
+            .
+          </p>
+        ) : (
+          <AnswersList record={record} name={name} />
+        )}
         <CopyBox label="Players row" text={playersRow(record, name)} />
         <CopyBox label="Record" text={JSON.stringify(record, null, 2)} />
         <div className={styles.actions}>

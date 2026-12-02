@@ -1,4 +1,5 @@
 import { execSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
 
@@ -31,6 +32,17 @@ export default defineConfig(async ({ mode }) => ({
     ? {
         define: {
           "import.meta.env.VITE_COMMIT": JSON.stringify(commitOfBuild()),
+        },
+        // Part 2 (spec-4-6-digital-playtest): the facilitator's observation
+        // sheet is a second page, in the playtest build only. The normal
+        // build keeps index.html as its only entry.
+        build: {
+          rolldownOptions: {
+            input: {
+              main: fileURLToPath(new URL("index.html", import.meta.url)),
+              sheet: fileURLToPath(new URL("sheet.html", import.meta.url)),
+            },
+          },
         },
       }
     : {}),

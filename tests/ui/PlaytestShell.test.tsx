@@ -21,6 +21,9 @@ const SEED = {
   browser: "Chrome",
   commit: "abc1234",
   startedAt: "2026-12-03T10:00:00.000Z",
+  // Part 2: consent given and not seen before, so a reload is during play.
+  consentAt: "2026-12-03T10:00:30.000Z",
+  seenBefore: false,
   reloads: 0,
   events: [],
 };
@@ -85,6 +88,9 @@ describe("Story 4.6 playtest gate and Setup", () => {
     fireEvent.click(screen.getByRole("radio", { name: "Safari" }));
     expect(handOver).toHaveAttribute("aria-disabled", "false");
     fireEvent.click(handOver);
+    // Part 2: the consent and the seen-before question come first.
+    fireEvent.click(screen.getByRole("button", { name: "Ja" }));
+    fireEvent.click(screen.getByRole("button", { name: "Nei" }));
     expect(
       screen.getByRole("button", { name: "New journey" }),
     ).toBeInTheDocument();
@@ -130,6 +136,17 @@ describe("Story 4.6 playtest gate and Setup", () => {
           daysUsed: 2,
           moneyLeft: 1200,
         },
+        // Part 2: the questions are done, so the reload opens Export.
+        answers: {
+          q1DontKnow: true,
+          sm2b: "no",
+          q3Open: "nei",
+          q3: ["nothing"],
+          q4: 3,
+          doneAt: "2026-12-03T10:22:00.000Z",
+        },
+        // The facilitator left the hand-back screen for Export.
+        handedBackAt: "2026-12-03T10:22:30.000Z",
       }),
     );
     vi.stubEnv("MODE", "playtest");

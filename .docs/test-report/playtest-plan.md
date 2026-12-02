@@ -1,6 +1,6 @@
 # Playtest plan (Story 4.4)
 
-**Status:** prepared by Claude Code for Thomas (2026-11-28) and revised after Christian's review of #109 (2026-11-29). **No human playtest has been run yet.** Story 4.4 is shared (Thomas and Christian, #11). The counting rules below were proposed by Christian in that review; **both confirm them before the first session** (tick the box in `playtest-report.md`; Christian confirmed them on #109, 2026-11-29, and Thomas on #134, 2026-11-30), so SM-2 and SM-2b are never interpreted after the results are known. **The playtest build (Story 4.6, #136) is optional support.** The approved paper protocol below is what counts, and it is enough on its own. The build is used only if #136 is merged and checked on a real phone by Wed 2 December; otherwise the playtest runs on paper only (Thomas's clarification on #135).
+**Status:** prepared by Claude Code for Thomas (2026-11-28) and revised after Christian's review of #109 (2026-11-29). **No human playtest has been run yet.** Story 4.4 is shared (Thomas and Christian, #11). The counting rules below were proposed by Christian in that review; **both confirm them before the first session** (tick the box in `playtest-report.md`; Christian confirmed them on #109, 2026-11-29, and Thomas on #134, 2026-11-30), so SM-2 and SM-2b are never interpreted after the results are known. **The playtest build (Story 4.6, #136) is optional support.** The approved paper protocol below is what counts, and it is enough on its own. The build is used only if #136 is merged and checked on a real phone by Wed 2 December; otherwise the playtest runs on paper only (Thomas's clarification on #135). **The digital playtest** (Story 4.6 part 2, `spec-4-6-digital-playtest.md`, approved in writing by Thomas on 2026-12-02: «Jeg godkjenner at vi skal gjøre alt digitalt») moves the consent, the questions and the observation sheet onto the phone and the laptop; see "Digital protocol" below. Paper stays the fallback for a single session.
 
 ## Facilitator card (read this on your phone during the session)
 
@@ -53,7 +53,38 @@ Adopting 21 days is a content change in `content/config.json` (Christian's area)
 | The playtest build fails (a crash in the record or the export) | **discard** the session, note why, and replace the player. Only an error in the record or the export justifies this. An error in the game itself is **not finished**, as above, and stays in the results, also in the playtest build. |
 | **Invalid session:** Wi-Fi drops, the phone locks and the game reloads, an accidental reload (no save in the core, Decision L, so the journey is lost), the player has to leave | **discard** the session, note why, and **replace the player**. A discarded session is not one of the five. |
 
-SM-2b counts the spoken answer, not the record. A difference between them is reported as a finding.
+**On paper:** SM-2b counts the spoken answer, not the record. A difference between them is reported as a finding. **In the digital test** this is replaced: SM-2b counts the player's answer on the phone (see "Digital protocol").
+
+## Digital protocol (Story 4.6 part 2)
+
+Decided by Christian on 2026-12-02 (`spec-4-6-digital-playtest.md`), approved in writing by Thomas on 2026-12-02 (Teams). **All five players run on the same digital build.** Paper (the card above and printed sheets) stays in the bag as the fallback for a single session.
+
+**Go/no-go:** the digital test is used only if the build is merged and checked on a real phone by the evening before the first session; otherwise all five players run the part-1 build plus paper. The frozen build gets the tag **`playtest-v2`**. If the laptop sheet is not ready by then, the observations go on paper for all five, and the phone questions stay digital for all five.
+
+### Digital facilitator card
+
+1. Build running from the tag `playtest-v2`, `git status` clean. On the laptop, open the sheet address the preview printed (`http://localhost:4174/__playtest/sheet?k=…`); it works only on the laptop itself.
+2. On the phone's Setup: choose P_, whose phone, the phone kind and the browser, then **Hand over**.
+3. **Before the player taps anything**, read aloud (Norwegian, "Language"): the consent line, the P_ sentence and both data sentences («Spillet registrerer …» and «Svarene dine …»). The two data sentences are also shown on the phone above «Ja» / «Nei». The player taps **«Ja»** or **«Nei»**. **Nei → «Takk likevel»**, take the phone back, open Export: not tested, not counted.
+4. The phone asks «Har du sett eller spilt Worldbound før?»; the player taps. **Ja → «Takk!»**, take the phone back: not tested (find another player).
+5. Read the script word for word, then stay silent. The rules for help, "What would you try?" and the clock are as on the paper card (steps 5–7). The sheet on the laptop shows the time since the journey started and since the last event; the second is a hint only (not-allowed taps are events, not progress).
+6. **To stop early** (asked to stop, 3 minutes without progress, 25 minutes, a bug or crash): tap the small ■ in the bottom-left corner of the phone, choose why, and tap "Stop → questions". Every player gets the questions, also one who stopped.
+7. After the game ("New journey" on the Journey summary): the player answers Q1–Q4 on the phone, one per screen, with no way back. **Read each question aloud, unchanged, from the screen, then stay silent while the player answers on the phone** (Thomas, decision 1, on #137). Q3 is asked **open first**: «Var noe forvirrende eller vanskelig å finne?» alone, and the player's answer is recorded word for word (also «nei»). Only after «Neste» does the tick list come, to categorise the answer just given; the options are never read out or shown before it (Thomas, decision 3). Each answer is saved and sent to the laptop at once. Then «Takk!» and «Gi telefonen tilbake».
+8. Fill in the sheet on the laptop (it saves every change), tick "matches what I saw on the summary" or write the difference, open Export on the phone, check it, then **Delete and finish**.
+
+### Counting rules for the digital test
+
+These replace the paper rules where they differ; both renew their confirmation before the first session (`playtest-report.md`).
+
+| Situation | Counts as |
+|---|---|
+| SM-2b | the player's answer on the phone («Vet ikke» counts as no) |
+| Q1 «Vet ikke» | goal not understood |
+| A fault in the game itself (bug or crash) | **not finished**; stays in the results, as on paper |
+| A fault in the playtest tooling (the record, the questions on the phone or the laptop sheet) | the facilitator **finishes that session on paper** (the questions aloud from the card, the observations on a printed sheet), and the session **stays valid**. On the sheet, "Answers taken on paper" marks the source. It is discarded only if it cannot be finished on paper either. This replaces the "playtest build fails" row above. |
+| Consent «Nei», or seen before «Ja» | not tested, not one of the five (the report lists them as excluded) |
+
+**Free text** is only in Q1 (one line, at most 200 characters), the Q3 open answer (one line, at most 200 characters), Q3 «Annet» (optional) and the laptop's optional notes, each marked «Ikke skriv navnet ditt» or "No names". It stays on the laptop and is deleted with the records once the report is written. **Before the report quotes Q1, the Q3 open answer or «Annet», the facilitator checks them for names** and removes any.
 
 ## When to run it
 
@@ -98,11 +129,25 @@ The players are expected to speak Norwegian. The game itself stays in English (t
 | Script | «Dette er et reisespill. Spill én reise fra starten til spillet sier at den er over. Tenk gjerne høyt. Vi hjelper deg ikke og svarer ikke på spørsmål om spillet før du er ferdig.» |
 | "You are player number P_. You can ask to be left out later by giving the number." (every player, after the consent line) | «Du er spiller nummer P_. Du kan be om å bli tatt ut senere ved å oppgi nummeret.» |
 | "The game itself records which routes you choose, but not your name. It stays only on the facilitator's laptop and is deleted when the report is written." (only with the playtest build) | «Spillet registrerer selv hvilke ruter du velger, men ikke navnet ditt. Det havner bare på testlederens maskin og slettes når rapporten er skrevet.» |
+| "Your answers to the questions after the game are stored only on the facilitator's laptop and deleted when the report is written." (only in the digital test, after the two sentences above; Christian, 2026-12-02) | «Svarene dine på spørsmålene etter spillet lagres bare på testlederens maskin og slettes når rapporten er skrevet.» |
 | "What would you try?" | «Hva ville du prøvd?» |
 | 1. "What was the goal of the game?" | «Hva var målet med spillet?» |
 | 2. SM-2b | «Valgte du minst én gang en raskere og dyrere (eller tregere og billigere) transportmåte på grunn av dagene?» — ja / nei / vet ikke (= nei). Etter et ja: «Når? Hvilken rute?» |
-| 3. "Was anything confusing or hard to find?" | «Var noe forvirrende eller vanskelig å finne?» |
+| 3. "Was anything confusing or hard to find?" (asked open first; the answer is written down word for word) | «Var noe forvirrende eller vanskelig å finne?» (åpent spørsmål; i den digitale testen brukes listen under bare etterpå, til å kategorisere svaret) |
 | 4. "How much did you want to play again?" | «Hvor gjerne ville du spilt igjen?» 1 (ikke i det hele tatt) – 5 (veldig gjerne) |
+
+**On the phone (digital test).** The player reads these on the phone; the facilitator's notes, such as "(= nei)", are never shown. A test checks that the phone's strings are the ones in this section.
+
+| English (source) | Norwegian (on the phone) |
+|---|---|
+| Buttons | «Ja» · «Nei» · «Vet ikke» · «Neste» |
+| Q3a, alone on its screen (one line of free text, saved word for word; no "don't know" button; the options are not shown yet) | «Var noe forvirrende eller vanskelig å finne?» |
+| Q3b heading, only after the open answer, above the ticks | «Hva handlet det om? Kryss av alt som passer.» |
+| Q3 ticks (Q3b: only to categorise the open answer; several allowed; "Nothing" clears the others) | «Nei, ingenting» · «Kartet» · «Reisevalg (pris og dager)» · «Pengene» · «Dagene» · «Bydagen» · «Stemplene» · «Ringe hjem» · «Knappene / hvor jeg skulle trykke» · «Annet» (optional text) |
+| Q4 scale, as buttons 1–5 | 1 = «ikke i det hele tatt», 5 = «veldig gjerne» |
+| Under each free-text field | «Ikke skriv navnet ditt» |
+| After the questions, or seen before | «Takk!» and «Gi telefonen tilbake» |
+| No consent | «Takk likevel» and «Gi telefonen tilbake» |
 
 ## Recruitment message (Norwegian, ready to send)
 
@@ -120,6 +165,7 @@ Drafted by Claude Code for Thomas (2026-11-30); both approve it before it is sen
 - After the consent line, every player is told: "You are player number P_. You can ask to be left out later by giving the number." **With the playtest build**, also: "The game itself records which routes you choose, but not your name. It stays only on the facilitator's laptop and is deleted when the report is written." (Norwegian in "Language" below.)
 - The record is never called anonymous: the facilitator can link a P-number to a person until the report is written.
 - The record is deleted from the phone after each session ("Delete and finish"), and the record files on the laptop when the report is written. The raw JSON is never committed.
+- **Digital test:** a person who says «Nei» to the consent, or has seen the game before, still leaves a minimal record on the laptop (the P-number, whose phone, the phone kind, the browser, the times and why they were not tested; no game and no answers), so the report can list them as excluded. It is deleted with the rest when the report is written.
 
 ## Script (read aloud, then stay silent)
 
@@ -134,7 +180,7 @@ Drafted by Claude Code for Thomas (2026-11-30); both approve it before it is sen
 
 ## Observation sheet (one per player)
 
-The field names are the same as in the report. Filled in on paper; printed sheets are always brought. The playtest build's record is a check, not the source: compare the game facts you saw with the export, and note any difference as a finding. Never correct the sheet silently.
+The field names are the same as in the report. Filled in on paper; printed sheets are always brought. In the digital test the same fields, in the same order, are on the laptop's sheet page (a test compares them with this table). The playtest build's record is a check, not the source: compare the game facts you saw with the export, and note any difference as a finding. Never correct the sheet silently.
 
 | Field | Note |
 |---|---|
