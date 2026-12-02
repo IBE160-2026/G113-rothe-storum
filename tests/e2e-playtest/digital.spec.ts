@@ -121,9 +121,22 @@ test("happy path: consent, UJ-1, Q1–Q4 on the phone, the sheet on the laptop, 
   await page.getByText("London → Roma, fly").click();
   await next(page).click();
 
-  // Q3 and Q4.
+  // Q3a: the open question alone, no options and no «Vet ikke» yet.
   await expect(
     h1(page, "Var noe forvirrende eller vanskelig å finne?"),
+  ).toBeVisible();
+  await layoutOk(page);
+  await expect(page.getByRole("checkbox")).toHaveCount(0);
+  await expect(page.getByText("Kartet", { exact: true })).toHaveCount(0);
+  await expect(
+    page.getByRole("button", { name: "Vet ikke", exact: true }),
+  ).toHaveCount(0);
+  await expect(next(page)).toHaveAttribute("aria-disabled", "true");
+  await page.getByRole("textbox").fill("det var vanskelig å finne kartet");
+  await next(page).click();
+  // Q3b: the ticks categorise the answer just given; then Q4.
+  await expect(
+    h1(page, "Hva handlet det om? Kryss av alt som passer."),
   ).toBeVisible();
   await layoutOk(page);
   await page.getByText("Kartet", { exact: true }).click();
@@ -146,6 +159,7 @@ test("happy path: consent, UJ-1, Q1–Q4 on the phone, the sheet on the laptop, 
   expect(record.answers).toMatchObject({
     q1: "Samle fem stempler og komme hjem",
     sm2b: "yes",
+    q3Open: "det var vanskelig å finne kartet",
     q3: ["map"],
     q4: 4,
     doneAt: expect.any(String),
@@ -166,6 +180,10 @@ test("happy path: consent, UJ-1, Q1–Q4 on the phone, the sheet on the laptop, 
   await expect(
     sheet.getByRole("region", { name: "SM-2b answer (word for word)" }),
   ).toContainText("Ja: London → Rome plane");
+  // Q3: the open answer first, word for word, then the ticks.
+  await expect(
+    sheet.getByRole("region", { name: "Q3 confusing", exact: true }),
+  ).toContainText("Phone: «det var vanskelig å finne kartet» — Kartet");
   // The record's values are text, never inputs.
   await expect(outcome.getByRole("textbox")).toHaveCount(0);
   // The fields are the plan's, in order (AC 13).
@@ -207,6 +225,7 @@ test("happy path: consent, UJ-1, Q1–Q4 on the phone, the sheet on the laptop, 
   expect(out).toContain("SM-2 finished without help: 1 of 1");
   expect(out).toContain("SM-2b answered yes: 1 of 1");
   expect(out).toContain("Answer source: P1 phone");
+  expect(row).toContain("«det var vanskelig å finne kartet» — the map");
   await sheet.close();
 
   // Delete and finish: no record, so no answers, left on the phone.
@@ -266,7 +285,7 @@ test("reload before the game: back on consent, then seen-before; no reload count
   await startGame(page);
 });
 
-test("reload in the questions: Q1–Q2 kept, opens on Q3, reloads unchanged; long text stops at 200", async ({
+test("reload in the questions: Q1–Q2 kept, opens on Q3a, then on Q3b after the open answer, reloads unchanged; long text stops at 200", async ({
   page,
 }) => {
   await handOver(page, { player: "P5" });
@@ -292,6 +311,23 @@ test("reload in the questions: Q1–Q2 kept, opens on Q3, reloads unchanged; lon
   const after = await storedRecord(page);
   expect(after.reloads).toBe(before.reloads);
   expect(after.answers).toEqual({ q1DontKnow: true, sm2b: "no" });
+  // Q3a «nei», saved word for word; a reload then resumes at Q3b.
+  await page.getByRole("textbox").fill("nei");
+  await next(page).click();
+  await expect(
+    h1(page, "Hva handlet det om? Kryss av alt som passer."),
+  ).toBeVisible();
+  await page.reload();
+  await expect(
+    h1(page, "Hva handlet det om? Kryss av alt som passer."),
+  ).toBeVisible();
+  const resumed = await storedRecord(page);
+  expect(resumed.reloads).toBe(before.reloads);
+  expect(resumed.answers).toEqual({
+    q1DontKnow: true,
+    sm2b: "no",
+    q3Open: "nei",
+  });
 });
 
 test("stopped early: Stop session → questions; SM-2b «Ja» needs a ticked leg", async ({
@@ -362,6 +398,9 @@ test("tooling fault: answers taken on paper on the sheet mark the source", async
     .getByRole("textbox", { name: "Q1 goal (No names)" })
     .fill("Reise rundt");
   await sheet.getByLabel("SM-2b yes").check();
+  await sheet
+    .getByRole("textbox", { name: "Q3 open answer, word for word (No names)" })
+    .fill("nei, dagene var litt rare");
   await sheet.getByLabel("the days", { exact: true }).check();
   await sheet.getByLabel("Q4 2").check();
   await sheet
@@ -376,13 +415,21 @@ test("tooling fault: answers taken on paper on the sheet mark the source", async
     .poll(async () => (await sheetFile(sessionId))?.paperAnswers, {
       timeout: 2_000,
     })
-    .toEqual({ q1: "Reise rundt", sm2b: "yes", q3: ["days"], q4: 2 });
+    .toEqual({
+      q1: "Reise rundt",
+      sm2b: "yes",
+      q3Open: "nei, dagene var litt rare",
+      q3: ["days"],
+      q4: 2,
+    });
   await expect
     .poll(async () => (await sheetFile(sessionId))?.help)
     .toBe("none");
   const out = await reportFor(sessionId);
   expect(out).toContain("Answer source: P3 paper");
   expect(out).toContain("«Reise rundt»");
+  // Q3 on paper too: the open answer word for word first, then the category.
+  expect(out).toContain("«nei, dagene var litt rare» — the days");
   await sheet.close();
 });
 
@@ -401,6 +448,8 @@ test("laptop not reachable: the questions and Export still work; Export says Not
   await next(page).click();
   await page.getByText("Vet ikke", { exact: true }).click();
   await next(page).click();
+  await page.getByRole("textbox").fill("nei");
+  await next(page).click();
   await page.getByText("Nei, ingenting", { exact: true }).click();
   await next(page).click();
   await page.getByRole("button", { name: "1", exact: true }).click();
@@ -409,7 +458,7 @@ test("laptop not reachable: the questions and Export still work; Export says Not
   await expect(page.getByText("Not sent: copy the row below")).toBeVisible();
   expect(
     await page.getByRole("textbox", { name: "Players row" }).inputValue(),
-  ).toContain("| «Komme hjem» | don't know (= no) | nothing | 1 |");
+  ).toContain("| «Komme hjem» | don't know (= no) | «nei» — nothing | 1 |");
 });
 
 test("the sheet answers only the laptop with the token: 403 from the phone", async ({

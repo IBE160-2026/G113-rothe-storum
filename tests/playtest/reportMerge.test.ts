@@ -61,6 +61,7 @@ const record = (n: number, player: string, extra: object = {}) => ({
     q1: "Komme hjem",
     sm2b: "yes",
     sm2bLegs: [1],
+    q3Open: "nei",
     q3: ["nothing"],
     q4: 3,
     doneAt: T,
@@ -114,6 +115,8 @@ describe("Story 4.6 part 2 report merge", () => {
     }
     expect(at("Finished without help?")).toBe("yes");
     expect(at("SM-2b (word for word)")).toBe("yes; London → Bergen plane");
+    // Q3: the open answer first, word for word, then the category.
+    expect(at("Q3 confusing")).toBe("«nei» — nothing");
     expect(out).toContain("SM-2 finished without help: 1 of 1");
     expect(out).toContain("SM-2b answered yes: 1 of 1");
     expect(out).toContain("Answer source: P1 phone");
@@ -147,6 +150,7 @@ describe("Story 4.6 part 2 report merge", () => {
         answers: {
           q1DontKnow: true,
           sm2b: "dontKnow",
+          q3Open: "kartet var lite",
           q3: ["map"],
           q4: 2,
           doneAt: T,

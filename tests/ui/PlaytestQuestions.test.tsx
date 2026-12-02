@@ -11,6 +11,7 @@ import {
 } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { toggleQ3 } from "../../src/playtest/Questions";
+import { Q3_OPTIONS } from "../../src/playtest/record";
 
 const KEY = "worldbound.playtest.record";
 const stored = () =>
@@ -230,7 +231,7 @@ describe("Story 4.6 part 2 questions on the phone", () => {
     fireEvent.click(button("Neste"));
     expect(stored().answers).toMatchObject({ sm2b: "yes", sm2bLegs: [2] });
 
-    // A reload after Q2: Q3, with Q1–Q2 kept and no reload counted.
+    // A reload after Q2: Q3a, with Q1–Q2 kept and no reload counted.
     await reload();
     expect(
       await heading("Var noe forvirrende eller vanskelig å finne?"),
@@ -241,8 +242,42 @@ describe("Story 4.6 part 2 questions on the phone", () => {
       sm2b: "yes",
     });
 
-    // Q3: «Nei, ingenting» and the other ticks clear each other.
+    // Q3a: the open question alone. No option is in the DOM before the
+    // player has answered, and there is no «Vet ikke» (decision 3).
+    expect(screen.queryAllByRole("checkbox")).toEqual([]);
+    for (const option of Q3_OPTIONS) {
+      expect(screen.queryByText(option.label)).toBeNull();
+    }
+    expect(screen.queryByRole("button", { name: "Vet ikke" })).toBeNull();
+    const open = screen.getByRole("textbox", {
+      name: "Var noe forvirrende eller vanskelig å finne?",
+    });
+    expect(open).toHaveAttribute("maxLength", "200");
+    expect(open).toHaveAccessibleDescription("Ikke skriv navnet ditt");
+    expect(button("Neste")).toHaveAttribute("aria-disabled", "true");
+    fireEvent.change(open, { target: { value: "   " } });
+    fireEvent.click(button("Neste"));
+    expect(stored().answers.q3Open).toBeUndefined();
+    fireEvent.change(open, {
+      target: { value: " det var vanskelig å finne kartet " },
+    });
+    fireEvent.click(button("Neste"));
+    expect(stored().answers).toMatchObject({
+      q3Open: "det var vanskelig å finne kartet",
+    });
+    expect(stored().answers.q3).toBeUndefined();
+
+    // A reload between Q3a and Q3b resumes at Q3b, the open answer kept.
+    await reload();
+    expect(
+      await heading("Hva handlet det om? Kryss av alt som passer."),
+    ).toBeVisible();
+    expect(stored().reloads).toBe(0);
+    expect(stored().answers.q3Open).toBe("det var vanskelig å finne kartet");
+
+    // Q3b: «Nei, ingenting» and the other ticks clear each other.
     const tick = (name: string) => screen.getByRole("checkbox", { name });
+    expect(screen.getAllByRole("checkbox")).toHaveLength(Q3_OPTIONS.length);
     expect(button("Neste")).toHaveAttribute("aria-disabled", "true");
     fireEvent.click(tick("Kartet"));
     fireEvent.click(tick("Nei, ingenting"));
@@ -257,6 +292,7 @@ describe("Story 4.6 part 2 questions on the phone", () => {
     fireEvent.change(other, { target: { value: "Ikonene" } });
     fireEvent.click(button("Neste"));
     expect(stored().answers).toMatchObject({
+      q3Open: "det var vanskelig å finne kartet",
       q3: ["money", "other"],
       q3Other: "Ikonene",
     });
@@ -288,6 +324,12 @@ describe("Story 4.6 part 2 questions on the phone", () => {
     expect(await heading("Session P2: export")).toBeVisible();
     expect(screen.getByText("«Samle stempler»")).toBeVisible();
     expect(screen.getByText("yes; Copenhagen → Bergen train")).toBeVisible();
+    // Q3: the open answer first, word for word, then the categories.
+    expect(
+      screen.getByText(
+        "«det var vanskelig å finne kartet» — the money, other: «Ikonene»",
+      ),
+    ).toBeVisible();
     fireEvent.click(button("Delete and finish"));
     expect(window.localStorage.getItem(KEY)).toBeNull();
   });
@@ -311,6 +353,29 @@ describe("Story 4.6 part 2 questions on the phone", () => {
     expect(screen.queryByText("Når? Hvilken rute?")).toBeNull();
     fireEvent.click(button("Neste"));
     expect(stored().answers).toEqual({ q1DontKnow: true, sm2b: "yes" });
+  });
+
+  it("Q3a saves «nei» word for word, then Q3b; no «Vet ikke» on Q3a", async () => {
+    window.localStorage.setItem(
+      KEY,
+      JSON.stringify({ ...ENDED, answers: { q1: "x", sm2b: "no" } }),
+    );
+    await renderApp();
+    await heading("Var noe forvirrende eller vanskelig å finne?");
+    expect(screen.queryByRole("button", { name: "Vet ikke" })).toBeNull();
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "nei" } });
+    fireEvent.click(button("Neste"));
+    expect(stored().answers).toEqual({ q1: "x", sm2b: "no", q3Open: "nei" });
+    await heading("Hva handlet det om? Kryss av alt som passer.");
+    fireEvent.click(screen.getByRole("checkbox", { name: "Nei, ingenting" }));
+    fireEvent.click(button("Neste"));
+    expect(stored().answers).toEqual({
+      q1: "x",
+      sm2b: "no",
+      q3Open: "nei",
+      q3: ["nothing"],
+    });
+    expect(await heading("Hvor gjerne ville du spilt igjen?")).toBeVisible();
   });
 
   it("Q3 rule as a function: «Nei, ingenting» stands alone", () => {

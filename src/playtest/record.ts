@@ -4,8 +4,8 @@
 // (tools/playtest/report.ts), so all three check the same shape.
 // Never recorded: the traveller name, the user-agent or phone model, IP or
 // location (spec-4-6 → Boundaries). Free text is recorded only in the
-// player's answers after the game (Q1 and Q3 «Annet», at most 200 characters
-// each) and in the facilitator's sheet on the laptop; it never leaves the
+// player's answers after the game (Q1, the Q3 open answer and Q3 «Annet», at
+// most 200 characters each) and in the facilitator's sheet on the laptop; it never leaves the
 // laptop and is deleted with the records (spec-4-6-digital-playtest, P6).
 //
 // Part 2 (spec-4-6-digital-playtest): the consent, the questions after the
@@ -83,7 +83,10 @@ export function appendEvents<E extends { type: string }>(
   return next;
 }
 
-/** Free text: one line, at most 200 characters (Q1, Q3 «Annet», sheet notes). */
+/**
+ * Free text: one line, at most 200 characters (Q1, the Q3 open answer,
+ * Q3 «Annet», sheet notes).
+ */
 export const MAX_TEXT = 200;
 const oneLine = z
   .string()
@@ -109,7 +112,11 @@ export const STOP_REASON_TEXT: Record<StopReason, string> = {
   bug: "bug or crash",
 };
 
-/** Q3 «Var noe forvirrende eller vanskelig å finne?»: the ticks, in order. */
+/**
+ * Q3b: the ticks, in order. They only categorise the open answer to
+ * «Var noe forvirrende eller vanskelig å finne?» (Q3a, `q3Open`), and are
+ * shown only after it (Thomas, decision 3).
+ */
 export const Q3_OPTIONS = [
   { id: "nothing", label: "Nei, ingenting", english: "nothing" },
   { id: "map", label: "Kartet", english: "the map" },
@@ -144,6 +151,9 @@ export const answersSchema = z
     sm2b: z.enum(["yes", "no", "dontKnow"]).optional(),
     /** After «Ja»: indices of the leg events in `events` that were ticked. */
     sm2bLegs: z.array(whole.nonnegative()).max(MAX_EVENTS).optional(),
+    /** Q3a, asked open first: the player's answer word for word, «nei» too. */
+    q3Open: oneLine.optional(),
+    /** Q3b: the categories, ticked after the open answer. */
     q3: z.array(z.enum(q3Ids)).min(1).max(q3Ids.length).optional(),
     q3Other: oneLine.optional(),
     q4: whole.min(1).max(5).optional(),
@@ -213,6 +223,12 @@ export const playtestRecordSchema = z
     (r) =>
       (r.answers?.sm2bLegs ?? []).every((i) => r.events[i]?.type === "leg"),
     "sm2bLegs must point at leg events",
+  )
+  // On the phone the tick list comes only after the open Q3 answer (Q3a →
+  // Q3b, Thomas, decision 3). Paper answers on the sheet may hold ticks alone.
+  .refine(
+    (r) => r.answers?.q3 === undefined || r.answers.q3Open !== undefined,
+    "q3 only after q3Open",
   );
 
 export type PlaytestRecord = z.infer<typeof playtestRecordSchema>;
@@ -417,6 +433,9 @@ export function mergedAnswers(
   const groups = [
     ["q1", "q1DontKnow"],
     ["sm2b", "sm2bLegs"],
+    // Its own group: a fault between Q3a and Q3b keeps the phone's open
+    // answer and takes the ticks from paper.
+    ["q3Open"],
     ["q3", "q3Other"],
     ["q4"],
   ] as const;
@@ -515,6 +534,30 @@ function withNote(text: string, extra: string | undefined): string {
   return extra ? `${text} (${extra})` : text;
 }
 
+/**
+ * Q3 for the report and the facilitator's screens: the open answer first,
+ * word for word in «», then the categories, e.g.
+ * «det var vanskelig å finne kartet» — the map. Without an open answer
+ * (paper, or an older record) only the categories. `label` picks the
+ * English text (report, Export) or the Norwegian one (the sheet).
+ */
+export function q3Text(
+  answers: PlaytestAnswers,
+  label: "english" | "label" = "english",
+): string {
+  const categories = (answers.q3 ?? [])
+    .map((id) => {
+      const option = Q3_OPTIONS.find((o) => o.id === id);
+      const text = option?.[label] ?? id;
+      return id === "other" && answers.q3Other
+        ? `${text}: «${answers.q3Other}»`
+        : text;
+    })
+    .join(", ");
+  const open = answers.q3Open ? `«${answers.q3Open}»` : "";
+  return [open, categories].filter(Boolean).join(" — ");
+}
+
 /** The answer columns, from the phone or the paper answers. */
 function answerColumns(
   record: PlaytestRecord,
@@ -538,14 +581,7 @@ function answerColumns(
     sm2b = legs.length ? `yes; ${legs.join(", ")}` : "yes";
   } else if (answers.sm2b === "no") sm2b = "no";
   else if (answers.sm2b === "dontKnow") sm2b = "don't know (= no)";
-  const q3 = (answers.q3 ?? [])
-    .map((id) => {
-      const english = Q3_OPTIONS.find((o) => o.id === id)?.english ?? id;
-      return id === "other" && answers.q3Other
-        ? `${english}: «${answers.q3Other}»`
-        : english;
-    })
-    .join(", ");
+  const q3 = q3Text(answers);
   return {
     "Q1 goal understood": q1,
     "SM-2b (word for word)": sm2b,

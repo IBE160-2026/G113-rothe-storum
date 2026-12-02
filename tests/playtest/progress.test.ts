@@ -55,6 +55,7 @@ describe("Story 4.6 part 2 resume logic", () => {
       answers: {
         q1: "x",
         sm2b: "no" as const,
+        q3Open: "nei",
         q3: ["nothing" as const],
         q4: 2,
         doneAt: T,
@@ -86,7 +87,14 @@ describe("Story 4.6 part 2 resume logic", () => {
   it("the next question follows the plan's order", () => {
     expect(nextQuestion(undefined)).toBe(1);
     expect(nextQuestion({ q1DontKnow: true })).toBe(2);
-    expect(nextQuestion({ q1: "x", sm2b: "yes", sm2bLegs: [] })).toBe(3);
+    expect(nextQuestion({ q1: "x", sm2b: "yes", sm2bLegs: [] })).toBe("3a");
+    // A reload between Q3a and Q3b resumes at Q3b (the ticks).
+    expect(nextQuestion({ q1: "x", sm2b: "no", q3Open: "nei" })).toBe("3b");
+    expect(
+      nextQuestion({ q1: "x", sm2b: "no", q3Open: "kartet", q3: ["map"] }),
+    ).toBe(4);
+    // Ticks without an open answer (the phone record's schema rejects this,
+    // so only the bare function sees it) still move on to Q4.
     expect(nextQuestion({ q1: "x", sm2b: "no", q3: ["map"] })).toBe(4);
     expect(
       nextQuestion({ q1: "x", sm2b: "no", q3: ["map"], q4: 5, doneAt: T }),

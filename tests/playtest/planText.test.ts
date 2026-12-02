@@ -35,6 +35,8 @@ describe("Story 4.6 part 2 plan wording", () => {
       ['3. "Was anything', [T.q3]],
       ['4. "How much', [T.q4]],
       ["Buttons", [T.yes, T.no, T.dontKnow, T.next]],
+      ["Q3a", [T.q3]],
+      ["Q3b heading", [T.q3Categorise]],
       ["Q3 ticks", Q3_OPTIONS.map((o) => o.label)],
       ["Q4 scale", [T.q4Low, T.q4High]],
       ["Under each free-text field", [T.noName]],
@@ -64,6 +66,18 @@ describe("Story 4.6 part 2 plan wording", () => {
     expect(language).toContain(`| Consent line | «${PHONE_TEXT.consent}» |`);
     expect(language).toContain(
       "«Svarene dine på spørsmålene etter spillet lagres bare på testlederens maskin og slettes når rapporten er skrevet.»",
+    );
+  });
+
+  it("decision 3: Q3 is asked open first, the list only afterwards", () => {
+    const language = section("Language");
+    const at = (start: string) =>
+      language.split("\n").findIndex((l) => l.startsWith(`| ${start}`));
+    expect(at("Q3a")).toBeGreaterThan(-1);
+    expect(at("Q3a")).toBeLessThan(at("Q3b heading"));
+    expect(at("Q3b heading")).toBeLessThan(at("Q3 ticks"));
+    expect(section("Digital protocol")).toContain(
+      "Read each question aloud, unchanged, from the screen",
     );
   });
 

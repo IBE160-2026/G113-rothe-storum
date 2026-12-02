@@ -140,6 +140,7 @@ describe("Story 4.6 playtest gate and Setup", () => {
         answers: {
           q1DontKnow: true,
           sm2b: "no",
+          q3Open: "nei",
           q3: ["nothing"],
           q4: 3,
           doneAt: "2026-12-03T10:22:00.000Z",

@@ -28,6 +28,7 @@ import {
   parseSheet,
   playersRow,
   Q3_OPTIONS,
+  q3Text,
   SCREENS,
   SCREEN_TEXT,
   SESSIONS_PATH,
@@ -246,10 +247,9 @@ function PhoneAnswer({
         : a.sm2b === "no"
           ? "Nei"
           : "Vet ikke (counts as no)";
-  } else if (question === 3 && a.q3) {
-    text =
-      a.q3.map((id) => Q3_OPTIONS.find((o) => o.id === id)?.label).join(", ") +
-      (a.q3Other ? ` («${a.q3Other}»)` : "");
+  } else if (question === 3 && (a.q3 || a.q3Open)) {
+    // The open answer first, word for word, then the ticks (decision 3).
+    text = q3Text(a, "label");
   } else if (question === 4 && a.q4 !== undefined) {
     text = String(a.q4);
   }
@@ -343,8 +343,21 @@ function PaperAnswers({
           ))}
         </fieldset>
       )}
+      <label className={styles.note}>
+        <span>
+          Q3 open answer, word for word{" "}
+          <span className={styles.muted}>(No names)</span>
+        </span>
+        <input
+          type="text"
+          autoComplete="off"
+          maxLength={MAX_TEXT}
+          value={a.q3Open ?? ""}
+          onChange={(e) => set({ q3Open: clean(e.target.value) || undefined })}
+        />
+      </label>
       <fieldset className={styles.fieldset}>
-        <legend>Q3 confusing (paper)</legend>
+        <legend>Q3 categories (paper, after the open answer)</legend>
         {Q3_OPTIONS.map((o) => (
           <label key={o.id} className={styles.choice}>
             <input

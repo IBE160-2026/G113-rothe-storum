@@ -136,6 +136,9 @@ export async function toExport(page: Page) {
   await page.getByRole("button", { name: "Vet ikke", exact: true }).click();
   await page.getByText("Nei", { exact: true }).click();
   await page.getByRole("button", { name: "Neste" }).click();
+  // Q3a open, then the Q3b ticks.
+  await page.getByRole("textbox").fill("nei");
+  await page.getByRole("button", { name: "Neste" }).click();
   await page.getByText("Nei, ingenting", { exact: true }).click();
   await page.getByRole("button", { name: "Neste" }).click();
   await page.getByRole("button", { name: "3", exact: true }).click();

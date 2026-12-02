@@ -10,6 +10,7 @@ import {
   parseSheet,
   PLAYERS_COLUMNS,
   playersRow,
+  q3Text,
   SCREENS,
   type PlaytestEvent,
   type PlaytestRecord,
@@ -78,6 +79,7 @@ describe("Story 4.6 part 2 answers schema", () => {
           q1: "Samle stempler og komme hjem",
           sm2b: "yes",
           sm2bLegs: [0, 2],
+          q3Open: "Det var vanskelig å finne kartet",
           q3: ["map", "other"],
           q3Other: "Kartet var lite",
           q4: 4,
@@ -104,6 +106,13 @@ describe("Story 4.6 part 2 answers schema", () => {
     expect(with_({ q3: ["nothing", "map"] })).toBeNull();
     expect(with_({ q3: [] })).toBeNull();
     expect(with_({ q3: ["map"], q3Other: "x" })).toBeNull();
+    // Q3a before Q3b: the open answer alone is fine, ticks need it first.
+    expect(with_({ q3Open: "nei" })).not.toBeNull();
+    expect(with_({ q3: ["map"] })).toBeNull();
+    expect(with_({ q3Open: "kartet", q3: ["map"] })).not.toBeNull();
+    expect(with_({ q3Open: "" })).toBeNull();
+    expect(with_({ q3Open: "x".repeat(201) })).toBeNull();
+    expect(with_({ q3Open: "line\nbreak" })).toBeNull();
     // Legs only after yes, and only indices of leg events.
     expect(with_({ sm2b: "no", sm2bLegs: [0] })).toBeNull();
     expect(with_({ sm2b: "yes", sm2bLegs: [1] })).toBeNull();
@@ -133,6 +142,7 @@ describe("Story 4.6 part 2 answers schema", () => {
         q1: '"'.repeat(200),
         sm2b: "yes",
         sm2bLegs: events.map((_, i) => i),
+        q3Open: '"'.repeat(200),
         q3: ["map", "travelChoice", "money", "days", "cityDay", "other"],
         q3Other: "\\".repeat(200),
         q4: 5,
@@ -215,6 +225,7 @@ describe("Story 4.6 part 2 merged Players row", () => {
         q1: "Samle stempler",
         sm2b: "yes",
         sm2bLegs: [2],
+        q3Open: "det var vanskelig å finne kartet",
         q3: ["map", "other"],
         q3Other: "Knappen",
         q4: 4,
@@ -240,7 +251,11 @@ describe("Story 4.6 part 2 merged Players row", () => {
     expect(at(row, "SM-2b (word for word)")).toBe(
       "yes; Copenhagen → Bergen plane",
     );
-    expect(at(row, "Q3 confusing")).toBe("the map, other: «Knappen»");
+    // The open answer first, word for word, then the categories.
+    expect(at(row, "Q3 confusing")).toBe(
+      "«det var vanskelig å finne kartet» — the map, other: «Knappen»",
+    );
+    expect(parseRecord(record)).not.toBeNull();
     expect(at(row, "Q4 play again (1–5)")).toBe("4");
   });
 
@@ -252,6 +267,7 @@ describe("Story 4.6 part 2 merged Players row", () => {
       answers: {
         q1DontKnow: true,
         sm2b: "dontKnow",
+        q3Open: "nei",
         q3: ["nothing"],
         q4: 1,
         doneAt: T,
@@ -271,6 +287,18 @@ describe("Story 4.6 part 2 merged Players row", () => {
     );
     expect(at(row, "Q1 goal understood")).toBe("don't know (not understood)");
     expect(at(row, "SM-2b (word for word)")).toBe("don't know (= no)");
+    expect(at(row, "Q3 confusing")).toBe("«nei» — nothing");
+  });
+
+  it("Q3 without an open answer (paper) prints only the categories", () => {
+    expect(q3Text({ q3: ["map", "other"], q3Other: "Knappen" })).toBe(
+      "the map, other: «Knappen»",
+    );
+    expect(q3Text({ q3Open: "kartet" })).toBe("«kartet»");
+    expect(q3Text({ q3Open: "kartet", q3: ["map"] }, "label")).toBe(
+      "«kartet» — Kartet",
+    );
+    expect(q3Text({})).toBe("");
   });
 
   it("paper answers fill only what the phone lacks, and the source says so", () => {
@@ -293,5 +321,28 @@ describe("Story 4.6 part 2 merged Players row", () => {
     expect(mergedAnswers({ ...RECORD }, sheet).source).toBe("paper");
     expect(mergedAnswers(record, null).source).toBe("phone");
     expect(mergedAnswers({ ...RECORD }, null).source).toBe("none");
+  });
+
+  it("a fault between Q3a and Q3b: the phone's open answer, the paper's ticks", () => {
+    const record: PlaytestRecord = {
+      ...RECORD,
+      answers: { q1: "Komme hjem", sm2b: "no", q3Open: "kartet" },
+    };
+    const sheet: PlaytestSheet = {
+      ...SHEET,
+      paperAnswers: { q3: ["map"], q4: 3 },
+    };
+    const { answers, source } = mergedAnswers(record, sheet);
+    expect(answers).toEqual({
+      q1: "Komme hjem",
+      sm2b: "no",
+      q3Open: "kartet",
+      q3: ["map"],
+      q4: 3,
+    });
+    expect(source).toBe("phone + paper");
+    expect(at(playersRow(record, names, sheet), "Q3 confusing")).toBe(
+      "«kartet» — the map",
+    );
   });
 });

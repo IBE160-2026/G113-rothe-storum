@@ -69,7 +69,7 @@ Decided by Christian on 2026-12-02 (`spec-4-6-digital-playtest.md`), approved in
 4. The phone asks «Har du sett eller spilt Worldbound før?»; the player taps. **Ja → «Takk!»**, take the phone back: not tested (find another player).
 5. Read the script word for word, then stay silent. The rules for help, "What would you try?" and the clock are as on the paper card (steps 5–7). The sheet on the laptop shows the time since the journey started and since the last event; the second is a hint only (not-allowed taps are events, not progress).
 6. **To stop early** (asked to stop, 3 minutes without progress, 25 minutes, a bug or crash): tap the small ■ in the bottom-left corner of the phone, choose why, and tap "Stop → questions". Every player gets the questions, also one who stopped.
-7. After the game ("New journey" on the Journey summary): the player answers Q1–Q4 on the phone, one per screen, with no way back. Each answer is saved and sent to the laptop at once. Then «Takk!» and «Gi telefonen tilbake».
+7. After the game ("New journey" on the Journey summary): the player answers Q1–Q4 on the phone, one per screen, with no way back. **Read each question aloud, unchanged, from the screen, then stay silent while the player answers on the phone** (Thomas, decision 1, on #137). Q3 is asked **open first**: «Var noe forvirrende eller vanskelig å finne?» alone, and the player's answer is recorded word for word (also «nei»). Only after «Neste» does the tick list come, to categorise the answer just given; the options are never read out or shown before it (Thomas, decision 3). Each answer is saved and sent to the laptop at once. Then «Takk!» and «Gi telefonen tilbake».
 8. Fill in the sheet on the laptop (it saves every change), tick "matches what I saw on the summary" or write the difference, open Export on the phone, check it, then **Delete and finish**.
 
 ### Counting rules for the digital test
@@ -84,7 +84,7 @@ These replace the paper rules where they differ; both renew their confirmation b
 | A fault in the playtest tooling (the record, the questions on the phone or the laptop sheet) | the facilitator **finishes that session on paper** (the questions aloud from the card, the observations on a printed sheet), and the session **stays valid**. On the sheet, "Answers taken on paper" marks the source. It is discarded only if it cannot be finished on paper either. This replaces the "playtest build fails" row above. |
 | Consent «Nei», or seen before «Ja» | not tested, not one of the five (the report lists them as excluded) |
 
-**Free text** is only in Q1 (one line, at most 200 characters), Q3 «Annet» (optional) and the laptop's optional notes, each marked «Ikke skriv navnet ditt» or "No names". It stays on the laptop and is deleted with the records once the report is written. **Before the report quotes Q1 or «Annet», the facilitator checks them for names** and removes any.
+**Free text** is only in Q1 (one line, at most 200 characters), the Q3 open answer (one line, at most 200 characters), Q3 «Annet» (optional) and the laptop's optional notes, each marked «Ikke skriv navnet ditt» or "No names". It stays on the laptop and is deleted with the records once the report is written. **Before the report quotes Q1, the Q3 open answer or «Annet», the facilitator checks them for names** and removes any.
 
 ## When to run it
 
@@ -133,7 +133,7 @@ The players are expected to speak Norwegian. The game itself stays in English (t
 | "What would you try?" | «Hva ville du prøvd?» |
 | 1. "What was the goal of the game?" | «Hva var målet med spillet?» |
 | 2. SM-2b | «Valgte du minst én gang en raskere og dyrere (eller tregere og billigere) transportmåte på grunn av dagene?» — ja / nei / vet ikke (= nei). Etter et ja: «Når? Hvilken rute?» |
-| 3. "Was anything confusing or hard to find?" | «Var noe forvirrende eller vanskelig å finne?» |
+| 3. "Was anything confusing or hard to find?" (asked open first; the answer is written down word for word) | «Var noe forvirrende eller vanskelig å finne?» (åpent spørsmål; i den digitale testen brukes listen under bare etterpå, til å kategorisere svaret) |
 | 4. "How much did you want to play again?" | «Hvor gjerne ville du spilt igjen?» 1 (ikke i det hele tatt) – 5 (veldig gjerne) |
 
 **On the phone (digital test).** The player reads these on the phone; the facilitator's notes, such as "(= nei)", are never shown. A test checks that the phone's strings are the ones in this section.
@@ -141,7 +141,9 @@ The players are expected to speak Norwegian. The game itself stays in English (t
 | English (source) | Norwegian (on the phone) |
 |---|---|
 | Buttons | «Ja» · «Nei» · «Vet ikke» · «Neste» |
-| Q3 ticks (several allowed; "Nothing" clears the others) | «Nei, ingenting» · «Kartet» · «Reisevalg (pris og dager)» · «Pengene» · «Dagene» · «Bydagen» · «Stemplene» · «Ringe hjem» · «Knappene / hvor jeg skulle trykke» · «Annet» (optional text) |
+| Q3a, alone on its screen (one line of free text, saved word for word; no "don't know" button; the options are not shown yet) | «Var noe forvirrende eller vanskelig å finne?» |
+| Q3b heading, only after the open answer, above the ticks | «Hva handlet det om? Kryss av alt som passer.» |
+| Q3 ticks (Q3b: only to categorise the open answer; several allowed; "Nothing" clears the others) | «Nei, ingenting» · «Kartet» · «Reisevalg (pris og dager)» · «Pengene» · «Dagene» · «Bydagen» · «Stemplene» · «Ringe hjem» · «Knappene / hvor jeg skulle trykke» · «Annet» (optional text) |
 | Q4 scale, as buttons 1–5 | 1 = «ikke i det hele tatt», 5 = «veldig gjerne» |
 | Under each free-text field | «Ikke skriv navnet ditt» |
 | After the questions, or seen before | «Takk!» and «Gi telefonen tilbake» |

@@ -17,7 +17,10 @@ export const PHONE_TEXT = {
   q1: "Hva var målet med spillet?",
   q2: "Valgte du minst én gang en raskere og dyrere (eller tregere og billigere) transportmåte på grunn av dagene?",
   q2When: "Når? Hvilken rute?",
+  /** Q3a: asked open first; the tick list is not shown before the answer. */
   q3: "Var noe forvirrende eller vanskelig å finne?",
+  /** Q3b: the tick list, only to categorise the answer just given. */
+  q3Categorise: "Hva handlet det om? Kryss av alt som passer.",
   q4: "Hvor gjerne ville du spilt igjen?",
   q4Low: "ikke i det hele tatt",
   q4High: "veldig gjerne",

@@ -8,16 +8,24 @@
 // shows the facilitator's Export to the player.
 import type { PlaytestAnswers, PlaytestRecord } from "./record";
 
-export type Question = 1 | 2 | 3 | 4;
+/**
+ * Q3 is asked in two steps (Thomas, decision 3): "3a" is the open question
+ * in the player's own words, "3b" the tick list that only categorises it.
+ */
+export type Question = 1 | 2 | "3a" | "3b" | 4;
 
-/** The next unanswered question, or null when all four are answered. */
+/**
+ * The next unanswered question, or null when all four are answered. A
+ * reload between Q3a and Q3b (q3Open set, q3 not) resumes at Q3b.
+ */
 export function nextQuestion(
   answers: PlaytestAnswers | undefined,
 ): Question | null {
   const a = answers ?? {};
   if (a.q1 === undefined && !a.q1DontKnow) return 1;
   if (a.sm2b === undefined) return 2;
-  if (a.q3 === undefined) return 3;
+  if (a.q3 === undefined && a.q3Open === undefined) return "3a";
+  if (a.q3 === undefined) return "3b";
   if (a.q4 === undefined || a.doneAt === undefined) return 4;
   return null;
 }

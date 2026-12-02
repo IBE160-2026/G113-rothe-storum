@@ -43,7 +43,7 @@ import type { Content } from "../rules/types";
 import controls from "../ui/styles/controls.module.css";
 import {
   PLAYERS,
-  Q3_OPTIONS,
+  q3Text,
   STOP_REASONS,
   STOP_REASON_TEXT,
   appendEvents,
@@ -319,11 +319,7 @@ function AnswersList({
         : a.sm2b === "dontKnow"
           ? "don't know (= no)"
           : "not answered";
-  const q3 = a.q3
-    ? a.q3
-        .map((id) => Q3_OPTIONS.find((o) => o.id === id)?.english ?? id)
-        .join(", ") + (a.q3Other ? ` («${a.q3Other}»)` : "")
-    : "not answered";
+  const q3 = a.q3 || a.q3Open ? q3Text(a) : "not answered";
   return (
     <dl className={styles.answers} aria-label="Answers">
       {record.stoppedEarly && (

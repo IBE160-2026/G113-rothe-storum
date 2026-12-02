@@ -1,8 +1,11 @@
 // Story 4.6 part 2 (spec-4-6-digital-playtest): the four questions after the
 // game, answered by the player on the phone, in Norwegian, one per screen and
-// in the plan's order (Q1 goal → Q2 SM-2b → Q3 → Q4), with no way back. Each
-// answer is handed to `onAnswer` as soon as it is given, and the shell saves
-// and sends it. Free text only in Q1 and in Q3 «Annet», each at most 200
+// in the plan's order (Q1 goal → Q2 SM-2b → Q3a → Q3b → Q4), with no way
+// back. Each answer is handed to `onAnswer` as soon as it is given, and the
+// shell saves and sends it. Q3 is asked open first (Q3a, the player's words,
+// recorded word for word); the tick list (Q3b) comes only after and only
+// categorises that answer, so the options are never shown before it (Thomas,
+// decision 3). Free text only in Q1, Q3a and Q3 «Annet», each at most 200
 // characters and marked «Ikke skriv navnet ditt». The player never sees the
 // facilitator's notes, such as "(= nei)" (P11).
 import { useId, useState } from "react";
@@ -37,7 +40,19 @@ function Next({ ready, onNext }: { ready: boolean; onNext: () => void }) {
   );
 }
 
-function Q1({ onAnswer }: { onAnswer: (patch: Patch) => void }) {
+/**
+ * An open question with one line of free text (Q1 and Q3a). «Neste» once the
+ * trimmed text is not empty; «Vet ikke» only when `onDontKnow` is given.
+ */
+function OpenQuestion({
+  question,
+  onText,
+  onDontKnow,
+}: {
+  question: string;
+  onText: (answer: string) => void;
+  onDontKnow?: () => void;
+}) {
   const [text, setText] = useState("");
   const headingId = useId();
   const hintId = useId();
@@ -45,7 +60,7 @@ function Q1({ onAnswer }: { onAnswer: (patch: Patch) => void }) {
   return (
     <>
       <div id={headingId}>
-        <PhoneHeading>{T.q1}</PhoneHeading>
+        <PhoneHeading>{question}</PhoneHeading>
       </div>
       <input
         className={styles.input}
@@ -60,23 +75,42 @@ function Q1({ onAnswer }: { onAnswer: (patch: Patch) => void }) {
         value={text}
         onChange={(e) => setText(e.target.value.replace(/\p{Cc}/gu, " "))}
         onKeyDown={(e) => {
-          if (e.key === "Enter" && answer) onAnswer({ q1: answer });
+          if (e.key === "Enter" && answer) onText(answer);
         }}
       />
       <p id={hintId} className={styles.hint}>
         {T.noName}
       </p>
       <div className={styles.actions}>
-        <Next ready={answer !== ""} onNext={() => onAnswer({ q1: answer })} />
-        <button
-          type="button"
-          className={styles.secondary}
-          onClick={() => onAnswer({ q1DontKnow: true })}
-        >
-          {T.dontKnow}
-        </button>
+        <Next ready={answer !== ""} onNext={() => onText(answer)} />
+        {onDontKnow && (
+          <button
+            type="button"
+            className={styles.secondary}
+            onClick={onDontKnow}
+          >
+            {T.dontKnow}
+          </button>
+        )}
       </div>
     </>
+  );
+}
+
+function Q1({ onAnswer }: { onAnswer: (patch: Patch) => void }) {
+  return (
+    <OpenQuestion
+      question={T.q1}
+      onText={(q1) => onAnswer({ q1 })}
+      onDontKnow={() => onAnswer({ q1DontKnow: true })}
+    />
+  );
+}
+
+/** Q3a: the open question alone, with no «Vet ikke» and no options. */
+function Q3Open({ onAnswer }: { onAnswer: (patch: Patch) => void }) {
+  return (
+    <OpenQuestion question={T.q3} onText={(q3Open) => onAnswer({ q3Open })} />
   );
 }
 
@@ -174,7 +208,8 @@ export function toggleQ3(
   return Q3_OPTIONS.map((o) => o.id).filter((o) => next.includes(o));
 }
 
-function Q3({ onAnswer }: { onAnswer: (patch: Patch) => void }) {
+/** Q3b: the tick list, after the open answer, to categorise it. */
+function Q3Ticks({ onAnswer }: { onAnswer: (patch: Patch) => void }) {
   const [ticks, setTicks] = useState<Q3Option[]>([]);
   const [other, setOther] = useState("");
   const hintId = useId();
@@ -183,7 +218,7 @@ function Q3({ onAnswer }: { onAnswer: (patch: Patch) => void }) {
     <>
       <fieldset className={styles.fieldset}>
         <legend className={styles.legend}>
-          <PhoneHeading>{T.q3}</PhoneHeading>
+          <PhoneHeading>{T.q3Categorise}</PhoneHeading>
         </legend>
         <div className={styles.list}>
           {Q3_OPTIONS.map((o) => (
@@ -291,7 +326,8 @@ export function Questions({
       {step === 2 && (
         <Q2 record={record} placeName={placeName} onAnswer={onAnswer} />
       )}
-      {step === 3 && <Q3 onAnswer={onAnswer} />}
+      {step === "3a" && <Q3Open onAnswer={onAnswer} />}
+      {step === "3b" && <Q3Ticks onAnswer={onAnswer} />}
       {step === 4 && <Q4 onAnswer={onAnswer} />}
     </main>
   );
