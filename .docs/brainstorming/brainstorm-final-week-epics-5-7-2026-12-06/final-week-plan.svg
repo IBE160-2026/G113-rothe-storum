@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 900" width="1400" height="900" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d">
+<title id="t">Worldbound final-week plan, 6 to 15 December 2026</title>
+<desc id="d">Day-by-day plan for Christian and Thomas with four review stops, three shippable editions and the goal of an online edition on 15 December, plus the MoSCoW scope and the review rule.</desc>
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#553c9a"/></marker></defs>
+<rect width="1400" height="900" fill="#fdfbf7"/>
+<text x="30" y="44" font-size="26" font-weight="700" fill="#1a202c">Worldbound: the final week</text>
+<text x="30" y="70" font-size="15" fill="#4a5568">From finished core to an online edition · 6–15 December 2026 · proposed 2026-12-06, to be agreed by Christian and Thomas</text>
+<rect x="170" y="90" width="120" height="590" fill="#edf2f7"/>
+<text x="230.0" y="112" font-size="14" font-weight="700" text-anchor="middle" fill="#2d3748">Sun 6</text>
+<rect x="290" y="90" width="120" height="590" fill="#f7fafc"/>
+<text x="350.0" y="112" font-size="14" font-weight="700" text-anchor="middle" fill="#2d3748">Mon 7</text>
+<rect x="410" y="90" width="120" height="590" fill="#edf2f7"/>
+<text x="470.0" y="112" font-size="14" font-weight="700" text-anchor="middle" fill="#2d3748">Tue 8</text>
+<rect x="530" y="90" width="120" height="590" fill="#f7fafc"/>
+<text x="590.0" y="112" font-size="14" font-weight="700" text-anchor="middle" fill="#2d3748">Wed 9</text>
+<rect x="650" y="90" width="120" height="590" fill="#edf2f7"/>
+<text x="710.0" y="112" font-size="14" font-weight="700" text-anchor="middle" fill="#2d3748">Thu 10</text>
+<rect x="770" y="90" width="120" height="590" fill="#f7fafc"/>
+<text x="830.0" y="112" font-size="14" font-weight="700" text-anchor="middle" fill="#2d3748">Fri 11</text>
+<rect x="890" y="90" width="120" height="590" fill="#edf2f7"/>
+<text x="950.0" y="112" font-size="14" font-weight="700" text-anchor="middle" fill="#2d3748">Sat 12</text>
+<rect x="1010" y="90" width="120" height="590" fill="#f7fafc"/>
+<text x="1070.0" y="112" font-size="14" font-weight="700" text-anchor="middle" fill="#2d3748">Sun 13</text>
+<rect x="1130" y="90" width="120" height="590" fill="#edf2f7"/>
+<text x="1190.0" y="112" font-size="14" font-weight="700" text-anchor="middle" fill="#2d3748">Mon 14</text>
+<rect x="1250" y="90" width="120" height="590" fill="#f7fafc"/>
+<text x="1310.0" y="112" font-size="14" font-weight="700" text-anchor="middle" fill="#2d3748">Tue 15</text>
+<rect x="20" y="124" width="140" height="118" rx="8" fill="#2b6cb0"/>
+<text x="90" y="179.0" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">Christian</text>
+<text x="90" y="199.0" font-size="11" text-anchor="middle" fill="#fff">content · UI · autosave</text>
+<rect x="175" y="124" width="110" height="118" rx="6" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1"/>
+<text x="183" y="144" font-size="12" fill="#1a202c">Send the plan</text>
+<rect x="295" y="124" width="110" height="118" rx="6" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1"/>
+<text x="303" y="144" font-size="12" fill="#1a202c">Decision record</text>
+<text x="303" y="160" font-size="12" fill="#1a202c">6.1 spec</text>
+<text x="303" y="176" font-size="12" fill="#1a202c">Icon style test</text>
+<text x="303" y="192" font-size="12" fill="#1a202c">Qs Copenhagen,</text>
+<text x="303" y="208" font-size="12" fill="#1a202c">Paris</text>
+<text x="303" y="224" font-size="12" fill="#1a202c">Check Pages</text>
+<rect x="415" y="124" width="110" height="118" rx="6" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1"/>
+<text x="423" y="144" font-size="12" fill="#1a202c">Autosave rules</text>
+<text x="423" y="160" font-size="12" fill="#1a202c">+ storage, tests</text>
+<text x="423" y="176" font-size="12" fill="#1a202c">Qs London, Rome</text>
+<rect x="535" y="124" width="110" height="118" rx="6" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1"/>
+<text x="543" y="144" font-size="12" fill="#1a202c">Autosave UI</text>
+<text x="543" y="160" font-size="12" fill="#1a202c">+ e2e tests</text>
+<text x="543" y="176" font-size="12" fill="#1a202c">Pages workflow</text>
+<text x="543" y="192" font-size="12" fill="#1a202c">PR v1.0-core</text>
+<rect x="655" y="124" width="110" height="118" rx="6" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1"/>
+<text x="663" y="144" font-size="12" fill="#1a202c">Review 5.1</text>
+<text x="663" y="160" font-size="12" fill="#1a202c">Quiz screen 5.3</text>
+<text x="663" y="176" font-size="12" fill="#1a202c">Qs Istanbul,</text>
+<text x="663" y="192" font-size="12" fill="#1a202c">New York</text>
+<rect x="775" y="124" width="110" height="118" rx="6" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1"/>
+<text x="783" y="144" font-size="12" fill="#1a202c">PR Work batch 1</text>
+<text x="783" y="160" font-size="12" fill="#1a202c">Qs Tokyo,</text>
+<text x="783" y="176" font-size="12" fill="#1a202c">Sydney</text>
+<rect x="895" y="124" width="110" height="118" rx="6" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1"/>
+<text x="903" y="144" font-size="12" fill="#1a202c">PR Work batch 2</text>
+<text x="903" y="160" font-size="12" fill="#1a202c">Sounds if time</text>
+<rect x="1015" y="124" width="110" height="118" rx="6" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1"/>
+<text x="1023" y="144" font-size="12" fill="#1a202c">Reflection</text>
+<text x="1023" y="160" font-size="12" fill="#1a202c">report</text>
+<text x="1023" y="176" font-size="12" fill="#1a202c">README, docs</text>
+<rect x="1135" y="124" width="110" height="118" rx="6" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1"/>
+<text x="1143" y="144" font-size="12" fill="#1a202c">4.5 README test</text>
+<text x="1143" y="160" font-size="12" fill="#1a202c">Repo check</text>
+<text x="1143" y="176" font-size="12" fill="#1a202c">Final logs</text>
+<rect x="1255" y="124" width="110" height="118" rx="6" fill="#ebf8ff" stroke="#2b6cb0" stroke-width="1"/>
+<text x="1263" y="144" font-size="12" fill="#1a202c">Tag release</text>
+<text x="1263" y="160" font-size="12" fill="#1a202c">Submit</text>
+<rect x="20" y="252" width="140" height="100" rx="8" fill="#2f855a"/>
+<text x="90" y="298.0" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">Thomas</text>
+<text x="90" y="318.0" font-size="11" text-anchor="middle" fill="#fff">Work rules · reviews · a11y</text>
+<rect x="175" y="252" width="110" height="100" rx="6" fill="#f0fff4" stroke="#2f855a" stroke-width="1"/>
+<text x="183" y="272" font-size="12" fill="#1a202c">Review #139,</text>
+<text x="183" y="288" font-size="12" fill="#1a202c">#138</text>
+<text x="183" y="304" font-size="12" fill="#1a202c">Answer #137</text>
+<text x="183" y="320" font-size="12" fill="#1a202c">Read the plan</text>
+<rect x="295" y="252" width="110" height="100" rx="6" fill="#f0fff4" stroke="#2f855a" stroke-width="1"/>
+<text x="303" y="272" font-size="12" fill="#1a202c">5.1 spec</text>
+<text x="303" y="288" font-size="12" fill="#1a202c">Agree Work types</text>
+<text x="303" y="304" font-size="12" fill="#1a202c">VoiceOver (4.3)</text>
+<rect x="415" y="252" width="110" height="100" rx="6" fill="#f0fff4" stroke="#2f855a" stroke-width="1"/>
+<text x="423" y="272" font-size="12" fill="#1a202c">5.1 Work rules</text>
+<text x="423" y="288" font-size="12" fill="#1a202c">+ tests</text>
+<text x="423" y="304" font-size="12" fill="#1a202c">Find README</text>
+<text x="423" y="320" font-size="12" fill="#1a202c">tester</text>
+<rect x="535" y="252" width="110" height="100" rx="6" fill="#f0fff4" stroke="#2f855a" stroke-width="1"/>
+<text x="543" y="272" font-size="12" fill="#1a202c">5.1 PR</text>
+<text x="543" y="288" font-size="12" fill="#1a202c">Close 4.3</text>
+<rect x="655" y="252" width="110" height="100" rx="6" fill="#f0fff4" stroke="#2f855a" stroke-width="1"/>
+<text x="663" y="272" font-size="12" fill="#1a202c">Review</text>
+<text x="663" y="288" font-size="12" fill="#1a202c">v1.0-core</text>
+<rect x="775" y="252" width="110" height="100" rx="6" fill="#f0fff4" stroke="#2f855a" stroke-width="1"/>
+<text x="783" y="272" font-size="12" fill="#1a202c">Review batch 1</text>
+<text x="783" y="288" font-size="12" fill="#1a202c">Retro (both)</text>
+<rect x="895" y="252" width="110" height="100" rx="6" fill="#f0fff4" stroke="#2f855a" stroke-width="1"/>
+<text x="903" y="272" font-size="12" fill="#1a202c">Review batch 2</text>
+<text x="903" y="288" font-size="12" fill="#1a202c">Balance test</text>
+<text x="903" y="304" font-size="12" fill="#1a202c">with Work</text>
+<rect x="1015" y="252" width="110" height="100" rx="6" fill="#f0fff4" stroke="#2f855a" stroke-width="1"/>
+<text x="1023" y="272" font-size="12" fill="#1a202c">Reflection</text>
+<text x="1023" y="288" font-size="12" fill="#1a202c">report, checks</text>
+<rect x="1135" y="252" width="110" height="100" rx="6" fill="#f0fff4" stroke="#2f855a" stroke-width="1"/>
+<text x="1143" y="272" font-size="12" fill="#1a202c">4.5 README test</text>
+<text x="1143" y="288" font-size="12" fill="#1a202c">Repo check</text>
+<text x="1143" y="304" font-size="12" fill="#1a202c">Final logs</text>
+<rect x="20" y="364" width="140" height="80" rx="8" fill="#c05621"/>
+<text x="90" y="398" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">Review stops</text>
+<text x="90" y="418" font-size="11" text-anchor="middle" fill="#fff">same-day review</text>
+<polygon points="350.0,368 374.0,392 350.0,416 326.0,392" fill="#dd6b20"/>
+<text x="350.0" y="398" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">1</text>
+<text x="350.0" y="434" font-size="12" font-weight="700" text-anchor="middle" fill="#9c4221">Plan approved</text>
+<polygon points="710.0,368 734.0,392 710.0,416 686.0,392" fill="#dd6b20"/>
+<text x="710.0" y="398" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+<text x="710.0" y="434" font-size="12" font-weight="700" text-anchor="middle" fill="#9c4221">v1.0-core</text>
+<polygon points="830.0,368 854.0,392 830.0,416 806.0,392" fill="#dd6b20"/>
+<text x="830.0" y="398" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">3</text>
+<text x="830.0" y="434" font-size="12" font-weight="700" text-anchor="middle" fill="#9c4221">Batch 1</text>
+<polygon points="950.0,368 974.0,392 950.0,416 926.0,392" fill="#dd6b20"/>
+<text x="950.0" y="398" font-size="17" font-weight="700" text-anchor="middle" fill="#fff">4</text>
+<text x="950.0" y="434" font-size="12" font-weight="700" text-anchor="middle" fill="#9c4221">Batch 2 gate</text>
+<rect x="1026.0" y="374" width="88" height="34" rx="17" fill="#c53030"/>
+<text x="1070.0" y="396" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">Freeze</text>
+<rect x="1266.0" y="374" width="88" height="34" rx="17" fill="#c53030"/>
+<text x="1310.0" y="396" font-size="14" font-weight="700" text-anchor="middle" fill="#fff">Deadline</text>
+<rect x="20" y="460" width="140" height="96" rx="8" fill="#553c9a"/>
+<text x="90" y="500" font-size="16" font-weight="700" text-anchor="middle" fill="#fff">Editions</text>
+<text x="90" y="520" font-size="11" text-anchor="middle" fill="#fff">each one shippable</text>
+<rect x="655" y="460" width="110" height="96" rx="8" fill="#faf5ff" stroke="#553c9a" stroke-width="2"/>
+<text x="710.0" y="484" font-size="13" font-weight="700" text-anchor="middle" fill="#44337a">v1.0-core</text>
+<text x="710.0" y="506" font-size="11" text-anchor="middle" fill="#2d3748">core + autosave</text>
+<text x="710.0" y="524" font-size="11" text-anchor="middle" fill="#2d3748">ONLINE (Pages)</text>
+<rect x="775" y="460" width="110" height="96" rx="8" fill="#faf5ff" stroke="#553c9a" stroke-width="2"/>
+<text x="830.0" y="484" font-size="13" font-weight="700" text-anchor="middle" fill="#44337a">+ Work batch 1</text>
+<text x="830.0" y="506" font-size="11" text-anchor="middle" fill="#2d3748">4 European cities</text>
+<text x="830.0" y="524" font-size="11" text-anchor="middle" fill="#2d3748">titles, icons</text>
+<rect x="895" y="460" width="110" height="96" rx="8" fill="#faf5ff" stroke="#553c9a" stroke-width="2"/>
+<text x="950.0" y="484" font-size="13" font-weight="700" text-anchor="middle" fill="#44337a">+ Work batch 2</text>
+<text x="950.0" y="506" font-size="11" text-anchor="middle" fill="#2d3748">4 more cities</text>
+<text x="950.0" y="524" font-size="11" text-anchor="middle" fill="#2d3748">maps, hostels</text>
+<line x1="1005" y1="508" x2="1242" y2="508" stroke="#553c9a" stroke-width="3" stroke-dasharray="7 5" marker-end="url(#arr)"/>
+<text x="1125" y="498" font-size="11" text-anchor="middle" fill="#44337a">last green edition</text>
+<rect x="1254" y="440" width="112" height="136" rx="12" fill="#d69e2e"/>
+<text x="1310.0" y="466" font-size="17" font-weight="700" text-anchor="middle" fill="#1a202c">GOAL</text>
+<text x="1310.0" y="485" font-size="12" font-weight="600" text-anchor="middle" fill="#1a202c">An edition</text>
+<text x="1310.0" y="504" font-size="12" font-weight="600" text-anchor="middle" fill="#1a202c">online</text>
+<text x="1310.0" y="523" font-size="12" font-weight="600" text-anchor="middle" fill="#1a202c">on 15 Dec,</text>
+<text x="1310.0" y="542" font-size="12" font-weight="600" text-anchor="middle" fill="#1a202c">however far</text>
+<text x="1310.0" y="561" font-size="12" font-weight="600" text-anchor="middle" fill="#1a202c">we get</text>
+<text x="710.0" y="600" font-size="11" text-anchor="middle" fill="#c53030">Stop rule: autosave not merged Thu evening → cut</text>
+<text x="950.0" y="620" font-size="11" text-anchor="middle" fill="#c53030">Gate: not merged Sat evening → not submitted</text>
+<text x="410" y="660" font-size="12" fill="#4a5568">Content runs from Monday in parallel with the code: questions with two fact-check agents + Christian's review table, 5 pictures per city, one illustrated style.</text>
+<text x="30" y="700" font-size="17" font-weight="700" fill="#1a202c">Scope (MoSCoW)</text>
+<rect x="30" y="712" width="232" height="150" rx="8" fill="#fff" stroke="#2f855a" stroke-width="2"/>
+<rect x="30" y="712" width="232" height="28" rx="8" fill="#2f855a"/>
+<text x="42" y="731" font-size="14" font-weight="700" fill="#fff">Must</text>
+<text x="42" y="760" font-size="12" fill="#1a202c">Close Epic 4</text>
+<text x="42" y="780" font-size="12" fill="#1a202c">Autosave (6.1), v1.0-core</text>
+<text x="42" y="800" font-size="12" fill="#1a202c">App online (Pages)</text>
+<text x="42" y="820" font-size="12" fill="#1a202c">Decision record, review rule</text>
+<text x="42" y="840" font-size="12" fill="#1a202c">README, retro, reflection</text>
+<rect x="272" y="712" width="232" height="150" rx="8" fill="#fff" stroke="#2b6cb0" stroke-width="2"/>
+<rect x="272" y="712" width="232" height="28" rx="8" fill="#2b6cb0"/>
+<text x="284" y="731" font-size="14" font-weight="700" fill="#fff">Should</text>
+<text x="284" y="760" font-size="12" fill="#1a202c">Work 5.1–5.3 + Decision P</text>
+<text x="284" y="780" font-size="12" fill="#1a202c">4 European cities</text>
+<text x="284" y="800" font-size="12" fill="#1a202c">(15 Qs, 5 pictures each)</text>
+<text x="284" y="820" font-size="12" fill="#1a202c">Rank titles</text>
+<text x="284" y="840" font-size="12" fill="#1a202c">Transport icons</text>
+<rect x="514" y="712" width="232" height="150" rx="8" fill="#fff" stroke="#b7791f" stroke-width="2"/>
+<rect x="514" y="712" width="232" height="28" rx="8" fill="#b7791f"/>
+<text x="526" y="731" font-size="14" font-weight="700" fill="#fff">Could</text>
+<text x="526" y="760" font-size="12" fill="#1a202c">Istanbul, New York,</text>
+<text x="526" y="780" font-size="12" fill="#1a202c">Tokyo, Sydney</text>
+<text x="526" y="800" font-size="12" fill="#1a202c">City-map headers</text>
+<text x="526" y="820" font-size="12" fill="#1a202c">Hostel cards</text>
+<text x="526" y="840" font-size="12" fill="#1a202c">Sounds, postcard</text>
+<rect x="756" y="712" width="232" height="150" rx="8" fill="#fff" stroke="#718096" stroke-width="2"/>
+<rect x="756" y="712" width="232" height="28" rx="8" fill="#718096"/>
+<text x="768" y="731" font-size="14" font-weight="700" fill="#fff">Won't this time</text>
+<text x="768" y="760" font-size="12" fill="#1a202c">City music, Nomad mode</text>
+<text x="768" y="780" font-size="12" fill="#1a202c">Accommodation tiers</text>
+<text x="768" y="800" font-size="12" fill="#1a202c">Night departures</text>
+<text x="768" y="820" font-size="12" fill="#1a202c">Madrid, Cape Town</text>
+<text x="768" y="840" font-size="12" fill="#1a202c">21 days</text>
+<rect x="998" y="712" width="372" height="150" rx="8" fill="#fffaf0" stroke="#c05621" stroke-width="2"/>
+<text x="1012" y="736" font-size="14" font-weight="700" fill="#9c4221">The review rule</text>
+<text x="1012" y="760" font-size="12" fill="#1a202c">• Four stops, not many small PRs</text>
+<text x="1012" y="780" font-size="12" fill="#1a202c">• Approve-with-changes is binding: fixed as asked</text>
+<text x="1012" y="800" font-size="12" fill="#1a202c">   → merge, no new round (unless marked “re-check”)</text>
+<text x="1012" y="820" font-size="12" fill="#1a202c">• Same-day review; can't make it → say so in the morning</text>
+<text x="1012" y="840" font-size="12" fill="#1a202c">• Thomas: commit to the stops by Monday evening</text>
+<text x="30" y="880" font-size="11" fill="#718096">Source: final-week-plan-2026-12-06.md and the brainstorming log (.memlog.md), 2026-12-06. Made with Claude Code.</text>
+</svg>
