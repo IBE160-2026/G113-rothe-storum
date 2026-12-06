@@ -8,6 +8,7 @@
 - Build (commit hash, `git rev-parse --short HEAD`, clean `git status`): `dd880d3` (the merge of #137), clean `git status` in a separate worktree at the tag
 - Playtest build: yes, tag `playtest-v2` on `dd880d3`; every record carries `commit: dd880d3`
 - Method: digital (tag `playtest-v2`: consent, questions on the phone and the observation sheet on the laptop, `playtest-plan.md` → "Digital protocol"), the same for all five. Sessions finished on paper after a tooling fault: none
+- Whose phone: all five played on the facilitator's phone, not their own (the plan prefers own phones where possible). It was the simplest set-up, and the players preferred not to open an unfamiliar link on their own phones; the facilitator was also most comfortable keeping an unreleased test build, which could have a bug, off the players' phones and their personal data (Christian, 2026-12-06, after Thomas's review of #138).
 - Answer source per player (phone / paper; `npm run playtest:report` prints it): P1 phone, P2 phone, P3 phone, P4 phone, P5 phone
 - Facilitator / note-taker: Christian (both), with Claude Code watching the laptop's record folder
 - Counting rules confirmed by (both, before the test): Thomas ☑ (2026-11-30, on #134) Christian ☑ (2026-11-29, on #109)
