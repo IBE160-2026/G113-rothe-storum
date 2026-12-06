@@ -52,7 +52,7 @@ Money never blocks a shift (it costs no money). A shift that leaves home unreach
 `apply(state, workShift({ answers }), content)`:
 
 - `answers` is an array with exactly one option index (0–3) per question in the shift, in order. Anything else (wrong length, not whole numbers, out of range, not an array) is rejected with `INVALID_ANSWERS`, after the R2 checks.
-- The shift takes the next `questionsPerShift` questions of this destination's sequence, starting at `questionsUsed[position]` (0 when missing).
+- The shift takes the next `questionsPerShift` questions of this destination's sequence, starting at `questionsUsed[position]` (0 when the field or the entry is missing).
 - Correct answers = the answers equal to each question's correct option.
 - Money rises by `correct × payPerCorrect`. Days used rise by `daysPerShift`. `questionsUsed[position]` rises by `questionsPerShift`.
 - Stamps, album, city days, position and `calledHome` do not change. A shift gives no stamp and costs no stay (PRD glossary).
@@ -62,7 +62,7 @@ With the content values (`questionsPerShift` 5, `payPerCorrect` 24, `daysPerShif
 
 ### R4 — The sequence never repeats (FR-16)
 
-Within a journey each question is asked at most once: the next shift at a destination starts where the previous one stopped, also after travelling away and coming back. `startJourney` sets `questionsUsed` to `{}`. When the sequence is used up, `checkShift` gives `NO_QUESTIONS_LEFT`, which 5.3 shows as "no more work in this city".
+Within a journey each question is asked at most once: the next shift at a destination starts where the previous one stopped, also after travelling away and coming back. A new journey has no `questionsUsed` field, so none are used. When the sequence is used up, `checkShift` gives `NO_QUESTIONS_LEFT`, which 5.3 shows as "no more work in this city".
 
 ### R5 — Decision P in the end rules (FR-13 [EXT], strict reading)
 
@@ -79,7 +79,7 @@ In `evaluateEnd`, with `shiftAvailable = checkShift(state, content).ok`:
 
 ### Content
 
-`content/config.json` gains:
+`content/config.json` gains the work values. `Config.work` is optional in the type and the schema, so content without any sequence (the test fixtures) needs none; the schema requires it as soon as one sequence exists:
 
 ```json
 "work": { "questionsPerShift": 5, "payPerCorrect": 24, "daysPerShift": 1 }
@@ -104,13 +104,13 @@ interface Question {
 - exactly 2 questions with a `sightId`, each naming a different sight of that destination (whether the answer appears in the sight's fact is part of 5.2's fact check, not the schema);
 - an empty `sequences` array is valid (no work anywhere, today's state).
 
-The loader returns `Content.questions: QuestionSequence[]`. A missing `questions.json` is a content error, so the file ships with `{ "sequences": [] }`.
+The loader returns `Content.questions: QuestionSequence[]`. The game always loads `content/questions.json`, which ships with `{ "sequences": [] }`. In `parseContent` the `questions` input is optional and missing means no sequences, so the existing fixtures need no change.
 
 ### State
 
-`GameState` gains `questionsUsed: Record<PlaceId, number>`. `startJourney` sets it to `{}`.
+`GameState` gains an optional `questionsUsed?: Record<PlaceId, number>`. Missing means none used. `startJourney` does not set it, so the core state and every existing state assertion stay as they are; the first shift adds it.
 
-**Autosave (6.1, Christian):** a save written before this field exists has no `questionsUsed`. The save loader must read a missing field as `{}`, not reject the save. To be agreed with the 6.1 spec on Monday.
+**Autosave (6.1, Christian):** the save loader must accept a state without `questionsUsed` (a save from before Work, or a journey that never worked) and must not drop the field when it is there.
 
 ### Action, reasons, queries
 
@@ -151,7 +151,7 @@ interface ShiftStatus {
 7. **Previews agree:** for every case in 2–6, `shiftStatus`, `shiftQuestions`, `answerFeedback` and `shiftResult` agree with `apply` (AD-3).
 8. **Content:** the schema rejects each rule in Design → Content with a `ContentError` naming the file and path, and accepts `{ "sequences": [] }`.
 9. **UJ-3 (PRD §2.4)** as a rules test with a fixture sequence for Tokyo: €240 after the Senso-ji city day, shifts with 4 and 5 correct → €456, plane to Sydney → €156, city day in Sydney affordable.
-10. **Traceability:** the tests are named by FR (`describe("FR-15 …")`, `"FR-16 …"`, `"FR-13 Decision P …"`), and `fr-test-map.md` and `EXPECTED_ROWS` gain the rows.
+10. **Traceability:** the tests are named by FR (`describe("FR-15 …")`, `"FR-16 …"`, `"FR-13 Decision P …"`). The FR-13 Decision P rows go into the checked table of `fr-test-map.md` (FR-13 in `EXPECTED_ROWS` rises from 16 to 21). FR-15 and FR-16 are [EXT] and not SM-1 FRs, which the guard allows only, so they are listed in a separate "Extension FRs" section of the map, outside the guard.
 
 ## Tests
 
