@@ -6,7 +6,7 @@ import { applySpendCityDay } from "./cityDay";
 import { evaluateEnd } from "./end";
 import { applyStartJourney } from "./journey";
 import { applyTravel } from "./travel";
-import { applyWorkShift } from "./work";
+import { applyAnswerQuestion } from "./work";
 import type {
   Action,
   Content,
@@ -49,11 +49,24 @@ export function callHome(): Action {
 }
 
 /**
- * Action creator for working a shift (FR-15): one option index (0–3) per
- * question of the shift, in order.
+ * Action creator for answering the next Work question (FR-15): one option
+ * index, 0–3. The first answer of a shift starts it; each answer is stored at
+ * once (spec-5-1 R3).
  */
-export function workShift(payload: { answers: number[] }): Action {
-  return { type: "workShift", answers: payload.answers };
+export function answerQuestion(payload: { choice: number }): Action {
+  return { type: "answerQuestion", choice: payload.choice };
+}
+
+/**
+ * Every action but an answer drops the stored answer, so the quiz never shows
+ * an old one (Story 5.1). A state without one is returned as is, so the core
+ * states stay exactly as they were.
+ */
+function withoutLastAnswer(result: Result): Result {
+  if (!result.ok || result.state.lastAnswer === undefined) return result;
+  const state = { ...result.state };
+  delete state.lastAnswer;
+  return { ok: true, state };
 }
 
 /** Runs the end rules on a successful action's result (FR-11, FR-13). */
@@ -81,18 +94,21 @@ export function apply(
   switch (action.type) {
     case "travel":
       return withEnd(
-        applyTravel(state, action.to, action.mode, content),
+        withoutLastAnswer(applyTravel(state, action.to, action.mode, content)),
         content,
       );
     case "spendCityDay":
       return withEnd(
-        applySpendCityDay(state, action.sightIds, content),
+        withoutLastAnswer(applySpendCityDay(state, action.sightIds, content)),
         content,
       );
     case "callHome":
-      return withEnd(applyCallHome(state, content), content);
-    case "workShift":
-      return withEnd(applyWorkShift(state, action.answers, content), content);
+      return withEnd(withoutLastAnswer(applyCallHome(state, content)), content);
+    case "answerQuestion":
+      return withEnd(
+        applyAnswerQuestion(state, action.choice, content),
+        content,
+      );
     default: {
       const unhandled: never = action;
       return unhandled;

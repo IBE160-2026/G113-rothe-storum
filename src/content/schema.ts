@@ -78,13 +78,24 @@ const modes = z
     }
   });
 
-// [EXT] Work values (FR-15). Optional: required only once a question
-// sequence exists (checkWorkValues below).
-const workSchema = z.strictObject({
-  questionsPerShift: z.number().int().positive(),
-  payPerCorrect: wholeEuros.positive(),
-  daysPerShift: wholeDays.positive(),
-}) satisfies z.ZodType<WorkValues>;
+/** Questions per destination with work (FR-16, Decision O). */
+export const QUESTIONS_PER_SEQUENCE = 15;
+/** Questions about the destination's sights in each sequence (FR-16). */
+export const SIGHT_QUESTIONS = 2;
+
+// [EXT] Work values (FR-15). Positive whole numbers, so every shift uses at
+// least a day and the journey still always ends (Decision P). A sequence
+// divides into whole shifts, so an open shift always has its next question.
+const workSchema = z
+  .strictObject({
+    questionsPerShift: z.number().int().positive(),
+    payPerCorrect: wholeEuros.positive(),
+    daysPerShift: wholeDays.min(1, "must be at least 1 day"),
+  })
+  .refine((work) => QUESTIONS_PER_SEQUENCE % work.questionsPerShift === 0, {
+    path: ["questionsPerShift"],
+    message: `must divide the ${QUESTIONS_PER_SEQUENCE} questions of a sequence into whole shifts`,
+  }) satisfies z.ZodType<WorkValues>;
 
 export const configSchema = z.strictObject({
   modes,
@@ -95,7 +106,7 @@ export const configSchema = z.strictObject({
     stampPenalty: z.number().int().nonnegative(),
     price: wholeEuros.nonnegative(),
   }),
-  work: workSchema.optional(),
+  work: workSchema,
 }) satisfies z.ZodType<Config>;
 
 const homeSchema = z.strictObject({
@@ -196,11 +207,6 @@ export const sightsFileSchema = z.strictObject({
   sights: z.array(sightSchema),
 });
 
-/** Questions per destination with work (FR-16, Decision O). */
-export const QUESTIONS_PER_SEQUENCE = 15;
-/** Questions about the destination's sights in each sequence (FR-16). */
-export const SIGHT_QUESTIONS = 2;
-
 // [EXT] A trivia question (FR-15): 4 distinct options, exactly one correct.
 // Story 5.2 adds its fact-check fields here.
 const questionSchema = z
@@ -209,6 +215,9 @@ const questionSchema = z
     prompt: text,
     options: z.tuple([text, text, text, text]),
     correct: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
+    source: z.url({ message: "must be a URL (the source page, NFR-8)" }),
+    explanation: text.optional(),
+    topic: placeId.optional(),
     sightId: placeId.optional(),
   })
   .superRefine((question, ctx) => {
@@ -259,12 +268,25 @@ const sequenceSchema = z
     }
   }) satisfies z.ZodType<QuestionSequence>;
 
-export const questionsFileSchema = z.strictObject({
-  sequences: z.array(sequenceSchema),
-});
+// One file per destination, content/questions/<destId>.json (spine, Content
+// files), keyed here by the file name. A missing folder entry means no work
+// there; the file name must equal the sequence's destId.
+export const questionsFilesSchema = z
+  .record(z.string(), sequenceSchema)
+  .superRefine((files, ctx) => {
+    for (const [name, sequence] of Object.entries(files)) {
+      if (sequence.destId !== name) {
+        ctx.addIssue({
+          code: "custom",
+          path: [name, "destId"],
+          message: `must equal the file name "${name}"`,
+        });
+      }
+    }
+  });
 
 type DestinationsFile = z.infer<typeof destinationsFileSchema>;
-type QuestionsFile = z.infer<typeof questionsFileSchema>;
+type QuestionsFiles = z.infer<typeof questionsFilesSchema>;
 type RoutesFile = z.infer<typeof routesFileSchema>;
 type SightsFile = z.infer<typeof sightsFileSchema>;
 
@@ -393,43 +415,37 @@ function checkSightCount(
   }
 }
 
-/**
- * Sequences for unknown places or home, and more than one per destination
- * (Decision O). Reads destinations.json and questions.json.
- */
+/** Sequences for unknown places or home (Decision O). Reads destinations and questions. */
 function checkSequenceDestinations(
   places: DestinationsFile,
-  sequences: QuestionsFile["sequences"],
+  files: QuestionsFiles,
   issue: Issue,
 ): void {
   const ids = new Set(places.destinations.map((d) => d.id));
-  const seen = new Set<string>();
-  sequences.forEach((sequence, i) => {
-    const at = ["questions", "sequences", i, "destId"];
+  for (const [name, sequence] of Object.entries(files)) {
     if (!ids.has(sequence.destId)) {
-      issue(at, `unknown destination id "${sequence.destId}"`);
+      issue(
+        ["questions", name, "destId"],
+        `unknown destination id "${sequence.destId}"`,
+      );
     }
-    if (seen.has(sequence.destId)) {
-      issue(at, `duplicate sequence for "${sequence.destId}"`);
-    }
-    seen.add(sequence.destId);
-  });
+  }
 }
 
 /**
  * The 2 sight questions name 2 different sights of the sequence's
- * destination (FR-16). Reads sights.json and questions.json.
+ * destination (FR-16). Reads sights.json and the question files.
  */
 function checkSequenceSights(
   sights: SightsFile["sights"],
-  sequences: QuestionsFile["sequences"],
+  files: QuestionsFiles,
   issue: Issue,
 ): void {
-  sequences.forEach((sequence, i) => {
+  for (const [name, sequence] of Object.entries(files)) {
     const named = new Set<string>();
     sequence.questions.forEach((q, k) => {
       if (q.sightId === undefined) return;
-      const at = ["questions", "sequences", i, "questions", k, "sightId"];
+      const at = ["questions", name, "questions", k, "sightId"];
       const sight = sights.find((s) => s.id === q.sightId);
       if (sight === undefined || sight.destId !== sequence.destId) {
         issue(at, `"${q.sightId}" is not a sight of "${sequence.destId}"`);
@@ -439,17 +455,6 @@ function checkSequenceSights(
       }
       named.add(q.sightId);
     });
-  });
-}
-
-/** Work values exist once any sequence exists. Reads config and questions. */
-function checkWorkValues(
-  config: z.infer<typeof configSchema>,
-  sequences: QuestionsFile["sequences"],
-  issue: Issue,
-): void {
-  if (sequences.length > 0 && config.work === undefined) {
-    issue(["config", "work"], "is required when a question sequence exists");
   }
 }
 
@@ -474,9 +479,7 @@ const routesValid = (payload: { value: unknown }) =>
 const sightsValid = (payload: { value: unknown }) =>
   sightsFileSchema.safeParse(filesOf(payload)?.sights).success;
 const questionsValid = (payload: { value: unknown }) =>
-  questionsFileSchema.safeParse(filesOf(payload)?.questions).success;
-const configValid = (payload: { value: unknown }) =>
-  configSchema.safeParse(filesOf(payload)?.config).success;
+  questionsFilesSchema.safeParse(filesOf(payload)?.questions).success;
 
 /** All the content files together, keyed like RawContent in load.ts. */
 export const contentFilesSchema = z
@@ -485,7 +488,7 @@ export const contentFilesSchema = z
     destinations: destinationsFileSchema,
     routes: routesFileSchema,
     sights: sightsFileSchema,
-    questions: questionsFileSchema,
+    questions: questionsFilesSchema,
   })
   .superRefine((value, ctx) => checkPlaces(value.destinations, issuer(ctx)), {
     when: destinationsValid,
@@ -522,7 +525,7 @@ export const contentFilesSchema = z
     (value, ctx) =>
       checkSequenceDestinations(
         value.destinations,
-        value.questions.sequences,
+        value.questions,
         issuer(ctx),
       ),
     {
@@ -531,15 +534,6 @@ export const contentFilesSchema = z
   )
   .superRefine(
     (value, ctx) =>
-      checkSequenceSights(
-        value.sights.sights,
-        value.questions.sequences,
-        issuer(ctx),
-      ),
+      checkSequenceSights(value.sights.sights, value.questions, issuer(ctx)),
     { when: (payload) => sightsValid(payload) && questionsValid(payload) },
-  )
-  .superRefine(
-    (value, ctx) =>
-      checkWorkValues(value.config, value.questions.sequences, issuer(ctx)),
-    { when: (payload) => configValid(payload) && questionsValid(payload) },
   );

@@ -1,11 +1,14 @@
-// FR-16 Decision O: the question sequences in content/questions.json (Story
-// 5.1, spec-5-1 → Design → Content). Every rule fails with a ContentError
-// that names the file and the path, and content without work stays valid.
+// FR-16 Decision O: the question files content/questions/<destId>.json
+// (Story 5.1, spec-5-1 → Design → Content; Christian's review of #143,
+// points 2, 3 and 5). Every rule fails with a ContentError that names the
+// file and the path, and content without work stays valid. The sequences here
+// are TEST sequences; the real questions are Story 5.2's.
 import { describe, expect, it } from "vitest";
 import {
   ContentError,
   loadContent,
   parseContent,
+  questionFiles,
   type RawContent,
 } from "../../src/content/load";
 import { realRaw, sequenceFor } from "../rules/helpers";
@@ -14,19 +17,12 @@ type Sequence = ReturnType<typeof sequenceFor>;
 
 const WORK = { questionsPerShift: 5, payPerCorrect: 24, daysPerShift: 1 };
 
-/** `work: null` removes the work values from the real config. */
-function raw(sequences: unknown[], work: unknown = WORK): RawContent {
+/** The real content with these question files and work values; `null` removes them. */
+function raw(files: Record<string, unknown>, work: unknown = WORK): RawContent {
   const base = realRaw();
-  const config = Object.fromEntries(
-    Object.entries(base.config as Record<string, unknown>).filter(
-      ([key]) => key !== "work",
-    ),
-  );
-  return {
-    ...base,
-    config: work === null ? config : { ...config, work },
-    questions: { sequences },
-  };
+  const config = { ...(base.config as Record<string, unknown>), work };
+  if (work === null) delete config.work;
+  return { ...base, config, questions: files };
 }
 
 function problemsOf(content: RawContent): string[] {
@@ -49,114 +45,161 @@ function changed(change: (s: Sequence) => void): Sequence {
   return s;
 }
 
-describe("FR-16 Decision O question sequences in content", () => {
-  it("ships with no sequences and work values, so no destination has work yet", () => {
+type Q = Record<string, unknown>;
+const q = (s: Sequence, i: number) => s.questions[i] as unknown as Q;
+
+describe("FR-16 Decision O question files in content", () => {
+  it("ships with an empty questions folder and the work values, so no destination has work yet", () => {
     const content = loadContent();
     expect(content.questions).toEqual([]);
     expect(content.config.work).toEqual(WORK);
   });
 
-  it("accepts a valid 15-question sequence", () => {
-    const content = parseContent(raw([paris()]));
+  it("accepts a valid 15-question file named after its destination", () => {
+    const content = parseContent(raw({ paris: paris() }));
     expect(content.questions).toHaveLength(1);
-    expect(content.questions[0]?.questions[3]?.sightId).toBe(
-      "paris-eiffel-tower",
-    );
+    expect(content.questions[0]?.questions[0]).toMatchObject({
+      source: "https://example.org/test-fixture",
+      explanation: "A test explanation.",
+      topic: "food",
+    });
   });
 
-  it("treats missing questions as no sequences (the test fixtures)", () => {
+  it("treats missing question files as no work (the test fixtures)", () => {
     const rest: RawContent = { ...realRaw() };
     delete rest.questions;
     expect(parseContent(rest).questions).toEqual([]);
   });
 
-  it.each<[string, () => unknown[], string]>([
+  it("names each file by its path without the folder and .json, in name order", () => {
+    expect(
+      Object.keys(
+        questionFiles({
+          "../../content/questions/rome.json": 1,
+          "../../content/questions/paris.json": 2,
+        }),
+      ),
+    ).toEqual(["paris", "rome"]);
+  });
+
+  it.each<[string, () => Record<string, unknown>, string]>([
     [
       "14 questions",
-      () => [changed((s) => s.questions.pop())],
-      "questions.json: sequences[0].questions: must have exactly 15 questions",
+      () => ({ paris: changed((s) => s.questions.pop()) }),
+      "questions/paris.json: questions: must have exactly 15 questions",
     ],
     [
       "ids out of order",
-      () => [
-        changed((s) => {
+      () => ({
+        paris: changed((s) => {
           const [a, b] = [s.questions[0]!, s.questions[1]!];
           s.questions[0] = b;
           s.questions[1] = a;
         }),
-      ],
-      'questions.json: sequences[0].questions[0].id: must be "paris-q01" (the sequence\'s fixed order)',
+      }),
+      'questions/paris.json: questions[0].id: must be "paris-q01" (the sequence\'s fixed order)',
     ],
     [
       "options that repeat",
-      () => [changed((s) => (s.questions[0]!.options = ["A", "a", "C", "D"]))],
-      "questions.json: sequences[0].questions[0].options: options must be distinct",
+      () => ({
+        paris: changed((s) => (q(s, 0).options = ["A", "a", "C", "D"])),
+      }),
+      "questions/paris.json: questions[0].options: options must be distinct",
     ],
     [
       "3 options",
-      () => [
-        changed((s) => (s.questions[0]!.options = ["A", "B", "C"] as never)),
-      ],
-      "questions.json: sequences[0].questions[0].options",
+      () => ({ paris: changed((s) => (q(s, 0).options = ["A", "B", "C"])) }),
+      "questions/paris.json: questions[0].options",
     ],
     [
       "a correct index of 4",
-      () => [changed((s) => (s.questions[0]!.correct = 4))],
-      "questions.json: sequences[0].questions[0].correct",
+      () => ({ paris: changed((s) => (q(s, 0).correct = 4)) }),
+      "questions/paris.json: questions[0].correct",
+    ],
+    [
+      "a missing source",
+      () => ({ paris: changed((s) => delete q(s, 2).source) }),
+      "questions/paris.json: questions[2].source",
+    ],
+    [
+      "a source that is not a URL",
+      () => ({ paris: changed((s) => (q(s, 2).source = "Wikipedia")) }),
+      "questions/paris.json: questions[2].source: must be a URL",
+    ],
+    [
+      "a topic that is not a kebab id",
+      () => ({ paris: changed((s) => (q(s, 2).topic = "Local Food")) }),
+      "questions/paris.json: questions[2].topic",
+    ],
+    [
+      "an unknown field",
+      () => ({ paris: changed((s) => (q(s, 2).hint = "x")) }),
+      "questions/paris.json: questions[2]",
     ],
     [
       "one sight question",
-      () => [
-        changed((s) => delete (s.questions[9] as { sightId?: string }).sightId),
-      ],
-      "questions.json: sequences[0].questions: has 1 sight questions (needs exactly 2)",
+      () => ({ paris: changed((s) => delete q(s, 9).sightId) }),
+      "questions/paris.json: questions: has 1 sight questions (needs exactly 2)",
     ],
     [
       "a sight of another destination",
-      () => [
-        changed(
-          (s) =>
-            ((s.questions[9] as { sightId?: string }).sightId =
-              "rome-colosseum"),
-        ),
-      ],
-      'questions.json: sequences[0].questions[9].sightId: "rome-colosseum" is not a sight of "paris"',
+      () => ({ paris: changed((s) => (q(s, 9).sightId = "rome-colosseum")) }),
+      'questions/paris.json: questions[9].sightId: "rome-colosseum" is not a sight of "paris"',
     ],
     [
       "the same sight twice",
-      () => [
-        changed(
-          (s) =>
-            ((s.questions[9] as { sightId?: string }).sightId =
-              "paris-eiffel-tower"),
-        ),
-      ],
-      'questions.json: sequences[0].questions[9].sightId: "paris-eiffel-tower" is named twice (needs 2 different sights)',
+      () => ({
+        paris: changed((s) => (q(s, 9).sightId = "paris-eiffel-tower")),
+      }),
+      'questions/paris.json: questions[9].sightId: "paris-eiffel-tower" is named twice (needs 2 different sights)',
     ],
     [
-      "two sequences for one destination",
-      () => [paris(), paris()],
-      'questions.json: sequences[1].destId: duplicate sequence for "paris"',
+      "a file name that differs from its destId",
+      () => ({ rome: paris() }),
+      'questions/rome.json: destId: must equal the file name "rome"',
     ],
     [
       "an unknown destination",
-      () => [sequenceFor("madrid", ["madrid-a", "madrid-b"])],
-      'questions.json: sequences[0].destId: unknown destination id "madrid"',
+      () => ({ madrid: sequenceFor("madrid", ["madrid-a", "madrid-b"]) }),
+      'questions/madrid.json: destId: unknown destination id "madrid"',
     ],
     [
       "home",
-      () => [sequenceFor("home", ["paris-eiffel-tower", "paris-louvre"])],
-      'questions.json: sequences[0].destId: unknown destination id "home"',
+      () => ({
+        home: sequenceFor("home", ["paris-eiffel-tower", "paris-louvre"]),
+      }),
+      'questions/home.json: destId: unknown destination id "home"',
     ],
-  ])("rejects %s", (_, sequences, problem) => {
+  ])("rejects %s", (_, files, problem) => {
+    const problems = problemsOf(raw(files()));
     expect(
-      problemsOf(raw(sequences())).some((p) => p.startsWith(problem)),
+      problems.some((p) => p.startsWith(problem)),
+      problems.join("\n"),
     ).toBe(true);
   });
 
-  it("requires work values once a sequence exists", () => {
-    expect(problemsOf(raw([paris()], null))).toEqual([
-      "config.json: work: is required when a question sequence exists",
-    ]);
+  it.each<[string, unknown, string]>([
+    ["missing work values", null, "config.json: work"],
+    [
+      "a shift length that does not divide 15",
+      { ...WORK, questionsPerShift: 4 },
+      "config.json: work.questionsPerShift: must divide the 15 questions",
+    ],
+    [
+      "0 days per shift",
+      { ...WORK, daysPerShift: 0 },
+      "config.json: work.daysPerShift",
+    ],
+    [
+      "pay that is not whole euros",
+      { ...WORK, payPerCorrect: 2.5 },
+      "config.json: work.payPerCorrect",
+    ],
+  ])("rejects %s, also with no question files", (_, work, problem) => {
+    const problems = problemsOf(raw({}, work));
+    expect(
+      problems.some((p) => p.startsWith(problem)),
+      problems.join("\n"),
+    ).toBe(true);
   });
 });

@@ -5,6 +5,7 @@
 // (AD-4). All values come from `content.config.callHome`.
 import { destinationAt } from "./cityDay";
 import { daysRemaining } from "./days";
+import { shiftOpen } from "./shiftOpen";
 import type { Content, GameState, ReasonCode, Result } from "./types";
 
 export type CallHomeCheck = { ok: true } | { ok: false; reason: ReasonCode };
@@ -30,7 +31,7 @@ export function callHomeFits(state: GameState, content: Content): boolean {
 
 /**
  * Checks call home against a running journey. The first failure in the fixed
- * order JOURNEY_ENDED, AT_HOME, CALL_HOME_NOT_OFFERED, NOT_ENOUGH_DAYS,
+ * order JOURNEY_ENDED, SHIFT_IN_PROGRESS, AT_HOME, CALL_HOME_NOT_OFFERED, NOT_ENOUGH_DAYS,
  * NOT_ENOUGH_MONEY is the reason. NO_JOURNEY is `apply`'s job, since the query
  * always has a state. Money equal to the price is allowed.
  */
@@ -39,6 +40,10 @@ export function checkCallHome(
   content: Content,
 ): CallHomeCheck {
   if (state.outcome !== null) return { ok: false, reason: "JOURNEY_ENDED" };
+  // Story 5.1: an open Work shift is finished first.
+  if (shiftOpen(state, content)) {
+    return { ok: false, reason: "SHIFT_IN_PROGRESS" };
+  }
   if (destinationAt(state, content) === undefined) {
     return { ok: false, reason: "AT_HOME" };
   }

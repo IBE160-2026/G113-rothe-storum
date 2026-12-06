@@ -1,42 +1,60 @@
 // Shared helpers for the rules tests. Inputs are deep-frozen and compared with
 // a structuredClone taken before the call, so a mutation fails twice (a
 // TypeError in strict mode, or a diff).
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { expect } from "vitest";
 import { parseContent, type RawContent } from "../../src/content/load";
 import { apply, startJourney } from "../../src/rules/apply";
 import type { Action, Content, GameState, Result } from "../../src/rules/types";
 
-/** The real content files as raw JSON, before parsing. */
+/** The real content files as raw JSON, before parsing, as the loader sees them. */
 export function realRaw(): RawContent {
+  const dir = new URL("../../content/", import.meta.url);
   const read = (file: string) =>
-    JSON.parse(
-      readFileSync(new URL(`../../content/${file}`, import.meta.url), "utf8"),
-    ) as unknown;
+    JSON.parse(readFileSync(new URL(file, dir), "utf8")) as unknown;
+  const questions = Object.fromEntries(
+    readdirSync(new URL("questions/", dir))
+      .filter((f) => f.endsWith(".json"))
+      .map((f) => [f.replace(/\.json$/, ""), read(`questions/${f}`)]),
+  );
   return {
     config: read("config.json"),
     destinations: read("destinations.json"),
     routes: read("routes.json"),
     sights: read("sights.json"),
-    questions: read("questions.json"),
+    questions,
   };
 }
 
 /**
- * A valid 15-question sequence for `destId`. The correct option of question
- * i is `i % 4`; questions 4 and 10 are the sight questions.
+ * A TEST sequence of 15 questions for `destId`, never real content (Story
+ * 5.2 writes those). The correct option of question i is `i % 4`; questions 4
+ * and 10 are the sight questions.
  */
 export function sequenceFor(destId: string, sightIds: [string, string]) {
   return {
     destId,
     questions: Array.from({ length: 15 }, (_, i) => ({
       id: `${destId}-q${String(i + 1).padStart(2, "0")}`,
-      prompt: `Question ${String(i + 1)} about ${destId}?`,
+      prompt: `Test question ${String(i + 1)} about ${destId}?`,
       options: ["A", "B", "C", "D"],
       correct: i % 4,
-      ...(i === 3 ? { sightId: sightIds[0] } : {}),
-      ...(i === 9 ? { sightId: sightIds[1] } : {}),
+      source: "https://example.org/test-fixture",
+      ...(i === 0 ? { explanation: "A test explanation.", topic: "food" } : {}),
+      ...(i === 3 ? { sightId: sightIds[0], topic: "sight" } : {}),
+      ...(i === 9 ? { sightId: sightIds[1], topic: "sight" } : {}),
     })),
+  };
+}
+
+/** Raw content with these test sequences, keyed by destination like the files. */
+export function withSequences(
+  raw: RawContent,
+  sequences: ReturnType<typeof sequenceFor>[],
+): RawContent {
+  return {
+    ...raw,
+    questions: Object.fromEntries(sequences.map((s) => [s.destId, s])),
   };
 }
 

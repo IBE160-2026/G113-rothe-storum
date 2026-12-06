@@ -7,7 +7,7 @@ import { callHomeFits, callHomeOffered, checkCallHome } from "./callHome";
 import { checkCityDay } from "./cityDay";
 import { daysTotal } from "./days";
 import { checkTravel } from "./travel";
-import { checkShift } from "./work";
+import { checkShift, shiftOpen } from "./work";
 import type { Content, GameState } from "./types";
 
 /** True when at least one mode on a route from here passes `checkTravel`. */
@@ -20,8 +20,9 @@ function anyTravelAvailable(state: GameState, content: Content): boolean {
 }
 
 /**
- * Applies the end rules, in order, to a running journey; an ended journey is
- * returned as is.
+ * Applies the end rules, in order, to a running journey; an ended journey,
+ * and one in the middle of a Work shift, is returned as is: the shift pays
+ * all its answers before the journey can end (Story 5.1).
  * 1. Home: `goalReached` with at least `goalStamps` stamps and days used ≤ the
  *    total, and the player did not call home (Decision N), else
  *    `goalNotReached` (FR-11). Removed stamps do not count.
@@ -36,7 +37,7 @@ function anyTravelAvailable(state: GameState, content: Content): boolean {
  * Every shift uses a day and questions, so the journey still always ends.
  */
 export function evaluateEnd(state: GameState, content: Content): GameState {
-  if (state.outcome !== null) return state;
+  if (state.outcome !== null || shiftOpen(state, content)) return state;
   if (state.position === content.home.id) {
     const goalReached =
       !state.calledHome &&

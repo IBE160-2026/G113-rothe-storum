@@ -1,29 +1,29 @@
-// FR-15 FR-16 work and FR-13 Decision P (Story 5.1, spec-5-1). The real
-// content has no question sequence yet (Story 5.2), so these tests give the
-// small fixture or the real content a generated sequence through
-// parseContent, which also runs the schema. Every action runs through
-// applyFrozen (see ./helpers.ts).
+// FR-15 FR-16 work and FR-13 Decision P (Story 5.1, spec-5-1). A shift is
+// answered one question at a time (Christian's review of #143, point 1). The
+// real content has no question sequence yet (Story 5.2), so these tests give
+// the small fixture or the real content a TEST sequence through parseContent,
+// which also runs the schema. Every action runs through applyFrozen (see
+// ./helpers.ts).
 import { describe, expect, it } from "vitest";
+import { loadContent, parseContent } from "../../src/content/load";
 import {
-  loadContent,
-  parseContent,
-  type RawContent,
-} from "../../src/content/load";
-import {
+  answerQuestion,
+  callHome,
   spendCityDay,
   startJourney,
   travel,
-  workShift,
 } from "../../src/rules/apply";
 import { evaluateEnd } from "../../src/rules/end";
 import {
-  answerFeedback,
+  callHomeStatus,
   cityDayStatus,
-  shiftQuestions,
-  shiftResult,
+  lastAnswer,
+  nextQuestion,
+  routesFrom,
   shiftStatus,
+  stuckPrompt,
 } from "../../src/rules/queries";
-import type { Content, GameState } from "../../src/rules/types";
+import type { Action, Content, GameState } from "../../src/rules/types";
 import { checkShift } from "../../src/rules/work";
 import {
   applyFrozen,
@@ -34,32 +34,29 @@ import {
   sequenceFor,
   started,
   stateWith,
+  withSequences,
 } from "./helpers";
 
-const WORK = { questionsPerShift: 5, payPerCorrect: 24, daysPerShift: 1 };
+/** The correct choice of question `i` in `sequenceFor`. */
+const right = (i: number) => i % 4;
+/** A wrong choice for question `i`. */
+const wrong = (i: number) => (i + 1) % 4;
 
-/** The correct answers for questions `from`…`from + 4` of `sequenceFor`. */
-const right = (from: number) =>
-  Array.from({ length: 5 }, (_, k) => (from + k) % 4);
-
-/** Raw content with work values and the given sequences. */
-function withWork(
-  raw: RawContent,
-  sequences: ReturnType<typeof sequenceFor>[],
-): RawContent {
-  const config = raw.config as Record<string, unknown>;
-  return {
-    ...raw,
-    config: { ...config, work: WORK },
-    questions: { sequences },
-  };
+/** Five answers from question `from`, as actions; `ok` picks right or wrong. */
+function shift(
+  from: number,
+  ok: (k: number) => boolean = () => true,
+): Action[] {
+  return Array.from({ length: 5 }, (_, k) =>
+    answerQuestion({ choice: ok(k) ? right(from + k) : wrong(from + k) }),
+  );
 }
 
 /** The small fixture with work at alpha only (beta-town has none). */
 function smallWork(): Content {
   return deepFreeze(
     parseContent(
-      withWork(fixture("valid-small.json"), [
+      withSequences(fixture("valid-small.json"), [
         sequenceFor("alpha", ["alpha-one", "alpha-two"]),
       ]),
     ),
@@ -92,38 +89,47 @@ describe("FR-15 work a shift", () => {
       expect(shiftStatus(state, content)).toMatchObject({
         available: false,
         reason: "NO_WORK_HERE",
+        open: false,
         questionsLeft: 0,
         maxPay: 0,
+        daysUsedAfter: null,
       });
+      expect(nextQuestion(state, content)).toBeNull();
       expect(
-        applyFrozen(state, workShift({ answers: right(0) }), content),
-      ).toEqual({
-        ok: false,
-        reason: "NO_WORK_HERE",
-      });
+        applyFrozen(state, answerQuestion({ choice: 0 }), content),
+      ).toEqual({ ok: false, reason: "NO_WORK_HERE" });
     }
   });
 
   it("pays €24 per correct answer and costs 1 day: 4 of 5 correct gives €96", () => {
     const content = smallWork();
     const state = atAlpha(content);
-    const answers = right(0);
-    answers[2] = (answers[2]! + 1) % 4;
-    const next = started(applyFrozen(state, workShift({ answers }), content));
+    const next = play(
+      state,
+      shift(0, (k) => k !== 2),
+      content,
+    );
     expect(next).toEqual({
       ...state,
       money: 296,
       daysUsed: 3,
       questionsUsed: { alpha: 5 },
+      lastAnswer: { at: "alpha", question: 4, choice: right(4) },
     });
+  });
+
+  it("counts the shift's day once, at the first answer", () => {
+    const content = smallWork();
+    const first = play(atAlpha(content), shift(0).slice(0, 1), content);
+    expect(first).toMatchObject({ daysUsed: 3, money: 224 });
+    const second = play(first, shift(0).slice(1, 2), content);
+    expect(second).toMatchObject({ daysUsed: 3, money: 248 });
   });
 
   it("gives no stamp, no album entry and no city day", () => {
     const content = smallWork();
     const state = atAlpha(content);
-    const next = started(
-      applyFrozen(state, workShift({ answers: right(0) }), content),
-    );
+    const next = play(state, shift(0), content);
     expect(next.stamps).toEqual(state.stamps);
     expect(next.album).toEqual(state.album);
     expect(next.cityDays).toEqual(state.cityDays);
@@ -132,10 +138,7 @@ describe("FR-15 work a shift", () => {
 
   it("money never blocks a shift: €0 can still work", () => {
     const content = smallWork();
-    const state = atAlpha(content, { money: 0 });
-    const next = started(
-      applyFrozen(state, workShift({ answers: right(0) }), content),
-    );
+    const next = play(atAlpha(content, { money: 0 }), shift(0), content);
     expect(next.money).toBe(120);
   });
 
@@ -167,15 +170,14 @@ describe("FR-15 work a shift", () => {
       expect(shiftStatus(state, content)).toMatchObject({
         available: false,
         reason,
+        open: false,
+        daysUsedAfter: null,
         homeUnreachable: false,
       });
-      expect(shiftQuestions(state, content)).toEqual([]);
+      expect(nextQuestion(state, content)).toBeNull();
       expect(
-        applyFrozen(state, workShift({ answers: right(0) }), content),
-      ).toEqual({
-        ok: false,
-        reason,
-      });
+        applyFrozen(state, answerQuestion({ choice: 0 }), content),
+      ).toEqual({ ok: false, reason });
     },
   );
 
@@ -201,43 +203,44 @@ describe("FR-15 work a shift", () => {
   });
 
   it.each([
-    ["too few answers", [0, 1, 2, 3]],
-    ["too many answers", [0, 1, 2, 3, 0, 1]],
-    ["an option out of range", [0, 1, 2, 3, 4]],
-    ["a negative option", [0, 1, 2, 3, -1]],
-    ["an option that is not whole", [0, 1, 2, 3, 0.5]],
-    ["a string", [0, 1, 2, 3, "0"]],
-    ["not an array", "01230"],
+    ["an option out of range", 4],
+    ["a negative option", -1],
+    ["an option that is not whole", 0.5],
+    ["a string", "0"],
     ["null", null],
-  ])(
-    "rejects %s with INVALID_ANSWERS and never throws (AD-4)",
-    (_, answers) => {
-      const content = smallWork();
-      const state = atAlpha(content);
-      expect(
-        applyFrozen(
-          state,
-          { type: "workShift", answers: answers as number[] },
-          content,
-        ),
-      ).toEqual({ ok: false, reason: "INVALID_ANSWERS" });
-    },
-  );
+    ["missing", undefined],
+  ])("rejects %s with INVALID_ANSWERS and never throws (AD-4)", (_, choice) => {
+    const content = smallWork();
+    const state = atAlpha(content);
+    expect(
+      applyFrozen(
+        state,
+        { type: "answerQuestion", choice: choice as number },
+        content,
+      ),
+    ).toEqual({ ok: false, reason: "INVALID_ANSWERS" });
+  });
 
-  it("checks availability before the answers", () => {
+  it("checks availability before the choice", () => {
     const content = smallWork();
     const state = atAlpha(content, { cityDays: {} });
     expect(
-      applyFrozen(state, { type: "workShift", answers: [] }, content),
+      applyFrozen(
+        state,
+        { type: "answerQuestion", choice: 9 as number },
+        content,
+      ),
     ).toEqual({ ok: false, reason: "NO_CITY_DAY_HERE" });
   });
 
-  it("the queries agree with apply (AD-3)", () => {
+  it("shows the question without its answer, and the answer only once it is stored (AD-3)", () => {
     const content = smallWork();
     const state = atAlpha(content, { daysUsed: 6 });
     expect(shiftStatus(state, content)).toEqual({
       available: true,
       reason: null,
+      open: false,
+      answeredInShift: 0,
       questionsLeft: 15,
       questionsPerShift: 5,
       payPerCorrect: 24,
@@ -245,59 +248,145 @@ describe("FR-15 work a shift", () => {
       daysUsedAfter: 7,
       homeUnreachable: false,
     });
-    const questions = shiftQuestions(state, content);
-    expect(questions.map((q) => q.id)).toEqual([
-      "alpha-q01",
-      "alpha-q02",
-      "alpha-q03",
-      "alpha-q04",
-      "alpha-q05",
-    ]);
-    expect(answerFeedback(state, content, 2, 2)).toEqual({
-      correct: true,
-      correctOption: 2,
+    const question = nextQuestion(state, content);
+    expect(question).toEqual({
+      id: "alpha-q01",
+      prompt: "Test question 1 about alpha?",
+      options: ["A", "B", "C", "D"],
+      topic: "food",
+      sightId: null,
+      number: 1,
     });
-    expect(answerFeedback(state, content, 2, 0)).toEqual({
+    expect(question).not.toHaveProperty("correct");
+    expect(lastAnswer(state, content)).toBeNull();
+
+    const answered = play(state, [answerQuestion({ choice: 2 })], content);
+    expect(lastAnswer(answered, content)).toEqual({
+      questionId: "alpha-q01",
+      choice: 2,
       correct: false,
-      correctOption: 2,
+      correctOption: 0,
+      explanation: "A test explanation.",
     });
-    expect(answerFeedback(state, content, 5, 0)).toBeUndefined();
-    const answers = [0, 1, 0, 0, 0];
-    const applied = started(
-      applyFrozen(state, workShift({ answers }), content),
-    );
-    expect(shiftResult(state, answers, content)).toEqual({
-      ok: true,
-      reason: null,
-      correct: 3,
-      pay: 72,
-      moneyAfter: applied.money,
-      daysUsedAfter: applied.daysUsed,
-      outcome: null,
-      failReason: null,
+    expect(shiftStatus(answered, content)).toMatchObject({
+      available: true,
+      open: true,
+      answeredInShift: 1,
+      questionsLeft: 14,
+      daysUsedAfter: 7,
     });
-    expect(shiftResult(state, [0], content)).toMatchObject({
-      ok: false,
-      reason: "INVALID_ANSWERS",
-      correct: 0,
-      pay: 0,
-      moneyAfter: state.money,
-      daysUsedAfter: state.daysUsed,
+    expect(nextQuestion(answered, content)).toMatchObject({
+      id: "alpha-q02",
+      number: 2,
     });
   });
 
-  it("warns when home is out of reach after the shift, and never blocks", () => {
+  it("warns when home is out of reach after starting the shift, and never blocks", () => {
     const content = smallWork();
     // 2 days left: after the shift 1 day, and the fastest way home is 1 day.
     expect(
       shiftStatus(atAlpha(content, { daysUsed: 8 }), content).homeUnreachable,
     ).toBe(false);
     // 1 day left: after the shift 0 days, so home is out of reach.
-    const last = atAlpha(content, { daysUsed: 9 });
-    expect(shiftStatus(last, content)).toMatchObject({
-      available: true,
-      homeUnreachable: true,
+    expect(
+      shiftStatus(atAlpha(content, { daysUsed: 9 }), content),
+    ).toMatchObject({ available: true, homeUnreachable: true });
+  });
+});
+
+describe("FR-15 FR-16 an open shift", () => {
+  it("blocks travel, a city day and call home until its last answer, in apply and in the queries", () => {
+    const content = smallWork();
+    // €30 and 5 days left: call home is offered and fits before the shift.
+    const before = atAlpha(content, { money: 30, daysUsed: 5 });
+    expect(callHomeStatus(before, content).available).toBe(true);
+    const open = play(before, shift(0).slice(0, 2), content);
+    for (const action of [
+      travel({ to: "home", mode: "bus" }),
+      spendCityDay({ sightIds: [] }),
+      callHome(),
+    ]) {
+      expect(applyFrozen(open, action, content)).toEqual({
+        ok: false,
+        reason: "SHIFT_IN_PROGRESS",
+      });
+    }
+    for (const route of routesFrom(open, content)) {
+      for (const option of route.options) {
+        expect(option).toMatchObject({
+          available: false,
+          reason: "SHIFT_IN_PROGRESS",
+        });
+      }
+    }
+    expect(cityDayStatus(open, content)).toMatchObject({
+      available: false,
+      reason: "SHIFT_IN_PROGRESS",
     });
+    expect(callHomeStatus(open, content)).toMatchObject({
+      available: false,
+      reason: "SHIFT_IN_PROGRESS",
+    });
+    expect(stuckPrompt(open, content)).toBeNull();
+
+    const done = play(open, shift(0).slice(2), content);
+    expect(shiftStatus(done, content).open).toBe(false);
+    expect(
+      applyFrozen(done, travel({ to: "home", mode: "bus" }), content).ok,
+    ).toBe(true);
+    expect(cityDayStatus(done, content).available).toBe(true);
+  });
+
+  it("leaving the quiz or reloading never asks an answered question again, so a shift pays at most €120", () => {
+    const content = smallWork();
+    const state = atAlpha(content, { money: 0 });
+    const two = play(state, shift(0).slice(0, 2), content);
+    // A save in the middle of the quiz, read back (6.1): JSON round trip.
+    const reloaded = deepFreeze(JSON.parse(JSON.stringify(two)) as GameState);
+    expect(nextQuestion(reloaded, content)?.id).toBe("alpha-q03");
+    // Repeating an earlier right answer only answers the next question.
+    const again = play(
+      reloaded,
+      [answerQuestion({ choice: right(0) })],
+      content,
+    );
+    expect(again).toMatchObject({
+      money: 48,
+      questionsUsed: { alpha: 3 },
+    });
+    const done = play(again, shift(0).slice(3), content);
+    expect(done.money).toBeLessThanOrEqual(120);
+    expect(done.questionsUsed).toEqual({ alpha: 5 });
+  });
+
+  it("a shift that uses the last day pays every answer before the journey ends", () => {
+    // 1 day left and €0. The first answer uses the last day; the journey goes
+    // on until the fifth, then ends out of days with all five paid.
+    const content = smallWork();
+    const state = atAlpha(content, { money: 0, daysUsed: 9 });
+    const four = play(state, shift(0).slice(0, 4), content);
+    expect(four).toMatchObject({ daysUsed: 10, money: 96, outcome: null });
+    const last = started(applyFrozen(four, shift(0)[4]!, content));
+    expect(last).toMatchObject({
+      money: 120,
+      daysUsed: 10,
+      outcome: "failed",
+      failReason: "outOfDays",
+    });
+  });
+
+  it("other actions drop the stored answer", () => {
+    const content = smallWork();
+    const done = play(atAlpha(content), shift(0), content);
+    expect(lastAnswer(done, content)).not.toBeNull();
+    const moved = play(
+      done,
+      [travel({ to: "beta-town", mode: "train" })],
+      content,
+    );
+    expect(moved.lastAnswer).toBeUndefined();
+    const back = play(moved, [travel({ to: "alpha", mode: "train" })], content);
+    expect(lastAnswer(back, content)).toBeNull();
   });
 });
 
@@ -306,10 +395,12 @@ describe("FR-16 question sequence", () => {
     const content = smallWork();
     let state = atAlpha(content, { daysUsed: 0, money: 500 });
     const asked: string[] = [];
-    for (let shift = 0; shift < 3; shift++) {
-      asked.push(...shiftQuestions(state, content).map((q) => q.id));
-      state = play(state, [workShift({ answers: right(shift * 5) })], content);
-      if (shift === 0) {
+    for (let s = 0; s < 3; s++) {
+      for (const action of shift(s * 5)) {
+        asked.push(nextQuestion(state, content)!.id);
+        state = play(state, [action], content);
+      }
+      if (s === 0) {
         state = play(
           state,
           [
@@ -337,15 +428,12 @@ describe("FR-16 question sequence", () => {
 
   it("a new journey starts with no questions used", () => {
     const content = smallWork();
-    const worked = play(
-      atAlpha(content),
-      [workShift({ answers: right(0) })],
-      content,
-    );
+    const worked = play(atAlpha(content), shift(0), content);
     const fresh = started(
       applyFrozen(worked, startJourney({ name: "Ada" }), content),
     );
     expect(fresh.questionsUsed).toBeUndefined();
+    expect(fresh.lastAnswer).toBeUndefined();
     expect(
       shiftStatus(
         { ...fresh, position: "alpha", cityDays: { alpha: 1 } },
@@ -358,7 +446,7 @@ describe("FR-16 question sequence", () => {
     const content = smallWork();
     const state = atAlpha(content);
     expect(state.questionsUsed).toBeUndefined();
-    expect(shiftQuestions(state, content)[0]?.id).toBe("alpha-q01");
+    expect(nextQuestion(state, content)?.id).toBe("alpha-q01");
   });
 });
 
@@ -377,7 +465,7 @@ describe("FR-13 Decision P a shift prevents stranded (strict reading)", () => {
     expect(next).toMatchObject({ money: 39, daysUsed: 8, outcome: null });
     expect(shiftStatus(next, content).available).toBe(true);
     // A shift with all correct buys the bus home (€40, 2 days).
-    const worked = play(next, [workShift({ answers: right(0) })], content);
+    const worked = play(next, shift(0), content);
     expect(worked).toMatchObject({ money: 159, daysUsed: 9, outcome: null });
   });
 
@@ -394,6 +482,35 @@ describe("FR-13 Decision P a shift prevents stranded (strict reading)", () => {
     });
   });
 
+  it("broke on returning to a city with an earlier city day and questions left, the journey goes on", () => {
+    // A city day and one shift at alpha earlier; now €80 at beta-town, the
+    // train back costs all of it, and 2 days remain after it (call home: 3).
+    const content = smallWork();
+    const state = stateWith(content, {
+      position: "beta-town",
+      money: 80,
+      daysUsed: 7,
+      cityDays: { alpha: 1 },
+      stamps: [{ id: "alpha", day: 2 }],
+      questionsUsed: { alpha: 5 },
+    });
+    const back = started(
+      applyFrozen(state, travel({ to: "alpha", mode: "train" }), content),
+    );
+    expect(back).toMatchObject({ money: 0, daysUsed: 8, outcome: null });
+    expect(nextQuestion(back, content)?.id).toBe("alpha-q06");
+    // Without questions left the same return is stranded.
+    const usedUp = stateWith(content, {
+      ...state,
+      questionsUsed: { alpha: 15 },
+    });
+    expect(
+      started(
+        applyFrozen(usedUp, travel({ to: "alpha", mode: "train" }), content),
+      ),
+    ).toMatchObject({ outcome: "failed", failReason: "stranded" });
+  });
+
   it("the last questions used up, broke and call home not fitting, is stranded", () => {
     const content = smallWork();
     const state = atAlpha(content, {
@@ -405,6 +522,22 @@ describe("FR-13 Decision P a shift prevents stranded (strict reading)", () => {
       outcome: "failed",
       failReason: "stranded",
     });
+  });
+
+  it("call home fits and a shift is available: the journey goes on with both, and the Map does not push call home", () => {
+    const content = smallWork();
+    const state = atAlpha(content, { money: 30, daysUsed: 5 });
+    expect(evaluateEnd(state, content).outcome).toBeNull();
+    expect(callHomeStatus(state, content).available).toBe(true);
+    expect(shiftStatus(state, content).available).toBe(true);
+    expect(stuckPrompt(state, content)).toBeNull();
+    const usedUp = atAlpha(content, {
+      money: 30,
+      daysUsed: 5,
+      questionsUsed: { alpha: 15 },
+    });
+    expect(stuckPrompt(usedUp, content)).toBe("callHome");
+    expect(stuckPrompt(atAlpha(content), content)).toBeNull();
   });
 
   it("is not out of days while a shift is available", () => {
@@ -431,21 +564,22 @@ describe("FR-13 Decision P a shift prevents stranded (strict reading)", () => {
     });
   });
 
-  it("the journey still ends: the shift that uses the last questions ends it stranded", () => {
+  it("the journey still ends: the answer that uses the last questions ends it stranded", () => {
     // Every answer wrong, so the money stays at €0; call home never fits once
     // 2 days are left. The first two shifts go on because a shift is still
-    // available; the third uses the last questions and ends the journey.
+    // available; the last answer of the third ends the journey.
     const content = smallWork();
-    const wrong = (from: number) => right(from).map((a) => (a + 1) % 4);
     let state = atAlpha(content, { money: 0, daysUsed: 5 });
     state = play(
       state,
-      [workShift({ answers: wrong(0) }), workShift({ answers: wrong(5) })],
+      [...shift(0, () => false), ...shift(5, () => false)],
       content,
     );
     expect(state).toMatchObject({ money: 0, daysUsed: 7, outcome: null });
+    state = play(state, shift(10, () => false).slice(0, 4), content);
+    expect(state).toMatchObject({ daysUsed: 8, outcome: null });
     const last = started(
-      applyFrozen(state, workShift({ answers: wrong(10) }), content),
+      applyFrozen(state, shift(10, () => false)[4]!, content),
     );
     expect(last).toMatchObject({
       daysUsed: 8,
@@ -458,9 +592,10 @@ describe("FR-13 Decision P a shift prevents stranded (strict reading)", () => {
 
 describe("FR-15 FR-16 UJ-3 Amira works two shifts in Tokyo (real content)", () => {
   it("€240 after the Senso-ji city day, 4 and 5 correct → €456, the plane to Sydney → €156, a Sydney city day affordable", () => {
+    // The real content with a TEST sequence for Tokyo (no real questions yet).
     const content = deepFreeze(
       parseContent(
-        withWork(realRaw(), [
+        withSequences(realRaw(), [
           sequenceFor("tokyo", ["tokyo-senso-ji", "tokyo-skytree"]),
         ]),
       ),
@@ -472,11 +607,9 @@ describe("FR-15 FR-16 UJ-3 Amira works two shifts in Tokyo (real content)", () =
       cityDays: { tokyo: 1 },
       album: [{ id: "tokyo-senso-ji", day: 15 }],
     });
-    const first = right(0);
-    first[0] = (first[0]! + 1) % 4;
     const after = play(
       state,
-      [workShift({ answers: first }), workShift({ answers: right(5) })],
+      [...shift(0, (k) => k !== 0), ...shift(5)],
       content,
     );
     expect(after).toMatchObject({ money: 456, daysUsed: 17 });

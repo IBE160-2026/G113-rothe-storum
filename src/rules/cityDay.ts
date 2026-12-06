@@ -4,6 +4,7 @@
 // player action, even when `sightIds` is not an array of strings (AD-4).
 import { daysRemaining } from "./days";
 import { accommodationPrice } from "./money";
+import { shiftOpen } from "./shiftOpen";
 import type {
   Content,
   Destination,
@@ -66,7 +67,7 @@ function resolveSights(
 
 /**
  * Checks a city day with a draft of sights against a running journey. The
- * first failure in the fixed order JOURNEY_ENDED, AT_HOME, NOT_ENOUGH_MONEY
+ * first failure in the fixed order JOURNEY_ENDED, SHIFT_IN_PROGRESS, AT_HOME, NOT_ENOUGH_MONEY
  * (stay), NOT_ENOUGH_DAYS, INVALID_SIGHTS, ALREADY_IN_ALBUM, NOT_ENOUGH_MONEY
  * (sights from the money left after the stay) is the reason. NO_JOURNEY is
  * `apply`'s job, since the queries always have a state. Money equal to the
@@ -78,6 +79,10 @@ export function checkCityDay(
   content: Content,
 ): CityDayCheck {
   if (state.outcome !== null) return { ok: false, reason: "JOURNEY_ENDED" };
+  // Story 5.1: an open Work shift is finished first.
+  if (shiftOpen(state, content)) {
+    return { ok: false, reason: "SHIFT_IN_PROGRESS" };
+  }
   const destination = destinationAt(state, content);
   if (destination === undefined) return { ok: false, reason: "AT_HOME" };
   const stay = stayPrice(destination, content);
