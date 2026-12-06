@@ -6,9 +6,9 @@
 // - UJ-1 (Ingrid): 5 destinations, 5 stamps, 2 photos, home on time → goal.
 // - Home early with 1 stamp → goal not reached.
 // - The 30-day limit: buses back and forth until the days run out → failed.
-// - UJ-2 (Jonas) up to Rome with €20: every route and the city day are
-//   unavailable with their reasons. The rest (Call home, Story 3.2) is
-//   blocked; see spec-4-2.
+// - UJ-2 (Jonas): stuck in Rome with €20, every route and the city day
+//   unavailable with their reasons; he calls home → "Almost there."
+//   (The stranded edge case is in cant-continue.spec.ts.)
 // The end of every journey is the Journey summary (Story 3.3); UJ-1 checks it
 // in full.
 import { expect, test } from "@playwright/test";
@@ -174,7 +174,7 @@ test.describe("Story 4.2 whole journeys", () => {
     await noHorizontalScroll(page);
   });
 
-  test("UJ-2 Jonas up to Rome with €20: nothing he can afford, with the reasons", async ({
+  test("UJ-2 Jonas: stuck in Rome with €20, calls home — Almost there.", async ({
     page,
   }) => {
     await start(page, "Jonas");

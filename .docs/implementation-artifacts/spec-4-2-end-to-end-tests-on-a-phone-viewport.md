@@ -2,7 +2,7 @@
 title: 'Story 4.2 — End-to-end tests on a phone viewport'
 type: 'test'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '4a8ec0e (story-2-4-city-day, #91)'
 route: 'direct'
 context:
@@ -24,8 +24,9 @@ Play UJ-1 and UJ-2 through the real UI at 375 × 812, so the screens and the rul
 |---|---|---|
 | UJ-1 completes through the UI | ✅ to the Journey summary (Story 3.3) | `journeys.spec.ts` › UJ-1 Ingrid |
 | UJ-1 "expected summary" | ✅ (2026-11-29, after #101): "What an adventure, Ingrid.", "16 days, 5 stamps, safely home — a true explorer.", "Goal reached", the five stamps by name, "16 days used of 30", "€423 left over", the two Paris polaroids. Home early and the 30-day limit check their summary lines too | same |
-| UJ-2 completes through the UI | ⛔ **blocked by Story 3.2** (Call home sheet): played up to Rome with €20 on Day 11, where every route and the city day are unavailable with their reasons; call home cannot be tested before it exists | `journeys.spec.ts` › UJ-2 Jonas up to Rome |
-| UJ-2 "Almost there." summary and the stranded edge case | ⛔ Stories 3.2 / 3.3 | — |
+| UJ-2 completes through the UI | ✅ (since #114, Story 3.2): to Rome with €20 on Day 11, where every route and the city day are unavailable with their reasons; Call home opens by itself once ("Not now" keeps him there), then Call home from the city-day card ends the journey | `journeys.spec.ts` › UJ-2 Jonas (phone, desktop; WebKit phone on CI) |
+| UJ-2 "Almost there." summary | ✅ "Almost there." (focused), "3 stamps, safely home.", "Goal not reached", "Called home", "17 days used of 30", "€20 left over", no horizontal scroll | same |
+| The stranded edge case | ✅ (Story 3.2): stranded in Sydney by travel alone (Day 25, €140): the Can't-continue sheet with the stranded headline and the day bar, no horizontal scroll, Esc does nothing, "See your journey" opens the summary | `cant-continue.spec.ts` › stranded (phone only) |
 | No horizontal scroll | ✅ `noHorizontalScroll()` (`helpers.ts`) checks the page **and** every scroll container (a sheet's body scrolls sideways when a row is too wide) **and** text wider than its box. Called with each route sheet open (`travel()`), on City day and Day complete in every journey, at the end screens, on the Polaroid sheet, and in dark mode (phone, up to Day complete). A probe with a 500 px row in the route sheet: the page-only check passed, the helper failed (2026-11-29). | `helpers.ts`, `journeys.spec.ts`, `accessibility.spec.ts`, `pre-playtest.spec.ts` |
 
 ## Test data (documented, not computed by the tests)
@@ -37,7 +38,8 @@ The tests click and read what the screens show. The numbers come from:
 
 ## What is covered
 
-- `tests/e2e/journeys.spec.ts`: UJ-1; home early (goal not reached, New journey to Start); the 30-day limit (out of days, the route row says "arrive Day 30" and never "Day 31", #90); UJ-2 to Rome (unaffordable routes and city day with reasons, FR-9). Phone **and** desktop.
+- `tests/e2e/journeys.spec.ts`: UJ-1; home early (goal not reached, New journey to Start); the 30-day limit (out of days, the route row says "arrive Day 30" and never "Day 31", #90); UJ-2 to Rome (unaffordable routes and city day with reasons, FR-9), then Call home and the "Almost there." summary (since #114). Phone **and** desktop.
+- `tests/e2e/cant-continue.spec.ts` (Story 3.2): the stranded edge case through the real UI.
 - `tests/e2e/accessibility.spec.ts` (groundwork for 4.3): keyboard only from Start to Day complete and back (Tab order, radio group arrows, Space/Enter, focus on each new headline, focus back on the opener after a sheet); the running total's live region text; browser Back and Esc from Day complete; reduced motion (the stamp has no animation) and without it; dark mode (theme token, no horizontal scroll).
 - `tests/e2e/pre-playtest.spec.ts` (**Story 4.4 preparation**, not a human playtest; see #109): the last days in Paris (a city day on Day 29 without the home warning, a warned one on Day 30, then out of days), a reload ends the journey (Decision L) and New journey starts fresh, and a second journey after the end starts fresh.
 - `tests/e2e/accessibility.spec.ts` also closes a Polaroid on Day complete with browser Back, × and the scrim: each closes only the sheet, focus returns to the print, and the next Back leaves for the Map (#95 review, finding 7).
@@ -63,8 +65,21 @@ The earlier specs stay: `start`, `first-visit`, `map`, `travel`, `arrival`, `cit
 
 - 2026-11-28: `npm run test:e2e` 19/19 at the time.
 - **2026-11-29, local Chrome:** 36 tests in 14 files (32 phone, 4 desktop), two runs in a row green, 47–49 s. The CI count adds the WebKit journeys; see the PR for the CI run.
+- **2026-12-06, close-out (`main` `e5251b3`, local Chrome, `PW_CHANNEL=chrome`):** `npm run test:e2e` 57/57 in 28 s, UJ-2 and the stranded case included. CI on `e5251b3` (2026-12-02) green, with the WebKit phone journeys. The UJ-2 test title and the file comment in `journeys.spec.ts` updated from "up to Rome … blocked" (no change to the assertions). All parts of the acceptance criterion are met; Story 4.2 goes to `done` after the close-out PR is merged.
 - A wrong amount (€424 for €423) makes UJ-1 fail, so the assertions can fail.
+
+## Review Triage Log (close-out, 2026-12-06)
+
+Reviewed inline by Claude Code against the diff, not by the three subagent layers of the build workflow (a docs and test-title change; Thomas's PR review is the independent check).
+
+| # | Finding | Verdict | Evidence / route |
+|---|---|---|---|
+| 1 | "CI on `e5251b3` ran the WebKit journeys" may be unverified | false | `gh run view`: job `e2e` success, 61 passed, `[webkit-phone]` UJ-1, 30-day limit and UJ-2 among them |
+| 2 | The **Base** paragraph still says the PR targets `story-2-4-city-day` | low | History of the original PR (#95, merged); its fix edits this spec → rejected |
+| 3 | The Verification heading carries the first date only (2026-11-28) | low | Each line has its own date; its fix edits this spec → rejected |
 
 ## AI Involvement
 
 Written by Claude Code (Opus 5.5) on Thomas's instruction for an extended Story 4.2 session. The journeys' numbers come from the documented scripts; the AI probed the 30-day path through `apply` before using it and found the Polaroid/Back defect through the keyboard test. Nothing here is a human test result: Thomas's and Christian's own checks are separate.
+
+**Close-out (2026-12-06):** Claude Code (Opus 5.5), on Christian's instruction, found that UJ-2 and the stranded case had been completed by the Story 3.2 work (#114) while this spec still said "blocked". It ran the e2e suite and updated this spec and the UJ-2 test's title and comment. It wrote no new test. Thomas (owner) reviews the PR.
