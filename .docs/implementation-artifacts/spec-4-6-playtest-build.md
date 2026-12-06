@@ -2,7 +2,7 @@
 title: 'Story 4.6 — Playtest build'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 baseline_commit: 'b97321c'
 route: 'direct'
 context:
@@ -198,9 +198,9 @@ Built by Claude Code (Opus 5.5) for Christian after Thomas approved #135 on `f5c
 
 **Not done yet**
 
-- **The real phone** on the laptop preview before go/no-go (Wed 2 Dec). It must be done by a person and noted in `playtest-report.md`.
-- ~~**`playtest-plan.md` and `playtest-report.md`** (proposal §4.4, including the renewed ticks) and **the README line**~~: done 2026-12-01 in #136 after #102 was merged. The two renewed ticks in `playtest-report.md` are still for Thomas and Christian to tick.
-- **Part 2** (AC 13–17).
+- ~~**The real phone** on the laptop preview before go/no-go (Wed 2 Dec). It must be done by a person and noted in `playtest-report.md`.~~ Done by Christian on 2026-12-01 (build `95559b4`) and 2026-12-02 (digital build `a5652fd`), noted in `playtest-report.md`. Confirmed by Thomas on #137 (2026-12-06).
+- ~~**`playtest-plan.md` and `playtest-report.md`** (proposal §4.4, including the renewed ticks) and **the README line**~~: done 2026-12-01 in #136 after #102 was merged. ~~The two renewed ticks in `playtest-report.md` are still for Thomas and Christian to tick.~~ Both ticked on 2026-12-02; Thomas confirmed on GitHub on 2026-12-06 ([approval on `05424ac`](https://github.com/IBE160-2026/G113-rothe-storum/pull/137#pullrequestreview-6212674026)).
+- ~~**Part 2** (AC 13–17).~~ Done in `spec-4-6-digital-playtest.md` (#137, merged 2026-12-02).
 
 ## Review Findings (2026-12-01)
 
