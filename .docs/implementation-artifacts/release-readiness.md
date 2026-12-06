@@ -1,6 +1,6 @@
 # Release readiness — core (Epics 1–4)
 
-**As of 2026-12-06, evening**, `main` = `c6c9686` (CI green). Since 30.11: #134, #102, #135, #136 and #137 merged (the optional playtest build, Story 4.6); the human playtest ran on 2 December (#138); #138 and #139 approved by Thomas on 6.12 and wait for Christian's merge; the final-week plan (#140) approved by Thomas with changes. Compiled by Claude Code for Thomas from GitHub. Code freeze: Sunday 13 December; submission: Tuesday 15 December.
+**As of 2026-12-06, late evening**, `main` = `26461b3` (CI green; #138, #139 and #140 merged). Since 30.11: #134, #102, #135, #136 and #137 merged (the optional playtest build, Story 4.6); the human playtest ran on 2 December (#138); the final-week plan (#140) approved by Thomas with changes and merged. Compiled by Claude Code for Thomas from GitHub. Code freeze: Sunday 13 December; submission: Tuesday 15 December.
 
 ## What a player can do today
 
@@ -26,11 +26,11 @@
 | 2.5 Passport and album | ✅ merged (#124 `c2b11db`, approved by Thomas on `d30fd84`) | `main` | — |
 | 3.2 Call home and Can't-continue | ✅ merged (#114 `9b67279`); the 1-day spoken label (#117) merged (#133 `34cb924`) | `main` | — |
 | 4.3 Accessibility pass | ✅ #96, #98, #99, #103, #107, #110, #127, #105, #133, #132 (`3661fba`) and the Can't-continue headline merged | `main` | — |
-| 4.2 End-to-end tests | ✅ code since #114; the close-out of the spec approved (#139 `5131865`) | #139 (Christian) | Christian's merge |
-| 4.4 Playtest | 🟡 run 2.12, five players, digital method on tag `playtest-v2` (`dd880d3`): **SM-2 pass** (5 of 5 without help), **SM-2b fail** (1 of 5), goal reached 2 of 5. Report approved (#138 `7686c47`). §9.3: **30 days kept** as a documented deviation from Decision J (Thomas, #140 and #142, 6.12); 21 days was not used in the test | #138 (Christian) | merge; the deviation written into the PRD (#142, Christian) |
+| 4.2 End-to-end tests | ✅ code since #114; the close-out of the spec approved (#139 `5131865`) | `main` | — |
+| 4.4 Playtest | 🟡 run 2.12, five players, digital method on tag `playtest-v2` (`dd880d3`): **SM-2 pass** (5 of 5 without help), **SM-2b fail** (1 of 5), goal reached 2 of 5. Report merged (#138). §9.3: **30 days kept** as a documented deviation from Decision J (Thomas, #140 and #142, 6.12); 21 days was not used in the test | `main` | the deviation written into the PRD (#142, Christian) |
 | 4.5 README and repository | 🟡 README merged (#102); fresh-clone check on 30.11 (602 unit, 55 e2e, about 2.5 min) | `main` | a run by someone outside the team (AC1); the repository check again on the final commit |
 | 4.6 Playtest build (optional) | ✅ merged (#136, #137); used for all five players | `main` | Christian sets `done` on `main` |
-| 5.1 Work rules (Thomas) | 🟡 spec in review (`spec-5-1-shift-and-question-sequence-rules.md`); code starts after Christian's approval; batch 1 is conditional behind `v1.0-core` (#140) | this PR | Christian's review |
+| 5.1 Work rules (Thomas) | 🟡 spec in review (#143); code built as a draft (#146: 730 unit, 57 e2e, 16 playtest e2e; no destination has work until 5.2 adds content); batch 1 is conditional behind `v1.0-core` (#140) | #143, #146 | Christian's review of #143, then #146 |
 
 ## Trial integration of everything (2026-11-29, scratch, not pushed)
 
@@ -92,6 +92,8 @@ None of these is a product defect.
 | Trial integration of all (scratch, 29.11 afternoon) | ok | 598 | ok | 46 |
 | `main` `bbab6d8` (30.11, everything merged; scratch worktree) | ok | 602 (+ balance 4/4 at 30 and 21 days) | ok | 55 local; **59 on CI** (with WebKit) |
 | Fresh clone of #102 `2812fdc` (code of `main` `a52157b`), README steps only, 152 s | ok | 602 | ok | 55 |
+| Fresh clone of `main` `26461b3` (6.12, with the playtest build), README steps only, 142 s | ok | 684 | ok | 57 |
+| #146 Story 5.1 draft (`4ce3fe6`, worktree) | ok | 730 | ok | 57; playtest e2e 16 |
 
 **Flaky once:** `tests/rules/callHome.test.ts` ("query and apply agree") timed out once under full load and passed alone (22/22). This is the same pattern as the earlier `travelPreview` timeout. Reported to Christian.
 

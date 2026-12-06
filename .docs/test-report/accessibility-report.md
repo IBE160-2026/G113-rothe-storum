@@ -50,6 +50,26 @@
 - **Journey summary (#101):** checked on the same scratch merge, both outcomes "Almost there." and "The adventure ends here.", light and dark, 320 / 375 / 768 / 1280 px, 100 % and 200 %: text contrast 0 failures, no target under 44 px, no horizontal scroll, no overflowing text.
 - **Screens that do not exist yet** (2.5, 3.2): checked when they are built.
 
+## VoiceOver pass (to be done by a person, Story 4.3)
+
+**Not done yet.** Planned for Thomas in the final week (#140). About 15 minutes. Record who, when, the device, the browser and the build commit, and tick only what was heard.
+
+**Setup:** an iPhone (Settings → Accessibility → VoiceOver; triple-click the side button if the shortcut is on) with Safari, or a Mac with VoiceOver (Cmd+F5) and Safari, on `npm run preview -- --host` from `main`. Swipe right to move, double-tap to activate (on the Mac: VO+arrows, VO+Space).
+
+| # | Step (UJ-1 path and the end sheets) | What should be heard | Heard? | Note |
+|---|---|---|---|---|
+| 1 | Start: name field, New journey | the heading, "Your name", the button | | |
+| 2 | Map: status bar and passport strip | "Day 1 of 30", the money, "Explorer passport, 0 of 5 stamps" | | |
+| 3 | A destination chip, then the route sheet | the city, each mode with price and days, a reason on an unavailable row | | |
+| 4 | Travel, then the arrival card | "Welcome to …", the fact, "Plan the day", "Just passing through" | | |
+| 5 | City day: two sights, End the day | each sight with price and state, the total on the button | | |
+| 6 | Day complete, then the passport | "…, stamped.", the stamp count; the Stamps and Album tabs | | |
+| 7 | Close a sheet with the escape gesture (two-finger scrub) | focus back where it was | | |
+| 8 | Call home (Rome with €20, UJ-2) and Can't-continue | the offer, its cost, "Not now"; the stranded or out-of-days headline | | |
+| 9 | Journey summary | the headline, stamps, days, money, "New journey" | | |
+
+Anything that is not heard, read twice, or in the wrong order is a finding: note it here and, if it blocks a player, open an issue after both approve.
+
 ## Limits
 
 - Chrome only. Playwright has no Firefox or WebKit for macOS 13; iOS Safari and Android were not tested.
