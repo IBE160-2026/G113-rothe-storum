@@ -57,8 +57,8 @@ Bugs get an issue each; a UX problem gets one when at least 2 players met it. Is
 
 | Finding | Kind (bug / UX) | Players | Issue |
 |---|---|---|---|
-| How a city day gives stamps is not clear; the city is hard to read after a visit | UX | P1 (understood it only by the third city), P2 (never tried a city day), P3 (could not read the city after a visit); P3 and P5 also ticked «Bydagen» in Q3 | proposed; approved by Christian (2026-12-02), awaiting Thomas on #138 |
-| The goal is not clear to everyone (Q1 answers are vague for P1, P2 and P3; P3: «litt forvirrende når man ikke vet meningen med spillet») | UX | P1, P2, P3 | proposed; approved by Christian (2026-12-02), awaiting Thomas on #138 |
+| How a city day gives stamps is not clear; the city is hard to read after a visit | UX | P1 (understood it only by the third city), P2 (never tried a city day), P3 (could not read the city after a visit); P3 and P5 also ticked «Bydagen» in Q3 | #144 (approved by Christian 2026-12-02 and Thomas on #138) |
+| The goal is not clear to everyone (Q1 answers are vague for P1, P2 and P3; P3: «litt forvirrende når man ikke vet meningen med spillet») | UX | P1, P2, P3 | #145 (approved by Christian 2026-12-02 and Thomas on #138) |
 | The clock is not felt: 4 of 5 did not choose a faster, dearer route because of the days (SM-2b), and the far travellers used only 16–17 of 30 days | UX (balance) | P2, P3, P4, P5 | handled by the §9.3 decision, no separate issue |
 | Low wish to play again: Q4 = 1 for three players | UX | P2, P3, P5 | reported only (follows from the two findings above) |
 | Q3b: after the open answer «Nei», three players still ticked several categories (P4 three, P5 five), so the ticks read as "what the game was about", not "what was confusing". The open answer is the reliable one; the ticks are not counted as confusion | tooling (the question flow) | P1, P3, P4, P5 | no issue (note for a later test) |
