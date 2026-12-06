@@ -7,6 +7,39 @@ import { parseContent, type RawContent } from "../../src/content/load";
 import { apply, startJourney } from "../../src/rules/apply";
 import type { Action, Content, GameState, Result } from "../../src/rules/types";
 
+/** The real content files as raw JSON, before parsing. */
+export function realRaw(): RawContent {
+  const read = (file: string) =>
+    JSON.parse(
+      readFileSync(new URL(`../../content/${file}`, import.meta.url), "utf8"),
+    ) as unknown;
+  return {
+    config: read("config.json"),
+    destinations: read("destinations.json"),
+    routes: read("routes.json"),
+    sights: read("sights.json"),
+    questions: read("questions.json"),
+  };
+}
+
+/**
+ * A valid 15-question sequence for `destId`. The correct option of question
+ * i is `i % 4`; questions 4 and 10 are the sight questions.
+ */
+export function sequenceFor(destId: string, sightIds: [string, string]) {
+  return {
+    destId,
+    questions: Array.from({ length: 15 }, (_, i) => ({
+      id: `${destId}-q${String(i + 1).padStart(2, "0")}`,
+      prompt: `Question ${String(i + 1)} about ${destId}?`,
+      options: ["A", "B", "C", "D"],
+      correct: i % 4,
+      ...(i === 3 ? { sightId: sightIds[0] } : {}),
+      ...(i === 9 ? { sightId: sightIds[1] } : {}),
+    })),
+  };
+}
+
 /** A freshly parsed fixture from tests/fixtures/content/ (as in content.test.ts). */
 export function fixture(name: string): RawContent {
   const url = new URL(`../fixtures/content/${name}`, import.meta.url);

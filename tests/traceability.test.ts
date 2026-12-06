@@ -42,7 +42,7 @@ const EXPECTED_ROWS: Record<string, number> = {
   "FR-10": 6,
   "FR-11": 8,
   "FR-12": 19,
-  "FR-13": 16,
+  "FR-13": 21,
   "FR-14": 8,
   "FR-21": 6,
   "FR-22": 8,

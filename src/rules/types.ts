@@ -70,6 +70,16 @@ export interface ModeValues {
   totalDays: number;
 }
 
+/** Work values (FR-15, Story 5.1). */
+export interface WorkValues {
+  /** Questions per shift; 5 until accommodation tiers exist (PRD §9.2). */
+  questionsPerShift: number;
+  /** Whole euros per correct answer. */
+  payPerCorrect: number;
+  /** Whole days a shift costs. */
+  daysPerShift: number;
+}
+
 export interface Config {
   /** Keyed by journey mode; Nomad (EXT) adds a record. */
   modes: { explorer: ModeValues } & Record<string, ModeValues>;
@@ -81,6 +91,12 @@ export interface Config {
     stampPenalty: number;
     price: number;
   };
+  /**
+   * [EXT] Work (Story 5.1). Optional so content without any question
+   * sequence needs no work values; the content schema requires it as soon
+   * as one sequence exists, so the work rules can always read it.
+   */
+  work?: WorkValues;
 }
 
 /**
@@ -118,12 +134,35 @@ export interface Sight {
   licence: string;
 }
 
+/**
+ * One trivia question of a destination's sequence (FR-15, FR-16). The rules
+ * read only `options` and `correct`; Story 5.2 adds the fact-check fields.
+ */
+export interface Question {
+  /** `{destId}-q01` … `{destId}-q15`. */
+  id: string;
+  prompt: string;
+  options: [string, string, string, string];
+  /** Index of the one correct option. */
+  correct: 0 | 1 | 2 | 3;
+  /** Set on the 2 questions about the destination's sights (FR-16). */
+  sightId?: string;
+}
+
+/** A destination's fixed, ordered list of 15 questions (FR-16, Decision O). */
+export interface QuestionSequence {
+  destId: PlaceId;
+  questions: Question[];
+}
+
 export interface Content {
   config: Config;
   home: Home;
   destinations: Destination[];
   routes: Route[];
   sights: Sight[];
+  /** [EXT] Work: a destination has work only when it has a sequence here. */
+  questions: QuestionSequence[];
 }
 
 /** Journey mode. `nomad` is [EXT] and not in content yet. */
@@ -164,6 +203,12 @@ export interface GameState {
   stamps: Stamp[];
   album: AlbumEntry[];
   cityDays: Record<PlaceId, number>;
+  /**
+   * [EXT] Questions used per destination (FR-16), so the next shift starts
+   * where the last one stopped. Missing means none used: a journey that has
+   * never worked a shift, or a save from before Work (6.1), needs no field.
+   */
+  questionsUsed?: Record<PlaceId, number>;
   calledHome: boolean;
   outcome: Outcome | null;
   failReason: FailReason | null;
@@ -174,7 +219,8 @@ export type Action =
   | { type: "startJourney"; name: string; mode?: JourneyMode }
   | { type: "travel"; to: PlaceId; mode: TransportMode }
   | { type: "spendCityDay"; sightIds: string[] }
-  | { type: "callHome" };
+  | { type: "callHome" }
+  | { type: "workShift"; answers: number[] };
 
 /** Closed reason union (AD-4). The UI maps each code to copy. */
 export type ReasonCode =
@@ -187,7 +233,11 @@ export type ReasonCode =
   | "AT_HOME"
   | "INVALID_SIGHTS"
   | "ALREADY_IN_ALBUM"
-  | "CALL_HOME_NOT_OFFERED";
+  | "CALL_HOME_NOT_OFFERED"
+  | "NO_WORK_HERE"
+  | "NO_CITY_DAY_HERE"
+  | "NO_QUESTIONS_LEFT"
+  | "INVALID_ANSWERS";
 
 export type Result =
   { ok: true; state: GameState } | { ok: false; reason: ReasonCode };
@@ -332,4 +382,49 @@ export interface CallHomeStatus {
   price: number;
   /** `daysUsed + days`: days used once home. */
   daysUsedAfter: number;
+}
+
+/** A shift as the Map and the city-day card show it (FR-15, Story 5.1). */
+export interface ShiftStatus {
+  /** Exactly `checkShift(...).ok`, what `apply(workShift)` accepts. */
+  available: boolean;
+  /** Why no shift can be worked; `null` when it can. */
+  reason: ReasonCode | null;
+  /** Questions not yet asked here; 0 where there is no work. */
+  questionsLeft: number;
+  /** 0 where there is no work. */
+  questionsPerShift: number;
+  /** Whole euros; 0 where there is no work. */
+  payPerCorrect: number;
+  /** `questionsPerShift × payPerCorrect`. */
+  maxPay: number;
+  /** Days used after the shift, also when it is unavailable. */
+  daysUsedAfter: number;
+  /** After the shift home can no longer be reached in time; never blocks. */
+  homeUnreachable: boolean;
+}
+
+/** One answer as the quiz screen shows it after the player picks (FR-15). */
+export interface AnswerFeedback {
+  correct: boolean;
+  /** Index of the correct option, shown after each question. */
+  correctOption: number;
+}
+
+/**
+ * A shift as it would turn out with these answers, before it is applied.
+ * Exactly what `apply(workShift({ answers }))` decides (AD-3), like
+ * `TravelPreview`.
+ */
+export interface ShiftResult {
+  ok: boolean;
+  reason: ReasonCode | null;
+  /** Correct answers; 0 when rejected. */
+  correct: number;
+  /** Whole euros earned; 0 when rejected. */
+  pay: number;
+  moneyAfter: number;
+  daysUsedAfter: number;
+  outcome: Outcome | null;
+  failReason: FailReason | null;
 }

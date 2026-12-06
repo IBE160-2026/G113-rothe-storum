@@ -6,6 +6,7 @@ import { applySpendCityDay } from "./cityDay";
 import { evaluateEnd } from "./end";
 import { applyStartJourney } from "./journey";
 import { applyTravel } from "./travel";
+import { applyWorkShift } from "./work";
 import type {
   Action,
   Content,
@@ -47,6 +48,14 @@ export function callHome(): Action {
   return { type: "callHome" };
 }
 
+/**
+ * Action creator for working a shift (FR-15): one option index (0–3) per
+ * question of the shift, in order.
+ */
+export function workShift(payload: { answers: number[] }): Action {
+  return { type: "workShift", answers: payload.answers };
+}
+
 /** Runs the end rules on a successful action's result (FR-11, FR-13). */
 function withEnd(result: Result, content: Content): Result {
   return result.ok
@@ -82,6 +91,8 @@ export function apply(
       );
     case "callHome":
       return withEnd(applyCallHome(state, content), content);
+    case "workShift":
+      return withEnd(applyWorkShift(state, action.answers, content), content);
     default: {
       const unhandled: never = action;
       return unhandled;

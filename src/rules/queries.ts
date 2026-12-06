@@ -1,6 +1,6 @@
 // Read-only queries for the UI (AD-3). They share their checks with `apply`,
 // so what the UI shows as available is exactly what `apply` accepts.
-import { apply, spendCityDay, travel } from "./apply";
+import { apply, spendCityDay, travel, workShift } from "./apply";
 import {
   callHomeFits,
   callHomeOffered,
@@ -9,14 +9,24 @@ import {
 } from "./callHome";
 import { checkCityDay, destinationAt, stayPrice } from "./cityDay";
 import { checkTravel, homeUnreachableAfter } from "./travel";
+import {
+  checkShift,
+  correctAnswers,
+  questionsUsedAt,
+  sequenceAt,
+} from "./work";
 import type {
+  AnswerFeedback,
   CallHomeStatus,
   CityDayPlan,
   CityDayStatus,
   Content,
   GameState,
   PlaceId,
+  Question,
   RouteView,
+  ShiftResult,
+  ShiftStatus,
   Sight,
   SightPlanView,
   TransportMode,
@@ -207,6 +217,91 @@ export function travelPreview(
     moneyAfter: after.money,
     daysUsedAfter: after.daysUsed,
     stampsAfter: after.stamps.length,
+    outcome: result.ok ? after.outcome : null,
+    failReason: result.ok ? after.failReason : null,
+  };
+}
+
+/**
+ * Whether a shift can be worked here, what it can pay and how many questions
+ * are left (FR-15, FR-16). `available` and `reason` are the same check as
+ * `apply(workShift)` (AD-3). The values are 0 where there is no work.
+ */
+export function shiftStatus(state: GameState, content: Content): ShiftStatus {
+  const check = checkShift(state, content);
+  const sequence = sequenceAt(state, content);
+  const work = sequence === undefined ? undefined : content.config.work;
+  const questionsPerShift = work?.questionsPerShift ?? 0;
+  const payPerCorrect = work?.payPerCorrect ?? 0;
+  const daysPerShift = work?.daysPerShift ?? 0;
+  return {
+    available: check.ok,
+    reason: check.ok ? null : check.reason,
+    questionsLeft:
+      sequence === undefined
+        ? 0
+        : Math.max(0, sequence.questions.length - questionsUsedAt(state)),
+    questionsPerShift,
+    payPerCorrect,
+    maxPay: questionsPerShift * payPerCorrect,
+    daysUsedAfter: state.daysUsed + daysPerShift,
+    // Warning and unavailable are exclusive, as for travel and city days.
+    homeUnreachable:
+      check.ok &&
+      homeUnreachableAfter(state, state.position, daysPerShift, content),
+  };
+}
+
+/** The next shift's questions in order; `[]` when no shift is available. */
+export function shiftQuestions(state: GameState, content: Content): Question[] {
+  const check = checkShift(state, content);
+  return check.ok ? check.questions : [];
+}
+
+/**
+ * Whether `choice` is the correct option of the shift's question at `index`,
+ * and which option is correct, so the quiz screen shows the answer after each
+ * question without checking it itself (FR-15, AD-3). It reads the same
+ * questions `apply(workShift)` uses. `undefined` when no shift is available
+ * or `index` is outside the shift.
+ */
+export function answerFeedback(
+  state: GameState,
+  content: Content,
+  index: number,
+  choice: number,
+): AnswerFeedback | undefined {
+  const question = shiftQuestions(state, content)[index];
+  if (question === undefined) return undefined;
+  return {
+    correct: question.correct === choice,
+    correctOption: question.correct,
+  };
+}
+
+/**
+ * A shift as it would turn out with these answers, before it is applied: the
+ * pay, money and days after, and the outcome if it ends the journey. It runs
+ * `apply(workShift({ answers }))` and reads the result, so it is exactly what
+ * `apply` decides, including the end rules (AD-3), like `travelPreview`.
+ */
+export function shiftResult(
+  state: GameState,
+  answers: readonly number[],
+  content: Content,
+): ShiftResult {
+  const result = apply(state, workShift({ answers: [...answers] }), content);
+  const after = result.ok ? result.state : state;
+  const check = checkShift(state, content);
+  const correct =
+    result.ok && check.ok ? (correctAnswers(check.questions, answers) ?? 0) : 0;
+  return {
+    ok: result.ok,
+    reason: result.ok ? null : result.reason,
+    correct,
+    pay: after.money - state.money,
+    moneyAfter: after.money,
+    daysUsedAfter: after.daysUsed,
     outcome: result.ok ? after.outcome : null,
     failReason: result.ok ? after.failReason : null,
   };
