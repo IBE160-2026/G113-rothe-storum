@@ -16,15 +16,17 @@ context:
 
 The rules for Work (PRD §4.9): a shift turns one day into money through a five-question quiz, and each destination with work has a fixed sequence of 15 questions. The rules also confirm the FR-13 [EXT] assumption with the strict reading (Decision P): a shift that is available here and now keeps the journey from ending. Owner: Thomas. Reviewer: Christian (final-week plan, #140, decision 8). Content (5.2) and the quiz screen (5.3) are Christian's and build on the types and queries defined here.
 
-**Gate (#140, Thomas 2026-12-06):** Work batch 1 is a conditional target behind `v1.0-core`. The code for this story starts only when this spec is approved, and it merges only when it is green and reviewed by the batch 1 stop. If it is not, the submission is `v1.0-core` without Work.
+**Gate (#140, Thomas 2026-12-06):** Work batch 1 is a conditional target behind `v1.0-core`. The code (#146) merges only when this spec is approved and the code is green and reviewed by the batch 1 stop. If it is not, the submission is `v1.0-core` without Work.
+
+**Revised 2026-12-06 after Christian's review** (approve-with-changes on #143; point 1 marked re-check): a shift is answered one question at a time (R3), the question files are one per city with the fields 5.2 needs (Design → Content), `config.work` is required with stricter bounds, call home is not pushed while a shift is possible (R6), and the queries never send an unanswered question's answer to the screen.
 
 ## Boundaries
 
-- **The core behaviour does not change while no destination has a question sequence.** Every existing rule, unit, balance and e2e test passes without changes to its assertions. Work only exists where content gives it (Decision O), and today no destination has a sequence.
+- **The core behaviour does not change while no destination has a question sequence.** No test of core behaviour changes. The changes to existing test files are: the six content fixtures gain the required `work` values in their config; `EXPECTED_ROWS` FR-13 rises from 16 to 23 for the Decision P rows. Every other existing assertion is unchanged (`startJourney.test.ts` included: `questionsUsed` and `lastAnswer` are optional and a new journey has neither). Work only exists where content gives it (Decision O), and today no destination has a sequence.
 - **No new gameplay values outside content.** The shift length, the pay per correct answer and the days per shift come from `content/config.json` (AD-5, NFR-7).
 - **30 days are kept** (#140, Thomas 2026-12-06). This story does not touch `totalDays`. Whether Work changes SM-2b is a hypothesis; this story makes no claim about it.
-- **Not in scope:** accommodation tiers (FR-17: every shift has 5 questions, PRD §9.2), night departures (FR-23, Decision E's budget case cannot occur yet), the question texts and their fact check (5.2), the quiz screen and copy (5.3), rank titles (5.3), the balance test with Work (batch 1 stop), autosave (6.1).
-- **AD-1 and AD-3 hold.** Everything is in `src/rules/`, pure and synchronous. The UI never checks an answer or computes pay; it calls the queries below.
+- **Not in scope:** accommodation tiers (FR-17: every shift has 5 questions, PRD §9.2), night departures (FR-23, Decision E's budget case cannot occur yet), the question texts and their fact check (5.2), the quiz screen, its copy and the Map line that uses `stuckPrompt` (5.3), rank titles (5.3), autosave (6.1).
+- **AD-1 and AD-3 hold.** Everything is in `src/rules/`, pure and synchronous. The UI never checks an answer or computes pay, and never receives an answer before it is stored.
 
 ## Rules
 
@@ -32,9 +34,9 @@ The rules for Work (PRD §4.9): a shift turns one day into money through a five-
 
 A destination has work when content has a question sequence for it. A sequence is exactly 15 questions in a fixed order. Each question has 4 options and exactly one correct option. Home never has work. A destination without a sequence has no work, and the reason is `NO_WORK_HERE`.
 
-### R2 — When a shift is available (FR-15, Decision C)
+### R2 — When a shift can start (FR-15, Decision C)
 
-`checkShift(state, content)` returns the first failure in this fixed order:
+When no shift is open, `checkShift(state, content)` returns the first failure in this fixed order:
 
 | Order | Condition | Reason |
 |---|---|---|
@@ -45,129 +47,136 @@ A destination has work when content has a question sequence for it. A sequence i
 | 5 | Fewer questions left here than a shift needs (no partial shift, PRD §12) | `NO_QUESTIONS_LEFT` |
 | 6 | Days remaining < days per shift | `NOT_ENOUGH_DAYS` |
 
-Money never blocks a shift (it costs no money). A shift that leaves home unreachable is allowed and carries `homeUnreachable: true`, the same as a city day (Decision M).
+While a shift is open, only an ended journey stops the next answer (the shift's day is already counted). Money never blocks a shift. Starting a shift that leaves home unreachable is allowed and carries `homeUnreachable: true`, the same as a city day (Decision M).
 
-### R3 — Working a shift (FR-15, FR-16)
+### R3 — Answering one question at a time (FR-15, FR-16)
 
-`apply(state, workShift({ answers }), content)`:
+`apply(state, answerQuestion({ choice }), content)` answers the next question here:
 
-- `answers` is an array with exactly one option index (0–3) per question in the shift, in order. Anything else (wrong length, not whole numbers, out of range, not an array) is rejected with `INVALID_ANSWERS`, after the R2 checks.
-- The shift takes the next `questionsPerShift` questions of this destination's sequence, starting at `questionsUsed[position]` (0 when the field or the entry is missing).
-- Correct answers = the answers equal to each question's correct option.
-- Money rises by `correct × payPerCorrect`. Days used rise by `daysPerShift`. `questionsUsed[position]` rises by `questionsPerShift`.
+- `choice` must be a whole option index 0–3; anything else is rejected with `INVALID_ANSWERS`, after the R2 checks, and never throws (AD-4).
+- The question is the sequence's question at `questionsUsed[position]` (0 when the field or the entry is missing).
+- The **first answer of a shift** adds `daysPerShift` to days used. Every answer adds `payPerCorrect` to money when it is right, adds 1 to `questionsUsed[position]`, and is stored as `lastAnswer: { at, question, choice }`.
+- A shift is **open** while `questionsUsed[position]` is not a whole number of shifts. That needs no new field: the schema makes 15 divisible by `questionsPerShift`, so a save in the middle of the quiz continues at the next unanswered question.
+- **While a shift is open,** travel, a city day and call home are rejected with `SHIFT_IN_PROGRESS` (after `JOURNEY_ENDED`, before their other reasons), and the queries that show them (`routesFrom`, `cityDayStatus`, `callHomeStatus`) say the same. After the last answer of the shift they are available again as before.
 - Stamps, album, city days, position and `calledHome` do not change. A shift gives no stamp and costs no stay (PRD glossary).
-- The end rules run afterwards, as for every action (`withEnd`).
+- Every other action drops `lastAnswer`, so the quiz never shows an old answer.
 
-With the content values (`questionsPerShift` 5, `payPerCorrect` 24, `daysPerShift` 1) a destination supports exactly three shifts, and one shift pays €0–€120.
+Because each answer is stored before the next question is shown, leaving the quiz or reloading never asks an answered question again, and a shift pays at most `questionsPerShift × payPerCorrect` (€120). With the content values a destination supports exactly three shifts.
 
 ### R4 — The sequence never repeats (FR-16)
 
-Within a journey each question is asked at most once: the next shift at a destination starts where the previous one stopped, also after travelling away and coming back. A new journey has no `questionsUsed` field, so none are used. When the sequence is used up, `checkShift` gives `NO_QUESTIONS_LEFT`, which 5.3 shows as "no more work in this city".
+Within a journey each question is asked at most once: the next question at a destination is the one after the last answered, also after travelling away and coming back. A new journey has no `questionsUsed` field, so none are used. When the sequence is used up, `checkShift` gives `NO_QUESTIONS_LEFT`, which 5.3 shows as "no more work in this city". `questionsUsed` stays a counter, not a list of ids: in the final week a question is corrected where it stands and never moved.
 
 ### R5 — Decision P in the end rules (FR-13 [EXT], strict reading)
 
-In `evaluateEnd`, with `shiftAvailable = checkShift(state, content).ok`:
+In `evaluateEnd`, with `shiftAvailable = checkShift(state, content).ok` (true while a shift is open):
 
+- **An open shift:** the state is returned as is, so a shift that uses the last day pays all its answers before the journey can end.
 - **Rule 2 (stranded):** call home offered and not fitting **and no shift available** → `failed`/`stranded`.
 - **Rule 3 (out of days):** no call home, no travel, no city day **and no shift available** → `failed`/`outOfDays`.
 - A city day that would first unlock a shift does not count: a player who arrives without money for travel or a city day here, and without a city day spent here, is stranded as in the core.
-- The journey still always ends: every shift uses a day and five questions.
+- A player who returns broke to a city with an earlier city day and questions left goes on: a shift is available here and now.
+- The journey still always ends: every shift uses at least a day (`daysPerShift ≥ 1`) and its questions.
 
-`end.ts` imports `checkShift` from the new `work.ts`, so `work.ts` must not import `end.ts` (#38).
+`end.ts` imports `checkShift` from `work.ts`. `work.ts` imports only `cityDay.ts`, `days.ts` and the leaf `shiftOpen.ts`, never `apply.ts`, `end.ts` or `queries.ts` (#38). `travel.ts`, `cityDay.ts` and `callHome.ts` read `shiftOpen.ts` for the block.
+
+### R6 — Call home is not pushed while a shift is possible (UJ-3)
+
+`stuckPrompt(state, content)` gives `"callHome"` only when call home is offered **and** no question can be answered here (no shift available or open); otherwise `null`. The Map opens call home by itself only on `"callHome"` (5.3 changes that one line in `MapScreen.tsx`). When call home fits and a shift is available, both stay possible and the player chooses.
 
 ## Design
 
 ### Content
 
-`content/config.json` gains the work values. `Config.work` is optional in the type and the schema, so content without any sequence (the test fixtures) needs none; the schema requires it as soon as one sequence exists:
+`content/config.json` has the work values. `Config.work` is **required**; the schema checks positive whole numbers, `daysPerShift ≥ 1` and that `questionsPerShift` divides the 15 questions into whole shifts:
 
 ```json
 "work": { "questionsPerShift": 5, "payPerCorrect": 24, "daysPerShift": 1 }
 ```
 
-`content/questions.json` (new) holds the sequences: `{ "sequences": [{ "destId": "paris", "questions": [ … 15 … ] }] }`. A question as the rules see it:
+The questions are **one file per destination**, `content/questions/<destId>.json` (spine, Content files), so 5.2 can ship one city per PR without conflicts. The loader reads the folder with `import.meta.glob`; the file name must equal the file's `destId`; an empty folder (only `.gitkeep`) means no work anywhere. A file:
 
 ```ts
+interface QuestionSequence {
+  destId: string;                 // equals the file name
+  questions: Question[];          // exactly 15, in order
+}
 interface Question {
-  id: string;              // `{destId}-q{01..15}`, lowercase
-  prompt: string;
-  options: [string, string, string, string];
-  correct: 0 | 1 | 2 | 3;
-  sightId?: string;        // set on the 2 sight questions (FR-16)
+  id: string;                     // `{destId}-q01` … `-q15`, in order
+  prompt: string;                 // quiz card; ignored by the rules
+  options: [string, string, string, string]; // quiz card; ignored by the rules
+  correct: 0 | 1 | 2 | 3;         // the only field the rules read
+  source: string;                 // URL, required: the NFR-8 review table; ignored by the rules
+  explanation?: string;           // shown after the answer; ignored by the rules
+  topic?: string;                 // lowercase kebab, e.g. food, animal, sight: the card's picture (5.3); ignored by the rules
+  sightId?: string;               // the 2 sight questions (FR-16); ignored by the rules
 }
 ```
 
-5.2 adds the fields its fact check needs (source, explanation) to the same objects. The content schema (`src/content/schema.ts`) checks, with one error listing every problem (as today):
+The schema (`src/content/schema.ts`) checks, with one error listing every problem as today, each named by file and path (`questions/paris.json: questions[2].source: …`):
 
-- a sequence only for a known destination, at most one per destination, never for home;
-- exactly 15 questions, unique ids, 4 non-empty distinct options, `correct` in 0–3;
-- exactly 2 questions with a `sightId`, each naming a different sight of that destination (whether the answer appears in the sight's fact is part of 5.2's fact check, not the schema);
-- an empty `sequences` array is valid (no work anywhere, today's state).
+- a file only for a known destination, never for home, named after its `destId`;
+- exactly 15 questions, ids in order, 4 non-empty distinct options, `correct` in 0–3, `source` a URL, `topic` a kebab id, no unknown fields;
+- exactly 2 questions with a `sightId`, each naming a different sight of that destination (whether the answer appears in the sight's fact is 5.2's fact check, not the schema).
 
-The loader returns `Content.questions: QuestionSequence[]`. The game always loads `content/questions.json`, which ships with `{ "sequences": [] }`. In `parseContent` the `questions` input is optional and missing means no sequences, so the existing fixtures need no change.
+The loader returns `Content.questions: QuestionSequence[]`, in file-name order. In `parseContent` the `questions` input is optional and missing means no files, so the test fixtures need no question files.
 
 ### State
 
-`GameState` gains an optional `questionsUsed?: Record<PlaceId, number>`. Missing means none used. `startJourney` does not set it, so the core state and every existing state assertion stay as they are; the first shift adds it.
+`GameState` gains two optional fields, so a new journey and a save from before Work need neither:
 
-**Autosave (6.1, Christian):** the save loader must accept a state without `questionsUsed` (a save from before Work, or a journey that never worked) and must not drop the field when it is there.
+- `questionsUsed?: Record<PlaceId, number>` — questions answered per destination. Missing means none.
+- `lastAnswer?: { at: PlaceId; question: number; choice: number }` — the stored answer to the most recent question.
+
+**Autosave (6.1, Christian):** the save loader accepts a state without either field and keeps them when they are there, also in the middle of a shift (`questionsUsed` values are whole numbers 0–15 for known destinations; the 6.1 spec validates them).
 
 ### Action, reasons, queries
 
-- `Action` gains `{ type: "workShift"; answers: number[] }` and the creator `workShift({ answers })`.
-- `ReasonCode` gains `NO_WORK_HERE`, `NO_CITY_DAY_HERE`, `NO_QUESTIONS_LEFT` and `INVALID_ANSWERS`. Copy for each is 5.3's.
-- `shiftStatus(state, content): ShiftStatus` — what the Map and city-day card show:
-
-```ts
-interface ShiftStatus {
-  available: boolean;          // exactly checkShift(...).ok
-  reason: ReasonCode | null;
-  questionsLeft: number;       // 0 where there is no work
-  questionsPerShift: number;
-  payPerCorrect: number;
-  maxPay: number;              // questionsPerShift × payPerCorrect
-  daysUsedAfter: number;       // daysUsed + daysPerShift, also when unavailable
-  homeUnreachable: boolean;    // false when unavailable
-}
-```
-
-- `shiftQuestions(state, content): Question[]` — the questions of the next shift, in order; `[]` when the shift is unavailable.
-- `answerFeedback(state, content, index, choice): { correct: boolean; correctOption: number }` — for the quiz screen, which must show the correct answer after each question (FR-15) without checking it itself (AD-3). It reads the same question `apply` will use.
-- `shiftResult(state, answers, content)` — the preview before the player confirms: `{ ok, reason, correct, pay, moneyAfter, daysUsedAfter, outcome, failReason }`, exactly what `apply(workShift)` decides, as `travelPreview` does for travel (#71).
+- `Action` gains `{ type: "answerQuestion"; choice: number }` and the creator `answerQuestion({ choice })`.
+- `ReasonCode` gains `NO_WORK_HERE`, `NO_CITY_DAY_HERE`, `NO_QUESTIONS_LEFT`, `INVALID_ANSWERS` and `SHIFT_IN_PROGRESS`. Copy for each is 5.3's.
+- `shiftStatus(state, content): ShiftStatus` — what the Map, the city-day card and the quiz show: `available` (exactly what `apply(answerQuestion)` accepts with a valid choice), `reason`, `open`, `answeredInShift`, `questionsLeft`, `questionsPerShift`, `payPerCorrect`, `maxPay`, `daysUsedAfter` (today's when open, `daysUsed + daysPerShift` when a shift can start, `null` when no shift is available, as `cityDayPlan`) and `homeUnreachable`.
+- `nextQuestion(state, content): QuestionView | null` — the question the next answer is for, **without `correct`**, `source` or `explanation`: `{ id, prompt, options, topic, sightId, number }` (`number` is 1–5 in the shift).
+- `lastAnswer(state, content): AnswerView | null` — after the answer is stored: `{ questionId, choice, correct, correctOption, explanation }`; `null` when the last action was not an answer.
+- `stuckPrompt(state, content): "callHome" | null` — R6.
 
 ## Acceptance Criteria
 
-1. **Given** content with no question sequences **when** any journey is played **then** every existing test passes without assertion changes, `shiftStatus` is unavailable with `NO_WORK_HERE` at every destination, and the end rules behave exactly as today.
-2. **Given** a destination with a sequence and a city day spent there **when** the player works a shift with 4 of 5 correct **then** money rises by €96, days used by 1, `questionsUsed` by 5, and nothing else changes (UJ-3's first shift).
-3. **Given** the same destination **when** three shifts have been worked **then** a fourth is unavailable with `NO_QUESTIONS_LEFT`, and the 15 questions were asked once each in sequence order, also with travel away and back between shifts.
-4. **Given** each condition in R2's table **then** `checkShift`, `shiftStatus` and `apply(workShift)` give the same reason, in the table's order.
-5. **Given** invalid `answers` (wrong length, out of range, not whole, not an array) **then** `apply` rejects with `INVALID_ANSWERS` and never throws (AD-4).
-6. **Decision P:**
+1. **Given** content with no question files **when** any journey is played **then** no test of core behaviour changes, `shiftStatus` is unavailable with `NO_WORK_HERE` at every destination, and the end rules behave exactly as today.
+2. **Given** a destination with a sequence and a city day spent there **when** the player answers a shift with 4 of 5 right **then** money rises by €96, days used by 1 (at the first answer), `questionsUsed` by 5, and nothing else but `lastAnswer` changes (UJ-3's first shift).
+3. **Given** the same destination **when** three shifts have been answered **then** a fourth cannot start (`NO_QUESTIONS_LEFT`), and the 15 questions were asked once each in sequence order, also with travel away and back between shifts.
+4. **Given** each condition in R2's table **then** `checkShift`, `shiftStatus`, `nextQuestion` and `apply(answerQuestion)` agree, in the table's order.
+5. **Given** an invalid `choice` (out of range, negative, not whole, not a number, missing) **then** `apply` rejects with `INVALID_ANSWERS` and never throws (AD-4).
+6. **An open shift:** travel, a city day and call home are rejected with `SHIFT_IN_PROGRESS` in `apply` and in the queries until the last answer; afterwards they are available again.
+7. **No double pay:** leaving the quiz or reloading in the middle of a shift (a JSON round trip of the state) never asks an answered question again, and a shift pays at most €120. A shift that uses the last day pays every answer before the journey ends.
+8. **Decision P:**
    - stranded with no shift available: unchanged from the core;
    - call home offered but not fitting, with a shift available: the journey goes on;
    - broke on arrival with no city day here (a sequence exists): stranded (strict reading);
-   - the last questions used up, with no money for travel or a city day: stranded or out of days as R5 says;
-   - out of days not reached while a shift is still available.
-7. **Previews agree:** for every case in 2–6, `shiftStatus`, `shiftQuestions`, `answerFeedback` and `shiftResult` agree with `apply` (AD-3).
-8. **Content:** the schema rejects each rule in Design → Content with a `ContentError` naming the file and path, and accepts `{ "sequences": [] }`.
-9. **UJ-3 (PRD §2.4)** as a rules test with a fixture sequence for Tokyo: €240 after the Senso-ji city day, shifts with 4 and 5 correct → €456, plane to Sydney → €156, city day in Sydney affordable.
-10. **Traceability:** the tests are named by FR (`describe("FR-15 …")`, `"FR-16 …"`, `"FR-13 Decision P …"`). The FR-13 Decision P rows go into the checked table of `fr-test-map.md` (FR-13 in `EXPECTED_ROWS` rises from 16 to 21). FR-15 and FR-16 are [EXT] and not SM-1 FRs, which the guard allows only, so they are listed in a separate "Extension FRs" section of the map, outside the guard.
+   - broke on returning to a city with an earlier city day and questions left: the journey goes on;
+   - the last questions used up, with no money for travel or a city day: stranded;
+   - call home fits and a shift is available: both stay possible, and `stuckPrompt` is `null`;
+   - out of days not reached while a shift is still available;
+   - the answer that uses the last questions can end the journey.
+9. **The screen never sees an answer early:** `nextQuestion` has no `correct`; `lastAnswer` gives it only after the answer is stored.
+10. **Content:** the schema rejects each rule in Design → Content with a `ContentError` naming the file and path, and accepts an empty folder.
+11. **UJ-3 (PRD §2.4)** as a rules test on the real content with a TEST sequence for Tokyo: €240 after the Senso-ji city day, shifts with 4 and 5 right → €456, plane to Sydney → €156, city day in Sydney affordable.
+12. **Balance before Friday:** with TEST sequences for Copenhagen, Paris, London and Rome and every answer right, every goal set of the core stays reachable and six or more stamps can reach home. Measured on 2026-12-06: goal sets 4 → 59, and the search found journeys home with at most 7 stamps. The search works only right after the first city day in a city, so these are lower bounds of what Work allows. The numbers are for tuning `payPerCorrect` before 5.2's content; the test asserts only the two statements.
+13. **Traceability:** the tests are named by FR (`describe("FR-15 …")`, `"FR-16 …"`, `"FR-13 Decision P …"`). The FR-13 Decision P rows go into the checked table of `fr-test-map.md` (FR-13 in `EXPECTED_ROWS` 16 → 23). FR-15 and FR-16 are [EXT] and not SM-1 FRs, which the guard allows only, so they are listed in a separate "Extension FRs" section of the map, outside the guard.
 
 ## Tests
 
-- `tests/rules/work.test.ts`: R1–R4 and AC 2–5, 7, 9, with a fixture content (`tests/fixtures/`) that gives two destinations a sequence (NFR-7: small, reviewable fixtures; the real content stays empty until 5.2).
-- `tests/rules/end.test.ts`: the Decision P cases (AC 6) added next to the existing stranded and out-of-days tests.
-- `tests/content/`: the schema cases (AC 8).
-- The balance test (`tests/balance/`) runs unchanged on the real content (no sequences). The balance test with Work is part of the batch 1 stop, once 5.2 has content.
-- `npm test`, `npm run lint`, `npm run build` and the e2e suite stay green on CI.
+- `tests/rules/work.test.ts`: R1–R6 and AC 1–9, 11, with the small fixture or the real content plus TEST sequences from `tests/rules/helpers.ts` (`sequenceFor`; the real content stays empty until 5.2).
+- `tests/content/questions.test.ts`: AC 10.
+- `tests/balance/balance.test.ts`: AC 12 (the core assertions are unchanged).
+- `npm test`, `npm run lint`, `npm run build`, the e2e suite and the playtest e2e stay green on CI.
 
 ## Dependencies and order
 
-1. This spec approved by Christian (stop 1 or the morning after).
-2. 5.1 code on its own branch (Tue–Wed), PR by Wednesday 9.
-3. 5.2 content uses the `Question` shape; 5.3 uses the queries and the four reason codes.
-4. 6.1 autosave: the missing-`questionsUsed` rule above.
+1. This spec approved by Christian (re-check of point 1 on Monday 7.12).
+2. #146 (the code) reviewed in the same round; merged by Wednesday 9.
+3. 5.2 writes `content/questions/<destId>.json` with the `Question` shape; 5.3 uses `shiftStatus`, `nextQuestion`, `lastAnswer`, `stuckPrompt` and the five reason codes.
+4. 6.1 autosave: the two optional fields above.
 
 ## AI Involvement
 
-Spec drafted by Claude Code (Opus 5.5) for Thomas from the PRD (FR-13, FR-15, FR-16, §9.9), the decision note for Epic 5 and the final-week plan (#140). Thomas owns the story (#140); Christian reviews it.
+Spec drafted by Claude Code (Opus 5.5) for Thomas from the PRD (FR-13, FR-15, FR-16, §9.9), the decision note for Epic 5 and the final-week plan (#140), and revised after Christian's review of #143. Thomas owns the story (#140); Christian reviews it.
