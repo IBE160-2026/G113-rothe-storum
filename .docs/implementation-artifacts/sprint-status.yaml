@@ -69,7 +69,7 @@ development_status:
   4-3-accessibility-themes-and-responsive-pass: in-progress
   4-4-playtest-and-test-report: in-progress
   4-5-readme-runnability-and-repository-check: in-progress
-  4-6-playtest-build: in-progress
+  4-6-playtest-build: done
   epic-4-retrospective: optional
 
   epic-5: backlog
