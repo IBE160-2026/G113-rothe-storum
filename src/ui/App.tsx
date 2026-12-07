@@ -33,9 +33,11 @@
 //   it again and changes nothing, so Back on the Map, the Can't-continue sheet
 //   and the Journey summary keeps the player (EXPERIENCE → Back navigation).
 //   On the in-journey Intro, Back returns to the Map. Sheets and screens push
-//   their entries above it, so their own Back is unchanged. Chromium may skip
-//   a guard re-pushed from `popstate` (no user activation) on a quick second
-//   Back; any tap on the page activates it again (spec-gh-100 Design Notes).
+//   their entries above it, so their own Back is unchanged. Chromium and
+//   Safari skip a guard re-pushed from `popstate` (no user activation): a
+//   second Back with no tap in between, however slow, leaves the page. Any
+//   tap activates it again. Not worked around; autosave (6.1) is the real
+//   mitigation (manual test 2026-12-07, #151).
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ContentProvider, useContent } from "../app/content";
