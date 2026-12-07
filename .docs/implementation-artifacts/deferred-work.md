@@ -35,7 +35,7 @@
   summary: The README checklist for adding a destination (FR-19) does not say that the fixed tables in tests/content/content.test.ts (the 8-id list and the stamp-angle table) must be updated too. → Done 2026-11-30 (#102, README step 7).
   evidence: Blind Hunter BH1 in the gh-78 review; "loads home as Bergen and exactly 8 destinations" and the new angle test both list ids, so Madrid/Cape Town (Epic 5) fail them even when every README step is done.
 - source_spec: `.docs/implementation-artifacts/spec-3-3-journey-summary-and-new-journey.md`
-  summary: Back on the Journey summary should do nothing (EXPERIENCE → IA → Back navigation), but today it leaves the page, as on the Map. Trap Back on both screens with one shared history strategy in the navigation story.
+  summary: Back on the Journey summary should do nothing (EXPERIENCE → IA → Back navigation), but today it leaves the page, as on the Map. Trap Back on both screens with one shared history strategy in the navigation story. → Done 2026-12-07 (#100, `spec-gh-100-back-trap.md`): one "journey guard" history entry in App keeps Back on the Map, the Can't-continue sheet and the summary.
   evidence: Deviation D4 (Christian, 2026-11-27): trapping Back on one screen only would be inconsistent with the Map (Story 1.6 made the same call).
 - source_spec: `.docs/implementation-artifacts/spec-3-3-journey-summary-and-new-journey.md`
   summary: The open MenuSheet item (dark-mode 1 px top edge, `tabIndex={-1}` on the dialog, EC5) still gives "PR #73 is changing the sheets" as its reason, but #73 is merged. → Done 2026-11-30: the item itself is fixed (`fix-a11y-sheet-focus`).
