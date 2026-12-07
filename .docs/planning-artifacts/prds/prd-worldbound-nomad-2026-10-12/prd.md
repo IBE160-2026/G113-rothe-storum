@@ -2,7 +2,7 @@
 title: "WORLDBOUND: NOMAD — PRD"
 status: final
 created: 2026-10-12
-updated: 2026-11-16
+updated: 2026-12-07
 ---
 
 # PRD: WORLDBOUND: NOMAD
@@ -68,6 +68,7 @@ All three journeys are illustrative `[ASSUMPTION]` — written by the PM agent f
 
 - **UJ-3. Amira works a shift in Tokyo.** **[EXT]**
   Amira, 24, has just spent a city day in Tokyo, visiting Senso-ji, and has €240 left; the plane to Sydney costs €300 and a city day there €85. **Path:** she works two five-question shifts, one day each. One question is about Senso-ji, which she already knows from her album. She gets four right in the first shift (€96) and all five in the second (€120). **Climax:** with €456 she flies to Sydney (€300) and arrives with €156 — enough for a city day (€85) and her Sydney stamp. **Resolution:** she travels on with fewer days left. **Edge case:** after three shifts the destination's 15 questions are used up; the game says there is no more work in Tokyo.
+  **Delivered scope (2026-12-07):** Work batch 1 includes Tokyo (§9.2, Decision S), so Amira's journey can be played in the delivered game. Until Tokyo's question sequence is merged, its numbers are checked by a rules test with a test question sequence (Story 5.1). If Tokyo is not confirmed for batch 1, the journey can be played only if buffer item (a) is built.
 
 ## 3. Glossary
 
@@ -99,6 +100,7 @@ Terms are used exactly as defined. Quoted UI labels are the exact English string
 - **Question sequence** **[EXT]** — the fixed, ordered list of 15 trivia questions belonging to a destination. Each shift takes the next questions in the sequence.
 - **Night departure** **[EXT]** — a transport mode on selected routes that leaves at the end of a city day; that city day costs no accommodation, and the first night is spent travelling.
 - **Saved journey** **[EXT]** — a journey in progress stored in the browser.
+- **Rank title** **[EXT]** — the label on the journey summary of a journey that reaches the goal, by stamp count (FR-25).
 
 ## 4. Features
 
@@ -367,16 +369,28 @@ The player can turn sound effects on or off from the menu.
 - Every event with a sound is also shown on screen; turning sound off removes no information.
 - Every sound file is made by the team, AI-generated, or freely licensed, with source and license recorded (NFR-8).
 
+### 4.16 Rank Title [EXT]
+
+**Description:** A journey that reaches the goal is crowned with a rank title by its number of stamps. Five stamps reach the goal; more need work (SM-3), so the title gives a visible reason to trade days for money. It is a label only and changes no rule (§9.11, Decision U).
+
+#### FR-25: Rank title on the journey summary
+
+**Consequences (testable):**
+- When the goal is reached (FR-11), the journey summary shows a rank title by the stamps counted: 5 → "Tourist", 6–7 → "Globetrotter", 8 → "Worldbound".
+- A journey that does not reach the goal shows no rank title, whatever its stamps (this includes call home, Decision N).
+- The title is shown only on the journey summary, never during play, and as text, not by colour or icon alone (NFR-5).
+- The title is computed by a rules query from the final state (NFR-2) and changes nothing in the journey.
+
 ## 5. Cross-Cutting NFRs
 
 - **NFR-1 Determinism:** given the same content data and the same sequence of player actions, the game reaches exactly the same state. No randomness in the MVP.
-- **NFR-2 Testability:** game rules are implemented separately from the user interface, so every FR consequence for the rules (FR-1, FR-4, FR-6 – FR-18, FR-21 – FR-23) can be tested automatically without a browser.
+- **NFR-2 Testability:** game rules are implemented separately from the user interface, so every FR consequence for the rules (FR-1, FR-4, FR-6 – FR-18, FR-21 – FR-23, FR-25) can be tested automatically without a browser.
 - **NFR-3 Runs locally:** the game runs locally in a browser by following the README, with no accounts, API keys, paid services, or required backend. Any external service added later is optional: the game still runs without it, its keys live in `.env` (documented in `.env.example`, never committed), and automated tests use a mock instead of the live service.
 - **NFR-4 Mobile first:** a full journey can be played on a 375 px-wide viewport without horizontal scrolling; it also works on tablet and PC.
 - **NFR-5 Accessibility basics:** readable text on mobile, touch targets of at least 44 × 44 px, and information never conveyed by color alone. No formal WCAG certification.
 - **NFR-6 Language:** all player-facing text, including fact cards, sights, and trivia, is in English, as are planning documents and code.
 - **NFR-7 Content as data:** destinations, routes, prices, cost factors, fact cards, sights, and trivia are stored as data files separate from game code and can be changed without code changes. Graphics and sight photos live in their own assets folder. Test data (fixed game states and small test routes) lives with the automated tests, not in the game content files.
-- **NFR-8 Content quality:** every fact card and trivia question is fact-checked by a team member and reviewed for stereotypes before it is merged; the reviewer is recorded in the Git history. Content (fact cards, sight facts, illustration photos, [EXT] trivia) goes through three steps: an AI content agent drafts it, a second AI agent fact-checks it and records what it flagged and corrected, and Christian Storum does the final check of facts, stereotypes and photo licences before merge. The other team member then reviews the content pull request independently on GitHub; that review is recorded separately in the PR (§9.6, Decision I). Photos come from freely licensed sources (e.g. Wikimedia Commons, Unsplash, Pexels) or are AI-generated; photos from ordinary web pages are never copied. Source, author and licence are recorded per photo, and licences that require attribution are credited in the game or README. Placeholder photos (typically AI-generated) are allowed in the MVP core and follow the same source and license rule; they can be replaced later without code changes (NFR-7, §9.5 Decision B).
+- **NFR-8 Content quality:** every fact card and trivia question is fact-checked by a team member and reviewed for stereotypes before it is merged; the reviewer is recorded in the Git history. Content (fact cards, sight facts, illustration photos, [EXT] trivia) goes through three steps: an AI content agent drafts it, a second AI agent fact-checks it and records what it flagged and corrected, and Christian Storum does the final check of facts, stereotypes and photo licences before merge. The other team member then reviews the content pull request independently on GitHub; that review is recorded separately in the PR (§9.6, Decision I). For trivia [EXT], the fact-check step uses two independent AI agents that check every question without seeing each other's verdicts. The final check is a review table per destination, with one row per question: question, correct answer, source link and both agents' verdicts. Christian Storum checks every row, and the table is committed with the content pull request. What the agents flag and what Christian corrects is kept as evidence of how the AI was supervised. Pictures for the quiz follow the same source and licence rule as photos (§9.11, Decision T). Photos come from freely licensed sources (e.g. Wikimedia Commons, Unsplash, Pexels) or are AI-generated; photos from ordinary web pages are never copied. Source, author and licence are recorded per photo, and licences that require attribution are credited in the game or README. Placeholder photos (typically AI-generated) are allowed in the MVP core and follow the same source and license rule; they can be replaced later without code changes (NFR-7, §9.5 Decision B).
 - **NFR-9 No personal data:** the game collects and sends no personal data. Browser storage holds only game state, the intro flag, the optional traveller name (FR-1), and the sound setting (FR-24); none of it leaves the device. The separate playtest build (Story 4.6) also keeps a session record without the traveller name (identified only by P1–P5; the legs and the outcome) on the phone used for the session, and sends it only to the facilitator's laptop over the local network, never to the internet; it is not part of the delivered game.
 
 ## 6. Development Process Constraints
@@ -417,23 +431,19 @@ FR-1 – FR-14, FR-21 – FR-22: start a journey with intro, map with home + 8 d
 
 ### 9.2 MVP Extension
 
-Built only after the core passes its tests and a playtest, one item at a time; each item is finished and tested before the next starts.
+Built only after the core passes its tests and a playtest, one item at a time; each item is finished and tested before the next starts. The playtest of 2026-12-02 passed SM-2 and failed SM-2b; how the extension proceeds after that is set out under SM-C1 and in Decision S.
 
-**Planned, in this order:**
-1. Work — FR-15, FR-16
-2. Save and resume — FR-20
-3. Nomad mode — FR-18
+**Planned for the final week, in this order (§9.11, Decision S):**
+1. Save and resume — FR-20 (Story 6.1), part of the `v1.0-core` edition.
+2. Work, batch 1 — FR-15, FR-16, FR-25, in Copenhagen, Paris, Tokyo and London only (Decision O), shipped in that order. A conditional goal: built only behind `v1.0-core`, and merged only if green and reviewed by Saturday 12 December. If Tokyo is not confirmed (Decision S), batch 1 is Copenhagen, Paris, London and Rome.
 
-**If time allows, in this order:**
+**Buffer: only with a new confirmation from Thomas Rothe**, asked at the Thursday 10 December review stop. Buffer work may start once it is confirmed, but it is merged only after batch 1 is merged, and only by Saturday 12 December (the last merge): (a) Work batch 2, questions and pictures for Rome, Istanbul, New York and Sydney (Tokyo first if it is not in batch 1), built with the same kit as batch 1; (b) sound effects (FR-24, stamp and transport); (c) the postcard.
 
-4. Accommodation tiers — FR-17 (until then, every shift has 5 questions) [ASSUMPTION]
-5. Night departures — FR-23
-6. Madrid and Cape Town — FR-19
-7. Sound effects — FR-24
+**Won't this time:** Nomad mode (FR-18), accommodation tiers (FR-17, so every shift has 5 questions), night departures (FR-23), Madrid and Cape Town (FR-19), city-map headers, hostel cards, city music. These are deliberate cuts, not forgotten work.
 
 ### 9.3 Decision: Time in the Core
 
-In the MVP core, time is deliberately roomy: winning journeys use 14–16 of 30 days, and money is the binding constraint (addendum §6). Time only binds at about 14 days, which would give up the 30-day journey. The MVP extension makes time scarce: work turns spare days into money, so every day spent travelling or sightseeing is a day not earned. **Given up:** a core where time already hurts. **Revisit:** after the first playtest, measured by SM-2b. If SM-2b fails, the balance test (SM-3) is run with 21 days; 21 days is adopted if SM-3 still holds with 21 days, otherwise 30 days stay and slower routes are tried instead (§9.6, Decision J).
+In the MVP core, time is deliberately roomy: winning journeys use 14–16 of 30 days, and money is the binding constraint (addendum §6). Time only binds at about 14 days, which would give up the 30-day journey. The MVP extension makes time scarce: work turns spare days into money, so every day spent travelling or sightseeing is a day not earned. **Given up:** a core where time already hurts. **Revisit:** after the first playtest, measured by SM-2b. If SM-2b fails, the balance test (SM-3) is run with 21 days; 21 days is adopted if SM-3 still holds with 21 days, otherwise 30 days stay and slower routes are tried instead (§9.6, Decision J). **Outcome (2026-12-06):** SM-2b failed and SM-3 holds with 21 days, but 30 days are kept as a documented deviation from this lever (§9.11, Decision R).
 
 ### 9.4 Out of Scope for MVP
 
@@ -478,6 +488,18 @@ Proposed on 2026-11-13 in response to `tilbakemelding-prd.md` (2026-11-12). The 
 
 - **Q. A playtest build records the journey; the questions stay oral.** A separate build (`vite build --mode playtest`) lets the facilitator choose P1–P5, records each leg, the outcome and any reload on the phone, and shows an export for the report. SM-2 and SM-2b are still decided by the facilitator, and the questions are still asked aloud in the approved Norwegian wording. The build is optional: the approved paper protocol is what counts for Story 4.4, the observation sheet is filled in as approved, and the record is support and a check. The players use their own phones where possible, with the facilitator's phone as the alternative, and the phone used is noted per player. The game runs in a new private tab, and the record is sent only to the facilitator's laptop over the local network (through the preview server), never to the internet. The record is a test instrument (SM-C1), and the delivered build contains none of it. As an optional part 2, approved by Thomas Rothe on 30 November (decision 8 in #135, on the condition that the paper protocol still counts and nothing new is required before the playtest), the same preview also serves the observation sheet as a page on the facilitator's laptop (localhost only), with the same fields and order as the paper sheet, which stays as the fallback. If the build is not merged and checked on a real phone by 2 December, the playtest runs on paper only; the build never delays the playtest. Proposed by Christian Storum with Claude Code (sprint change proposal 2026-11-30), approved by Thomas Rothe with five clarifications in the #135 review (2026-11-30). **Rejected:** question sheets in the app (they change the SM-2b instrument after it was confirmed, and non-finishers never reach them), a form service or hosted backend (the data would go to a third party over the internet, NFR-9), an unmoderated link (SM-2 cannot be observed), and a hosted link sent before the session (it needs hosting, and a player who opens it early has seen the game).
 
+### 9.11 Decisions for the Final Week (2026-12-06)
+
+Proposed by Christian Storum in the final-week plan (`.docs/brainstorming/brainstorm-final-week-epics-5-7-2026-12-06/final-week-plan-2026-12-06.md`, #140) and approved with changes by Thomas Rothe on 2026-12-06 (review of #140, comment on #142). Written into this PRD on 2026-12-07 through #142 (`sprint-change-proposal-2026-12-07.md`).
+
+- **R. 30 days are kept: a documented deviation from Decision J.** The playtest ran with 30 days on `dd880d3` (tag `playtest-v2`, 2026-12-02). SM-2b failed: 1 of 5 answered yes, and the three players who travelled furthest used 16, 16 and 17 of 30 days. Under §9.3 the balance test was then run with 21 days, and SM-3 holds (4 of 4 pass), so Decision J says to adopt 21 days. The team keeps 30 days instead. 21 days was never played by anyone, and switching would mean rewriting the scripted journeys in the test suite days before the feature freeze, which puts the tested core at risk. Decision J's alternative, slower routes, was not tried. **SM-2b stays a failed metric and an open test finding, not a resolved one**, and the core does nothing to change it. Work (§9.2) may give the spare days a price, as §9.3 intends, but that is a hypothesis that has not been measured; this PRD does not claim that Work fixes SM-2b. **Rejected:** adopting 21 days (never played, and a risk to the core before the freeze).
+- **S. The final week: a safe edition first, then Work (2026-12-06, revised 2026-12-07).** Every review stop ends in an edition that can be published: `v1.0-core` (the core plus autosave, tagged Thursday 10 December once the release requirements are met), then Work batch 1. If batch 1 is not green by its gate, `v1.0-core` is submitted. Save and resume (FR-20) moves ahead of Work, which revisits Decision L, for two reasons. First, the game is published online (GitHub Pages), where a phone that reloads a background tab loses the journey. Second, 6.1 is small and does not touch the rules, so it can be finished and tagged as the fallback edition before Work starts. Work is limited to four cities because each question goes through the NFR-8 steps, and 60 questions is what fits the week.
+  **Tokyo instead of Rome (proposed by Christian Storum on 2026-12-07; needs Thomas Rothe's confirmation in the review of #142).** Thomas approved batch 1 as the four European cities. Christian proposes swapping Rome for Tokyo at the same size. Tokyo is left only by plane, and its cheapest way out is €300, so it is where players run out of money; Europe has buses and trains to fall back on. Under Decision P an available shift keeps such a journey from ending as "stranded", and addendum §6 says Tokyo and Sydney need work. With Tokyo, UJ-3 can also be played. Tokyo content gets extra care in the stereotype check (NFR-8). If Thomas does not confirm, batch 1 stays Copenhagen, Paris, London and Rome, and Tokyo is first in the buffer.
+  **Buffer (revised 2026-12-07):** the plan let buffer work start only when everything else was done by Friday 11 December. Because content is data and does not touch code, buffer work may now start once Thomas confirms it at the Thursday stop, but it is merged only after batch 1 and only by Saturday 12 December, so it cannot put `v1.0-core` or batch 1 at risk. This change also needs Thomas's confirmation in the review of #142.
+  The README's local run stays the official way to run the game (NFR-3), and the online edition is a static build with no server and no keys (NFR-9). Thomas's changes when approving: batch 2 out of scope, and Epics 6–7 do not start except 6.1. **Rejected:** all eight cities at once (does not fit the week), Tokyo as a fifth city in batch 1 (25 % more content), Nomad mode before Work (Work is the extension's planned answer to time, §9.3), and building Work without a tagged fallback.
+- **T. Two fact-check agents and a review table for trivia.** 60 questions in one week is too many for a careful free-form check, and one AI agent can be wrong in the same way as the agent that drafted the question. Two independent agents catch more, and a fixed table lets Christian check every row quickly while the reviewer sees the same evidence. All three NFR-8 steps are kept, and so is the independent PR review (final-week plan, decision 7). **Rejected:** Christian spot-checking a sample of the questions (Claude advised against it in the brainstorm because it weakens NFR-8, and Christian changed course).
+- **U. Rank titles reward more than five stamps (FR-25).** The goal stays "at least 5"; a title shows how far beyond it the player went. Titles are shown only for a reached goal, so a failed journey with many stamps does not get a title next to "Goal not reached". The names avoid "Explorer" (the mode and the passport cover), "Traveller" (the default traveller name) and the names of other games (§1.1). Final-week plan, decision 5; the names were changed from Explorer / Globetrotter / True Nomad by Christian on 2026-12-07 because of the clash with Explorer mode and Nomad mode. Whether 8 stamps can be reached with work in four cities is checked in the balance test with Work. **Rejected:** a title for every journey (it would reward a failed journey) and a hint during play (it would add pressure, §7).
+
 ## 10. Success Metrics
 
 **Primary**
@@ -492,6 +514,7 @@ Proposed on 2026-11-13 in response to `tilbakemelding-prd.md` (2026-11-12). The 
 
 **Counter-metrics (do not optimize)**
 - **SM-C1 Feature count:** do not add extension or post-MVP features to raise the feature count while core tests or the playtest fail. Counterbalances SM-1, SM-2.
+  *Applied 2026-12-06 (Decision S):* the core tests pass and SM-2 passed (5 of 5), but SM-2b failed (1 of 5). Work is still built, for three reasons. It is not added to raise the feature count: §9.3 names work as the extension's planned way to make time matter. It is built only after the core is tagged as `v1.0-core`, so the core that passed the playtest is not changed by it. And it can be dropped without loss if it is not green by its gate. Whether Work changes SM-2b is not measured (Decision R).
 - **SM-C2 Ease:** do not lower prices until every player wins; a journey that ignores costs should fail. Counterbalances SM-2, SM-3.
 - **SM-C3 Test count:** the number of tests is not a goal; coverage of rule consequences is. Counterbalances SM-1.
 
@@ -527,5 +550,6 @@ Proposed on 2026-11-13 in response to `tilbakemelding-prd.md` (2026-11-12). The 
 - **2026-11-25 — call home never reaches the goal** (issue #66, Decision N). Changed: FR-11 (goal only when arriving home by travel); FR-12 (the offer states that the goal will not be reached); the comparison table in §1.1; §9.8 gains Decision N; addendum §6 gains a note. The summary copy for a called-home journey lives in EXPERIENCE.md (`sum.notReached`) and the Story 3.3 AC; FR-14's list of what the summary shows is unchanged. Not changed: FR-12 (7 days, one stamp, €0), addendum values. Sprint change proposal: `sprint-change-proposal-2026-11-25.md`.
 - **2026-11-30 — decisions before the Work epic** (issues #6, #7, #8). Changed: FR-13 (a shift prevents "stranded", strict reading; "out of days" also requires no available shift); FR-15 (work only where the question sequence is ready); FR-16 (15 questions per destination with work); §9.9 added with Decisions O and P; §11 Open Question 6 resolved, Open Question 7 deferred; §12 FR-13 assumption confirmed. Not changed: addendum values, the core rules (FR-13 core behaviour is the same), EXPERIENCE.md (the "no work here" string belongs to Story 5.3). Decision note: `.docs/implementation-artifacts/decision-proposal-epic-5.md`.
 - **2026-11-30 — playtest build** (Decision Q). Changed: NFR-9 gains one sentence for the playtest build (the record goes only to the facilitator's laptop, and it is identified by P1–P5 rather than called anonymous); §9.10 added with Decision Q. Not changed: SM-2, SM-2b, all FRs, the rules and the content. Sprint change proposal: `sprint-change-proposal-2026-11-30.md`.
+- **2026-12-07 — the final week** (issue #142, from the final-week plan approved with changes by Thomas Rothe in #140). Changed: §9.3 gains its outcome; §9.11 added with Decisions R (30 days kept, a documented deviation from Decision J; SM-2b stays failed), S (`v1.0-core` with autosave first, then Work batch 1 in Copenhagen, Paris, Tokyo and London, online through GitHub Pages; Tokyo instead of Rome and the earlier buffer start need Thomas's confirmation in the review of #142), T (two fact-check agents and a review table for trivia) and U (rank titles); §9.2 reordered, with a buffer that needs a new confirmation and a "Won't this time" list (FR-17, FR-18, FR-19, FR-23); SM-C1 gains a note on how it was applied, and §9.2's intro refers to it; NFR-8 gains the trivia check; NFR-2 adds FR-25; §4.16 and FR-25 added; the glossary gains "Rank title"; UJ-3 gains a delivered-scope note. Not changed: the core rules, FR-1 – FR-24, all addendum values (30 days remain), SM-1 – SM-3, Decision L's text (S revisits it). The rank-title strings and the Work screens in EXPERIENCE.md belong to Story 5.3. Sprint change proposal: `sprint-change-proposal-2026-12-07.md`.
 
-**FR index:** FR-1 §4.1 · FR-2 §4.1 · FR-3 §4.2 · FR-4 §4.2 · FR-5 §4.2 · FR-6 §4.3 · FR-7 §4.3 · FR-8 §4.4 · FR-9 §4.4 · FR-10 §4.6 · FR-11 §4.6 · FR-12 §4.7 · FR-13 §4.8 · FR-14 §4.8 · FR-15 §4.9 · FR-16 §4.9 · FR-17 §4.10 · FR-18 §4.12 · FR-19 §4.13 · FR-20 §4.14 · FR-21 §4.5 · FR-22 §4.5 · FR-23 §4.11 · FR-24 §4.15
+**FR index:** FR-1 §4.1 · FR-2 §4.1 · FR-3 §4.2 · FR-4 §4.2 · FR-5 §4.2 · FR-6 §4.3 · FR-7 §4.3 · FR-8 §4.4 · FR-9 §4.4 · FR-10 §4.6 · FR-11 §4.6 · FR-12 §4.7 · FR-13 §4.8 · FR-14 §4.8 · FR-15 §4.9 · FR-16 §4.9 · FR-17 §4.10 · FR-18 §4.12 · FR-19 §4.13 · FR-20 §4.14 · FR-21 §4.5 · FR-22 §4.5 · FR-23 §4.11 · FR-24 §4.15 · FR-25 §4.16

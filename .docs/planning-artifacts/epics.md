@@ -42,7 +42,7 @@ This document provides the complete epic and story breakdown for WORLDBOUND: NOM
 - FR-21 Visit sights
 - FR-22 Photo album (a visited sight is not bought again; free viewing, no reward, Decision G)
 
-**MVP extension** — FR-15 Work a shift · FR-16 Question sequence · FR-17 Accommodation tiers · FR-18 Nomad mode · FR-19 Madrid and Cape Town · FR-20 Save automatically · FR-23 Night departures · FR-24 Sound effects
+**MVP extension** — FR-15 Work a shift · FR-16 Question sequence · FR-17 Accommodation tiers · FR-18 Nomad mode · FR-19 Madrid and Cape Town · FR-20 Save automatically · FR-23 Night departures · FR-24 Sound effects · FR-25 Rank title (added 2026-12-07, PRD Decision U)
 
 ### NonFunctional Requirements
 
@@ -98,9 +98,11 @@ From PRD §6 (process):
 | FR-14 | 3.3 |
 | FR-21 | 2.1, 2.2, 2.4 |
 | FR-22 | 2.1, 2.5 |
-| FR-15, FR-16 | Epic 5 |
-| FR-20, FR-18 | Epic 6 |
-| FR-17, FR-23, FR-19, FR-24 | Epic 7 (if time allows) |
+| FR-15, FR-16 | 5.1, 5.2, 5.3 |
+| FR-25 | 5.3 |
+| FR-20 | 6.1 |
+| FR-24 | buffer, only with a new confirmation from Thomas (PRD §9.2) |
+| FR-17, FR-18, FR-19, FR-23 | Won't this time (PRD §9.2, Decision S) |
 
 ## Epic List
 
@@ -108,9 +110,9 @@ From PRD §6 (process):
 2. **Epic 2 — City days, stamps and sights** [CORE]: the player can stay, earn stamps, read fact cards and fill a photo album.
 3. **Epic 3 — Journey end** [CORE]: every journey ends in exactly one way: home with or without the goal, called home, stranded or out of days, with a summary.
 4. **Epic 4 — Verified, accessible and runnable core** [CORE]: end-to-end tests, balance test, accessibility pass, playtest, README and delivery checks.
-5. **Epic 5 — Work** [EXT, planned]
-6. **Epic 6 — Save and resume, Nomad mode** [EXT, planned]
-7. **Epic 7 — If time allows** [EXT]: accommodation tiers, night departures, Madrid and Cape Town, sound.
+5. **Epic 5 — Work** [EXT, final week: batch 1]: shifts, trivia in four cities, rank titles.
+6. **Epic 6 — Save and resume** [EXT]: 6.1 only, in the final week; Nomad mode won't be built this time.
+7. **Epic 7 — Won't this time** [EXT]: accommodation tiers, night departures, Madrid and Cape Town; sound effects only as buffer.
 
 ## Epic 1: Start and travel
 
@@ -624,23 +626,23 @@ So that the observation sheet can be checked against exact game facts.
 **When** the facilitator fills in the observation sheet on the laptop
 **Then** it has the approved fields in the approved order, shows the record next to it as a check, saves every change, and paper stays as the fallback
 
-## Epic 5: Work [EXT, planned]
+## Epic 5: Work [EXT, final week: batch 1]
 
-Outline. Acceptance criteria are written when the epic starts, after the core passes its tests and the playtest (PRD §9.2, SM-C1). Decide PRD Open Question 6 first.
+Started 2026-12-07. The core passed its tests and SM-2. SM-2b failed, and how Work proceeds after that is set out in PRD SM-C1 and Decisions R–U (§9.11). Built behind the `v1.0-core` tag and merged only if green and reviewed by Saturday 12 December (PRD §9.2). Acceptance criteria are written in each story's spec (PRD Open Question 6 was resolved by Decision O).
 
-- Story 5.1: Shift and question sequence rules (FR-15, FR-16; confirm the FR-13 [EXT] stranded assumption)
-- Story 5.2: Trivia content for the 8 core destinations (FR-16, NFR-8; AI drafts, AI fact-check agent, Christian final check)
-- Story 5.3: Work shift UI and update of the UJ-3 flow in EXPERIENCE.md (FR-15)
+- **Story 5.1: Shift and question sequence rules** (FR-15, FR-16; Decision P, strict reading). Lead Thomas, reviewer Christian. Spec #143, code #146.
+- **Story 5.2: Trivia content, batch 1** (FR-16, NFR-8, Decision T). Copenhagen, Paris, Tokyo and London, shipped one city at a time; Rome instead of Tokyo if Tokyo is not confirmed (Decision S). Per city: 15 questions (2 about its sights) and 5 pictures (local food, local animals, local sights) in one illustrated style. Two independent fact-check agents and a review table per city, every row checked by Christian. Lead Christian, reviewer Thomas.
+- **Story 5.3: Work shift UI, rank titles and transport icons** (FR-15, FR-25; the UJ-3 flow in EXPERIENCE.md). The transport icons are one shared set (plane, train, bus) in the illustrated style of the polaroids, made first as the style test for the 5.2 pictures. Lead Christian, reviewer Thomas.
 
-## Epic 6: Save and resume, Nomad mode [EXT, planned]
+**Buffer (only with a new confirmation from Thomas, PRD §9.2):** Work batch 2 with the same kit: Rome, Istanbul, New York and Sydney (Tokyo first if it is not in batch 1).
 
-Outline.
+## Epic 6: Save and resume [EXT]
 
-- Story 6.1: Autosave and continue journey (FR-20, AD-8)
-- Story 6.2: Nomad mode (FR-18; Nomad values checked with the balance test, PRD Open Question 2)
+- **Story 6.1: Autosave and continue journey** (FR-20, AD-8). In the final week, ahead of Work, as part of `v1.0-core` (PRD Decision S). Lead Christian, reviewer Thomas. Cut if not merged by Thursday 10 December in the evening.
+- ~~Story 6.2: Nomad mode~~ (FR-18). Won't this time (PRD §9.2).
 
-## Epic 7: If time allows [EXT]
+## Epic 7: Won't this time [EXT]
 
-Outline, in PRD §9.2 order: accommodation tiers (FR-17) → night departures (FR-23, decide Open Question 7) → Madrid and Cape Town (FR-19) → sound effects (FR-24).
+Accommodation tiers (FR-17), night departures (FR-23, Open Question 7 stays open) and Madrid and Cape Town (FR-19) are deliberate cuts (PRD §9.2, Decision S). Sound effects (FR-24) and the postcard are buffer items, built only with a new confirmation from Thomas.
 
 Note for FR-19 (added 2026-11-23, Story 2.2 walkthrough): the content schema is strict, so each new destination needs a fact, exactly 2 sights with images and licence fields, and a route in the same change. The checklist is in README → Editing game content → Adding a destination.
