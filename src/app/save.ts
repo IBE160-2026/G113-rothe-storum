@@ -5,10 +5,12 @@
 // that the content has values for. Anything else is unreadable and returns
 // null; the caller removes it and shows `start.unreadable`.
 //
-// Unknown extra keys are ignored (zod strips them), so optional fields that a
-// later story adds to `GameState` (Work's `questionsUsed` and `lastAnswer`,
-// #146) need no new schema version. Version 1 has no migrations: a save with
-// any other `schemaVersion` is discarded.
+// Unknown extra keys are ignored: zod strips them, so a restore drops any
+// field `gameStateSchema` does not list. Work (Story 5.1, #146) must add its
+// optional fields (`questionsUsed`, `lastAnswer`) to `gameStateSchema`, or a
+// restore loses them. The version can stay 1, because the fields are
+// optional. Version 1 has no migrations: a save with any other
+// `schemaVersion` is discarded.
 import { z } from "zod";
 import type { Content, GameState } from "../rules/types";
 

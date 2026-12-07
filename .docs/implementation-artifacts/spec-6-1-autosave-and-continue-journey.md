@@ -2,7 +2,7 @@
 title: 'Story 6.1 — Autosave and continue journey'
 type: 'feature'
 created: '2026-12-07'
-status: 'in-progress'
+status: 'done'
 baseline_commit: 'cacaf2e6e142dd5709572d0a9ef77b4ab8c06060'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -104,6 +104,25 @@ context:
 ## Spec Change Log
 
 ## Review Triage Log
+
+Review pass 1 (2026-12-07): blind hunter (BH, 12 findings), edge case hunter (EC, 5), verification gap (VG, 2 + other). Verdicts by Claude (orchestrator), checked against the code.
+
+| # | Finding | Verdict | Evidence | Route |
+|---|---|---|---|---|
+| 1 | VG1, BH5: no test restores a `failed` journey (Can't-continue sheet first) | medium | Pre-verified gap; only `goalNotReached` restores are tested | patch |
+| 2 | VG2: the unreadable banner clearing on journey start is not tested | low | Pre-verified gap; same-session path only | defer |
+| 3 | BH1: zod strips Work's `questionsUsed`/`lastAnswer` on restore | medium | True once #146 lands; `satisfies z.ZodType<GameState>` does not catch missing optional keys. No loss today (no such fields on `main`) | patch (header names the 5.1 duty) |
+| 4 | BH2, EC1: no cross-field checks (outcome/failReason, days past total, duplicate stamps) | low | Saves are written only from `apply` results; only a hand-edited save or a changed `totalDays` reaches it, and the game does not crash (odd sheet only) | rejected (unlikely, fix adds guards) |
+| 5 | BH3, EC2: a failed write (quota) leaves the previous save on disk | low | Real, but a save is about 1 kB and the probe catches blocked storage | rejected (unlikely, fix adds a branch) |
+| 6 | EC3: `removeItem` throwing leaves a corrupt save, so the banner repeats | low | Needs a backend that reads but cannot remove | rejected (unlikely) |
+| 7 | BH4, EC4: two tabs overwrite each other's save | low | Real, last write wins; rare on a phone | rejected (unlikely, fix adds a listener); noted as a known limitation |
+| 8 | BH6, EC5: an ended journey's card reads like one in progress | low | Behaviour is the approved intent (an ended journey is saved; Continue shows the summary); only the copy is open | rejected (per intent); raised to Christian as a possible follow-up |
+| 9 | BH7: Dismiss on the banner drops focus to `<body>` | low | `StartScreen.tsx` has no focus target after dismiss; met by every keyboard user who dismisses | patch |
+| 10 | BH8: `loadJourney(): unknown \| null` hides the contract | low | The adapter returns `string \| null` | patch |
+| 11 | BH9: new CSS uses px instead of space tokens | false | The px values follow mockup X1b, as in `JourneySummary.module.css` (36 px values); colours use tokens | rejected |
+| 12 | BH10: the Call home test waits a fixed 30 ms | low | Same `settle()` pattern as `CallHome.test.tsx`; the mutation check shows it fails without the fix | rejected |
+| 13 | BH11: StrictMode idempotence is not tested | low | The read is pure and the clear is idempotent; the commit effect compares identity | rejected |
+| 14 | BH12, VG other: map rows for e2e/axe; lockfile not in the reviewed diff | low | The lockfile was excluded from the review diff by the orchestrator, and VG checked it resolves 4.14.1 | rejected |
 
 ## Verification
 

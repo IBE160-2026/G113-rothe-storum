@@ -30,7 +30,7 @@ export interface DeviceStorage {
    * The stored journey (Story 6.1) exactly as stored, or null if none. It is
    * not trusted: src/app/save.ts parses and validates it.
    */
-  loadJourney(): unknown | null;
+  loadJourney(): string | null;
   /** Stores the journey JSON (from `toSave`). */
   saveJourney(json: string): void;
   /** Removes the stored journey (Start over, or an unreadable save). */

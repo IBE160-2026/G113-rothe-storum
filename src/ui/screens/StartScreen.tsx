@@ -141,7 +141,12 @@ export function StartScreen({
                 type="button"
                 className={controls.iconButton}
                 aria-label={copy.start.unreadable.dismiss}
-                onClick={onDismissNotice}
+                onClick={() => {
+                  onDismissNotice?.();
+                  // The button removes itself; focus goes to the name field
+                  // instead of falling to <body>.
+                  formRef.current?.querySelector("input")?.focus();
+                }}
               >
                 <Icon name="close" size={20} />
               </button>

@@ -153,6 +153,37 @@ describe("FR-20 FR-2 continue a saved journey", () => {
     ).toBeInTheDocument();
   });
 
+  it("a saved failed journey shows the Can't-continue sheet first, then the summary", () => {
+    // Bergen → Copenhagen, then Paris and back by bus until Day 30 runs out
+    // in Copenhagen with money left: out of days (apply decides).
+    const legs: Action[] = [travel({ to: "copenhagen", mode: "bus" })];
+    for (let i = 0; i < 7; i++) {
+      legs.push(travel({ to: "paris", mode: "bus" }));
+      legs.push(travel({ to: "copenhagen", mode: "bus" }));
+    }
+    const failed = play(startJourney({ name: "Ingrid" }), ...legs);
+    expect(failed).toMatchObject({
+      outcome: "failed",
+      failReason: "outOfDays",
+      position: "copenhagen",
+    });
+    openWith(failed);
+    fireEvent.click(button(copy.start.continueJourney));
+
+    const sheet = screen.getByRole("dialog", {
+      name: copy.end.outOfDays.headline("Copenhagen"),
+    });
+    fireEvent.click(
+      within(sheet).getByRole("button", { name: copy.end.seeJourney }),
+    );
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: copy.sum.failed.headline,
+      }),
+    ).toBeInTheDocument();
+  });
+
   it("a journey where call home is offered continues without the Call home sheet opening by itself", async () => {
     const broke = play(
       startJourney({ name: "Ingrid" }),
@@ -274,6 +305,8 @@ describe("FR-20 unreadable save and blocked storage", () => {
       expect(
         screen.queryByText(copy.start.unreadable.text, { exact: false }),
       ).not.toBeInTheDocument();
+      // The Dismiss button is gone, so focus moves to the name field.
+      expect(screen.getByRole("textbox", { name: /Your name/ })).toHaveFocus();
     },
   );
 
