@@ -38,6 +38,12 @@ test("AC 2, 3, 4, 7, 8, 10: UJ-1 is recorded, sent to the laptop, exported and d
 
   await handOver(page);
   await playUJ1(page);
+  // Story 6.1: the playtest build never saves the journey (no autosave).
+  expect(
+    await page.evaluate(() =>
+      window.localStorage.getItem("worldbound.journey"),
+    ),
+  ).toBeNull();
   await toExport(page);
 
   // Export (AC 3, AC 7, AC 8).

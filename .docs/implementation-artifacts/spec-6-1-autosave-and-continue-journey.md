@@ -2,7 +2,7 @@
 title: 'Story 6.1 — Autosave and continue journey'
 type: 'feature'
 created: '2026-12-07'
-status: 'ready-for-dev'
+status: 'in-progress'
 baseline_commit: 'cacaf2e6e142dd5709572d0a9ef77b4ab8c06060'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -72,13 +72,13 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `src/app/save.ts` + `tests/app/save.test.ts` -- validator and serializer; `describe("FR-20 save format")`: round trip, every unreadable case in the matrix, extra keys ignored.
-- [ ] `src/app/storage.ts` + test -- journey methods, quota throw, blocked storage.
-- [ ] `src/app/store.ts` + test -- restore message; `onCommit` fires on accepted actions only.
-- [ ] `src/ui/copy.ts`, `StartScreen` -- card, confirm, banner, storage-off line, per X1b/X1c and DESIGN tokens.
-- [ ] `src/ui/App.tsx` -- wiring above.
-- [ ] `tests/e2e/autosave.spec.ts` (375×812) -- play a trip, reload, see the card, Continue, Map at the same city/day/money; Start over; corrupt save; axe on the card and confirm.
-- [ ] Docs: `fr-test-map.md` FR-20 rows; EXPERIENCE row 289 (the reload decision); `storage.ts` and `store.ts` header comments (no longer "never saved"); PRD §1/§9.7 and AD-8 wording that says the core does not save (one sentence each, pointing to Decision S).
+- [x] `src/app/save.ts` + `tests/app/save.test.ts` -- validator and serializer; `describe("FR-20 save format")`: round trip, every unreadable case in the matrix, extra keys ignored.
+- [x] `src/app/storage.ts` + test -- journey methods, quota throw, blocked storage.
+- [x] `src/app/store.ts` + test -- restore message; `onCommit` fires on accepted actions only.
+- [x] `src/ui/copy.ts`, `StartScreen` -- card, confirm, banner, storage-off line, per X1b/X1c and DESIGN tokens.
+- [x] `src/ui/App.tsx` -- wiring above.
+- [x] `tests/e2e/autosave.spec.ts` (375×812) -- play a trip, reload, see the card, Continue, Map at the same city/day/money; Start over; corrupt save; axe on the card and confirm.
+- [x] Docs: `fr-test-map.md` FR-20 rows; EXPERIENCE row 289 (the reload decision); `storage.ts` and `store.ts` header comments (no longer "never saved"); PRD §1/§9.7 and AD-8 wording that says the core does not save (one sentence each, pointing to Decision S).
 
 **Acceptance Criteria:**
 - Given a journey on Day 4 in Paris, when the page is reloaded and Continue is tapped, then money, days, stamps, album and position are identical and the next travel works.
@@ -87,6 +87,19 @@ context:
 - Given `src/rules/` and `content/`, when the PR diff is listed, then neither has changed.
 
 ## Implementation Notes
+
+- `loadJourney()` returns the stored text as it is (typed `unknown | null`); `parseSave` accepts that text or an already parsed value and does the `JSON.parse` itself, so corrupt JSON is just one more unreadable case.
+- `parseSave` also rejects a `mode` with no values in `content.config.modes` (today `nomad`), since `daysTotal` needs them.
+- The store keeps a private `restored` flag beside `JourneyState` (whose shape is unchanged), so `onCommit` skips the restored game without reading refs during render (lint `react-hooks/refs`).
+- The save is read once at mount without writing; an unreadable save is removed by an effect (idempotent under StrictMode).
+- "Continue journey" and "Start over" both mark the intro as seen: the player is returning, so the intro stays skipped afterwards too.
+- After an unreadable save the name field starts empty (X1c, "isn't guessed"); the stored last name is kept, not cleared.
+- `start.storageOff` shows only in the normal build; the playtest build has no autosave, so the line would be wrong there.
+- axe in e2e: `@axe-core/playwright` (~4.14.1) is a new devDependency; the project had no axe before.
+- FR-20 rows in `fr-test-map.md` go in their own section after "Flagged", because the guard reads only the main table and accepts SM-1 FRs only there.
+- Existing tests that reloaded to check the intro flag or the last name (`tests/ui/App.test.tsx` AC2, `tests/e2e/first-visit.spec.ts`) now remove `worldbound.journey` first; `tests/e2e/pre-playtest.spec.ts` "a reload ends the journey" became "after a reload, Start over starts fresh with the name".
+- The PRD and AD-8 sentences cite Decision S in §9.11, which is added by the course-correction PR (#142, branch `course-correction-142`), not yet on `main` at the time of writing; merged as #147 (`f0e993e`) on 2026-12-07.
+- Step-3 matrix audit (Claude, orchestrator): the matrix row "Continue: the Call home auto-open does not repeat" had no test. Added `tests/ui/Autosave.test.tsx` › "a journey where call home is offered continues without the Call home sheet opening by itself" and its `fr-test-map.md` row; checked that it fails with `setCallHomeAutoShownAt(saved.position)` removed.
 
 ## Spec Change Log
 

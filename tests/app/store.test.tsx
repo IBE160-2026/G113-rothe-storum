@@ -12,6 +12,7 @@ import {
 } from "../../src/app/store";
 import { loadContent } from "../../src/content/load";
 import { startJourney, travel } from "../../src/rules/apply";
+import type { GameState } from "../../src/rules/types";
 
 const content = loadContent();
 
@@ -119,5 +120,82 @@ describe("AD-2 journey store", () => {
     expect(() => render(<Probe />)).toThrow(
       "useJourney() must be used inside <JourneyProvider>",
     );
+  });
+});
+
+describe("FR-20 restore and commit (Story 6.1)", () => {
+  const started = journeyReducer(
+    initialJourneyState,
+    startJourney({ name: "Ada" }),
+    content,
+  );
+  const saved: GameState = {
+    ...(started.game as GameState),
+    position: "copenhagen",
+    money: 1430,
+    daysUsed: 2,
+  };
+
+  it("restore replaces the game and clears the rejection, without apply", () => {
+    const rejected = journeyReducer(
+      started,
+      travel({ to: "tokyo", mode: "bus" }),
+      content,
+    );
+    expect(rejected.rejection).not.toBeNull();
+    const next = journeyReducer(
+      rejected,
+      { type: "restore", game: saved },
+      content,
+    );
+    expect(next).toEqual({ game: saved, rejection: null });
+    expect(next.game).toBe(saved);
+  });
+
+  function renderWithCommit(onCommit?: (game: GameState) => void) {
+    let api: ReturnType<typeof useJourney> | undefined;
+    function Probe() {
+      api = useJourney();
+      return null;
+    }
+    render(
+      <ContentProvider>
+        <JourneyProvider onCommit={onCommit}>
+          <Probe />
+        </JourneyProvider>
+      </ContentProvider>,
+    );
+    return () => {
+      if (!api) throw new Error("no store");
+      return api;
+    };
+  }
+
+  it("calls onCommit after accepted actions only, never for a rejection or a restore", () => {
+    const commits: GameState[] = [];
+    const store = renderWithCommit((game) => commits.push(game));
+    expect(commits).toEqual([]);
+
+    act(() => store().dispatch(startJourney({ name: "Ada" })));
+    expect(commits).toHaveLength(1);
+    expect(commits[0]).toBe(store().state.game);
+
+    act(() => store().dispatch(travel({ to: "tokyo", mode: "bus" })));
+    expect(store().state.rejection).not.toBeNull();
+    expect(commits).toHaveLength(1);
+
+    act(() => store().dispatch({ type: "restore", game: saved }));
+    expect(store().state.game).toBe(saved);
+    expect(commits).toHaveLength(1);
+
+    act(() => store().dispatch(travel({ to: "home", mode: "bus" })));
+    expect(commits).toHaveLength(2);
+    expect(commits[1]).toMatchObject({ position: "home", daysUsed: 4 });
+  });
+
+  it("works with no onCommit (the playtest build saves nothing)", () => {
+    const store = renderWithCommit();
+    act(() => store().dispatch(startJourney({ name: "Ada" })));
+    expect(store().state.game?.travellerName).toBe("Ada");
   });
 });

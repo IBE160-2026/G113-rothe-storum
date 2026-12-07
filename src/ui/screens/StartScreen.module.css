@@ -39,3 +39,217 @@
   gap: var(--space-4);
   width: 100%;
 }
+
+/* Story 6.1: the saved journey (mockups X1b, X1c; DESIGN → Saved journey
+   card, Confirm block, Info banner). */
+
+/* The polite live region the info banner is inserted into. */
+.live {
+  width: 100%;
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  width: 100%;
+  padding: var(--space-1) var(--space-1) var(--space-1) var(--space-3);
+  border: 1px solid var(--color-rule);
+  border-left: 4px solid var(--color-ochre);
+  border-radius: var(--radius-xl);
+  background: var(--color-surface-row);
+  color: var(--color-ink);
+}
+
+.bannerIcon {
+  flex: none;
+  color: var(--color-ochre);
+}
+
+.bannerText {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-label-strong-family);
+  font-size: var(--font-label-strong-size);
+  font-weight: var(--font-label-strong-weight);
+  line-height: var(--font-label-strong-line-height);
+}
+
+.eyebrow {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-label-caps-family);
+  font-size: var(--font-label-caps-size);
+  line-height: var(--font-label-caps-line-height);
+  letter-spacing: var(--font-label-caps-letter-spacing);
+  text-transform: uppercase;
+}
+
+.card {
+  overflow: hidden;
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-2xl);
+  background: var(--color-surface);
+}
+
+.bandExplorer,
+.bandNomad {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 14px;
+}
+
+.bandExplorer {
+  background: var(--color-cover-explorer);
+  box-shadow: inset 5px 0 0 var(--color-cover-explorer-spine);
+  color: var(--color-on-cover-explorer);
+}
+
+.bandNomad {
+  background: var(--color-cover-nomad);
+  box-shadow: inset 5px 0 0 var(--color-cover-nomad-spine);
+  color: var(--color-on-cover-nomad);
+}
+
+.bandMode {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-passport-mode-family);
+  font-size: var(--font-passport-mode-size);
+  font-weight: var(--font-passport-mode-weight);
+  line-height: var(--font-passport-mode-line-height);
+  letter-spacing: var(--font-passport-mode-letter-spacing);
+}
+
+.bandExplorer .bandMode {
+  color: var(--color-cover-explorer-mode);
+}
+
+.bandName {
+  overflow: hidden;
+  font-family: var(--font-passport-name-family);
+  font-size: var(--font-passport-name-size);
+  font-weight: var(--font-passport-name-weight);
+  line-height: var(--font-passport-name-line-height);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bandCount {
+  font-family: var(--font-passport-count-family);
+  font-size: var(--font-passport-count-size);
+  font-weight: var(--font-passport-count-weight);
+  line-height: var(--font-passport-count-line-height);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.detail {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin: 0;
+  padding: var(--space-3) 14px 0;
+  color: var(--color-ink-body);
+  font-family: var(--font-label-strong-family);
+  font-size: var(--font-label-strong-size);
+  line-height: var(--font-label-strong-line-height);
+}
+
+.detailItem {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.detailItem svg {
+  flex: none;
+  color: var(--color-ochre);
+}
+
+.detailItem b {
+  color: var(--color-ink);
+  font-weight: var(--font-label-strong-weight);
+}
+
+.slots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  padding: var(--space-3) 14px;
+}
+
+.slotsCount {
+  margin-left: var(--space-2);
+  color: var(--color-ink-muted);
+  font-family: var(--font-meta-family);
+  font-size: var(--font-meta-size);
+  line-height: var(--font-meta-line-height);
+}
+
+.secondary {
+  composes: focusRing from "../styles/controls.module.css";
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--space-button-height-secondary);
+  padding: 0 var(--space-6);
+  border: 1.5px solid var(--color-ink);
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-ink);
+  font-family: var(--font-button-family);
+  font-size: var(--font-button-size);
+  font-weight: var(--font-button-weight);
+  cursor: pointer;
+}
+
+.consequence,
+.storageOff {
+  margin: 0;
+  color: var(--color-ink-muted);
+  font-family: var(--font-meta-family);
+  font-size: var(--font-meta-size);
+  line-height: var(--font-meta-line-height);
+  text-align: center;
+}
+
+.consequence strong {
+  color: var(--color-ink);
+}
+
+.confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.confirmTitle {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-serif-md-family);
+  font-size: var(--font-serif-md-size);
+  font-weight: var(--font-serif-md-weight);
+  line-height: var(--font-serif-md-line-height);
+}
+
+.confirmTitle:focus {
+  outline: none;
+}
+
+.confirmTitle:focus-visible {
+  outline: 2px solid var(--color-ochre);
+  outline-offset: 2px;
+}
+
+.confirmBody {
+  margin: 0;
+  color: var(--color-ink-body);
+  font-family: var(--font-body-family);
+  font-size: var(--font-body-size);
+  line-height: var(--font-body-line-height);
+}
