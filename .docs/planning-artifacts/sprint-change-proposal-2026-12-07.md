@@ -3,7 +3,7 @@
 - **Date:** 2026-12-07
 - **Trigger:** the final-week plan (`.docs/brainstorming/brainstorm-final-week-epics-5-7-2026-12-06/final-week-plan-2026-12-06.md`), approved with binding changes by Thomas Rothe on 2026-12-06 (review of #140, his comment on #142). The planning artifacts still described the plan from before the playtest.
 - **Workflow:** `bmad-correct-course`, incremental mode: ten edit proposals, each approved one by one by CSE (Christian Storum) on 2026-12-07.
-- **Status:** approved by CSE 2026-12-07. **For Thomas Rothe's review in the PR for #142.** Two points are new since #140 and need his confirmation: Tokyo instead of Rome in batch 1, and the earlier start of buffer work (section 3).
+- **Status:** approved by CSE 2026-12-07. **Approved with changes by Thomas Rothe on 2026-12-07 (review of #147, stop 1).** He confirmed the two points that were new since #140: Tokyo instead of Rome in batch 1, and the earlier start of buffer work (section 3). His binding change, the cut rule for the buffer, is added to PRD §9.2 and Decision S, `epics.md` and `sprint-plan.md`.
 
 ## History
 
@@ -43,9 +43,10 @@ The core (Epics 1–4) is built and tested, and the playtest on 2026-12-02 passe
 
 - **Effort:** low for the documents (this PR). The work it plans is the final week itself.
 - **Risk:** medium, and contained. Every stop ends in an edition that can be published, and `v1.0-core` (safe point `v0.9-pre-extension`) is the fallback if Work is not green by Saturday.
-- **Needs Thomas's confirmation in this PR's review:**
-  1. **Tokyo instead of Rome in batch 1** (Decision S). Same size, but Thomas approved "the four European cities". If he says no, batch 1 is Copenhagen, Paris, London and Rome, and Tokyo is first in the buffer.
+- **Confirmed by Thomas in this PR's review (2026-12-07):**
+  1. **Tokyo instead of Rome in batch 1** (Decision S). Same size; Thomas had approved "the four European cities" in #140.
   2. **The earlier buffer start** (Decision S, §9.2): buffer work may start once confirmed on Thursday, but is merged only after batch 1 and only by Saturday.
+  3. **His binding change:** **Cut rule (Thomas Rothe, 2026-12-07, review of #147):** the buffer is optional and not promised. It is cut automatically if the core, autosave (6.1), Work batch 1 or the required documentation is not finished. This also applies to the sounds and the postcard.
 
 ## 4. Detailed change proposals (all approved by CSE)
 
@@ -70,7 +71,7 @@ The exact before and after text is the diff of this PR.
 
 | Who | What |
 |---|---|
-| Thomas | Review this PR (stop 1), and confirm or reject Tokyo and the buffer start. Re-check of #143 point 1. Story 5.1 (#143, #146). |
+| Thomas | Review this PR (stop 1; done 2026-12-07, approved with changes). Re-check of #143 point 1. Story 5.1 (#143, #146). |
 | Christian | Story 6.1 spec (`bmad-build`) with the storage rule from section 9; the transport-icon style test; trivia for Copenhagen and Paris (5.2); the Pages workflow by Wednesday. |
 | Both, on `main` after merge | `sprint-status.yaml`: Epic 5 and 6.1 stories added when their specs exist (#104). |
 

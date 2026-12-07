@@ -45,7 +45,7 @@ Source: the final-week plan, `.docs/brainstorming/brainstorm-final-week-epics-5-
 
 **Stop rules:** 6.1 not merged by Thu 10 in the evening → cut, and `v1.0-core` is the core alone. Not merged by Sat 12 in the evening → not submitted.
 
-**Buffer** (PRD §9.2): only with a new confirmation from Thomas, asked at Stop 2 (Thu 10). Buffer work may start once confirmed, but is merged only after batch 1 and only by Stop 4 (Sat 12): (a) Work batch 2, (b) sound effects, (c) the postcard.
+**Buffer** (PRD §9.2): only with a new confirmation from Thomas, asked at Stop 2 (Thu 10). Buffer work may start once confirmed, but is merged only after batch 1 and only by Stop 4 (Sat 12): (a) Work batch 2, (b) sound effects, (c) the postcard. **Cut rule (Thomas Rothe, 2026-12-07, review of #147):** the buffer is optional and not promised. It is cut automatically if the core, autosave (6.1), Work batch 1 or the required documentation is not finished. This also applies to the sounds and the postcard.
 
 | Day | Christian | Thomas | Stop |
 |---|---|---|---|
