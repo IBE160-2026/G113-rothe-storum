@@ -188,7 +188,7 @@ describe("SM-3 FR-6 FR-8 FR-11 FR-21 balance (real content)", () => {
     }
   });
 
-  it("Work in the four European cities (TEST questions, every answer right) keeps every goal set and lets six or more stamps reach home", () => {
+  it("Work in the four batch 1 cities (TEST questions, every answer right) keeps every goal set and lets six or more stamps reach home", () => {
     const working = deepFreeze(
       parseContent(
         withSequences(realRaw(), [
@@ -198,7 +198,7 @@ describe("SM-3 FR-6 FR-8 FR-11 FR-21 balance (real content)", () => {
             "london-tower-of-london",
             "london-british-museum",
           ]),
-          sequenceFor("rome", ["rome-colosseum", "rome-vatican-museums"]),
+          sequenceFor("tokyo", ["tokyo-senso-ji", "tokyo-skytree"]),
         ]),
       ),
     );
