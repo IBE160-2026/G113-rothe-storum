@@ -1,0 +1,172 @@
+{
+  "destId": "paris",
+  "questions": [
+    {
+      "id": "paris-q01",
+      "prompt": "What shape is a croissant?",
+      "options": ["A ring", "A square", "A crescent", "A star"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Croissant",
+      "explanation": "Croissant is French for \"crescent\", the shape of the curved, flaky pastry.",
+      "topic": "food"
+    },
+    {
+      "id": "paris-q02",
+      "prompt": "The Eiffel Tower was built for which event?",
+      "options": [
+        "The 1889 World's Fair",
+        "The 1924 Olympic Games",
+        "The crowning of Napoleon",
+        "The end of the First World War"
+      ],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "explanation": "The tower was built for the 1889 World's Fair, and it was the tallest structure in the world until 1930.",
+      "topic": "sight",
+      "sightId": "paris-eiffel-tower"
+    },
+    {
+      "id": "paris-q03",
+      "prompt": "Which river flows through Paris?",
+      "options": ["The Rhine", "The Seine", "The Thames", "The Danube"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Seine",
+      "explanation": "The Seine runs through the middle of Paris, and a stretch of its banks in the city centre is a UNESCO World Heritage Site.",
+      "topic": "geography"
+    },
+    {
+      "id": "paris-q04",
+      "prompt": "Which bird is a national symbol of France?",
+      "options": ["The swan", "The owl", "The stork", "The rooster"],
+      "correct": 3,
+      "source": "https://en.wikipedia.org/wiki/Gallic_rooster",
+      "explanation": "The Gallic rooster is a national symbol of France and a common mascot at football and rugby matches.",
+      "topic": "animal"
+    },
+    {
+      "id": "paris-q05",
+      "prompt": "In which year did the Louvre open as a public museum?",
+      "options": ["1693", "1793", "1893", "1993"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Louvre",
+      "explanation": "The Louvre was a royal palace before it opened as a public museum in 1793.",
+      "topic": "sight",
+      "sightId": "paris-louvre"
+    },
+    {
+      "id": "paris-q06",
+      "prompt": "Which painting by Leonardo da Vinci hangs in the Louvre?",
+      "options": [
+        "The Mona Lisa",
+        "The Starry Night",
+        "The Scream",
+        "Girl with a Pearl Earring"
+      ],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Mona_Lisa",
+      "explanation": "The Mona Lisa went on display in the Louvre in 1797.",
+      "topic": "culture"
+    },
+    {
+      "id": "paris-q07",
+      "prompt": "Which French treat is made of two small almond biscuits with a filling between them?",
+      "options": ["The éclair", "The crêpe", "The macaron", "The croissant"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Macaron",
+      "explanation": "A macaron is two light almond meringue shells with a filling such as ganache, buttercream or jam.",
+      "topic": "food"
+    },
+    {
+      "id": "paris-q08",
+      "prompt": "In which year did a fire badly damage Notre-Dame cathedral?",
+      "options": ["2009", "2015", "2019", "2023"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris_fire",
+      "explanation": "The fire in April 2019 destroyed the spire and most of the roof. The cathedral reopened in December 2024.",
+      "topic": "sight"
+    },
+    {
+      "id": "paris-q09",
+      "prompt": "Which Paris fortress and prison was stormed on 14 July 1789?",
+      "options": [
+        "The Bastille",
+        "The Tower of London",
+        "Alcatraz",
+        "The Colosseum"
+      ],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Storming_of_the_Bastille",
+      "explanation": "The storming of the Bastille is a symbol of the French Revolution, and 14 July is France's national day.",
+      "topic": "history"
+    },
+    {
+      "id": "paris-q10",
+      "prompt": "In the film Ratatouille, which animal dreams of becoming a chef in Paris?",
+      "options": ["A cat", "A mouse", "A pigeon", "A rat"],
+      "correct": 3,
+      "source": "https://en.wikipedia.org/wiki/Ratatouille_(film)",
+      "explanation": "Remy, the hero of the 2007 Pixar film, is a rat who learns to cook in a Paris restaurant.",
+      "topic": "animal"
+    },
+    {
+      "id": "paris-q11",
+      "prompt": "Which famous avenue leads up to the Arc de Triomphe?",
+      "options": [
+        "Broadway",
+        "The Champs-Élysées",
+        "Oxford Street",
+        "La Rambla"
+      ],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Champs-%C3%89lys%C3%A9es",
+      "explanation": "The Champs-Élysées runs about 1.9 km from the Place de la Concorde to the Arc de Triomphe.",
+      "topic": "sight"
+    },
+    {
+      "id": "paris-q12",
+      "prompt": "Escargots are a classic French dish. What are they?",
+      "options": ["Mussels", "Mushrooms", "Snails", "Shrimp"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Escargot",
+      "explanation": "Escargot is French for \"snail\". They are often cooked with garlic, parsley and butter.",
+      "topic": "food"
+    },
+    {
+      "id": "paris-q13",
+      "prompt": "Which cycling race traditionally finishes on the Champs-Élysées?",
+      "options": [
+        "The Giro d'Italia",
+        "The Vuelta a España",
+        "Paris–Roubaix",
+        "The Tour de France"
+      ],
+      "correct": 3,
+      "source": "https://en.wikipedia.org/wiki/Tour_de_France",
+      "explanation": "The Tour de France has finished on the Champs-Élysées every year since 1975, except in 2024, when it ended in Nice because of the Paris Olympics.",
+      "topic": "sport"
+    },
+    {
+      "id": "paris-q14",
+      "prompt": "Which French singer, born in Paris, is famous for \"La Vie en rose\"?",
+      "options": [
+        "Édith Piaf",
+        "Céline Dion",
+        "Coco Chanel",
+        "Brigitte Bardot"
+      ],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/%C3%89dith_Piaf",
+      "explanation": "Édith Piaf (1915–1963) wrote the words of her signature song \"La Vie en rose\" in 1945.",
+      "topic": "music"
+    },
+    {
+      "id": "paris-q15",
+      "prompt": "In which year did the first line of the Paris Metro open?",
+      "options": ["1863", "1900", "1937", "1968"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Paris_M%C3%A9tro",
+      "explanation": "Line 1 opened in 1900, during the World's Fair. The name \"Métro\" comes from London's Metropolitan Railway, which opened in 1863.",
+      "topic": "history"
+    }
+  ]
+}
