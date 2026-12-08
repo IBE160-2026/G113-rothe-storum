@@ -5,18 +5,22 @@
 // that the content has values for. Anything else is unreadable and returns
 // null; the caller removes it and shows `start.unreadable`.
 //
-// Unknown extra keys are ignored: zod strips them, so a restore drops any
-// field `gameStateSchema` does not list. Work (Story 5.1, #146) must add its
-// optional fields (`questionsUsed`, `lastAnswer`) to `gameStateSchema`, or a
-// restore loses them. The version can stay 1, because the fields are
-// optional. Version 1 has no migrations: a save with any other
-// `schemaVersion` is discarded.
+// Work's optional fields (Story 5.1, #146) are part of the format, so a
+// reload never resets the questions answered in a city (FR-16): a save
+// without them is still version 1. `questionsUsed` keys must be destinations
+// and its counts 0–15 (the questions in a sequence). `lastAnswer` is valid
+// only as the answer just stored: at the current position, for the last
+// question counted there. Other unknown keys are ignored: zod strips them.
+// Version 1 has no migrations: a save with any other `schemaVersion` is
+// discarded.
 import { z } from "zod";
 import type { Content, GameState } from "../rules/types";
 
 export const SCHEMA_VERSION = 1;
 
 const wholeNonNegative = z.number().int().min(0);
+/** Questions in one destination's sequence (spec-5-1, Decision O). */
+const QUESTIONS_PER_SEQUENCE = 15;
 
 const gameStateSchema = z.object({
   mode: z.enum(["explorer", "nomad"]),
@@ -31,6 +35,16 @@ const gameStateSchema = z.object({
   calledHome: z.boolean(),
   outcome: z.enum(["goalReached", "goalNotReached", "failed"]).nullable(),
   failReason: z.enum(["outOfDays", "stranded"]).nullable(),
+  questionsUsed: z
+    .record(z.string(), wholeNonNegative.max(QUESTIONS_PER_SEQUENCE))
+    .optional(),
+  lastAnswer: z
+    .object({
+      at: z.string(),
+      question: wholeNonNegative.max(QUESTIONS_PER_SEQUENCE - 1),
+      choice: wholeNonNegative.max(3),
+    })
+    .optional(),
 }) satisfies z.ZodType<GameState>;
 
 const saveSchema = z.object({
@@ -68,6 +82,10 @@ export function parseSave(raw: unknown, content: Content): GameState | null {
     places.has(game.position) &&
     game.stamps.every((s) => destinations.has(s.id)) &&
     game.album.every((a) => sights.has(a.id)) &&
-    Object.keys(game.cityDays).every((id) => destinations.has(id));
+    Object.keys(game.cityDays).every((id) => destinations.has(id)) &&
+    Object.keys(game.questionsUsed ?? {}).every((id) => destinations.has(id)) &&
+    (game.lastAnswer === undefined ||
+      (game.lastAnswer.at === game.position &&
+        game.questionsUsed?.[game.position] === game.lastAnswer.question + 1));
   return known ? game : null;
 }
