@@ -105,7 +105,12 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
   - `sprint-status.yaml` ble oppdatert på `main` etterpå (`8fc67ba`, logg 923). Statusen for 4.2 og 4.4 ble satt ut fra Thomas sine egne PR-tekster og må bekreftes av ham;
   - åpne PR-er til review: 2.3 med gatetegningene (#112), 2.5 (#124), 3.2 (#114) og #128. 4.5 (#102) og denne rapporten (#126) er draft;
   - ingen playtest er kjørt ennå (4.4).
-- `TODO`: status ved innlevering, inkludert playtesten (Story 4.4) og om S4 (utvidelsen) ble gjennomført.
+- **Tillegg 8. desember (stikkord, tall oppdateres ved innlevering):**
+  - **Playtesten (4.4):** gjort digitalt med et eget playtest-bygg (4.6, #135, #137). Thomas godkjente skriftlig at alt kunne gjøres digitalt (logg 912). Fem spillere 2. desember: SM-2 bestått (5 av 5 fullførte uten hjelp), SM-2b ikke bestått (1 av 5 svarte ja) (`playtest-report.md`, #138).
+  - **Siste uke planlagt på nytt** 6. desember med `bmad-brainstorming` (#140) og `bmad-correct-course` (#147, `sprint-change-proposal-2026-12-07.md`). Decisions R–U: 30 dager beholdes som et dokumentert avvik fra Decision J; autosave (6.1) først, deretter Work batch 1; to faktasjekk-agenter med review-tabell; rangtitler. Det er fire review-stopp, og «godkjent med endringer» er bindende (logg 910).
+  - **Sikkerhetspunkt:** taggen `v0.9-pre-extension` (Thomas sin anbefaling, logg 910).
+  - **Startet i siste uke:** 6.1 autosave (#150), 5.1 Work-reglene (Thomas, spec #143 og kode #146), 5.2 spørsmål for København og Paris, og Pages-workflowen (#153).
+- `TODO`: status ved innlevering, inkludert om S4 (utvidelsen) ble gjennomført.
 
 ---
 
@@ -140,6 +145,13 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 - **Løsning:** TypeScript og sporbarhetstesten fant begge feilene før commit. Kompasset fra 2.5 ble beholdt fordi det er identisk med mockupen, og valget er ført i specens Spec Change Log.
 - **KI sin rolle:** KI løste konfliktene og kjørte testene, og fant de to feilene. Det viser at det er testene og typesjekken som fanger slike feil, ikke en gjennomlesning av konfliktene. `TODO`: refleksjon.
 
+**Utfordring 5: To PR-er som var riktige hver for seg, men ikke sammen** (8. desember, logg 910)
+
+- **Problem:** i re-reviewen av Work-reglene (#146) sjekket Claude dem mot autosave (#150). Lagringsskjemaet fjernet felt det ikke kjente, blant dem `questionsUsed`. En reload ville da nullstille spørsmålene i en by, og spilleren kunne tjene penger på de samme svarene igjen. Det bryter FR-16, som Christian sin review av #143 skulle hindre. Begge PR-ene var grønne i CI.
+- **I samme review:** et åpent skift i en by uten spørsmål kunne låse reisen (`shiftOpen`), slik at ingen handling var lov og reisen aldri sluttet. Funnet av to av tre review-linser hver for seg.
+- **Løsning:** lagringen ble rettet i #150 (`2e14eb9`, 11 nye tester). Låsen ble lagt inn som bindende endring i reviewen av #146, for Thomas å rette.
+- **KI sin rolle:** feilen i lagringen ble funnet fordi PR-ene ble testet sammen i et midlertidig worktree (802 tester), ikke hver for seg. `TODO`: refleksjon.
+
 ### 3.2 Samarbeidsutfordringer
 
 - **Konflikter i `sprint-status.yaml`:** feltet `last_updated` ga konflikter i nesten alle PR-er (logg 955, 940). Løsningen var at status bare endres på `main` etter merge (#104, #108).
@@ -170,6 +182,13 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
   - regelen i `CLAUDE.md` om aldri å påstå at noe er testet uten å ha kjørt testen;
   - mutasjonssjekker som viser at testene kan feile.
 
+- **Siste uke (logg 910):**
+  - **Claude sa imot to av Christians idéer:** at Work ikke skulle koste dager (bryter SM-3 og SM-C2), og at fakta bare skulle stikkprøves (svekker NFR-8). Christian endret begge. Claude påpekte også at 30 dager avviker fra Decision J, og det ble skrevet ned som avvik.
+  - **Christian valgte annerledes enn Claude:** to subagenter var uenige om hvordan quiz-juksing skulle hindres. Claude anbefalte å levere alle fem svarene samlet. Christian valgte ett svar om gangen, fordi det følger FR-15 uten å tolke kravet. Christian valgte også inkrementell modus i `bmad-correct-course`, og Tokyo i stedet for Roma.
+  - **Navn:** Claude rådet imot rangtittelen «Backpacker», fordi spillet ikke skal bruke navnet på et annet spill (PRD §1.1), og imot «Traveller», som er standardnavnet på spilleren.
+  - **Begrensninger i verktøyet:** tillatelsessystemet i Claude Code stoppet merge av #140 og postingen av reviewen av #146. Christian merget #140 selv, og poster reviewen av #146 selv.
+- **Review-funn som ikke holdt (8. desember):** en review-linse påsto at #146 manglet radene for FR-15 og FR-16 i `fr-test-map.md`. Radene fantes; linsen hadde bare fått kodediffen.
+
 `TODO`: velg 2–3 av disse som de viktigste, og skriv hva *dere* lærte av dem.
 
 ---
@@ -197,12 +216,13 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 
 - **Eksempler:**
   - arkitekturreglene AD-1 til AD-10 blir håndhevet, blant annet med en ESLint-regel som holder `rules/` fri for UI;
-  - review-lagene fant ekte feil, som fargeflaten over tallet i stempelkomponenten og det doble steget tilbake i historikken.
+  - review-lagene fant ekte feil, som fargeflaten over tallet i stempelkomponenten og det doble steget tilbake i historikken;
+  - re-reviewen av #146 fant en lås i reisen og et hull mellom Work og autosave før merge (se 3.1, utfordring 5).
 - **Spørsmål:** Ville koden vært like konsekvent uten KI?
 
 ### 4.2 Begrensninger og ulemper
 
-**Kvalitet og pålitelighet:** se 3.3. Omtrent halvparten av review-funnene ble avvist i flere runder.
+**Kvalitet og pålitelighet:** se 3.3. Omtrent halvparten av review-funnene ble avvist i flere runder. Også i siste uke var minst ett funn feil, fordi linsen bare så en del av endringen (8. desember).
 
 - **Spørsmål:** Hva betyr det for hvor mye dere kan stole på KI som reviewer?
 
