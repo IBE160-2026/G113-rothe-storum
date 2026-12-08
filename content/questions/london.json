@@ -1,0 +1,182 @@
+{
+  "destId": "london",
+  "questions": [
+    {
+      "id": "london-q01",
+      "prompt": "Which market near London Bridge is one of London's oldest food markets?",
+      "options": [
+        "Camden Market",
+        "Borough Market",
+        "Portobello Road Market",
+        "Columbia Road Flower Market"
+      ],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Borough_Market",
+      "explanation": "Borough Market, by London Bridge, is one of London's oldest food markets. A market has been held near the bridge for centuries.",
+      "topic": "food"
+    },
+    {
+      "id": "london-q02",
+      "prompt": "Which treasures are kept at the Tower of London?",
+      "options": [
+        "The Magna Carta",
+        "The Domesday Book",
+        "The Crown Jewels",
+        "The Lindisfarne Gospels"
+      ],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Tower_of_London",
+      "explanation": "The Tower of London is home to the Crown Jewels, including the regalia used at coronations.",
+      "topic": "sight",
+      "sightId": "london-tower-of-london"
+    },
+    {
+      "id": "london-q03",
+      "prompt": "What is Big Ben, in the clock tower at the Palace of Westminster?",
+      "options": [
+        "The great bell",
+        "The clock's minute hand",
+        "The tower's architect",
+        "The tower's weather vane"
+      ],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Big_Ben",
+      "explanation": "Big Ben is the nickname of the Great Bell. The name is also used for its clock tower, now called the Elizabeth Tower.",
+      "topic": "sight"
+    },
+    {
+      "id": "london-q04",
+      "prompt": "In which year did the Great Fire of London start?",
+      "options": ["1588", "1707", "1805", "1666"],
+      "correct": 3,
+      "source": "https://en.wikipedia.org/wiki/Great_Fire_of_London",
+      "explanation": "The Great Fire of London started in a bakery on Pudding Lane in September 1666 and burned for several days.",
+      "topic": "history"
+    },
+    {
+      "id": "london-q05",
+      "prompt": "Which fish, served jellied, is a traditional East End London food?",
+      "options": ["Salmon", "Eels", "Cod", "Herring"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Jellied_eels",
+      "explanation": "Jellied eels are chopped eels cooked and left to cool in a jelly. They are a traditional food of London's East End.",
+      "topic": "food"
+    },
+    {
+      "id": "london-q06",
+      "prompt": "Which famous stone, the key to reading Egyptian hieroglyphs, is in the British Museum?",
+      "options": [
+        "The Blarney Stone",
+        "The Kensington Runestone",
+        "The Rosetta Stone",
+        "The Stone of Destiny"
+      ],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Rosetta_Stone",
+      "explanation": "The Rosetta Stone carries the same text in three scripts, which helped scholars read Egyptian hieroglyphs. It has been in the British Museum since 1802.",
+      "topic": "sight",
+      "sightId": "london-british-museum"
+    },
+    {
+      "id": "london-q07",
+      "prompt": "What made the London Underground special when it opened in 1863?",
+      "options": [
+        "It was the world's first underground railway",
+        "It had no drivers",
+        "It was the deepest in the world",
+        "It ran only at night"
+      ],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/London_Underground",
+      "explanation": "Its first line, the Metropolitan Railway, opened in 1863 as the world's first underground railway.",
+      "topic": "history"
+    },
+    {
+      "id": "london-q08",
+      "prompt": "Which animals roam free in Richmond Park, London's largest Royal Park?",
+      "options": ["Wild boar", "Wolves", "Deer", "Bison"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Richmond_Park",
+      "explanation": "Hundreds of red and fallow deer roam free in Richmond Park.",
+      "topic": "animal"
+    },
+    {
+      "id": "london-q09",
+      "prompt": "Which birds are kept at the Tower of London, because legend says the kingdom will fall if they leave?",
+      "options": ["Pigeons", "Swans", "Peacocks", "Ravens"],
+      "correct": 3,
+      "source": "https://en.wikipedia.org/wiki/Ravens_of_the_Tower_of_London",
+      "explanation": "At least six ravens are kept at the Tower. Legend says the kingdom and the Tower will fall if they ever leave.",
+      "topic": "animal"
+    },
+    {
+      "id": "london-q10",
+      "prompt": "What is the famous test that London's black-cab drivers must pass, learning thousands of streets by heart?",
+      "options": ["The Map", "The Knowledge", "The Grid", "The Route"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Taxis_of_London",
+      "explanation": "To drive a black cab, drivers must pass the Knowledge: the streets and places within six miles of Charing Cross. Learning it usually takes years.",
+      "topic": "culture"
+    },
+    {
+      "id": "london-q11",
+      "prompt": "Which river flows through London?",
+      "options": ["The Thames", "The Severn", "The Mersey", "The Tyne"],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/River_Thames",
+      "explanation": "The River Thames flows through the middle of London on its way to the North Sea.",
+      "topic": "geography"
+    },
+    {
+      "id": "london-q12",
+      "prompt": "Which tennis tournament, first played in 1877, is the oldest in the world?",
+      "options": [
+        "The US Open",
+        "Roland-Garros",
+        "The Australian Open",
+        "Wimbledon"
+      ],
+      "correct": 3,
+      "source": "https://en.wikipedia.org/wiki/The_Championships,_Wimbledon",
+      "explanation": "Wimbledon was first played in 1877, which makes it the oldest tennis tournament in the world.",
+      "topic": "sport"
+    },
+    {
+      "id": "london-q13",
+      "prompt": "In a traditional English cream tea, what is served with clotted cream and jam?",
+      "options": ["Crumpets", "Scones", "Muffins", "Pancakes"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Cream_tea",
+      "explanation": "A cream tea is scones with clotted cream and jam, served with tea.",
+      "topic": "food"
+    },
+    {
+      "id": "london-q14",
+      "prompt": "Which famous fictional detective lived at 221B Baker Street?",
+      "options": [
+        "Hercule Poirot",
+        "Miss Marple",
+        "Sherlock Holmes",
+        "Inspector Morse"
+      ],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/221B_Baker_Street",
+      "explanation": "Sherlock Holmes, created by Arthur Conan Doyle, lived at 221B Baker Street. Today the Sherlock Holmes Museum on Baker Street carries the 221B address.",
+      "topic": "culture"
+    },
+    {
+      "id": "london-q15",
+      "prompt": "Which playwright wrote many of his plays for the Globe, a theatre now rebuilt on the bank of the Thames?",
+      "options": [
+        "William Shakespeare",
+        "Christopher Marlowe",
+        "Oscar Wilde",
+        "George Bernard Shaw"
+      ],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Shakespeare%27s_Globe",
+      "explanation": "Shakespeare wrote many of his plays for the Globe. The rebuilt Shakespeare's Globe opened in 1997, about 230 metres from the original site.",
+      "topic": "culture"
+    }
+  ]
+}

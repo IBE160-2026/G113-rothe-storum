@@ -77,6 +77,7 @@ context:
 
 - **2026-12-08, session 1 (Christian, Claude Code Opus 5.5):** this session covers only Tokyo's questions and review table (the first two tasks, for Tokyo). The other tasks wait: D1 (the picture field) needs Thomas's agreement and #146, whose schema is not on this branch; the drawings need reference photos approved by Christian; London follows Tokyo (Decision S order). Claude drafts the questions itself, as for Copenhagen, and the two checkers are subagents; bmad-build's single implementation subagent is not used, because the work needs Christian's changes between rounds.
 - **2026-12-08, session 1, result:** Tokyo questions and review table done (4 rounds of two-agent checks; Christian replaced the two animal questions twice). Christian's row check pending; London next.
+- **2026-12-08, session 1, London:** London questions and review table done (3 rounds of two-agent checks; Christian replaced q05, q10 and q14 before the check). Christian's row check pending (#154).
 
 ## Spec Change Log
 
