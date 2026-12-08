@@ -2,7 +2,8 @@
 title: 'Story 5.2 — Trivia content, batch 1'
 type: 'feature'
 created: '2026-12-08'
-status: 'ready-for-dev'
+status: 'in-progress'
+baseline_commit: '3de4b82d69ca48bb482702dddc393a669b9e5f77'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -73,6 +74,9 @@ context:
 - Given D2, then no commit on `main` has a question file without 5.3's shift screen.
 
 ## Implementation Notes
+
+- **2026-12-08, session 1 (Christian, Claude Code Opus 5.5):** this session covers only Tokyo's questions and review table (the first two tasks, for Tokyo). The other tasks wait: D1 (the picture field) needs Thomas's agreement and #146, whose schema is not on this branch; the drawings need reference photos approved by Christian; London follows Tokyo (Decision S order). Claude drafts the questions itself, as for Copenhagen, and the two checkers are subagents; bmad-build's single implementation subagent is not used, because the work needs Christian's changes between rounds.
+- **2026-12-08, session 1, result:** Tokyo questions and review table done (4 rounds of two-agent checks; Christian replaced the two animal questions twice). Christian's row check pending; London next.
 
 ## Spec Change Log
 
