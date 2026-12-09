@@ -5,21 +5,21 @@
       "id": "copenhagen-q01",
       "prompt": "What is Danish smørrebrød?",
       "options": [
-        "A sweet custard pastry",
-        "An open sandwich on rye bread",
-        "A thick fish soup",
-        "A meatball stew"
+        "Fried pork meatballs",
+        "A rye-bread porridge with beer",
+        "A thick yellow pea soup",
+        "An open sandwich on buttered rye bread"
       ],
-      "correct": 1,
+      "correct": 3,
       "source": "https://en.wikipedia.org/wiki/Smørrebrød",
-      "explanation": "Smørrebrød is an open sandwich: one slice of buttered rye bread with toppings such as herring, egg or roast beef.",
+      "explanation": "Smørrebrød is an open sandwich: one slice of buttered rye bread with toppings such as egg, shrimp or roast beef.",
       "topic": "food"
     },
     {
       "id": "copenhagen-q02",
       "prompt": "In which year did Tivoli Gardens open?",
-      "options": ["1783", "1843", "1903", "1953"],
-      "correct": 1,
+      "options": ["1843", "1873", "1903", "1933"],
+      "correct": 0,
       "source": "https://en.wikipedia.org/wiki/Tivoli_Gardens",
       "explanation": "Tivoli opened in 1843, which makes it one of the oldest amusement parks still running.",
       "topic": "sight",
@@ -30,11 +30,11 @@
       "prompt": "Which famous statue sits on a rock by the harbour in Copenhagen?",
       "options": [
         "The Snow Queen",
+        "The Steadfast Tin Soldier",
         "The Little Mermaid",
-        "Thumbelina",
-        "The Little Match Girl"
+        "Thumbelina"
       ],
-      "correct": 1,
+      "correct": 2,
       "source": "https://en.wikipedia.org/wiki/The_Little_Mermaid_(statue)",
       "explanation": "The Little Mermaid was placed on a rock at Langelinie, by the harbour, in 1913.",
       "topic": "sight"
@@ -44,43 +44,43 @@
       "prompt": "What does the name København originally mean?",
       "options": [
         "Merchants' harbour",
-        "King's castle",
-        "Green island",
-        "Fishing village"
+        "King's harbour",
+        "Copper harbour",
+        "Fishermen's harbour"
       ],
       "correct": 0,
       "source": "https://en.wikipedia.org/wiki/Copenhagen",
-      "explanation": "The name comes from the Old Danish for \"merchants' harbour\".",
+      "explanation": "The name comes from Old Danish Køpmannæhafn, \"merchants' harbour\".",
       "topic": "language"
     },
     {
       "id": "copenhagen-q05",
-      "prompt": "Which bird is the national bird of Denmark?",
-      "options": [
-        "The white stork",
-        "The puffin",
-        "The golden eagle",
-        "The mute swan"
-      ],
-      "correct": 3,
-      "source": "https://lex.dk/nationalfugl",
-      "explanation": "The mute swan was chosen as Denmark's national bird in a TV viewers' vote in 1984.",
+      "prompt": "Which wild animals roam free in Dyrehaven, the old royal hunting forest just north of Copenhagen?",
+      "options": ["Wild horses", "Deer", "Wild boar", "European bison"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/J%C3%A6gersborg_Dyrehave",
+      "explanation": "Dyrehaven means \"the deer park\". More than 2,000 deer live there, most of them fallow deer. Bakken, the world's oldest amusement park still in operation, is in the forest too.",
       "topic": "animal"
     },
     {
       "id": "copenhagen-q06",
-      "prompt": "Danish pastry is called wienerbrød in Denmark. Which city does the name point to?",
-      "options": ["Paris", "Vienna", "Berlin", "Prague"],
-      "correct": 1,
+      "prompt": "Danes call Danish pastry wienerbrød, \"Viennese bread\". What is it called in Austria?",
+      "options": [
+        "Wiener Brot",
+        "Berliner Krapfen",
+        "Kopenhagener Plunder",
+        "Stockholmer Torte"
+      ],
+      "correct": 2,
       "source": "https://en.wikipedia.org/wiki/Danish_pastry",
-      "explanation": "Wienerbrød means \"Viennese bread\". The story goes that Austrian bakers brought the layered dough to Denmark around 1850.",
+      "explanation": "In Austria it is called Kopenhagener Plunder, after Copenhagen. Austrian bakers are thought to have brought some of the baking techniques to Denmark.",
       "topic": "food"
     },
     {
       "id": "copenhagen-q07",
       "prompt": "In which decade was the Nyhavn canal dug?",
-      "options": ["The 1570s", "The 1670s", "The 1770s", "The 1870s"],
-      "correct": 1,
+      "options": ["The 1370s", "The 1470s", "The 1570s", "The 1670s"],
+      "correct": 3,
       "source": "https://en.wikipedia.org/wiki/Nyhavn",
       "explanation": "Nyhavn was dug in the 1670s to link the harbour with the city centre.",
       "topic": "sight",
@@ -89,8 +89,8 @@
     {
       "id": "copenhagen-q08",
       "prompt": "Which toy company was founded in Denmark?",
-      "options": ["Playmobil", "Meccano", "Hasbro", "LEGO"],
-      "correct": 3,
+      "options": ["Playmobil", "LEGO", "Brio", "Meccano"],
+      "correct": 1,
       "source": "https://en.wikipedia.org/wiki/The_Lego_Group",
       "explanation": "LEGO was founded in Billund, Denmark, in 1932. The name comes from the Danish \"leg godt\", \"play well\".",
       "topic": "culture"
@@ -98,7 +98,12 @@
     {
       "id": "copenhagen-q09",
       "prompt": "Where does the Danish royal family live in Copenhagen?",
-      "options": ["Amalienborg", "Drottningholm", "Schönbrunn", "Versailles"],
+      "options": [
+        "Amalienborg",
+        "Christiansborg",
+        "Rosenborg",
+        "Frederiksborg"
+      ],
       "correct": 0,
       "source": "https://en.wikipedia.org/wiki/Amalienborg",
       "explanation": "Amalienborg is four palaces around one square, and it is the home of the Danish royal family.",
@@ -106,69 +111,79 @@
     },
     {
       "id": "copenhagen-q10",
-      "prompt": "What do visitors walk up inside the Round Tower instead of a staircase?",
-      "options": ["A lift", "A spiral ramp", "A rope ladder", "A water wheel"],
-      "correct": 1,
+      "prompt": "How do visitors climb most of the way up the Round Tower?",
+      "options": [
+        "An outside iron staircase",
+        "A glass lift",
+        "A wide spiral ramp",
+        "A wooden ladder"
+      ],
+      "correct": 2,
       "source": "https://en.wikipedia.org/wiki/Rundet%C3%A5rn",
-      "explanation": "The Round Tower, finished in 1642, has a wide spiral ramp that winds 7.5 times around the tower, almost all the way to the top.",
+      "explanation": "The Round Tower, finished in 1642, has a wide spiral ramp that winds 7.5 times around the tower, almost all the way to the top. Peter the Great rode up it on horseback in 1716.",
       "topic": "sight"
     },
     {
       "id": "copenhagen-q11",
       "prompt": "Which Danish writer wrote the fairy tales \"The Ugly Duckling\" and \"The Princess and the Pea\"?",
       "options": [
-        "The Brothers Grimm",
-        "Charles Perrault",
+        "Karen Blixen",
         "Hans Christian Andersen",
-        "Astrid Lindgren"
+        "Søren Kierkegaard",
+        "Ludvig Holberg"
       ],
-      "correct": 2,
+      "correct": 1,
       "source": "https://en.wikipedia.org/wiki/Hans_Christian_Andersen",
-      "explanation": "Hans Christian Andersen (1805–1875) also wrote \"The Little Mermaid\". He moved to Copenhagen at 14 and later lived in Nyhavn.",
+      "explanation": "Hans Christian Andersen (1805–1875) also wrote \"The Nightingale\" and \"The Emperor's New Clothes\". He moved to Copenhagen at 14 and later lived in Nyhavn.",
       "topic": "culture"
     },
     {
       "id": "copenhagen-q12",
       "prompt": "What is the Danish dessert rødgrød med fløde?",
       "options": [
-        "Rye bread with herring",
-        "Roast pork with crackling",
-        "Red berry pudding with cream",
-        "Potato soup"
+        "Rice pudding with cherry sauce",
+        "Apple cake with whipped cream",
+        "Pancakes with jam",
+        "Red berry pudding with cream"
       ],
-      "correct": 2,
+      "correct": 3,
       "source": "https://en.wikipedia.org/wiki/R%C3%B8dgr%C3%B8d",
-      "explanation": "Rødgrød is a pudding of red berries, served with cream. The name is famously hard to pronounce for visitors.",
+      "explanation": "Rødgrød med fløde means \"red porridge with cream\": red summer berries such as redcurrants and raspberries, cooked into a pudding and served with cream.",
       "topic": "food"
     },
     {
       "id": "copenhagen-q13",
-      "prompt": "In the Gefion Fountain, which animals pull the goddess's plough?",
-      "options": ["Horses", "Reindeer", "Oxen", "Goats"],
+      "prompt": "In the Middle Ages, huge shoals of which fish came through the strait between today's Denmark and Sweden every late summer and autumn and made the Danish king rich?",
+      "options": ["Cod", "Salmon", "Herring", "Eel"],
       "correct": 2,
-      "source": "https://en.wikipedia.org/wiki/Gefion_Fountain",
-      "explanation": "The fountain shows the goddess Gefion driving oxen. In the legend they are her four sons, and they plough out the island of Zealand.",
+      "source": "https://en.wikipedia.org/wiki/Scania_Market",
+      "explanation": "The herring came in such numbers that the Scania Market became one of Europe's great fish markets, and it brought the Danish king a very large income.",
       "topic": "animal"
     },
     {
       "id": "copenhagen-q14",
-      "prompt": "Which Danish singer had a big hit in Norway with the song \"This Is My Life\"?",
-      "options": ["Anne Linnet", "Kim Larsen", "Sebastian", "Lars H.U.G."],
-      "correct": 1,
-      "source": "https://snl.no/Kim_Larsen",
-      "explanation": "Kim Larsen (1945–2018) was the singer in the Danish rock band Gasolin'. \"This Is My Life\" was first a Gasolin' song, and his own version became a big hit in Norway.",
-      "topic": "music"
+      "prompt": "In 1971, people moved into an empty area of Copenhagen and declared it the free town of Christiania. What had the area been?",
+      "options": [
+        "A military barracks",
+        "A closed shipyard",
+        "An old prison",
+        "A disused railway station"
+      ],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Freetown_Christiania",
+      "explanation": "Christiania began in 1971 in the old Bådsmandsstræde military barracks in Christianshavn. In 2012 a fund set up by the residents bought part of the area from the state.",
+      "topic": "history"
     },
     {
       "id": "copenhagen-q15",
       "prompt": "Which bridge links Copenhagen with Malmö in Sweden?",
       "options": [
-        "The Øresund Bridge",
         "The Great Belt Bridge",
-        "The Golden Gate Bridge",
-        "Tower Bridge"
+        "The Øresund Bridge",
+        "The Little Belt Bridge",
+        "Knippelsbro"
       ],
-      "correct": 0,
+      "correct": 1,
       "source": "https://en.wikipedia.org/wiki/%C3%98resund_Bridge",
       "explanation": "The Øresund Bridge opened in 2000. Together with a tunnel, it carries road and rail between Denmark and Sweden.",
       "topic": "history"
