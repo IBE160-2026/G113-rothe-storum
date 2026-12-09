@@ -9,9 +9,12 @@
 //   navigation story gives both one history strategy.
 // - Failed journeys show the Can't-continue sheet first (Story 3.2, App);
 //   its "See your journey" opens this screen (D6).
+// - Story 5.3 (FR-25, D4): a journey that reached the goal shows its rank
+//   title from `rankTitle()` as a second mark, "Rank: {title}", next to the
+//   goal line; any other outcome shows none.
 import { useEffect, useRef, type Ref } from "react";
 import { useContent } from "../../app/content";
-import { daysTotal } from "../../rules/queries";
+import { daysTotal, rankTitle } from "../../rules/queries";
 import type { GameState } from "../../rules/types";
 import { Icon } from "../components/Icon";
 import { Logo } from "../components/Logo";
@@ -67,6 +70,7 @@ export function JourneySummary({
   const reached = game.outcome === "goalReached";
   const failed = game.outcome === "failed";
   const modeWord = copy.sum.modeWord[game.mode];
+  const rank = rankTitle(game, content);
 
   const headline = reached
     ? copy.sum.reached.headline(game.nameGiven ? game.travellerName : null)
@@ -152,6 +156,12 @@ export function JourneySummary({
             <Icon name={reached ? "check" : "open"} size={18} />
             {reached ? copy.sum.reached.goal : copy.sum.notReached.goal}
           </p>
+          {rank !== null && (
+            <p className={styles.rank} data-rank={rank}>
+              <Icon name="stamp" size={14} />
+              {copy.rank.label(copy.rank.title[rank])}
+            </p>
+          )}
           {game.calledHome && (
             <p className={styles.calledHome}>
               <Icon name="phone" size={14} />

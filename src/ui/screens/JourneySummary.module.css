@@ -138,6 +138,16 @@
   color: var(--color-ochre);
 }
 
+/* Story 5.3 (FR-25, D4): the rank title, styled like the Called home tag
+   with the stamp icon. The title is text, not colour or icon alone. */
+.rank {
+  composes: calledHome;
+}
+
+.rank svg {
+  color: var(--color-ochre);
+}
+
 /* Passport card: a band in the mode's cover tokens with the three cover rows
    (mode / name / count), then the stamp row. */
 .passport {

@@ -1,13 +1,38 @@
 // Inline stand-ins for the icon set (EXPERIENCE → Content Assets → Icons:
 // 24 × 24 grid, single colour, `currentColor`, `aria-hidden`) until
 // `assets/icons/*.svg` exists. The control that holds an icon carries the name.
+// Story 5.3: plane, train and bus are the chosen small icons (see TRANSPORT);
+// the filled stand-in plane is gone, so every icon is stroked.
 import type { TransportMode } from "../../rules/types";
 
+// Story 5.3 (D2): the chosen small transport icons from the style test
+// (`.docs/content-review/style-test-transport-icons/final/{plane,train,bus}.svg`
+// on the 5.2 branch): several stroked paths on the 24 grid, stroke 1.5, round
+// caps and joins. Each `<circle>` (the wheels) is written as two arcs.
+const TRANSPORT: Record<TransportMode, readonly string[]> = {
+  plane: [
+    "M4.9 14.6H17.2C20.3 14.6 21.9 13.4 21.9 12.05S20.3 9.5 17.2 9.5H8.2L5.1 5H2.9L3.5 11.9C3.65 13.6 4.1 14.6 4.9 14.6Z",
+    "M9.2 14.6L6.5 19.4H8.8L14.2 14.6",
+    "M10.4 9.5L9.3 7.5H10.8L13 9.5",
+  ],
+  train: [
+    "M2.5 16V7.5H14C18.4 7.5 21.5 11 21.5 16Z",
+    "M8 7.5L9.6 5H11.4",
+    "M16 10H17.6C18.6 10.6 19.2 11.4 19.5 12.4",
+    "M4.6 9.8H13.2V12.4H4.6ZM8.9 9.8V12.4",
+    "M4.95 17.6a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0",
+    "M15.75 17.6a1.25 1.25 0 1 0 2.5 0a1.25 1.25 0 1 0 -2.5 0",
+    "M1.5 19.8H22.5",
+  ],
+  bus: [
+    "M21.5 16H19.3A2.3 2.3 0 0 0 14.7 16H9.3A2.3 2.3 0 0 0 4.7 16H2.5V8.5C2.5 7.4 3.4 6.5 4.5 6.5H18.2C19.4 6.5 20.3 7.2 20.6 8.4L21.5 12Z",
+    "M4.6 9H17.6V12H4.6ZM11.1 9V12",
+    "M5.6 16.4a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0",
+    "M15.6 16.4a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0",
+  ],
+};
+
 const PATHS = {
-  plane: "M2 13l8-2 4-8h2l-2 8 6 1 2-2h2l-1 4 1 4h-2l-2-2-6 1 2 8h-2l-4-8-8-2z",
-  train:
-    "M7 3h10a3 3 0 013 3v9a3 3 0 01-3 3H7a3 3 0 01-3-3V6a3 3 0 013-3zm0 3v5h10V6zM8 14a1 1 0 100 2 1 1 0 000-2zm8 0a1 1 0 100 2 1 1 0 000-2zM7 18l-2 3m12-3l2 3",
-  bus: "M6 3h12a2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2zm0 3v5h12V6zM8 14a1 1 0 100 2 1 1 0 000-2zm8 0a1 1 0 100 2 1 1 0 000-2zM7 18v3m10-3v3",
   block: "M12 3a9 9 0 110 18 9 9 0 010-18zM5.6 5.6l12.8 12.8",
   warning: "M12 3l10 18H2zM12 10v5m0 3v.5",
   calendar: "M4 6h16v14H4zM4 10h16M8 3v5m8-5v5",
@@ -35,6 +60,9 @@ const PATHS = {
 
 export type IconName = keyof typeof PATHS | TransportMode;
 
+const isTransport = (name: IconName): name is TransportMode =>
+  name in TRANSPORT;
+
 export function Icon({
   name,
   size = 20,
@@ -44,7 +72,8 @@ export function Icon({
   size?: number;
   className?: string;
 }) {
-  const filled = name === "plane";
+  const transport = isTransport(name);
+  const paths = transport ? TRANSPORT[name] : [PATHS[name]];
   return (
     <svg
       className={className}
@@ -53,15 +82,15 @@ export function Icon({
       height={size}
       aria-hidden="true"
       focusable="false"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={transport ? 1.5 : 2}
+      strokeLinecap="round"
+      strokeLinejoin="round"
     >
-      <path
-        d={PATHS[name]}
-        fill={filled ? "currentColor" : "none"}
-        stroke={filled ? "none" : "currentColor"}
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
+      {paths.map((d) => (
+        <path key={d} d={d} />
+      ))}
     </svg>
   );
 }
