@@ -160,7 +160,7 @@
       "options": ["1863", "1900", "1937", "1968"],
       "correct": 1,
       "source": "https://en.wikipedia.org/wiki/Paris_M%C3%A9tro",
-      "explanation": "Line 1 opened in 1900, during the World's Fair. The name \"Métro\" comes from London's Metropolitan Railway, which opened in 1863.",
+      "explanation": "Line 1 opened in 1900, during the World's Fair. \"Métro\" is short for \"chemin de fer métropolitain\", French for \"metropolitan railway\".",
       "topic": "history"
     }
   ]
