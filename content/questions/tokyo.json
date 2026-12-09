@@ -21,8 +21,8 @@
       "options": [
         "The Dragon Gate",
         "The Moon Gate",
-        "The Thunder Gate (Kaminarimon)",
-        "The Golden Gate"
+        "The Thunder Gate",
+        "The Lotus Gate"
       ],
       "correct": 2,
       "source": "https://en.wikipedia.org/wiki/Sens%C5%8D-ji",
@@ -43,10 +43,10 @@
       "id": "tokyo-q04",
       "prompt": "Which wild animal lives in the Imperial Palace grounds in central Tokyo?",
       "options": [
-        "The red panda",
         "The snow monkey",
-        "The koala",
-        "The raccoon dog (tanuki)"
+        "The brown bear",
+        "The Japanese serow",
+        "The raccoon dog"
       ],
       "correct": 3,
       "source": "https://www.kahaku.go.jp/albums/abm.php?d=1240&f=abm00000827.pdf&n=BNMNS_A340201.pdf",
@@ -64,7 +64,7 @@
       ],
       "correct": 1,
       "source": "https://en.wikipedia.org/wiki/Wasabi",
-      "explanation": "Real wasabi is the grated rhizome, a root-like stem, of the wasabi plant. Outside Japan, most sushi restaurants serve a substitute made from horseradish and mustard.",
+      "explanation": "Real wasabi is the grated rhizome, a root-like stem, of the wasabi plant. Outside Japan, the green paste served as wasabi is often made mainly from horseradish.",
       "topic": "food"
     },
     {
@@ -73,24 +73,24 @@
       "options": ["333 metres", "452 metres", "634 metres", "828 metres"],
       "correct": 2,
       "source": "https://en.wikipedia.org/wiki/Tokyo_Skytree",
-      "explanation": "Tokyo Skytree is 634 metres tall and opened in 2012. It is the tallest tower in Japan.",
+      "explanation": "Tokyo Skytree is 634 metres tall and opened in 2012. It is the world's tallest tower.",
       "topic": "sight",
       "sightId": "tokyo-skytree"
     },
     {
       "id": "tokyo-q07",
       "prompt": "In which year did the first shinkansen (bullet train) line, between Tokyo and Osaka, open?",
-      "options": ["1945", "1964", "1972", "1988"],
+      "options": ["1959", "1964", "1972", "1988"],
       "correct": 1,
       "source": "https://en.wikipedia.org/wiki/T%C5%8Dkaid%C5%8D_Shinkansen",
-      "explanation": "The Tokaido Shinkansen between Tokyo and Osaka opened on 1 October 1964, just before the Tokyo Olympics.",
+      "explanation": "The Tokaido Shinkansen between Tokyo and Osaka opened on 1 October 1964, in time for the Tokyo Olympics.",
       "topic": "history"
     },
     {
       "id": "tokyo-q08",
       "prompt": "Which is Japan's highest mountain, seen from Tokyo on clear days?",
-      "options": ["Mount Fuji", "Mount Kita", "Mount Aso", "Mount Hakkōda"],
-      "correct": 0,
+      "options": ["Mount Kita", "Mount Aso", "Mount Hakkōda", "Mount Fuji"],
+      "correct": 3,
       "source": "https://en.wikipedia.org/wiki/Mount_Fuji",
       "explanation": "Mount Fuji, 3,776 metres, is Japan's highest mountain. On clear days it can be seen from Tokyo, about 100 km away.",
       "topic": "geography"
@@ -106,17 +106,17 @@
     },
     {
       "id": "tokyo-q10",
-      "prompt": "Who lives in the Imperial Palace in central Tokyo?",
+      "prompt": "Before 1868, Edo Castle stood where Tokyo's Imperial Palace is today. Who had their seat there?",
       "options": [
-        "The Prime Minister",
         "The Emperor of Japan",
-        "The Governor of Tokyo",
-        "The shogun"
+        "The Prime Minister of Japan",
+        "Dutch traders",
+        "The Tokugawa shoguns"
       ],
-      "correct": 1,
-      "source": "https://en.wikipedia.org/wiki/Tokyo_Imperial_Palace",
-      "explanation": "The Emperor of Japan lives in the Imperial Palace. It stands where Edo Castle once stood, used by the Tokugawa shoguns.",
-      "topic": "sight"
+      "correct": 3,
+      "source": "https://sankan.kunaicho.go.jp/multilingual/lang/en/koukyo/index.html",
+      "explanation": "Edo Castle was the seat of the Tokugawa shoguns. In 1868 it became the Imperial Palace, where the Emperor of Japan lives today.",
+      "topic": "history"
     },
     {
       "id": "tokyo-q11",
@@ -146,9 +146,9 @@
       "prompt": "Which gliding animal can be seen at night in the forests of Mount Takao, in western Tokyo?",
       "options": [
         "The fruit bat",
-        "The sugar glider",
+        "The Japanese dormouse",
         "The flying lemur",
-        "The Japanese giant flying squirrel"
+        "The giant flying squirrel"
       ],
       "correct": 3,
       "source": "https://www.kankyo1.metro.tokyo.lg.jp/naturepark/english/know/park/introduction/toritu/meiji/animals_and_plants.html",
@@ -158,8 +158,8 @@
     {
       "id": "tokyo-q14",
       "prompt": "Which sport holds its big Tokyo tournaments at the Ryōgoku Kokugikan arena?",
-      "options": ["Sumo", "Judo", "Karate", "Baseball"],
-      "correct": 0,
+      "options": ["Judo", "Sumo", "Karate", "Baseball"],
+      "correct": 1,
       "source": "https://en.wikipedia.org/wiki/Ry%C5%8Dgoku_Kokugikan",
       "explanation": "Ryōgoku Kokugikan hosts all three Tokyo grand sumo tournaments, in January, May and September.",
       "topic": "sport"
