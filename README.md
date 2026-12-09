@@ -49,7 +49,7 @@ On macOS 13, Playwright has no Chromium build, so `npx playwright install chromi
 
 npm 11 may print `npm warn install-scripts … approve <pkg>`. No action is needed: the app, the tests and the build do not depend on those scripts.
 
-Checked on 2026-11-30 from a fresh clone (`2812fdc`, the code of `main` `a52157b`) on macOS 13 (Node 24.21.0, npm 11.19.0): `npm install`, `npm test` (602), `npm run build`, `npm run lint` and `PW_CHANNEL=chrome npm run test:e2e` (55) all pass in about 2.5 minutes with a warm npm cache. Checked by Claude Code; a run by someone outside the team is still to come (Story 4.5, AC1).
+Checked on 2026-12-06 from a fresh clone of `main` (`26461b3`) on macOS 13 (Node 24.21.0, npm 11.19.0): `npm install`, `npm test` (684), `npm run build`, `npm run lint` and `PW_CHANNEL=chrome npm run test:e2e` (57) all pass in about 2.5 minutes with a warm npm cache. Checked by Claude Code; a run by someone outside the team is still to come (Story 4.5, AC1).
 
 ### Scripts
 
