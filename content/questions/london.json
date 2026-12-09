@@ -36,7 +36,7 @@
       "options": [
         "The great bell",
         "The clock's minute hand",
-        "The tower's architect",
+        "The clock's hour hand",
         "The tower's weather vane"
       ],
       "correct": 0,
@@ -47,7 +47,7 @@
     {
       "id": "london-q04",
       "prompt": "In which year did the Great Fire of London start?",
-      "options": ["1588", "1707", "1805", "1666"],
+      "options": ["1066", "1348", "1588", "1666"],
       "correct": 3,
       "source": "https://en.wikipedia.org/wiki/Great_Fire_of_London",
       "explanation": "The Great Fire of London started in a bakery on Pudding Lane in September 1666 and burned for several days.",
@@ -73,7 +73,7 @@
       ],
       "correct": 2,
       "source": "https://en.wikipedia.org/wiki/Rosetta_Stone",
-      "explanation": "The Rosetta Stone carries the same text in three scripts, which helped scholars read Egyptian hieroglyphs. It has been in the British Museum since 1802.",
+      "explanation": "The Rosetta Stone carries the same text in three scripts, which helped scholars read Egyptian hieroglyphs. It came to Britain in 1802 and is now in the British Museum.",
       "topic": "sight",
       "sightId": "london-british-museum"
     },
@@ -82,9 +82,9 @@
       "prompt": "What made the London Underground special when it opened in 1863?",
       "options": [
         "It was the world's first underground railway",
-        "It had no drivers",
+        "Its trains were electric",
         "It was the deepest in the world",
-        "It ran only at night"
+        "It was free to ride"
       ],
       "correct": 0,
       "source": "https://en.wikipedia.org/wiki/London_Underground",
@@ -94,7 +94,7 @@
     {
       "id": "london-q08",
       "prompt": "Which animals roam free in Richmond Park, London's largest Royal Park?",
-      "options": ["Wild boar", "Wolves", "Deer", "Bison"],
+      "options": ["Wild boar", "Wild ponies", "Deer", "Goats"],
       "correct": 2,
       "source": "https://en.wikipedia.org/wiki/Richmond_Park",
       "explanation": "Hundreds of red and fallow deer roam free in Richmond Park.",
@@ -133,7 +133,7 @@
       "options": [
         "The US Open",
         "Roland-Garros",
-        "The Australian Open",
+        "The Queen's Club Championships",
         "Wimbledon"
       ],
       "correct": 3,
@@ -143,12 +143,17 @@
     },
     {
       "id": "london-q13",
-      "prompt": "In a traditional English cream tea, what is served with clotted cream and jam?",
-      "options": ["Crumpets", "Scones", "Muffins", "Pancakes"],
+      "prompt": "Which architect designed St Paul's Cathedral, rebuilt after the Great Fire of London?",
+      "options": [
+        "Charles Barry",
+        "Christopher Wren",
+        "John Nash",
+        "Isambard Kingdom Brunel"
+      ],
       "correct": 1,
-      "source": "https://en.wikipedia.org/wiki/Cream_tea",
-      "explanation": "A cream tea is scones with clotted cream and jam, served with tea.",
-      "topic": "food"
+      "source": "https://en.wikipedia.org/wiki/St_Paul%27s_Cathedral",
+      "explanation": "Sir Christopher Wren designed the new St Paul's after the Great Fire of 1666 largely destroyed the old cathedral. Building began in 1675, and Parliament declared it complete in 1711.",
+      "topic": "sight"
     },
     {
       "id": "london-q14",
@@ -175,7 +180,7 @@
       ],
       "correct": 0,
       "source": "https://en.wikipedia.org/wiki/Shakespeare%27s_Globe",
-      "explanation": "Shakespeare wrote many of his plays for the Globe. The rebuilt Shakespeare's Globe opened in 1997, about 230 metres from the original site.",
+      "explanation": "Shakespeare wrote many of his plays for the Globe. The rebuilt Shakespeare's Globe opened in 1997, close to the original site.",
       "topic": "culture"
     }
   ]
