@@ -78,8 +78,8 @@ Samle batch 1 på `story-5-2-copenhagen-paris` (#161): merge Paris, Tokyo og Lon
 - Pushet `b680c02..c726511` etter Christians ja.
 - Worktreene `quiz-paris`, `quiz-tokyo` og `quiz-london` er slettet etter at Christian ba om det. Før slettingen var de rene og ferdig merget. Branchene finnes fortsatt.
 - `7d25de8`: spec 5.2 er oppdatert (#178). Tegneoppgaven er krysset av, og det er lagt inn en ny Implementation Notes-post med beslutning B, hjortefotoet fra Margam, 80 KB-unntaket for ravnene og The Shard tegnet ferdig. Den låste Intent-delen er urørt. Commiten har `Closes #178`.
+- Lisensen for Paris-tegningene er avklart etter den eksisterende regelen i `tools/sight-drawings/README.md`: CC BY-SA 4.0 etter CC BY- eller CC BY-SA-foto, CC0 1.0 etter PD- eller CC0-foto. Alle tre Paris-tegningene blir CC BY-SA 4.0. Av de 12 tegningene er det bare `tokyo-onigiri` og `london-tube` som blir CC0 1.0. Regelen er lagt inn i steg 6 i `QUIZ-PICTURES.md` (`05d111a`). Tabellen for alle 12 er postet på #176 (issuecomment-7601036332).
 
 ### Åpne punkter
 - D1-kreditering i `pictures` og README for alle fire byene (#176 for London, tilsvarende for Paris og Tokyo). Avhenger av bildefeltet i #155.
-- Lisensen for Paris-tegningene, siden fotoene har ulike lisenser (nevnt på #177).
 - Batch 1 merges ikke til main før #168 (D2, #158).
