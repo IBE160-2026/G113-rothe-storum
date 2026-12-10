@@ -59,7 +59,7 @@ context:
 **Execution:**
 - [ ] `content/questions/tokyo.json`, then `london.json` — 15 questions each, 2 with `sightId`. Run the two-agent check and Christian's changes as for Copenhagen — FR-16, Decision T
 - [ ] `.docs/content-review/story-5-2-{tokyo,london}-questions.md` — review table and rounds. For Tokyo, also a stereotype section — NFR-8
-- [ ] `tools/sight-drawings/` (reuse `lib.py`) and `public/assets/quiz/` — 3 new drawings per city (D3; the 2 sight pictures reuse `public/assets/sights/`), after reference photos that Christian has approved, with a contact sheet per city — NFR-8
+- [x] `tools/sight-drawings/` (reuse `lib.py`) and `public/assets/quiz/` — 3 new drawings per city (D3; the 2 sight pictures reuse `public/assets/sights/`), after reference photos that Christian has approved, with a contact sheet per city — NFR-8 *(done 2026-12-10: all 12, approved by Christian; the credits wait for D1)*
 - [ ] `src/content/schema.ts`, `src/rules/types.ts`, `src/rules/queries.ts`, `tests/content/questions.test.ts` — D1: `pictures` and `picture?`, rejection tests (unknown picture, unused picture, not 3, bad path, `picture` on a sight question), and `nextQuestion` gives the picture, or the sight's polaroid for a sight question. Thomas agrees first — the picture link
 - [ ] `content/questions/copenhagen.json`, `paris.json` — add the 3 `pictures` and the `picture` links — D1
 - [ ] `tests/content/questions.test.ts`, `tests/rules/work.test.ts` — replace the two empty-folder tests. Add one test per shipped city: the file loads, and each sight answer appears in the sight's fact — FR-16
@@ -78,6 +78,12 @@ context:
 - **2026-12-08, session 1 (Christian, Claude Code Opus 5.5):** this session covers only Tokyo's questions and review table (the first two tasks, for Tokyo). The other tasks wait: D1 (the picture field) needs Thomas's agreement and #146, whose schema is not on this branch; the drawings need reference photos approved by Christian; London follows Tokyo (Decision S order). Claude drafts the questions itself, as for Copenhagen, and the two checkers are subagents; bmad-build's single implementation subagent is not used, because the work needs Christian's changes between rounds.
 - **2026-12-08, session 1, result:** Tokyo questions and review table done (4 rounds of two-agent checks; Christian replaced the two animal questions twice). Christian's row check pending; London next.
 - **2026-12-08, session 1, London:** London questions and review table done (3 rounds of two-agent checks; Christian replaced q05, q10 and q14 before the check). Christian's row check pending (#154).
+- **2026-12-10, quiz pictures (Christian, Claude Code Opus 5.5):** all 12 drawings are in `public/assets/quiz/` on `story-5-2-copenhagen-paris`. Copenhagen came first. Paris, Tokyo and London were drawn in parallel sessions, one worktree each, and merged afterwards. Claude's own first drafts were rejected by Christian. The approved pictures were made by one design subagent per picture. The process, the brief and the lessons are in `tools/sight-drawings/QUIZ-PICTURES.md` (#177). Each script credits its reference photo in a comment at the top. Decisions taken by Christian on 2026-12-10:
+  - **B — the picture is shown with the question, before the player answers.** A picture may hint at the answer, and that is accepted. This is input to 5.3's quiz screen.
+  - **Copenhagen deer:** drawn after a photo of one fallow buck in Margam Deer Park by Mick Lobb (CC BY-SA 2.0). It replaced the first reference photo, with several deer, which gave a weak drawing.
+  - **`london-ravens.svg` may be up to 80 KB.** The guideline is about 60 KB; the extra size lets the birds be dark. The final file is 79.6 KB (#178).
+  - **The Shard in `london-borough-market.svg` is drawn as the finished building,** without the crane and scaffolding in the reference photo (#178).
+  - Still open: the licence for the drawings themselves, since the reference photos have different licences (CC BY, CC BY-SA). It goes with the D1 credits (#176).
 
 ## Spec Change Log
 
