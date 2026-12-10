@@ -75,7 +75,8 @@ Samle batch 1 på `story-5-2-copenhagen-paris` (#161): merge Paris, Tokyo og Lon
   - `npm run lint`: ok;
   - `npm run build`: ok.
   - Playwright (e2e) er ikke kjørt.
-- Ikke pushet.
+- Pushet `b680c02..c726511` etter Christians ja.
+- Worktreene `quiz-paris`, `quiz-tokyo` og `quiz-london` er slettet etter at Christian ba om det. Før slettingen var de rene og ferdig merget. Branchene finnes fortsatt.
 
 ### Åpne punkter
 - D1-kreditering i `pictures` og README for alle fire byene (#176 for London, tilsvarende for Paris og Tokyo). Avhenger av bildefeltet i #155.
