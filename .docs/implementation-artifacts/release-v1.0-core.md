@@ -55,7 +55,7 @@ All tests were run by Claude Code on the Mac (local Chrome), not on CI.
 | The four PRs above reviewed and merged | Thomas (review), Christian (merge) | ☐ |
 | CI green on `main` after the last merge | both | ☐ |
 | The Pages URL answers: https://ibe160-2026.github.io/G113-rothe-storum/ | Christian | ☐ |
-| A short play on a real phone from the Pages URL: start, travel, a city day, reload, "Continue journey" | Christian | ☐ |
+| A short play on a real phone from the Pages URL: start, travel, a city day, reload, "Continue journey" | Christian | ☑ 2026-12-10: iPhone, Vivaldi (WebKit), `311a998`. All 8 steps OK, including Back closing a sheet and staying in the journey on the Map. Known map-label overlap in Copenhagen (#122). |
 | Tag the merge commit: `git tag -a v1.0-core -m "v1.0-core: core + autosave"` and `git push origin v1.0-core` | Christian, after Thomas's go | ☐ |
 | `sprint-status.yaml` on `main` (6.1 done), in a separate `docs: sprint status` commit (#104) | Christian | ☐ |
 
@@ -63,7 +63,7 @@ After the tag: Work PRs may be merged in the order 5.1 (#146), then 5.2 (#161), 
 
 ## Known limitations of `v1.0-core`
 
-- **Not tested:** VoiceOver by a person (4.3); Firefox; Safari on a real iPhone (WebKit runs on Linux in CI only).
+- **Not tested:** VoiceOver by a person (4.3); Firefox; Android on a real phone. WebKit on a real iPhone is covered only by the short play above (Vivaldi on iOS, 2026-12-10).
 - **The README run by someone outside the team** (4.5 AC1) has not been done.
 - **Not in this edition:** Work (Epic 5) and everything in the buffer (PRD §9.2).
 

@@ -83,3 +83,27 @@ Ingen feil i konsollen. Testlagringen (`worldbound.*`) ble slettet fra Chrome et
 
 ### Åpne punkter
 Ingen nye issues. Testen på en ekte telefon, gjerne Android, gjenstår før taggen, se «Before the tag» i `release-v1.0-core.md`.
+
+## 2026-12-10 kl. 10:25 — Albion812
+
+### Oppgave
+Christian testet på en ekte telefon fra Pages-URL-en (`311a998`) med de 8 stegene fra den simulerte testen. Brukeren ba om å få resultatet ført inn i sjekklista og loggen, og om en kommentar på #122.
+
+### Plan
+- Christian gjorde testen på telefonen. Claude ga stegene og vurderte skjermbildet fra steg 7.
+- Krysse av telefontesten i `release-v1.0-core.md`, committet rett på `main`.
+- Kommentere på #122 at overlappingen også skjer i København.
+
+### Resultat
+- **Telefon:** iPhone med Vivaldi. På iOS bruker Vivaldi WebKit, samme motor som Safari.
+- **Alle 8 stegene er OK.** Christian lurte på skjermbildet etter «Continue journey» (steg 7), men tilstanden var riktig: København, dag 3, €1,280, 1 av 5 stempler.
+- **Det rare på kartet** følger designet: når spilleren står i København, har fjerne byer ingen ruter og vises derfor uten navn (`WorldMap.tsx`). Kartteksten «Copenhagen / stamped» ligger oppå nabomarkører. Det er samme feil som #122 (Paris), og den varige løsningen er #160 (Europa-utsnitt). Den kommer ikke fra autosave og blokkerer ikke taggen.
+- **`release-v1.0-core.md`:** telefontesten er krysset av. Under «Known limitations» står det nå at Android ikke er testet, og at WebKit på en ekte iPhone bare er dekket av denne korte testen.
+- **#122:** kommentert at overlappingen skjer på en ekte iPhone, med beskrivelse.
+- Android er ikke testet.
+
+### Åpne punkter
+Ingen nye issues. #122 og #160 finnes fra før. Før taggen gjenstår:
+- go fra Thomas
+- taggen
+- `sprint-status.yaml` (#104)
