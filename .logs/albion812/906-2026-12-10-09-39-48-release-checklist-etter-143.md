@@ -55,3 +55,31 @@ Ingen nye issues. Det som gjenstår før taggen, står i «Before the tag» i `r
 - go fra Thomas
 - taggen
 - `sprint-status.yaml` (#104)
+
+## 2026-12-10 kl. 10:16 — Albion812
+
+### Oppgave
+Brukeren ba om en simulert mobilsjekk i Chrome av Pages-URL-en (`v1.0-core`, `main` `311a998`), som forhåndstest før testen på en ekte telefon.
+
+### Plan
+- Bruke Claude in Chrome. Første forsøk feilet fordi utvidelsen ikke var koblet til. Brukeren koblet den til, og andre forsøk virket.
+- Vinduet lot seg ikke krympe til mobilbredde, fordi det var maksimert. Spillet ble derfor vist i en iframe på 412×780 px på samme side, med samme opprinnelse og lagring.
+
+### Resultat
+Simulert med desktop-Chrome i mobilbredde. Dette er **ikke** en test på en ekte telefon og erstatter den ikke. Det var ingen berøring, ingen Android-tilbakeknapp og ingen mobilnettleser.
+
+| # | Steg | Resultat |
+|---|---|---|
+| 1 | Åpne Pages-URL-en ved 412 px | OK, `scrollWidth` 412, ingen horisontal scrolling |
+| 2 | Ny reise med navn | OK, intro og så kart: dag 1 av 30, €1,500 |
+| 3 | Tog Bergen → København | OK, dag 2, €1,390. Stempelet kommer med bydagen, ikke ved ankomst |
+| 4 | Bydag med Tivoli | OK, stemplet, €1,280, dag 3, Tivoli i albumet |
+| 5 | Last iframen på nytt | OK, lagringen `{schemaVersion: 1}` med riktig tilstand. «Welcome back» viser navn, by, dag, penger og 1/5 |
+| 6 | «Continue journey» | OK, tilbake på kartet i København med samme tilstand |
+| 7 | Nettleserens tilbake med ruteark åpent | OK, arket lukkes og spillet står på kartet |
+| 8 | Nettleserens tilbake på kartet | OK, reisen blir værende på kartet |
+
+Ingen feil i konsollen. Testlagringen (`worldbound.*`) ble slettet fra Chrome etterpå, og fanen ble lukket.
+
+### Åpne punkter
+Ingen nye issues. Testen på en ekte telefon, gjerne Android, gjenstår før taggen, se «Before the tag» i `release-v1.0-core.md`.
