@@ -1,0 +1,177 @@
+{
+  "destId": "new-york",
+  "questions": [
+    {
+      "id": "new-york-q01",
+      "prompt": "Which ring-shaped bread roll, boiled before it is baked, is a New York classic?",
+      "options": ["Doughnut", "Bagel", "Brioche", "Muffin"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Bagel",
+      "explanation": "A bagel is a ring of dough that is boiled before it is baked. It became a classic New York food.",
+      "topic": "food"
+    },
+    {
+      "id": "new-york-q02",
+      "prompt": "Which country gave the Statue of Liberty to the United States?",
+      "options": ["Britain", "Spain", "France", "Italy"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Statue_of_Liberty",
+      "explanation": "The Statue of Liberty was a gift from France and was dedicated in 1886.",
+      "topic": "sight",
+      "sightId": "new-york-statue-of-liberty"
+    },
+    {
+      "id": "new-york-q03",
+      "prompt": "How many boroughs make up New York City?",
+      "options": ["Four", "Five", "Six", "Seven"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Boroughs_of_New_York_City",
+      "explanation": "New York City has five boroughs: Manhattan, Brooklyn, Queens, the Bronx and Staten Island.",
+      "topic": "geography"
+    },
+    {
+      "id": "new-york-q04",
+      "prompt": "What was New York called when it was a Dutch settlement?",
+      "options": ["New Amsterdam", "New Sweden", "New France", "New Spain"],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/New_Amsterdam",
+      "explanation": "The Dutch settlement on Manhattan was called New Amsterdam until the English took it in 1664.",
+      "topic": "history"
+    },
+    {
+      "id": "new-york-q05",
+      "prompt": "Which birds, the fastest animals on Earth, nest on New York City's bridges and skyscrapers?",
+      "options": [
+        "Red-tailed hawks",
+        "Bald eagles",
+        "Ospreys",
+        "Peregrine falcons"
+      ],
+      "correct": 3,
+      "source": "https://www.amny.com/news/peregrine-falcon-nyc-1.36858953/",
+      "explanation": "Peregrine falcons nest on bridges and tall buildings in New York City. They are often called the fastest animals on Earth.",
+      "topic": "animal"
+    },
+    {
+      "id": "new-york-q06",
+      "prompt": "In which year did the Empire State Building open?",
+      "options": ["1913", "1931", "1952", "1973"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Empire_State_Building",
+      "explanation": "The Empire State Building opened in 1931. It was the tallest building in the world until 1970.",
+      "topic": "sight",
+      "sightId": "new-york-empire-state-building"
+    },
+    {
+      "id": "new-york-q07",
+      "prompt": "Which New York street gives its name to the city's famous theatres?",
+      "options": ["Wall Street", "Fifth Avenue", "Broadway", "Madison Avenue"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Broadway_theatre",
+      "explanation": "Broadway theatre takes its name from Broadway, the street that runs through Manhattan's Theater District.",
+      "topic": "culture"
+    },
+    {
+      "id": "new-york-q08",
+      "prompt": "Through which island did millions of immigrants enter the United States between 1892 and 1954?",
+      "options": [
+        "Ellis Island",
+        "Governors Island",
+        "Liberty Island",
+        "Coney Island"
+      ],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Ellis_Island",
+      "explanation": "Ellis Island was the country's busiest immigration station; about 12 million people passed through it.",
+      "topic": "history"
+    },
+    {
+      "id": "new-york-q09",
+      "prompt": "Which famous arena, home of the New York Knicks, stands above Penn Station?",
+      "options": [
+        "Yankee Stadium",
+        "Barclays Center",
+        "Citi Field",
+        "Madison Square Garden"
+      ],
+      "correct": 3,
+      "source": "https://en.wikipedia.org/wiki/Madison_Square_Garden",
+      "explanation": "Madison Square Garden, home of the Knicks, sits above Pennsylvania Station in Midtown Manhattan.",
+      "topic": "sport"
+    },
+    {
+      "id": "new-york-q10",
+      "prompt": "Which rich dessert, made with cream cheese, has a famous \"New York style\"?",
+      "options": ["Apple pie", "Cheesecake", "Brownie", "Key lime pie"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Cheesecake",
+      "explanation": "New York-style cheesecake has a cream cheese base.",
+      "topic": "food"
+    },
+    {
+      "id": "new-york-q11",
+      "prompt": "Which river separates Manhattan from New Jersey?",
+      "options": [
+        "The East River",
+        "The Harlem River",
+        "The Hudson River",
+        "The Delaware River"
+      ],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Hudson_River",
+      "explanation": "The Hudson River flows along Manhattan's west side, between New York City and New Jersey.",
+      "topic": "geography"
+    },
+    {
+      "id": "new-york-q12",
+      "prompt": "What is New York City's famous nickname?",
+      "options": [
+        "The Big Apple",
+        "The Windy City",
+        "The Big Easy",
+        "Sin City"
+      ],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Big_Apple",
+      "explanation": "\"The Big Apple\" is a nickname for New York City. A tourism campaign made it popular again in the 1970s.",
+      "topic": "culture"
+    },
+    {
+      "id": "new-york-q13",
+      "prompt": "Which sea mammals have returned to the waters around New York City, where they spend the winter?",
+      "options": ["Sea otters", "Manatees", "Walruses", "Harbor seals"],
+      "correct": 3,
+      "source": "https://magazine.catapult.co/column/stories/why-these-seals-left-new-yorkand-why-they-came-back",
+      "explanation": "After about a century away, harbor seals have returned to the waters around New York City, where they stay through the colder months.",
+      "topic": "animal"
+    },
+    {
+      "id": "new-york-q14",
+      "prompt": "Which New York square is famous for its New Year's Eve ball drop?",
+      "options": [
+        "Times Square",
+        "Union Square",
+        "Washington Square",
+        "Herald Square"
+      ],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Times_Square_Ball",
+      "explanation": "Every New Year's Eve, a lit ball is lowered at Times Square to count down to midnight.",
+      "topic": "sight"
+    },
+    {
+      "id": "new-york-q15",
+      "prompt": "Which memorial in Central Park honours John Lennon?",
+      "options": [
+        "Penny Lane",
+        "Abbey Road",
+        "Strawberry Fields",
+        "Yellow Submarine"
+      ],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Strawberry_Fields_(memorial)",
+      "explanation": "Strawberry Fields, a memorial to John Lennon in Central Park, is named after the Beatles song \"Strawberry Fields Forever\". It lies near the Dakota, the building where he lived.",
+      "topic": "sight"
+    }
+  ]
+}
