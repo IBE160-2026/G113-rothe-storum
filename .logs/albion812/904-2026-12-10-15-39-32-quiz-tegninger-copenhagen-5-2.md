@@ -45,3 +45,40 @@ Pushe København-tegningene og sette opp parallelt arbeid: én terminal per by f
 ### Åpne punkter
 - Paris, Tokyo og London tegnes i hver sin terminal (#157).
 - Etterpå: merge av de tre branchene inn i `story-5-2-copenhagen-paris`, og oppdatering av `QUIZ-PICTURES.md` med nye lærdommer.
+
+## 2026-12-10 kl. 20:31 — Albion812
+
+### Oppgave
+Samle batch 1 på `story-5-2-copenhagen-paris` (#161): merge Paris, Tokyo og London, legg lærdommene fra #177 inn i `QUIZ-PICTURES.md` og kjør testene. Ikke merge noe til main: spec 5.2 D2 (#158) krever at 5.3-skiftskjermen (#168) merges først eller samtidig. Ingen push uten ja.
+
+### Plan
+- Merget hver by etter at Christian hadde godkjent tegningene (loggene 903, 902 og 901). Merget i worktreen `.claude/worktrees/story-5-2-copenhagen`, ikke i hovedmappen.
+- Sjekket at alle tre by-worktreene var rene og ferdig merget før terminalene ble lukket.
+- Forslaget i kommentaren på #177 (Londons og Tokyos lærdommer) ble lagt inn direkte på batch-branchen i stedet for i `quiz-london`, slik at det ikke trengtes en ekstra merge. Christian så diffen og sa ja før commit.
+
+### Resultat
+- Merger inn i `story-5-2-copenhagen-paris`:
+  - Paris `f391956`;
+  - Tokyo `983ad68`;
+  - London `7340b7d`;
+  - Londons siste loggcommit `de88d6f`, merget etterpå.
+- Ingen av mergene ga konflikter. Alle 12 quiz-SVG-ene ligger i `public/assets/quiz/`.
+- `830dbf3`: `QUIZ-PICTURES.md` har fått forslaget fra #177:
+  - tillegg i steg 2, 3 og 5 (bakgrunnslandemerker, ENOTFOUND-fortsettelse, kontaktarket åpnes med `open`);
+  - unntaket for mørke motiver (80 KB) i briefen;
+  - en ny seksjon, «Lessons from Tokyo and London».
+  - Merge-statusdelen fra kommentaren er ikke tatt med i dokumentet.
+  - Commiten har `Closes #177`, så issuen lukkes når den kommer inn i main.
+- Tester på batch-branchen:
+  - `npx vitest run tests/content`: 120/120;
+  - `npx vitest run`: 53 filer, 684/684;
+  - `npm run lint`: ok;
+  - `npm run build`: ok.
+  - Playwright (e2e) er ikke kjørt.
+- Ikke pushet.
+
+### Åpne punkter
+- D1-kreditering i `pictures` og README for alle fire byene (#176 for London, tilsvarende for Paris og Tokyo). Avhenger av bildefeltet i #155.
+- Spec 5.2 skal oppdateres med løsning B, dådyrfotoet fra Margam, 80 KB-unntaket for ravnene og The Shard tegnet hel (#178).
+- Lisensen for Paris-tegningene, siden fotoene har ulike lisenser (nevnt på #177).
+- Batch 1 merges ikke til main før #168 (D2, #158).
