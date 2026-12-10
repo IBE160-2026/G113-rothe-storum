@@ -114,6 +114,7 @@ Ta #155: legge bildefeltet (D1) inn i spørsmålsskjemaet og -filene, og derette
   - `npm run lint`, `tsc -b` og `npm run build`: ok.
   - Playwright (e2e) er ikke kjørt.
 - #179 er opprettet: skiftskjermen i 5.3 skal vise quiz-bildet. Dette ble godkjent av Christian.
+- Kommentar til Thomas på PR #161 (issuecomment-7601470439). Den oppsummerer D1, tegningene, spec, README og testene, og ber om gjennomgang. Rekkefølgen er #168 før eller samtidig med denne PR-en (D2).
 
 ### Åpne punkter
 - #179: skiftskjermen skal vise `question.picture`, etter at #168 er merget.
