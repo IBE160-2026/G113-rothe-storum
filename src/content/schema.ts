@@ -10,8 +10,11 @@ import type {
   Destination,
   Home,
   ModeOption,
+  Question,
+  QuestionSequence,
   Route,
   Sight,
+  WorkValues,
 } from "../rules/types";
 
 const KEBAB_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -75,6 +78,25 @@ const modes = z
     }
   });
 
+/** Questions per destination with work (FR-16, Decision O). */
+export const QUESTIONS_PER_SEQUENCE = 15;
+/** Questions about the destination's sights in each sequence (FR-16). */
+export const SIGHT_QUESTIONS = 2;
+
+// [EXT] Work values (FR-15). Positive whole numbers, so every shift uses at
+// least a day and the journey still always ends (Decision P). A sequence
+// divides into whole shifts, so an open shift always has its next question.
+const workSchema = z
+  .strictObject({
+    questionsPerShift: z.number().int().positive(),
+    payPerCorrect: wholeEuros.positive(),
+    daysPerShift: wholeDays.min(1, "must be at least 1 day"),
+  })
+  .refine((work) => QUESTIONS_PER_SEQUENCE % work.questionsPerShift === 0, {
+    path: ["questionsPerShift"],
+    message: `must divide the ${QUESTIONS_PER_SEQUENCE} questions of a sequence into whole shifts`,
+  }) satisfies z.ZodType<WorkValues>;
+
 export const configSchema = z.strictObject({
   modes,
   goalStamps: z.number().int().positive(),
@@ -84,6 +106,7 @@ export const configSchema = z.strictObject({
     stampPenalty: z.number().int().nonnegative(),
     price: wholeEuros.nonnegative(),
   }),
+  work: workSchema,
 }) satisfies z.ZodType<Config>;
 
 const homeSchema = z.strictObject({
@@ -184,7 +207,86 @@ export const sightsFileSchema = z.strictObject({
   sights: z.array(sightSchema),
 });
 
+// [EXT] A trivia question (FR-15): 4 distinct options, exactly one correct.
+// Story 5.2 adds its fact-check fields here.
+const questionSchema = z
+  .strictObject({
+    id: placeId,
+    prompt: text,
+    options: z.tuple([text, text, text, text]),
+    correct: z.union([z.literal(0), z.literal(1), z.literal(2), z.literal(3)]),
+    source: z.url({ message: "must be a URL (the source page, NFR-8)" }),
+    explanation: text.optional(),
+    topic: placeId.optional(),
+    sightId: placeId.optional(),
+  })
+  .superRefine((question, ctx) => {
+    if (!Array.isArray(question.options)) return;
+    const seen = new Set(question.options.map((o) => o.trim().toLowerCase()));
+    if (seen.size !== question.options.length) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["options"],
+        message: "options must be distinct",
+      });
+    }
+  }) satisfies z.ZodType<Question>;
+
+// The ids are `{destId}-q01` … `{destId}-q15` in order, so the fixed order is
+// visible in the file and a moved question is caught.
+const sequenceSchema = z
+  .strictObject({
+    destId: placeId,
+    questions: z
+      .array(questionSchema)
+      .length(
+        QUESTIONS_PER_SEQUENCE,
+        `must have exactly ${QUESTIONS_PER_SEQUENCE} questions`,
+      ),
+  })
+  .superRefine((sequence, ctx) => {
+    if (!Array.isArray(sequence.questions)) return;
+    sequence.questions.forEach((q, i) => {
+      const id = `${sequence.destId}-q${String(i + 1).padStart(2, "0")}`;
+      if (q.id !== id) {
+        ctx.addIssue({
+          code: "custom",
+          path: ["questions", i, "id"],
+          message: `must be "${id}" (the sequence's fixed order)`,
+        });
+      }
+    });
+    const sightQuestions = sequence.questions.filter(
+      (q) => q.sightId !== undefined,
+    ).length;
+    if (sightQuestions !== SIGHT_QUESTIONS) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["questions"],
+        message: `has ${sightQuestions} sight questions (needs exactly ${SIGHT_QUESTIONS})`,
+      });
+    }
+  }) satisfies z.ZodType<QuestionSequence>;
+
+// One file per destination, content/questions/<destId>.json (spine, Content
+// files), keyed here by the file name. A missing folder entry means no work
+// there; the file name must equal the sequence's destId.
+export const questionsFilesSchema = z
+  .record(z.string(), sequenceSchema)
+  .superRefine((files, ctx) => {
+    for (const [name, sequence] of Object.entries(files)) {
+      if (sequence.destId !== name) {
+        ctx.addIssue({
+          code: "custom",
+          path: [name, "destId"],
+          message: `must equal the file name "${name}"`,
+        });
+      }
+    }
+  });
+
 type DestinationsFile = z.infer<typeof destinationsFileSchema>;
+type QuestionsFiles = z.infer<typeof questionsFilesSchema>;
 type RoutesFile = z.infer<typeof routesFileSchema>;
 type SightsFile = z.infer<typeof sightsFileSchema>;
 
@@ -313,27 +415,80 @@ function checkSightCount(
   }
 }
 
+/** Sequences for unknown places or home (Decision O). Reads destinations and questions. */
+function checkSequenceDestinations(
+  places: DestinationsFile,
+  files: QuestionsFiles,
+  issue: Issue,
+): void {
+  const ids = new Set(places.destinations.map((d) => d.id));
+  for (const [name, sequence] of Object.entries(files)) {
+    if (!ids.has(sequence.destId)) {
+      issue(
+        ["questions", name, "destId"],
+        `unknown destination id "${sequence.destId}"`,
+      );
+    }
+  }
+}
+
+/**
+ * The 2 sight questions name 2 different sights of the sequence's
+ * destination (FR-16). Reads sights.json and the question files.
+ */
+function checkSequenceSights(
+  sights: SightsFile["sights"],
+  files: QuestionsFiles,
+  issue: Issue,
+): void {
+  for (const [name, sequence] of Object.entries(files)) {
+    const named = new Set<string>();
+    sequence.questions.forEach((q, k) => {
+      if (q.sightId === undefined) return;
+      const at = ["questions", name, "questions", k, "sightId"];
+      const sight = sights.find((s) => s.id === q.sightId);
+      if (sight === undefined || sight.destId !== sequence.destId) {
+        issue(at, `"${q.sightId}" is not a sight of "${sequence.destId}"`);
+      }
+      if (named.has(q.sightId)) {
+        issue(at, `"${q.sightId}" is named twice (needs 2 different sights)`);
+      }
+      named.add(q.sightId);
+    });
+  }
+}
+
 // Each check runs as soon as the files it reads are valid on their own, even if
 // another file fails, so one parse reports every problem it can find. Every file
 // a check reads must be safeParsed in its gate (with a null/missing-file test),
 // or bad input crashes with a TypeError instead of a ContentError.
 const filesOf = (payload: { value: unknown }) =>
   payload.value as
-    { destinations?: unknown; routes?: unknown; sights?: unknown } | undefined;
+    | {
+        config?: unknown;
+        destinations?: unknown;
+        routes?: unknown;
+        sights?: unknown;
+        questions?: unknown;
+      }
+    | undefined;
 const destinationsValid = (payload: { value: unknown }) =>
   destinationsFileSchema.safeParse(filesOf(payload)?.destinations).success;
 const routesValid = (payload: { value: unknown }) =>
   routesFileSchema.safeParse(filesOf(payload)?.routes).success;
 const sightsValid = (payload: { value: unknown }) =>
   sightsFileSchema.safeParse(filesOf(payload)?.sights).success;
+const questionsValid = (payload: { value: unknown }) =>
+  questionsFilesSchema.safeParse(filesOf(payload)?.questions).success;
 
-/** All four content files together, keyed like RawContent in load.ts. */
+/** All the content files together, keyed like RawContent in load.ts. */
 export const contentFilesSchema = z
   .strictObject({
     config: configSchema,
     destinations: destinationsFileSchema,
     routes: routesFileSchema,
     sights: sightsFileSchema,
+    questions: questionsFilesSchema,
   })
   .superRefine((value, ctx) => checkPlaces(value.destinations, issuer(ctx)), {
     when: destinationsValid,
@@ -365,4 +520,20 @@ export const contentFilesSchema = z
     (value, ctx) =>
       checkSightCount(value.destinations, value.sights.sights, issuer(ctx)),
     { when: (payload) => destinationsValid(payload) && sightsValid(payload) },
+  )
+  .superRefine(
+    (value, ctx) =>
+      checkSequenceDestinations(
+        value.destinations,
+        value.questions,
+        issuer(ctx),
+      ),
+    {
+      when: (payload) => destinationsValid(payload) && questionsValid(payload),
+    },
+  )
+  .superRefine(
+    (value, ctx) =>
+      checkSequenceSights(value.sights.sights, value.questions, issuer(ctx)),
+    { when: (payload) => sightsValid(payload) && questionsValid(payload) },
   );

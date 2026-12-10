@@ -1,6 +1,18 @@
-# Release readiness — core (Epics 1–4)
+# Release readiness
 
-**As of 2026-11-30, late evening**, `main` = `a52157b` (#114, #133, #124, #132 and #112 merged today; CI green; only logs since `bbab6d8`). Compiled by Claude Code for Thomas from GitHub (PR states, reviews, CI) and scratch runs (not pushed). This is a snapshot; it is brought up to date once more right before #102 is merged. Code freeze: Sunday 13 December; submission: Tuesday 15 December. **Planned human playtest:** 3–5 December; everything it needs is on `main` (#109, #131).
+**As of 2026-12-06, late evening**, `main` = `26461b3` (CI green; #138, #139 and #140 merged). Since 30.11: #134, #102, #135, #136 and #137 merged (the optional playtest build, Story 4.6); the human playtest ran on 2 December (#138); the final-week plan (#140) approved by Thomas with changes and merged. Compiled by Claude Code for Thomas from GitHub. Code freeze: Sunday 13 December; submission: Tuesday 15 December.
+
+## Final week (plan #140, approved by Thomas with changes on 6.12)
+
+| Priority | What | Who | State |
+|---|---|---|---|
+| 1 | Close Epic 4: 4.3 VoiceOver pass by a person, 4.4 deviation documented, 4.5 outside README run | Thomas (4.3), Christian (#142), both (4.5) | open |
+| 2 | Autosave (6.1) and the core online (GitHub Pages, #141); tag `v1.0-core` only when its checks pass | Christian | not started; Pages not verified |
+| 3 | Work batch 1 (Copenhagen, Paris, London, Rome): 5.1 rules (Thomas), 5.2 content and 5.3 quiz screen (Christian) | both | 5.1 spec in review |
+| — | Work batch 2 | — | **out of scope** before submission (Thomas, #140) |
+| 4 | Documentation, retrospective, reflection report (#126), submission | both | reflection report is a draft; whether AI help is allowed for it is not yet clarified with the course |
+
+**Before submission (from the sprint plan, 4.4 and 4.5):** the report merged (#138); the findings' two UX issues created (#144, #145); the README run by someone outside the team in under 10 minutes; the repository check on the final commit; final logs and `sprint-status.yaml` on `main`; the release tag; submit.
 
 ## What a player can do today
 
@@ -15,7 +27,7 @@
 | Goal reached | ✅ (UJ-1 to the summary in e2e on CI) | — |
 | New journey after the end | ✅ (from the summary and its reduced menu) | — |
 
-**`main` has the whole core** (start → travel → arrival → city days → stamps → Passport and album → Call home / Can't-continue → Journey summary → new journey). No human playtest has been run.
+**`main` has the whole core** (start → travel → arrival → city days → stamps → Passport and album → Call home / Can't-continue → Journey summary → new journey). The human playtest ran on 2 December with five players (#138).
 
 ## Stories
 
@@ -26,8 +38,11 @@
 | 2.5 Passport and album | ✅ merged (#124 `c2b11db`, approved by Thomas on `d30fd84`) | `main` | — |
 | 3.2 Call home and Can't-continue | ✅ merged (#114 `9b67279`); the 1-day spoken label (#117) merged (#133 `34cb924`) | `main` | — |
 | 4.3 Accessibility pass | ✅ #96, #98, #99, #103, #107, #110, #127, #105, #133, #132 (`3661fba`) and the Can't-continue headline merged | `main` | — |
-| 4.4 Playtest | 🟡 plan, counting rules, report template (#109) and the Norwegian wording (#131) merged; both have ticked the counting rules and the wording (#134, #102); recruitment message drafted (#102). **No human playtest has been run** | `main`; #134, #102 | the human steps below; five players, 3–5 December |
-| 4.5 README and repository | 🟡 README complete for this stage; fresh-clone check on 30.11 (602 unit, 55 e2e, about 2.5 min); repository check done (below) | #102 (Thomas) | Christian's review; a run by someone outside the team (AC1) |
+| 4.2 End-to-end tests | ✅ code since #114; the close-out of the spec approved (#139 `5131865`) | `main` | — |
+| 4.4 Playtest | 🟡 run 2.12, five players, digital method on tag `playtest-v2` (`dd880d3`): **SM-2 pass** (5 of 5 without help), **SM-2b fail** (1 of 5), goal reached 2 of 5. Report merged (#138). §9.3: **30 days kept** as a documented deviation from Decision J (Thomas, #140 and #142, 6.12); 21 days was not used in the test | `main` | the deviation written into the PRD (#142, Christian) |
+| 4.5 README and repository | 🟡 README merged (#102); fresh-clone check on 30.11 (602 unit, 55 e2e, about 2.5 min) | `main` | a run by someone outside the team (AC1); the repository check again on the final commit |
+| 4.6 Playtest build (optional) | ✅ merged (#136, #137); used for all five players | `main` | Christian sets `done` on `main` |
+| 5.1 Work rules (Thomas) | 🟡 spec approved with changes by Christian (#143); the changes made in the spec and the code (#146: one answer at a time, per-city question files; 744 unit, 57 e2e, 16 playtest e2e; no destination has work until 5.2 adds content); batch 1 is conditional behind `v1.0-core` (#140) | #143, #146 | Christian's re-check of point 1 and review of #146 (Mon 7.12) |
 
 ## Trial integration of everything (2026-11-29, scratch, not pushed)
 
@@ -64,43 +79,6 @@ None of these is a product defect.
 - Day complete: fixed in #91 (`b2b0d5e`).
 - Route sheet and chips: fixed in #127.
 
-## Recommended merge order
-
-1. **#134** (Christian's ticks in `playtest-report.md`): reviewed by Thomas (no blocking findings, 30.11); formal approval after Thomas confirms `4c85ba5`. #102 contains its commit, so either order merges cleanly.
-2. **#102**: Christian's review. It holds Thomas's ticks and the recruitment message, so it should be on `main` before the first session.
-
-## Before the first playtest session
-
-| Step | State | Evidence or who |
-|---|---|---|
-| The core on `main` (2.4, 3.2, 3.3; 2.5 nice to have) | ✅ | #91, #114, #101, #124 merged |
-| `npm ci`, lint, types, `npm test`, build and e2e green on `main` | ✅ | `bbab6d8`: 602 unit, 55 e2e (local Chrome); CI 59 e2e with WebKit (run 46494780049); fresh clone of #102 `2812fdc` (code of `a52157b`): the same. Run by Claude Code |
-| The preview build answers on the local network | ✅ | `bbab6d8`: `npm run preview -- --host --port 4173 --strictPort`, `http://<laptop-ip>:4173` answered 200 from another address on the Mac. Not a phone |
-| Balance test, 30 and 21 days (the §9.3 lever ready) | ✅ on `bbab6d8` | 4/4 both, run by Claude Code; rerun on the frozen commit if it differs |
-| Counting rules confirmed (`playtest-report.md`) | ✅ | Christian ☑ (#109, #134); Thomas ☑ (#134 review, 30.11; tick in #102) |
-| Norwegian wording approved | ✅ | Christian ☑ (#131, #134); Thomas ☑ (APPROVE of #131 on `402d9b5`, his question 4 wording in `ad8156f`) |
-| Freeze the commit, write it on every sheet | ☐ | both |
-| Open the test page from one phone the day before, on the playtest network (hotspot as fallback) | ☐ | facilitator |
-| The recruitment message | 🟡 drafted | in `playtest-plan.md` (#102); both approve, fill in times and place, then send |
-| Five first-time players, a facilitator and a note-taker, time and place | ☐ | both |
-
-## After the playtest: to code freeze (Sun 13 Dec) and submission (Tue 15 Dec)
-
-From the sprint plan and the acceptance criteria of 4.4 and 4.5. None of this can be done before the playtest.
-
-| Step | Who |
-|---|---|
-| Fill in `playtest-report.md` the same day; SM-2 and SM-2b against the thresholds | facilitator, both |
-| If SM-2b fails: the §9.3 lever (balance test with 21 days on the frozen commit) and the decision logged | both |
-| Findings: one issue per bug, one per UX problem seen with at least 2 players, after both approve the list | both |
-| Fixes for those issues, then code freeze on 13 December | owner of each area |
-| The README run by someone outside the team, in under 10 minutes; any gap fixed (4.5 AC1) | both |
-| Repository check again on the final commit (no secrets, build output or `node_modules`; credits) | both |
-| Reflection report (#126) | Christian (draft), both |
-| Final logs, `sprint-status.yaml` on `main`, tag the release, submit | both |
-
-**Repository check on 30.11 (#102 `2812fdc`, Claude Code):** no tracked `node_modules`, `dist` or `.env`; no keys or tokens found by a pattern search; every sight and street photo that needs attribution is credited (README, `public/assets/streets/README.md`); `technology.md` is labelled as an external reference.
-
 ## Tests and results (2026-11-29 and 30)
 
 | Where | Lint, types | Unit | Build | E2e |
@@ -114,6 +92,8 @@ From the sprint plan and the acceptance criteria of 4.4 and 4.5. None of this ca
 | Trial integration of all (scratch, 29.11 afternoon) | ok | 598 | ok | 46 |
 | `main` `bbab6d8` (30.11, everything merged; scratch worktree) | ok | 602 (+ balance 4/4 at 30 and 21 days) | ok | 55 local; **59 on CI** (with WebKit) |
 | Fresh clone of #102 `2812fdc` (code of `main` `a52157b`), README steps only, 152 s | ok | 602 | ok | 55 |
+| Fresh clone of `main` `26461b3` (6.12, with the playtest build), README steps only, 142 s | ok | 684 | ok | 57 |
+| #146 Story 5.1 after Christian's review (`b073a2f`, worktree) | ok | 744 | ok | 57; playtest e2e 16 |
 
 **Flaky once:** `tests/rules/callHome.test.ts` ("query and apply agree") timed out once under full load and passed alone (22/22). This is the same pattern as the earlier `travelPreview` timeout. Reported to Christian.
 
@@ -125,13 +105,13 @@ From the sprint plan and the acceptance criteria of 4.4 and 4.5. None of this ca
   - Day complete is skipped when a city day ends the journey (spec 2.4);
   - there is no copy for "you already picked 2 sights";
   - "Money's tight" is not built.
-- **Not in scope:** Epics 5–7.
+- **Not in scope before submission** (#140): Work batch 2 (Istanbul, New York, Tokyo, Sydney), Nomad (6.2), Epic 7. Work batch 1 (5.1–5.3) is conditional behind `v1.0-core`.
 
 ## AI contribution and human review
 
 - Code, tests and documents on Thomas's branches were written by Claude Code (Opus 5.5) on Thomas's instructions, and on Christian's branches by Claude Code on Christian's.
 - Every PR is reviewed by the other person before merge. Reviews written with AI help say so; a formal approval names who decided.
-- Every test result in this file was run by Claude, not by a person. No human playtest has been run.
+- Every test result in this file was run by Claude, not by a person. The human playtest (2.12) was run by Christian as facilitator and note-taker (#138).
 - **Formal reviews by Thomas on 30.11** (technical check by Claude Code, decision by Thomas): APPROVE #114 `3c828be`, #128 `d87f2e2`, #129 `2549c11`, #131 `402d9b5`; REQUEST_CHANGES #112 `af68219` (WebKit performance). #124 `5e85824`: reviewed, approval after `main` with #114 is merged in and verified.
 - **Proposed UX decisions (Thomas, 30.11, since confirmed):** #120 Passport copy as in the approved spec ("0 to go" as a follow-up); #121 shortened Album fact accepted (full text in the Polaroid sheet); #116 both texts accepted; #122 a follow-up visual defect, not a playtest blocker; #117 the 1-day screen-reader label fixed before delivery (done: merged in #133); #52 no change to the illustration strategy before the playtest.
 - **Decided on 30.11 evening:** Thomas approved Decisions O and P (#130), #124 (`d30fd84`) and #112 (`e5a2539`), and accepted the recognisable street motifs as a documented deviation (#106). Christian merged #112 and #132.

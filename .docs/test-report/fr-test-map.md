@@ -125,6 +125,13 @@ with the story that owns them.
 | FR-13 | The Can't-continue sheet cannot be dismissed; "See your journey" opens the summary | `tests/ui/CantContinue.test.tsx` | FR-13 can't-continue sheet, stranded › cannot be dismissed: no ×, Esc and the scrim do nothing; See your journey opens the summary |
 | FR-13 | A new journey that fails too shows the Can't-continue sheet again before the summary | `tests/ui/CantContinue.test.tsx` | FR-13 can't-continue sheet, stranded › a new journey that fails too shows the sheet again before the summary |
 | FR-13 | Out of days: the sheet names the city, shows no day bar, and opens the summary (UI part) | `tests/ui/CantContinue.test.tsx` | FR-13 can't-continue sheet, out of days › says You're out of days in Paris, with no day bar, then opens the summary |
+| FR-13 | [EXT] Call home offered but not fitting does not end the journey while a shift is available here (Decision P) | `tests/rules/work.test.ts` | FR-13 Decision P a shift prevents stranded (strict reading) › a city day that leaves call home offered but not fitting continues while a shift is available |
+| FR-13 | [EXT] A broke arrival without a city day here is stranded even where work exists (strict reading) | `tests/rules/work.test.ts` | FR-13 Decision P a shift prevents stranded (strict reading) › broke on arrival without a city day here is stranded, even where work exists |
+| FR-13 | [EXT] With the questions used up, the stranded rule applies as in the core | `tests/rules/work.test.ts` | FR-13 Decision P a shift prevents stranded (strict reading) › the last questions used up, broke and call home not fitting, is stranded |
+| FR-13 | [EXT] Out of days also needs no available shift (Decision P) | `tests/rules/work.test.ts` | FR-13 Decision P a shift prevents stranded (strict reading) › is not out of days while a shift is available |
+| FR-13 | [EXT] Every shift uses a day and questions, so the journey still ends | `tests/rules/work.test.ts` | FR-13 Decision P a shift prevents stranded (strict reading) › the journey still ends: the answer that uses the last questions ends it stranded |
+| FR-13 | [EXT] Broke on returning to a city with an earlier city day and questions left, the journey goes on | `tests/rules/work.test.ts` | FR-13 Decision P a shift prevents stranded (strict reading) › broke on returning to a city with an earlier city day and questions left, the journey goes on |
+| FR-13 | [EXT] Call home fits and a shift is available: both stay open, and the Map does not push call home | `tests/rules/work.test.ts` | FR-13 Decision P a shift prevents stranded (strict reading) › call home fits and a shift is available: the journey goes on with both, and the Map does not push call home |
 | FR-14 | The end state holds everything the summary reads: name, stamps, album, days used, money, outcome, `calledHome` (rules part, UJ-1) | `tests/rules/journeys.test.ts` | FR-6 FR-8 FR-10 FR-11 FR-21 FR-22 UJ-1 Ingrid reaches the goal (real content) › ends home after 16 days with €423, 5 stamps, 2 photos and the goal reached |
 | FR-14 | The end state holds `calledHome` and goal not reached after call home (rules part, UJ-2) | `tests/rules/end.test.ts` | FR-11 FR-12 FR-13 UJ-2 Jonas calls home from Rome (real content) › calls home at 10 days: 17 days, 3 stamps, €20, goal not reached |
 | FR-14 | A new journey can be started from an ended one (rules part of "New journey") | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › rejected › rejects everything but startJourney after the journey ended |
@@ -160,3 +167,50 @@ and removes the entry here.
 | --- | --- | --- |
 | FR-1 | Starting a new journey discards one in progress after the player confirms | [EXT] saved journeys |
 | FR-9 | Every city day or sight whose cost exceeds money is shown as unavailable with the reason on screen (travel and call home are mapped above) | Story 2.4 |
+
+## Extension FRs (not SM-1): FR-15 and FR-16
+
+Work (Story 5.1) is [EXT], so FR-15 and FR-16 are not in SM-1 and the guard
+does not check this list. The tests are named by FR all the same.
+
+| FR | Consequence | Test file | Test (`describe › it`) |
+| --- | --- | --- | --- |
+| FR-15 | No work anywhere while content has no question sequence (Decision O) | `tests/rules/work.test.ts` | FR-15 work a shift › offers no work anywhere while content has no question sequence (Decision O) |
+| FR-15 | A shift pays €24 per correct answer and costs 1 day | `tests/rules/work.test.ts` | FR-15 work a shift › pays €24 per correct answer and costs 1 day: 4 of 5 correct gives €96 |
+| FR-15 | A shift gives no stamp, no album entry and no city day | `tests/rules/work.test.ts` | FR-15 work a shift › gives no stamp, no album entry and no city day |
+| FR-15 | Unavailable at home, without work, without a city day here (Decision C), with too few questions left (no partial shift) and with 0 days left, in a fixed order | `tests/rules/work.test.ts` | FR-15 work a shift › is unavailable with %s, the same in checkShift, shiftStatus and apply |
+| FR-15 | An invalid choice is rejected and never throws | `tests/rules/work.test.ts` | FR-15 work a shift › rejects %s with INVALID_ANSWERS and never throws (AD-4) |
+| FR-15 | The correct answer is shown after each question, only once the answer is stored (AD-3) | `tests/rules/work.test.ts` | FR-15 work a shift › shows the question without its answer, and the answer only once it is stored (AD-3) |
+| FR-15 | An open shift blocks travel, a city day and call home until its last answer | `tests/rules/work.test.ts` | FR-15 FR-16 an open shift › blocks travel, a city day and call home until its last answer, in apply and in the queries |
+| FR-16 | Leaving or reloading never asks an answered question again; a shift pays at most once | `tests/rules/work.test.ts` | FR-15 FR-16 an open shift › leaving the quiz or reloading never asks an answered question again, so a shift pays at most €120 |
+| FR-15 | A shift that uses the last day pays every answer before the journey ends | `tests/rules/work.test.ts` | FR-15 FR-16 an open shift › a shift that uses the last day pays every answer before the journey ends |
+| FR-16 | Each question is asked once; the next shift starts where the last stopped; used up gives no more work | `tests/rules/work.test.ts` | FR-16 question sequence › asks the 15 questions once each, in order, across three shifts, also after travelling away and back |
+| FR-16 | Exactly 15 questions, 2 of them about the destination's sights, in a fixed order, one file per destination | `tests/content/questions.test.ts` | FR-16 Decision O question files in content › rejects %s |
+| FR-15 FR-16 | UJ-3: two shifts in Tokyo pay €96 and €120, enough for Sydney | `tests/rules/work.test.ts` | FR-15 FR-16 UJ-3 Amira works two shifts in Tokyo (real content) › €240 after the Senso-ji city day, 4 and 5 correct → €456, the plane to Sydney → €156, a Sydney city day affordable |
+
+## FR-20: save and resume (Story 6.1, [EXT])
+
+FR-20 is not an SM-1 requirement, so its rows are listed here, after the
+Flagged section, where `tests/traceability.test.ts` does not read them (its
+guard accepts only SM-1 FRs in the main table, and `EXPECTED_ROWS` is
+unchanged). The paths are written in the same `describe › it` form. The
+Start confirm also covers the FR-1 [EXT] consequence flagged above
+("discards one in progress after the player confirms") for a saved journey
+on Start; the in-journey Menu has no "New journey" row (spec 6.1, Decisions).
+
+| FR | Consequence | Test file | Test (`describe › it`) |
+| --- | --- | --- | --- |
+| FR-20 | The journey is saved after every completed action, and never after a rejected one (store part) | `tests/app/store.test.tsx` | FR-20 restore and commit (Story 6.1) › calls onCommit after accepted actions only, never for a rejection or a restore |
+| FR-20 | The save is `{ schemaVersion: 1, state }` with the game state only (app part) | `tests/ui/Autosave.test.tsx` | FR-20 autosave after every accepted action › saves the new journey as { schemaVersion: 1, state } as soon as it starts |
+| FR-20 | A save round-trips unchanged, also an ended journey | `tests/app/save.test.ts` | FR-20 save format › round-trips a journey in progress unchanged |
+| FR-20 | Reopening with a saved journey offers "Continue journey" or "New journey"; the intro is skipped | `tests/ui/Autosave.test.tsx` | FR-20 FR-2 continue a saved journey › shows Welcome back and the card, not the form, and skips the intro without the intro flag |
+| FR-20 | A saved failed journey continues to the Can't-continue sheet first, then the Journey summary | `tests/ui/Autosave.test.tsx` | FR-20 FR-2 continue a saved journey › a saved failed journey shows the Can't-continue sheet first, then the summary |
+| FR-20 | Continue does not reopen the Call home sheet by itself (UI state is not restored) | `tests/ui/Autosave.test.tsx` | FR-20 FR-2 continue a saved journey › a journey where call home is offered continues without the Call home sheet opening by itself |
+| FR-20 | "New journey" with a saved journey asks first; "Keep my journey" keeps it | `tests/ui/Autosave.test.tsx` | FR-20 FR-1 New journey with a saved journey asks first › Keep my journey returns to the card unchanged; the confirm focuses its title |
+| FR-20 | "Start over" removes the save and the next start saves the new journey | `tests/ui/Autosave.test.tsx` | FR-20 FR-1 New journey with a saved journey asks first › Start over removes the save, prefills the name, and the next start saves the new journey |
+| FR-20 | A save that cannot be read (corrupt, other version, unknown id) is rejected | `tests/app/save.test.ts` | FR-20 save format › rejects %s |
+| FR-20 | An unreadable save is discarded with a message; the game does not crash | `tests/ui/Autosave.test.tsx` | FR-20 unreadable save and blocked storage › %s: removed, banner over an empty form, intro flag and name kept |
+| FR-20 | Blocked storage: no card, the can't-save line, the game plays in memory | `tests/ui/Autosave.test.tsx` | FR-20 unreadable save and blocked storage › storage blocked: no card, the can't-save line, and the game plays in memory |
+| FR-20 | A write that throws (quota full) keeps the game running | `tests/app/storage.test.ts` | AD-8 FR-20 saved journey storage (Story 6.1) › keeps the game running when the save write throws (quota full) |
+| FR-20 | Reload in the browser at 375 × 812: Continue lands on the Map with the same city, day and money, and the next trip works | `tests/e2e/autosave.spec.ts` | reload, Continue journey: the Map at the same city, day and money; the next trip works |
+| FR-20 | The playtest build never writes `worldbound.journey` | `tests/e2e-playtest/playtest.spec.ts` | AC 2, 3, 4, 7, 8, 10: UJ-1 is recorded, sent to the laptop, exported and deleted |

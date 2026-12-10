@@ -9,14 +9,19 @@ import {
 } from "./callHome";
 import { checkCityDay, destinationAt, stayPrice } from "./cityDay";
 import { checkTravel, homeUnreachableAfter } from "./travel";
+import { checkShift, questionsUsedAt, sequenceAt, shiftOpen } from "./work";
 import type {
+  AnswerView,
   CallHomeStatus,
   CityDayPlan,
   CityDayStatus,
   Content,
   GameState,
   PlaceId,
+  QuestionView,
   RouteView,
+  ShiftStatus,
+  StuckPrompt,
   Sight,
   SightPlanView,
   TransportMode,
@@ -210,4 +215,96 @@ export function travelPreview(
     outcome: result.ok ? after.outcome : null,
     failReason: result.ok ? after.failReason : null,
   };
+}
+
+/**
+ * Whether the next Work question can be answered here, whether a shift is
+ * open, what it can pay and how many questions are left (FR-15, FR-16).
+ * `available` and `reason` are the same check as `apply(answerQuestion)`
+ * (AD-3). The values are 0 where there is no work.
+ */
+export function shiftStatus(state: GameState, content: Content): ShiftStatus {
+  const check = checkShift(state, content);
+  const sequence = sequenceAt(state, content);
+  const { questionsPerShift, payPerCorrect, daysPerShift } =
+    content.config.work;
+  const hasWork = sequence !== undefined;
+  const open = state.outcome === null && hasWork && shiftOpen(state, content);
+  const starts = check.ok && check.opensShift;
+  return {
+    available: check.ok,
+    reason: check.ok ? null : check.reason,
+    open,
+    answeredInShift: open ? questionsUsedAt(state) % questionsPerShift : 0,
+    questionsLeft: hasWork
+      ? Math.max(0, sequence.questions.length - questionsUsedAt(state))
+      : 0,
+    questionsPerShift: hasWork ? questionsPerShift : 0,
+    payPerCorrect: hasWork ? payPerCorrect : 0,
+    maxPay: hasWork ? questionsPerShift * payPerCorrect : 0,
+    daysUsedAfter: open
+      ? state.daysUsed
+      : starts
+        ? state.daysUsed + daysPerShift
+        : null,
+    // Warning and unavailable are exclusive, as for travel and city days.
+    homeUnreachable:
+      starts &&
+      homeUnreachableAfter(state, state.position, daysPerShift, content),
+  };
+}
+
+/**
+ * The question the next `answerQuestion` answers, without its answer, so the
+ * quiz screen never knows it before the answer is stored (AD-3). `null` when
+ * no question can be answered here.
+ */
+export function nextQuestion(
+  state: GameState,
+  content: Content,
+): QuestionView | null {
+  const check = checkShift(state, content);
+  if (!check.ok) return null;
+  const { id, prompt, options, topic, sightId } = check.question;
+  return {
+    id,
+    prompt,
+    options: [...options],
+    topic: topic ?? null,
+    sightId: sightId ?? null,
+    number: (check.index % content.config.work.questionsPerShift) + 1,
+  };
+}
+
+/**
+ * The stored answer to the most recent question here: whether it was right,
+ * the correct option and the explanation, for the quiz screen after the
+ * player picks (FR-15). `null` when the last action was not an answer.
+ */
+export function lastAnswer(
+  state: GameState,
+  content: Content,
+): AnswerView | null {
+  const stored = state.lastAnswer;
+  if (stored === undefined || stored.at !== state.position) return null;
+  const question = sequenceAt(state, content)?.questions[stored.question];
+  if (question === undefined) return null;
+  return {
+    questionId: question.id,
+    choice: stored.choice,
+    correct: question.correct === stored.choice,
+    correctOption: question.correct,
+    explanation: question.explanation ?? null,
+  };
+}
+
+/**
+ * What the Map opens by itself when the player cannot go on: call home only
+ * when it is offered and no Work question can be answered here, so a player
+ * who can work is not pushed home (UJ-3, Decision P). `null` otherwise.
+ */
+export function stuckPrompt(state: GameState, content: Content): StuckPrompt {
+  if (state.outcome !== null) return null;
+  if (!callHomeOffered(state, content)) return null;
+  return checkShift(state, content).ok ? null : "callHome";
 }

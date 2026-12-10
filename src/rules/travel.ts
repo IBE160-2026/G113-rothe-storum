@@ -2,6 +2,7 @@
 // both `apply` and the route query use, so they can never disagree (AD-3).
 // Pure: never mutates its inputs and never throws for a player action (AD-4).
 import { daysRemaining } from "./days";
+import { shiftOpen } from "./shiftOpen";
 import type {
   Content,
   GameState,
@@ -29,7 +30,7 @@ export function routeBetween(
 
 /**
  * Checks a travel option against a running journey. The first failure in the
- * fixed order JOURNEY_ENDED, NO_ROUTE, NOT_ENOUGH_MONEY, NOT_ENOUGH_DAYS is
+ * fixed order JOURNEY_ENDED, SHIFT_IN_PROGRESS, NO_ROUTE, NOT_ENOUGH_MONEY, NOT_ENOUGH_DAYS is
  * the reason. NO_JOURNEY is `apply`'s job, since the query always has a state.
  */
 export function checkTravel(
@@ -39,6 +40,10 @@ export function checkTravel(
   content: Content,
 ): TravelCheck {
   if (state.outcome !== null) return { ok: false, reason: "JOURNEY_ENDED" };
+  // Story 5.1: an open Work shift is finished first.
+  if (shiftOpen(state, content)) {
+    return { ok: false, reason: "SHIFT_IN_PROGRESS" };
+  }
   const option = routeBetween(state.position, to, content)?.modes.find(
     (m) => m.mode === mode,
   );

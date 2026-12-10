@@ -24,13 +24,13 @@ Hver PR reviewes av det andre medlemmet før merge, og hvert medlem logger sine 
 
 ## Getting started
 
-WORLDBOUND: NOMAD is a mobile-first browser travel game built with Vite, React and TypeScript. It runs locally; no `.env` file, API keys or accounts are needed.
+WORLDBOUND: NOMAD is a mobile-first browser travel game built with Vite, React and TypeScript. It runs locally; no `.env` file, API keys or accounts are needed. An online edition of `main` is published to GitHub Pages at https://ibe160-2026.github.io/G113-rothe-storum/ by [`.github/workflows/pages.yml`](.github/workflows/pages.yml), after the same lint and tests as CI.
 
-**The game (PRD §1):** you leave Bergen with €1,500 and 30 days, travel between eight world destinations by plane, train or bus, and have to collect five passport stamps and be home before the days run out. Every choice trades time against money. A journey takes one sitting and is not saved. It is made for players on the phone they already carry, and for the course: the rules are small, deterministic and tested, and the content is reviewable data.
+**The game (PRD §1):** you leave Bergen with €1,500 and 30 days, travel between eight world destinations by plane, train or bus, and have to collect five passport stamps and be home before the days run out. Every choice trades time against money. The journey is saved in the browser after every move (Story 6.1, FR-20), so a reload or a closed tab offers "Continue journey" on the Start screen; nothing leaves the device. It is made for players on the phone they already carry, and for the course: the rules are small, deterministic and tested, and the content is reviewable data.
 
 **Built with:** Vite, React 19 and TypeScript; Vitest and Testing Library for unit and component tests, Playwright for end-to-end tests, ESLint and Prettier, and GitHub Actions for CI. Developed with Claude Code and the BMAD method (see How we work below).
 
-**Status:** the core game (Epics 1–4: start, map, travel, arrival, city days, stamps, Passport and album, Call home, Can't-continue, Journey summary, new journey) is on `main` and tested. Still to come: the human playtest with five first-time players (Story 4.4, planned 3–5 December), the README run by someone outside the team (Story 4.5) and the reflection report. What is done is tracked in [`sprint-status.yaml`](.docs/implementation-artifacts/sprint-status.yaml) (updated on `main` after each merge); the current state, the known limitations and the steps to submission are in [`release-readiness.md`](.docs/implementation-artifacts/release-readiness.md).
+**Status:** the core game (Epics 1–4: start, map, travel, arrival, city days, stamps, Passport and album, Call home, Can't-continue, Journey summary, new journey) is on `main` and tested. The human playtest with five first-time players was run on 2 December (Story 4.4, [`playtest-report.md`](.docs/test-report/playtest-report.md)): all five finished without help (SM-2 pass), but only one chose a route because of the days (SM-2b fail). The 30 days are kept as a documented deviation (PRD Decision R). In the final week (7–13 December) come autosave (Story 6.1), Work in four cities (Epic 5, batch 1) and the online edition; still to come before submission are the README run by someone outside the team (Story 4.5) and the reflection report. What is done is tracked in [`sprint-status.yaml`](.docs/implementation-artifacts/sprint-status.yaml) (updated on `main` after each merge); the current state, the known limitations and the steps to submission are in [`release-readiness.md`](.docs/implementation-artifacts/release-readiness.md).
 
 ### Prerequisites
 
@@ -49,7 +49,7 @@ On macOS 13, Playwright has no Chromium build, so `npx playwright install chromi
 
 npm 11 may print `npm warn install-scripts … approve <pkg>`. No action is needed: the app, the tests and the build do not depend on those scripts.
 
-Checked on 2026-11-30 from a fresh clone (`2812fdc`, the code of `main` `a52157b`) on macOS 13 (Node 24.21.0, npm 11.19.0): `npm install`, `npm test` (602), `npm run build`, `npm run lint` and `PW_CHANNEL=chrome npm run test:e2e` (55) all pass in about 2.5 minutes with a warm npm cache. Checked by Claude Code; a run by someone outside the team is still to come (Story 4.5, AC1).
+Checked on 2026-12-06 from a fresh clone of `main` (`26461b3`) on macOS 13 (Node 24.21.0, npm 11.19.0): `npm install`, `npm test` (684), `npm run build`, `npm run lint` and `PW_CHANNEL=chrome npm run test:e2e` (57) all pass in about 2.5 minutes with a warm npm cache. Checked by Claude Code; a run by someone outside the team is still to come (Story 4.5, AC1).
 
 ### Scripts
 

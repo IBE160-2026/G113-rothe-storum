@@ -4,5 +4,6 @@
   },
   "goalStamps": 5,
   "baseAccommodationPrice": 50,
-  "callHome": { "days": 7, "stampPenalty": 1, "price": 0 }
+  "callHome": { "days": 7, "stampPenalty": 1, "price": 0 },
+  "work": { "questionsPerShift": 5, "payPerCorrect": 24, "daysPerShift": 1 }
 }

@@ -1,7 +1,9 @@
 // The one storage adapter (AD-8, AR-7). Only this module touches browser
-// storage. Core keeps two values on the device: the intro flag (FR-2) and the
-// last traveller name (FR-1). A journey is never saved in the core (PRD §9.7,
-// Decision L); saving is [EXT] (FR-20, Story 6.1).
+// storage. The device keeps three values: the intro flag (FR-2), the last
+// traveller name (FR-1) and, since Story 6.1 (FR-20, PRD Decision S), the
+// saved journey as JSON (`{ schemaVersion, state }`, validated by
+// src/app/save.ts). Every key starts with `worldbound.`, because the GitHub
+// Pages origin is shared with other sites.
 //
 // Every access is wrapped in try/catch. When storage is blocked, values live in
 // memory for the current page load only, so the game still works and the intro
@@ -10,6 +12,7 @@
 const KEYS = {
   introSeen: "worldbound.introSeen",
   lastName: "worldbound.lastName",
+  journey: "worldbound.journey",
 } as const;
 
 type Key = (typeof KEYS)[keyof typeof KEYS];
@@ -23,6 +26,15 @@ export interface DeviceStorage {
   lastName(): string;
   /** Stores the name; an empty name clears it. */
   setLastName(name: string): void;
+  /**
+   * The stored journey (Story 6.1) exactly as stored, or null if none. It is
+   * not trusted: src/app/save.ts parses and validates it.
+   */
+  loadJourney(): string | null;
+  /** Stores the journey JSON (from `toSave`). */
+  saveJourney(json: string): void;
+  /** Removes the stored journey (Start over, or an unreadable save). */
+  clearJourney(): void;
 }
 
 /** Returns browser storage only if it can actually be written. */
@@ -79,6 +91,9 @@ export function createDeviceStorage(
     markIntroSeen: () => write(KEYS.introSeen, "1"),
     lastName: () => read(KEYS.lastName) ?? "",
     setLastName: (name) => write(KEYS.lastName, name === "" ? null : name),
+    loadJourney: () => read(KEYS.journey),
+    saveJourney: (json) => write(KEYS.journey, json),
+    clearJourney: () => write(KEYS.journey, null),
   };
 }
 

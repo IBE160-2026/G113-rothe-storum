@@ -33,7 +33,7 @@
 #   touch it (neither story lines nor last_updated); state the intended status in the PR
 #   description instead. Enforced for bmad-build and bmad-code-review via _bmad/custom/*.toml.
 generated: 11-13-2026 15:53
-last_updated: 12-06-2026 21:07
+last_updated: 12-10-2026 12:14
 project: Worldbound Nomad
 project_key: NOKEY
 tracking_system: file-system
@@ -75,7 +75,8 @@ development_status:
   epic-5: backlog
   epic-5-retrospective: optional
 
-  epic-6: backlog
+  epic-6: in-progress
+  6-1-autosave-and-continue-journey: done
   epic-6-retrospective: optional
 
   epic-7: backlog

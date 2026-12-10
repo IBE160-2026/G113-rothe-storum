@@ -2,7 +2,7 @@
 
 **Status:** run on 2026-12-02 (five players, digital method). Players are P1–P5 only; no names, initials or phone models.
 
-**Outcome:** SM-2 **pass** (5 of 5 finished without help). SM-2b **fail** (1 of 5 answered yes). The §9.3 lever applies: the balance test with 21 days passes on the frozen commit; the decision (21 days or 30 kept) is still to be made by both.
+**Outcome:** SM-2 **pass** (5 of 5 finished without help). SM-2b **fail** (1 of 5 answered yes). The §9.3 lever applies: the balance test with 21 days passes on the frozen commit; the decision is to **keep 30 days** as a documented deviation from Decision J (below). The playtest itself ran with 30 days; 21 days was only tried in the balance test.
 
 - Date: 2026-12-02, evening (P1–P2 at one place, P3–P5 at two others; the laptop on the facilitator's phone hotspot throughout)
 - Build (commit hash, `git rev-parse --short HEAD`, clean `git status`): `dd880d3` (the merge of #137), clean `git status` in a separate worktree at the tag
@@ -45,7 +45,7 @@ The rows come from `npm run playtest:report` (the phone record merged with the l
 ## Decision (§9.3, if SM-2b fails)
 
 - Balance test with 21 days on the frozen commit: **4 of 4 pass** on `dd880d3` (tag `playtest-v2`), 2026-12-02, with `"totalDays": 21` set in `content/config.json` (not committed), `npx vitest run tests/balance`, then `git checkout -- content/config.json`. The same run with the committed 30 days: 4 of 4 pass. For the decision: the three players who travelled far used 16, 16 and 17 of the 30 days (P3, P4, P5), so with 30 days none of them felt short of time.
-- Decision: (21 days adopted / 30 days kept and slower routes tried), decided by: _not yet decided (Christian and Thomas)_
+- Decision: **30 days kept**, a documented deviation from Decision J (§9.3 says to adopt 21 days when SM-3 holds). Proposed by Christian in the final-week plan (#140), approved by Thomas on 2026-12-06 (#140 review, #142). Reasons given there: Work gives the spare days a price, and switching to 21 days would mean rewriting many scripted test journeys days before the freeze. The SM-2b finding stays open: the core does not fix it, and whether Work changes it is a hypothesis that has not been measured. The PRD (§9.3, Decision J) is updated through #142 (Christian). "Slower routes" were not tried.
 
 ## If SM-2 fails
 

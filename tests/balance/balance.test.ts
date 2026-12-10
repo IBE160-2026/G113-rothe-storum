@@ -17,15 +17,21 @@
 // addendum §6 model). That model is complete, because a journey ended by call
 // home never reaches the goal (PRD Decision N, #66).
 import { describe, expect, it } from "vitest";
-import { loadContent } from "../../src/content/load";
+import { loadContent, parseContent } from "../../src/content/load";
 import {
+  answerQuestion,
   apply,
   spendCityDay,
   startJourney,
   travel,
 } from "../../src/rules/apply";
 import type { Action, Content, GameState } from "../../src/rules/types";
-import { deepFreeze } from "../rules/helpers";
+import {
+  deepFreeze,
+  realRaw,
+  sequenceFor,
+  withSequences,
+} from "../rules/helpers";
 
 const EUROPE = ["copenhagen", "istanbul", "london", "paris", "rome"].join(",");
 
@@ -47,7 +53,17 @@ function keyOf(state: GameState): string {
   return `${state.position}|${stampSet(state)}|${String(state.daysUsed)}`;
 }
 
-function search(content: Content, withSights: boolean): SearchResult {
+/**
+ * `withWork`: right after a city day at a destination with a question
+ * sequence, the search also tries 1, 2 or 3 shifts with every answer right
+ * (the most Work can pay). It never works on a later visit, so it shows a
+ * lower bound of what Work allows (Story 5.1, Christian's review of #143).
+ */
+function search(
+  content: Content,
+  withSights: boolean,
+  withWork = false,
+): SearchResult {
   const goalSets = new Map<string, number>();
   const sixPlusHome: string[] = [];
   const start = apply(null, startJourney({ name: "Balance" }), content);
@@ -105,7 +121,26 @@ function search(content: Content, withSights: boolean): SearchResult {
           continue;
         }
         const stayed = apply(arrived, cityDay(arrived.position), content);
-        if (stayed.ok) next(stayed.state);
+        if (!stayed.ok) continue;
+        next(stayed.state);
+        if (!withWork) continue;
+        const sequence = content.questions.find(
+          (q) => q.destId === arrived.position,
+        );
+        let worked = stayed.state;
+        for (const question of sequence?.questions ?? []) {
+          if (worked.outcome !== null) break;
+          const answered = apply(
+            worked,
+            answerQuestion({ choice: question.correct }),
+            content,
+          );
+          if (!answered.ok) break;
+          worked = answered.state;
+          // After each whole shift (the shift is closed again).
+          const used = worked.questionsUsed?.[worked.position] ?? 0;
+          if (used % content.config.work.questionsPerShift === 0) next(worked);
+        }
       }
     }
   }
@@ -152,4 +187,27 @@ describe("SM-3 FR-6 FR-8 FR-11 FR-21 balance (real content)", () => {
       expect(set.split(",")).toHaveLength(content.config.goalStamps);
     }
   });
+
+  it("Work in the four batch 1 cities (TEST questions, every answer right) keeps every goal set and lets six or more stamps reach home", () => {
+    const working = deepFreeze(
+      parseContent(
+        withSequences(realRaw(), [
+          sequenceFor("copenhagen", ["copenhagen-tivoli", "copenhagen-nyhavn"]),
+          sequenceFor("paris", ["paris-eiffel-tower", "paris-louvre"]),
+          sequenceFor("london", [
+            "london-tower-of-london",
+            "london-british-museum",
+          ]),
+          sequenceFor("tokyo", ["tokyo-senso-ji", "tokyo-skytree"]),
+        ]),
+      ),
+    );
+    const base = search(content, false);
+    const work = search(working, false, true);
+    for (const set of base.goalSets.keys()) {
+      expect(work.goalSets.has(set)).toBe(true);
+    }
+    expect(work.sixPlusHome).not.toEqual([]);
+    // Two exhaustive searches: about 5 s alone, more under a full run.
+  }, 60_000);
 });

@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 // AD-8 / AR-7 storage adapter (Story 1.5): the intro flag (FR-2) and the last
-// name (FR-1) are the only values kept on the device; a journey is never saved
-// (Decision L). Blocked or throwing storage never crashes the game.
+// name (FR-1) are kept on the device, and since Story 6.1 the saved journey
+// (FR-20, PRD Decision S). Blocked or throwing storage never crashes the game.
 import { beforeEach, describe, expect, it } from "vitest";
 import {
   createDeviceStorage,
@@ -52,7 +52,7 @@ describe("AD-8 device storage (FR-1, FR-2)", () => {
     expect(window.localStorage.length).toBe(0);
   });
 
-  it("stores only the intro flag and the name, never a journey (Decision L)", () => {
+  it("stores only the intro flag and the name until a journey is saved", () => {
     const storage = createDeviceStorage(window.localStorage);
     storage.markIntroSeen();
     storage.setLastName("Ingrid");
@@ -129,6 +129,66 @@ describe("AD-8 device storage (FR-1, FR-2)", () => {
     } finally {
       if (original) Object.defineProperty(window, "localStorage", original);
     }
+  });
+});
+
+describe("AD-8 FR-20 saved journey storage (Story 6.1)", () => {
+  const json = '{"schemaVersion":1,"state":{}}';
+
+  it("keeps the journey under worldbound.journey across a reload", () => {
+    const storage = createDeviceStorage(window.localStorage);
+    expect(storage.loadJourney()).toBeNull();
+    storage.saveJourney(json);
+    expect(window.localStorage.getItem("worldbound.journey")).toBe(json);
+    expect(createDeviceStorage(window.localStorage).loadJourney()).toBe(json);
+  });
+
+  it("removes only the journey on clear, keeping the intro flag and the name", () => {
+    const storage = createDeviceStorage(window.localStorage);
+    storage.markIntroSeen();
+    storage.setLastName("Ingrid");
+    storage.saveJourney(json);
+    storage.clearJourney();
+    expect(storage.loadJourney()).toBeNull();
+    const keys = Object.keys(window.localStorage).sort();
+    expect(keys).toEqual(["worldbound.introSeen", "worldbound.lastName"]);
+  });
+
+  it("keeps the game running when the save write throws (quota full)", () => {
+    const full: Storage = {
+      length: 0,
+      clear: () => undefined,
+      getItem: () => null,
+      key: () => null,
+      removeItem: () => {
+        throw new DOMException("full", "QuotaExceededError");
+      },
+      setItem: () => {
+        throw new DOMException("full", "QuotaExceededError");
+      },
+    };
+    const storage = createDeviceStorage(full);
+    expect(() => storage.saveJourney(json)).not.toThrow();
+    // This page load still reads what it wrote.
+    expect(storage.loadJourney()).toBe(json);
+    expect(() => storage.clearJourney()).not.toThrow();
+    expect(storage.loadJourney()).toBeNull();
+  });
+
+  it("works in memory when storage is blocked or throws, and nothing survives a reload", () => {
+    for (const backend of [null, throwingStorage()]) {
+      const storage = createDeviceStorage(backend);
+      expect(storage.loadJourney()).toBeNull();
+      expect(() => storage.saveJourney(json)).not.toThrow();
+      expect(storage.loadJourney()).toBe(json);
+      expect(createDeviceStorage(backend).loadJourney()).toBeNull();
+    }
+  });
+
+  it("is cleared with the other worldbound.* keys by the playtest reset", () => {
+    createDeviceStorage(window.localStorage).saveJourney(json);
+    createPlaytestStorage(window.localStorage).clearPlaytest();
+    expect(window.localStorage.getItem("worldbound.journey")).toBeNull();
   });
 });
 

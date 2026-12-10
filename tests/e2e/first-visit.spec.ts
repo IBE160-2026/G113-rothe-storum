@@ -31,6 +31,12 @@ test("first visit shows the intro, then later visits skip it and keep the name",
   await page.getByRole("button", { name: "Let's go" }).click();
   await expect(page.getByRole("button", { name: "Menu" })).toBeVisible();
 
+  // Story 6.1 saves the journey, so a reload would show the saved card.
+  // Without the save, this checks the intro flag and the last name alone
+  // (the saved journey is covered by autosave.spec.ts).
+  await page.evaluate(() =>
+    window.localStorage.removeItem("worldbound.journey"),
+  );
   await page.reload();
   await expect(page.getByRole("textbox", { name: /Your name/ })).toHaveValue(
     "Ingrid",
