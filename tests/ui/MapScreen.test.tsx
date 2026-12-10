@@ -3,6 +3,10 @@
 // AC 1: status, home and the 8 destinations on the map.
 // AC 2: a chip or a marker opens the route sheet.
 // AC 3: Esc and browser Back close the sheet and focus returns to the opener.
+// Story 5.3 (spec-5-1 R6): the Call home sheet does not open by itself while
+// a shift is available. Those tests switch on a TEST sequence for Tokyo
+// through the wrapped content loader (workFlow.tsx); all others use the real
+// content unchanged.
 import {
   act,
   fireEvent,
@@ -11,10 +15,27 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
-import { beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { createDeviceStorage } from "../../src/app/storage";
 import { App } from "../../src/ui/App";
 import { copy } from "../../src/ui/copy";
+import { answer, arriveInTokyoAndSpendADay, next, settle } from "./workFlow";
+
+const work = vi.hoisted(() => ({ on: false, totalDays: 30 }));
+
+vi.mock("../../src/content/load", async (importOriginal) => {
+  const actual =
+    await importOriginal<typeof import("../../src/content/load")>();
+  const { workContent } = await import("./workFlow");
+  return {
+    ...actual,
+    loadContent: () => workContent(actual.loadContent(), work),
+  };
+});
+
+afterEach(() => {
+  work.on = false;
+});
 
 function startOnMap() {
   window.localStorage.clear();
@@ -136,5 +157,64 @@ describe("Story 1.6 AC3 / UX-DR2 closing the route sheet", () => {
       expect(screen.queryByRole("dialog")).not.toBeInTheDocument(),
     );
     expect(chip("Tokyo")).toHaveFocus();
+  });
+});
+
+describe("FR-12 FR-15 Story 5.3 call home is not pushed while a shift is possible (R6)", () => {
+  it("with call home offered and a shift available, the sheet does not open by itself and both actions stay reachable", async () => {
+    work.on = true;
+    startOnMap();
+    // €240 in Tokyo: below every fare out (Sydney €300), so call home is
+    // offered, and a city day here makes a shift available.
+    await arriveInTokyoAndSpendADay();
+    await settle();
+
+    expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+    const card = screen.getByRole("region", { name: copy.work.title });
+    expect(
+      within(card).getByRole("button", { name: copy.work.start }),
+    ).not.toHaveAttribute("aria-disabled");
+    fireEvent.click(
+      within(card).getByRole("button", { name: copy.map.card.callHome }),
+    );
+    expect(
+      screen.getByRole("dialog", { name: copy.call.title }),
+    ).toBeInTheDocument();
+  });
+
+  it("once no shift is possible here (all 15 answered) and call home is still offered, it opens by itself as before", async () => {
+    work.on = true;
+    startOnMap();
+    await arriveInTokyoAndSpendADay();
+    // Three shifts, every answer wrong: still €240, and no work left.
+    for (const first of [0, 5, 10]) {
+      fireEvent.click(screen.getByRole("button", { name: copy.work.start }));
+      for (let i = first; i < first + 5; i += 1) {
+        answer((i + 1) % 4);
+        next();
+      }
+      await screen.findByRole("heading", {
+        level: 1,
+        name: copy.work.result(0, 5, 0),
+      });
+      if (first === 10) {
+        // The result names why there is no more work, instead of "Work left".
+        expect(
+          screen.getByText(copy.work.unavailable.usedUp("Tokyo", 15)),
+        ).toBeInTheDocument();
+        expect(screen.queryByText(/^Work left/)).toBeNull();
+      }
+      fireEvent.click(
+        screen.getByRole("button", { name: copy.work.backToMap }),
+      );
+      await screen.findByRole("heading", { level: 1, name: copy.map.heading });
+      await settle();
+      if (first < 10) {
+        expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
+      }
+    }
+    expect(
+      await screen.findByRole("dialog", { name: copy.call.title }),
+    ).toBeInTheDocument();
   });
 });

@@ -7,6 +7,7 @@
 // App.startRejected.test.tsx); every other test passes it through unchanged.
 import {
   act,
+  cleanup,
   fireEvent,
   render,
   screen,
@@ -337,6 +338,54 @@ describe("FR-14 polaroids on the summary", () => {
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(eiffel).toHaveFocus();
     expect(screen.getByRole("main")).not.toHaveAttribute("inert");
+  });
+});
+
+describe("FR-25 rank title on the summary (Story 5.3, D4)", () => {
+  const all = content.destinations.map((d) => d.id);
+  const reachedWith = (n: number) =>
+    ended("Ingrid", {
+      daysUsed: 28,
+      money: 12,
+      stamps: stamps(...all.slice(0, n)),
+      outcome: "goalReached",
+    });
+
+  it.each([
+    [5, copy.rank.title.tourist],
+    [6, copy.rank.title.globetrotter],
+    [7, copy.rank.title.globetrotter],
+    [8, copy.rank.title.worldbound],
+  ])(
+    "goal reached with %i stamps: Rank: %s, as text next to Goal reached",
+    (n, title) => {
+      renderSummary(reachedWith(n));
+      const rank = screen.getByText(copy.rank.label(title));
+      expect(rank.closest("[data-rank]")).not.toBeNull();
+      expect(goalLine()).toHaveTextContent(copy.sum.reached.goal);
+      expect(goalLine().parentElement).toContainElement(rank);
+      // The lede is unchanged (D4).
+      expect(
+        screen.getByText(copy.sum.reached.lede(28, n, "explorer")),
+      ).toBeInTheDocument();
+    },
+  );
+
+  it("shows no rank title when the goal was not reached, called home or failed", () => {
+    for (const game of [
+      UJ2,
+      ended("Ada", { stamps: stamps("paris"), outcome: "goalNotReached" }),
+      ended("Ada", {
+        position: "rome",
+        stamps: stamps(...all.slice(0, 6)),
+        outcome: "failed",
+        failReason: "stranded",
+      }),
+    ]) {
+      renderSummary(game);
+      expect(screen.queryByText(/^Rank: /)).toBeNull();
+      cleanup();
+    }
   });
 });
 

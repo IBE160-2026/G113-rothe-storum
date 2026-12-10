@@ -98,3 +98,31 @@
   font-weight: var(--font-button-weight);
   cursor: pointer;
 }
+
+/* Story 5.3: DESIGN → City-day card, Work variant: the meta line under the
+   title ("1 day · 5 questions · up to €120"). */
+.meta {
+  margin: 0;
+  color: var(--color-ink);
+  font-family: var(--font-figure-family);
+  font-size: var(--font-meta-size);
+  font-weight: 600;
+}
+
+/* The home-unreachable warning, as for a city day: an ochre warning glyph
+   and the "Heads up" line; never blocks. */
+.warning {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-ink);
+  font-size: var(--font-meta-size);
+}
+
+/* "Plan another day" when the city day is unavailable: a text link stays a
+   link, so the state is the muted colour plus the reason line under it. */
+.actions [aria-disabled="true"]:not(.small) {
+  color: var(--color-on-unavailable);
+  cursor: default;
+}

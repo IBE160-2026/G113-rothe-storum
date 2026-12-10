@@ -1,0 +1,65 @@
+/* DESIGN.md → Progress dots [EXT]: 28 px circles (36 px on the Shift result).
+   Pending: dashed with a numeral. Correct: ink fill with an on-ink check.
+   Missed: unavailable fill with a cross. Current: a double ring (2 px
+   background + 2 px ochre). Answered (a resumed shift): solid neutral ring
+   with the numeral. Shape and icon carry the state, not colour alone. */
+
+.dots,
+.dotsLarge {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dot {
+  --dot-size: 28px;
+  position: relative;
+}
+
+.dotsLarge .dot {
+  --dot-size: 36px;
+}
+
+.mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--dot-size);
+  height: var(--dot-size);
+  border-radius: 50%;
+  font-family: var(--font-figure-family);
+  font-size: var(--font-caption-size);
+  font-weight: 700;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.dot[data-state="pending"] .mark {
+  border: 1.5px dashed var(--color-slot-dash);
+  color: var(--color-ink-muted);
+}
+
+.dot[data-state="current"] .mark {
+  border: 2px solid var(--color-background);
+  box-shadow: 0 0 0 2px var(--color-ochre);
+  color: var(--color-ink);
+}
+
+.dot[data-state="correct"] .mark {
+  background: var(--color-ink);
+  color: var(--color-on-ink);
+}
+
+.dot[data-state="missed"] .mark {
+  border: 1.5px dashed var(--color-on-unavailable);
+  background: var(--color-unavailable);
+  color: var(--color-on-unavailable);
+}
+
+.dot[data-state="answered"] .mark {
+  border: 1.5px solid var(--color-ink);
+  color: var(--color-ink);
+}

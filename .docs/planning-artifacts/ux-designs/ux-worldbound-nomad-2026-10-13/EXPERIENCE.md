@@ -2,7 +2,7 @@
 name: 'WORLDBOUND: NOMAD'
 title: WORLDBOUND: NOMAD — Experience
 status: final
-updated: 2026-11-22
+updated: 2026-12-09
 sources:
   - ../../prds/prd-worldbound-nomad-2026-10-12/prd.md
   - ../../prds/prd-worldbound-nomad-2026-10-12/addendum.md
@@ -46,7 +46,7 @@ Type: **screen** (full screen), **sheet** (modal sheet, IA depth 1), **view** (r
 | Day complete | [CORE] | screen | full, cover | "End the day" | The stamp lands; day summary; new polaroid (FR-10, FR-22) | city-day CD2 |
 | Passport (Stamps / Album tabs) | [CORE] | screen | logo row + "‹ Map" + status line | Strip or cover (Stamps); Menu → "Album", "View album" (Album) | Stamps with city and day; polaroids with facts (FR-10, FR-22) | core P1, P2 |
 | Polaroid sheet | [CORE] | sheet | (as opener) | Tap any polaroid or Album line; "You saw this in your album" [EXT] | One photo plus its fact | — (spine only) |
-| Journey summary | [CORE] | screen (terminal) | logo + menu | Landing home; Call home; "See your journey" | Name, stamps, album, days, money, goal, "Called home", "New journey" (FR-13, FR-14) | core J1, J2; final CH3 |
+| Journey summary | [CORE] | screen (terminal) | logo + menu | Landing home; Call home; "See your journey" | Name, stamps, album, days, money, goal, "Called home", "New journey" (FR-13, FR-14); [EXT] rank title (FR-25) | core J1, J2; final CH3 |
 | Menu sheet | [CORE] | sheet | (as opener) | Menu button | "How to play", "Album", "New journey" (with confirm); [EXT] "Sound" toggle (FR-24) | core MENU |
 | Work a shift (city-day card) | [EXT] | part of Map | — | Map, after a city day here | Shift offer: days, questions, max pay (FR-15) | ext-2 X3a-R; ext-1 X3a |
 | Shift (question) | [EXT] | screen | full | "Start a shift" | One question at a time with feedback (FR-15, FR-16) | ext-1 X3b, X3c |
@@ -176,12 +176,16 @@ Variables are in `{braces}`. Values come from the rules layer or content data; t
 | **End-of-day choice [EXT]** | | |
 | eod | "How does your day end?" · "Budget stay" / "Shorter shifts here (3 questions)" · "Comfort stay" / "Longer shifts here (5 questions)" · "Leave tonight" / "Night {mode} to {to} · {days} — no stay cost tonight" · "Leaving tonight still earns your {city} stamp, and your sights still count. Only the stay is skipped." · "End the day & board — {total}" · "Day {day} → wake up in {to} on Day {arrivalDay}" | One "Leave tonight" row per night departure. |
 | **Work [EXT]** | | |
-| work | "Work a shift" · "1 day · {q} questions · up to {maxPay}" · "No stay cost on a work day" · "Start a shift" · "Plan another day · {price}" · "Correct! +{pay}" · "Not this time · +€0" · "You saw this in your album" · "Next question" · "Shift complete · {city}" · "A good day's work." | |
-| work.unlock | "{target} ({price}) is now within reach." / "{gap} to go for {target}" | `{target}`: the cheapest destination from here that the payout made affordable / that is still unaffordable (rules layer). |
+| work | "Work a shift" · "1 day · {q} questions · up to {maxPay}" · "No stay cost on a work day" · "Start a shift" · "Plan another day · {price}" · "Correct! +{pay}" · "Not this time · +€0" · "You saw this in your album" · "Next question" · "Shift complete · {city}" · "A good day's work." | "A good day's work." shows only from 3 of 5 right, and not on a resumed shift (Christian, 2026-12-09). |
+| work.shift | "Continue the shift" (card, while a shift is open) · question caption "Question {n}" (caps by CSS) · progress "{right} right so far / {toGo} to go" · earnings pill "{money} so far" · answer tags "Right answer" / "Your answer" · after the last answer "See the shift result" · page titles "Shift — Worldbound" / "Shift result — Worldbound" | [EXT] Story 5.3. The caption, progress and pill texts are from DESIGN → Work; "Continue the shift" and "See the shift result" approved by Christian, 2026-12-09. |
+| work.result | headline "{n} of {q} correct · +{pay}" · summary rows "Money" "{before} → {after}" / "Day" "Day {X} → {Y}" with "{left}" / "Stay" "€0" with "No stay cost on a work day" · resumed shift (6.1 reload): headline "Shift complete · {city}", values after only | [EXT] Story 5.3. "{pay}" is the money earned since the shift started. |
+| work.unlock | "{target} ({price}) is now within reach." / "{gap} to go for {target}" | `{target}`: the cheapest destination from here that the payout made affordable / that is still unaffordable (rules layer). Only destinations not stamped yet, never home, and never a trip after which home is out of reach; with none, no line (Christian, 2026-12-09). |
 | work.left | "Work left in {city}: {q} questions, enough for {shifts} more shifts." | "1 more shift" singular. |
-| work.unavailable | "Spend a city day here first to find work." · "No more work in {city} — you've answered all 15 questions here." · "Not enough questions left for a full shift here." · "No days left for a shift." [ASSUMPTION] | FR-15, FR-16 |
+| work.unavailable | "Spend a city day here first to find work." · "No more work in {city} — you've answered all 15 questions here." · "Not enough questions left for a full shift here." · "No days left for a shift." [ASSUMPTION] · city without work, after a city day there: "No work in {city} on this trip." | FR-15, FR-16. "No work in {city} on this trip." is a quiet hint on the normal card (Story 5.3, D3, Christian 2026-12-08). |
+| **Rank title [EXT]** | | |
+| rank | "Rank: {title}" · "Tourist" (5 stamps) / "Globetrotter" (6–7) / "Worldbound" (8) | FR-25. A mark next to "Goal reached" on the summary of a journey that reached the goal; none otherwise (Story 5.3, D4). The lede is unchanged. |
 | **Accessible names** | | |
-| a11y | strip: "{Mode} passport, {n} of 5 stamps: {stampedCities}" · loupe: "Zoom in on {region}" · stamp image: "{city} stamp" · answer after locking: "{letter}, {answer}, your answer, wrong" / "{letter}, {answer}, right answer" · running total: "Total {total}, money after {moneyAfter}" · Day complete focus: "{city}, stamped. {city} stamp added to your passport. {n} of 5." | |
+| a11y | strip: "{Mode} passport, {n} of 5 stamps: {stampedCities}" · loupe: "Zoom in on {region}" · stamp image: "{city} stamp" · answer before locking: "{letter}, {answer}" · after locking: "{letter}, {answer}, your answer, wrong" / "{letter}, {answer}, right answer" / a right pick "{letter}, {answer}, your answer, right answer" [EXT, Story 5.3] · progress dots (list "Shift progress"): "Question {n}: right" / "missed" / "now" / "to come" / "answered" (resumed shift) [EXT, Story 5.3] · running total: "Total {total}, money after {moneyAfter}" · Day complete focus: "{city}, stamped. {city} stamp added to your passport. {n} of 5." | |
 
 Do not use these superseded strings: "Five stamps. Thirty days. One way home." (old tagline), "Home sweet home.", "Adventure: complete. Passport: full." / "Welcome home, true explorer.", "Five stamps, and home with 14 days to spare. What a trip." (J1 render lede), and "No shifts left — …". The pptx tagline "Explore • Decide • Learn • Grow" is not used in the game.
 
@@ -277,7 +281,8 @@ Behavioural. Visual specs are in DESIGN.md → Components, under the same names,
 | Progress dots | [EXT] | One per question in the shift. Correct, missed and current states shown by icon plus text. |
 | Feedback box | [EXT] | `role="status"`, receives focus after an answer; then "Next question" (which waits for the player). "You saw this in your album" appears only for a question about a visited sight (FR-16); it opens that Polaroid sheet and returns to the question. |
 | Earnings pill | [EXT] | Counts the pay so far. The Money chip doesn't change until the Shift result. |
-| Shift result | [EXT] | Shows the payout and the new day (applied when the shift finishes) and the work left. The unlock line is solid only if a route became affordable; otherwise dashed "{gap} to go for {target}". |
+| Shift result | [EXT] | Shows the payout and the new day, and the work left. The rules pay each answer and add the day at the first one (spec-5-1 R3); the chips catch up here, from the snapshot taken at "Start a shift". The unlock line is solid only if a route became affordable; otherwise dashed "{gap} to go for {target}". After a last answer that ends the journey, there is no unlock or work line, and "Back to the map" leads to the Can't-continue sheet or the summary. |
+| Rank title | [EXT] | FR-25. Shown only on the Journey summary of a journey that reached the goal, as text with the stamp icon, styled like the Called home tag. Never during play. |
 
 ## State Patterns
 
@@ -417,17 +422,19 @@ Failure paths: "Not now" closes the sheet; Jonas stays in Rome with the "Call ho
 
 ### UJ-3 — Amira works a shift in Tokyo [EXT] (work-shift flow)
 
-Amira, 24. She has spent a city day in Tokyo (Comfort stay) and visited Senso-ji. She has €240; Sydney costs €300.
+Amira, 24. She has spent a city day in Tokyo and visited Senso-ji. She has €240 on Day 18; Sydney costs €300.
 
 1. The Map shows the East Asia / Pacific loupe (no Europe loupe, not zoomable). The panel "You're in Tokyo" lists Sydney "€60 short" among the chips.
-2. The city-day card reads "Tokyo · stamped", "Work a shift", "1 day · 5 questions · up to €120" and "No stay cost on a work day". She taps "Start a shift".
+2. The Call home sheet does not open by itself, although no fare fits her €240: a shift is available here (spec-5-1 R6), and the card keeps "Call home" as a button. The city-day card reads "You're in Tokyo", "Work a shift", "1 day · 5 questions · up to €120" and "No stay cost on a work day". She taps "Start a shift".
 3. Question 1 (the river past Asakusa): she picks wrong. Her pick is dashed with a cross and "Your answer"; the right one gets a check and "Right answer"; the feedback reads "Not this time · +€0". She taps "Next question".
 4. Question 2 is about Senso-ji. She answers correctly: "Correct! +€24", and "You saw this in your album" opens her polaroid sheet and returns her to the question.
-5. She answers questions 3–5 and gets four right. The Money chip stays at €240 throughout.
-6. **Climax:** the Shift result shows "4 of 5 correct · +€96", "€240 → €336", "Day 18 → 19", and a solid line "Sydney (€300) is now within reach." with "Work left in Tokyo: 10 questions, enough for 2 more shifts."
-7. "Back to the map". Sydney's chip is no longer short, and she travels on with fewer days left.
+5. She answers questions 3–5 and gets four right; the earnings pill counts "€96 so far". The Money and Day chips stay at €240 and Day 18 throughout, although the rules paid each answer and counted the day at the first. After the fifth answer she taps "See the shift result".
+6. The Shift result shows "4 of 5 correct · +€96", "€240 → €336", "Day 18 → 19", and a solid line "Sydney (€300) is now within reach." with "Work left in Tokyo: 10 questions, enough for 2 more shifts." The chips catch up.
+7. "Back to the map". Sydney's chip is no longer short. She stays for a second shift: "Start a shift", five right.
+8. **Climax:** the second Shift result shows "5 of 5 correct · +€120", "€336 → €456", "Day 19 → 20", "Istanbul (€450) is now within reach." and "Work left in Tokyo: 5 questions, enough for 1 more shift."
+9. "Back to the map". She flies to Sydney (€300) and arrives with €156, enough for a city day there (€85).
 
-Failure paths: no city day here yet: "Spend a city day here first to find work." After three shifts: "No more work in Tokyo — you've answered all 15 questions here." Fewer questions left than the shift needs: "Not enough questions left for a full shift here." Zero days remaining: "No days left for a shift." (FR-15). Balance caveat: PRD Open Question 5.
+Failure paths: Back or Esc during a question does nothing; on the Shift result they return to the Map. No city day here yet: "Plan the day" stays primary, with "Spend a city day here first to find work." A city without work, after a city day there: "No work in {city} on this trip." After three shifts: "No more work in Tokyo — you've answered all 15 questions here." Fewer questions left than the shift needs: "Not enough questions left for a full shift here." Zero days remaining: "No days left for a shift." (FR-15). Balance caveat: PRD Open Question 5.
 
 ### Flow 4 — Start, continue and choose a mode [EXT]
 
@@ -460,10 +467,10 @@ What the rules layer owns versus what the UI owns (NFR-2). Only game state is ev
 
 | Layer | Holds | Lifetime |
 |---|---|---|
-| Game state (rules layer) | mode; traveller name; position; money; days used; stamps (ordered: destination, day); album (ordered: sight, day); per destination: city-day count, last tier, last city day ended with a night departure; [EXT] question index per destination and the current shift (destination, question ids, answers so far); called-home flag; outcome (none / goal reached / goal not reached / failed) and fail reason (out of days / stranded) | Whole journey. [EXT] Saved after every committed action. |
+| Game state (rules layer) | mode; traveller name; position; money; days used; stamps (ordered: destination, day); album (ordered: sight, day); per destination: city-day count, last tier, last city day ended with a night departure; [EXT] questions used per destination and the last answer (spec-5-1: a shift is open while questions used is not a whole number of shifts); called-home flag; outcome (none / goal reached / goal not reached / failed) and fail reason (out of days / stranded) | Whole journey. [EXT] Saved after every committed action. |
 | Device state | Intro flag; last traveller name; [EXT] the saved journey; [EXT] the sound setting (FR-24) | Across journeys (NFR-9). |
 | Draft UI state | Selected route option; selected sights; end-of-day choice; name-field text and mode choice before start | Discarded on leaving the surface, closing the sheet, or reload. Sent to the rules layer only at commit. |
-| Presentational state | Current screen and back history; open sheet and its content step; Passport tab; zoomed region on/off; arrival card shown for this arrival; Call home auto-open done for this stay; banner dismissed; focus return target; motion in progress | Never saved. |
+| Presentational state | Current screen and back history; open sheet and its content step; Passport tab; zoomed region on/off; arrival card shown for this arrival; Call home auto-open done for this stay; banner dismissed; focus return target; motion in progress; [EXT] the shift snapshot (money and day at "Start a shift", right/wrong per answer of this shift) | Never saved. |
 
 | Commit (rules action) | Trigger |
 |---|---|
@@ -471,9 +478,9 @@ What the rules layer owns versus what the UI owns (NFR-2). Only game state is ev
 | travel(route, mode) | Route sheet primary, Travel home primary |
 | spendCityDay(sights, tier or night departure) | "End the day" / "End the day & board" |
 | callHome() | Call home primary |
-| [EXT] startShift() · answer(option) per question · finishShift() | "Start a shift" · answer tap · reaching the Shift result (pays out and adds the day) |
+| [EXT] answerQuestion({ choice }) per question | Answer tap. Each answer is stored and paid at once; the first answer of a shift adds the shift's day (spec-5-1 R3). "Start a shift" and reaching the Shift result commit nothing. |
 
-Queries the UI reads and never computes: available actions with reasons, home-unreachable warnings, Call home offered, journey ended (with outcome and reason), via-cities, unlock targets, the "Money's tight" condition.
+Queries the UI reads and never computes: available actions with reasons, home-unreachable warnings, Call home offered, journey ended (with outcome and reason), via-cities, unlock targets, the "Money's tight" condition; [EXT] the shift status, the next question (without its answer), the last answer, whether Call home opens by itself (`stuckPrompt`) and the rank title.
 
 ## Map Data
 
@@ -594,6 +601,6 @@ NFR-4 requires tablet and PC to work. Layout constraints are in DESIGN.md → La
 2. **H7 / PM:** night-departure direction (now PRD Open Question 7). Addendum §5 lists one direction per night route; routes are bidirectional. The UI shows one "Leave tonight" row per night departure that the data defines.
 3. **H11:** sign-off for new copy tagged [ASSUMPTION] in Copy templates (0-stamp Call home, out-of-days sheet, 5th-stamp and repeat Day complete, stranded tip, can't-save line, no-days shift reason, the "Money's tight" threshold).
 4. **C3:** region records for North America / Atlantic, Oceania and Africa [EXT] have no rendered radius, scale or placement; set them in data and check on a device.
-5. ~~**UJ-3 balance**~~ — resolved 2026-11-13: PRD UJ-3 now uses two shifts (€456 → Sydney with €156). The UJ-3 flow below still shows one shift and is updated with the Work epic.
+5. ~~**UJ-3 balance**~~ — resolved 2026-11-13: PRD UJ-3 now uses two shifts (€456 → Sydney with €156). The UJ-3 flow above was updated to two shifts in Story 5.3 (2026-12-09).
 6. **Fact-check** of the Tivoli Gardens fact (NFR-8), pending with the team: "Opened in 1843, Tivoli is the world's second-oldest amusement park still running — the oldest, Bakken, is just up the road."
 7. **Logo:** the clean vector redraw (DESIGN.md → Logo).

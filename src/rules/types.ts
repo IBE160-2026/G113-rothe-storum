@@ -448,3 +448,25 @@ export interface AnswerView {
 
 /** What the Map opens by itself when the player cannot go on (5.3). */
 export type StuckPrompt = "callHome" | null;
+
+/**
+ * The rank title on the summary of a journey that reaches the goal (FR-25,
+ * Story 5.3): `tourist` at the goal, `globetrotter` above it, `worldbound`
+ * with every destination stamped.
+ */
+export type RankTitle = "tourist" | "globetrotter" | "worldbound";
+
+/**
+ * What a shift's pay brought within reach, for the Shift result (Story 5.3,
+ * EXPERIENCE → work.unlock). `reached`: the cheapest fare from here that the
+ * pay made affordable. Otherwise the cheapest fare still above money, with
+ * `gap` the euros still missing (0 when `reached`).
+ */
+export interface ShiftUnlock {
+  target: PlaceId;
+  /** Whole euros: the fare. */
+  price: number;
+  reached: boolean;
+  /** Whole euros still missing; 0 when `reached`. */
+  gap: number;
+}
