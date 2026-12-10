@@ -1,0 +1,147 @@
+{
+  "destId": "rome",
+  "questions": [
+    {
+      "id": "rome-q01",
+      "prompt": "Which Roman pasta dish is made with egg, pecorino cheese, guanciale and black pepper?",
+      "options": ["Amatriciana", "Cacio e pepe", "Carbonara", "Puttanesca"],
+      "correct": 2,
+      "source": "https://www.turismoroma.it/en/page/tradititional-carbonara",
+      "explanation": "Carbonara is a classic of traditional Roman cuisine, made with guanciale, pecorino romano, eggs and pepper.",
+      "topic": "food"
+    },
+    {
+      "id": "rome-q02",
+      "prompt": "Which emperor opened the Colosseum with its inaugural games?",
+      "options": ["Augustus", "Titus", "Hadrian", "Constantine"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Inaugural_games_of_the_Colosseum",
+      "explanation": "Emperor Titus opened the Colosseum with inaugural games in AD 80 or 81. His father, Vespasian, had begun the building.",
+      "topic": "sight",
+      "sightId": "rome-colosseum"
+    },
+    {
+      "id": "rome-q03",
+      "prompt": "Which country lies entirely within the city of Rome?",
+      "options": ["Monaco", "San Marino", "Liechtenstein", "Vatican City"],
+      "correct": 3,
+      "source": "https://en.wikipedia.org/wiki/Vatican_City",
+      "explanation": "Vatican City, the smallest country in the world, is an enclave inside Rome.",
+      "topic": "geography"
+    },
+    {
+      "id": "rome-q04",
+      "prompt": "According to legend, which animal fed the twins Romulus and Remus?",
+      "options": ["A she-wolf", "A bear", "A goat", "A deer"],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Romulus_and_Remus",
+      "explanation": "In the legend of Rome's founding, a she-wolf found and fed the abandoned twins.",
+      "topic": "history"
+    },
+    {
+      "id": "rome-q05",
+      "prompt": "Which river flows through Rome?",
+      "options": ["The Arno", "The Tiber", "The Po", "The Adige"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Tiber",
+      "explanation": "The Tiber flows through Rome on its way to the sea.",
+      "topic": "geography"
+    },
+    {
+      "id": "rome-q06",
+      "prompt": "What do visitors traditionally throw into the Trevi Fountain?",
+      "options": ["A flower", "A ribbon", "A coin", "A pebble"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Trevi_Fountain",
+      "explanation": "Tradition says that a coin thrown into the Trevi Fountain means you will return to Rome.",
+      "topic": "culture"
+    },
+    {
+      "id": "rome-q07",
+      "prompt": "Which animals live in a sanctuary among the ancient ruins of Largo di Torre Argentina?",
+      "options": ["Cats", "Tortoises", "Rabbits", "Peacocks"],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Largo_di_Torre_Argentina",
+      "explanation": "A cat sanctuary in the ruins of the ancient temples cares for the cats that live there.",
+      "topic": "animal"
+    },
+    {
+      "id": "rome-q08",
+      "prompt": "What was the Pantheon in Rome originally built as?",
+      "options": [
+        "A royal palace",
+        "A public bath",
+        "A market hall",
+        "A temple"
+      ],
+      "correct": 3,
+      "source": "https://en.wikipedia.org/wiki/Pantheon,_Rome",
+      "explanation": "The Pantheon was built as a Roman temple. Today it is a church.",
+      "topic": "sight"
+    },
+    {
+      "id": "rome-q09",
+      "prompt": "Which sweet Roman bun, packed with whipped cream, is traditionally eaten for breakfast?",
+      "options": ["Cannolo", "Maritozzo", "Sfogliatella", "Panettone"],
+      "correct": 1,
+      "source": "https://www.wantedinrome.com/news/maritozzo-a-sweet-tradition-in-rome.html",
+      "explanation": "The maritozzo is a sweet Roman bun packed with whipped cream, traditionally eaten for breakfast in Rome.",
+      "topic": "food"
+    },
+    {
+      "id": "rome-q10",
+      "prompt": "Rome's football derby, the Derby della Capitale, is played between AS Roma and which club?",
+      "options": ["Lazio", "Napoli", "Fiorentina", "Juventus"],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Derby_della_Capitale",
+      "explanation": "The Derby della Capitale is played between AS Roma and SS Lazio, who share the Stadio Olimpico.",
+      "topic": "sport"
+    },
+    {
+      "id": "rome-q11",
+      "prompt": "Who painted the ceiling of the Sistine Chapel, from 1508 to 1512?",
+      "options": ["Raphael", "Leonardo da Vinci", "Michelangelo", "Titian"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Sistine_Chapel_ceiling",
+      "explanation": "The Sistine Chapel, part of the Vatican Museums, has a ceiling painted by Michelangelo from 1508 to 1512.",
+      "topic": "sight",
+      "sightId": "rome-vatican-museums"
+    },
+    {
+      "id": "rome-q12",
+      "prompt": "Which Roman leader was killed on the Ides of March in 44 BC?",
+      "options": ["Augustus", "Mark Antony", "Cicero", "Julius Caesar"],
+      "correct": 3,
+      "source": "https://en.wikipedia.org/wiki/Assassination_of_Julius_Caesar",
+      "explanation": "Julius Caesar was stabbed to death by a group of senators on 15 March 44 BC.",
+      "topic": "history"
+    },
+    {
+      "id": "rome-q13",
+      "prompt": "According to tradition, on how many hills was ancient Rome built?",
+      "options": ["Three", "Five", "Seven", "Nine"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Seven_hills_of_Rome",
+      "explanation": "According to tradition, ancient Rome was built on seven hills. The Palatine is one of them.",
+      "topic": "history"
+    },
+    {
+      "id": "rome-q14",
+      "prompt": "Which scooter do the two leads ride through Rome in the film Roman Holiday?",
+      "options": ["A Vespa", "A Lambretta", "A Ducati", "A Moto Guzzi"],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Vespa",
+      "explanation": "In Roman Holiday, Audrey Hepburn and Gregory Peck ride a Vespa through Rome. The film boosted Vespa sales.",
+      "topic": "culture"
+    },
+    {
+      "id": "rome-q15",
+      "prompt": "Which birds gather in huge swirling flocks over Rome on winter evenings?",
+      "options": ["Pigeons", "Starlings", "Seagulls", "Parrots"],
+      "correct": 1,
+      "source": "https://www.wantedinrome.com/news/romes-starlings-kinetic-artists-or-urban-pests.html",
+      "explanation": "Every winter, huge flocks of starlings gather over Rome around sunset.",
+      "topic": "animal"
+    }
+  ]
+}
