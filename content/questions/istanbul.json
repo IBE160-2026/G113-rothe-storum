@@ -1,0 +1,172 @@
+{
+  "destId": "istanbul",
+  "questions": [
+    {
+      "id": "istanbul-q01",
+      "prompt": "Which sweet, made of layers of filo pastry, chopped nuts and syrup, is a famous Istanbul treat?",
+      "options": ["Lokum", "Künefe", "Baklava", "Halva"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Baklava",
+      "explanation": "Baklava is made of layers of filo pastry filled with chopped nuts and sweetened with syrup.",
+      "topic": "food"
+    },
+    {
+      "id": "istanbul-q02",
+      "prompt": "Who lived in Topkapı Palace for nearly 400 years?",
+      "options": [
+        "The Byzantine emperors",
+        "The Ottoman sultans",
+        "The Persian shahs",
+        "The Venetian doges"
+      ],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Topkap%C4%B1_Palace",
+      "explanation": "Topkapı Palace was the main residence of the Ottoman sultans for nearly 400 years, until the 1850s. It became a museum in 1924.",
+      "topic": "sight",
+      "sightId": "istanbul-topkapi-palace"
+    },
+    {
+      "id": "istanbul-q03",
+      "prompt": "Which strait runs through Istanbul, dividing the city between Europe and Asia?",
+      "options": [
+        "The Dardanelles",
+        "The Strait of Gibraltar",
+        "The Strait of Messina",
+        "The Bosphorus"
+      ],
+      "correct": 3,
+      "source": "https://en.wikipedia.org/wiki/Bosphorus",
+      "explanation": "The Bosphorus runs through Istanbul and forms part of the boundary between Europe and Asia.",
+      "topic": "geography"
+    },
+    {
+      "id": "istanbul-q04",
+      "prompt": "In which year did the Ottomans conquer Constantinople?",
+      "options": ["1071", "1389", "1453", "1529"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Fall_of_Constantinople",
+      "explanation": "Ottoman forces under Sultan Mehmed II took Constantinople in 1453, ending the Byzantine Empire.",
+      "topic": "history"
+    },
+    {
+      "id": "istanbul-q05",
+      "prompt": "What was Hagia Sophia first built as, in the 6th century?",
+      "options": ["A church", "A palace", "A library", "A fortress"],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Hagia_Sophia",
+      "explanation": "Hagia Sophia was built as a church under Emperor Justinian I. It later became a mosque.",
+      "topic": "sight"
+    },
+    {
+      "id": "istanbul-q06",
+      "prompt": "Which animals are so loved in Istanbul that a 2016 documentary followed seven of them through the city's streets?",
+      "options": ["Foxes", "Cats", "Hedgehogs", "Squirrels"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Kedi_(2016_film)",
+      "explanation": "The documentary Kedi follows seven of Istanbul's many street cats, some of which are cared for by local people.",
+      "topic": "animal"
+    },
+    {
+      "id": "istanbul-q07",
+      "prompt": "Which Istanbul mosque is popularly known as the Blue Mosque?",
+      "options": [
+        "Süleymaniye Mosque",
+        "Fatih Mosque",
+        "New Mosque",
+        "Sultan Ahmed Mosque"
+      ],
+      "correct": 3,
+      "source": "https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul",
+      "explanation": "The Sultan Ahmed Mosque is popularly called the Blue Mosque, after the blue colours of its interior decoration.",
+      "topic": "sight"
+    },
+    {
+      "id": "istanbul-q08",
+      "prompt": "Which Istanbul market is also known as the Egyptian Bazaar?",
+      "options": [
+        "The Grand Bazaar",
+        "The Spice Bazaar",
+        "The Arasta Bazaar",
+        "The Book Bazaar"
+      ],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Spice_Bazaar",
+      "explanation": "Its Turkish name, Mısır Çarşısı, means \"Egyptian Bazaar\". Construction began in 1660, and revenues from Ottoman Egypt helped pay for it.",
+      "topic": "culture"
+    },
+    {
+      "id": "istanbul-q09",
+      "prompt": "Which ring-shaped bread, covered in sesame seeds, is sold from street carts all over Istanbul?",
+      "options": ["Simit", "Pide", "Bazlama", "Lavaş"],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Simit",
+      "explanation": "The simit is a ring of bread crusted with sesame seeds, sold by street vendors across Istanbul.",
+      "topic": "food"
+    },
+    {
+      "id": "istanbul-q10",
+      "prompt": "Which sea mammals can often be seen swimming in the Bosphorus?",
+      "options": ["Dolphins", "Sea lions", "Sea otters", "Walruses"],
+      "correct": 0,
+      "source": "https://goturkiye.com/istanbul/dolphins-in-the-bosphorus",
+      "explanation": "Dolphins can be seen in the Bosphorus, especially from the many ferries that cross it.",
+      "topic": "animal"
+    },
+    {
+      "id": "istanbul-q11",
+      "prompt": "Which Istanbul football club plays in yellow and red?",
+      "options": ["Fenerbahçe", "Beşiktaş", "Galatasaray", "Başakşehir"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Galatasaray_S.K._(football)",
+      "explanation": "Galatasaray, founded in Istanbul in 1905, play in red and yellow.",
+      "topic": "sport"
+    },
+    {
+      "id": "istanbul-q12",
+      "prompt": "In which year did the Genoese build the Galata Tower, to defend their colony?",
+      "options": ["1153", "1348", "1520", "1683"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Galata_Tower",
+      "explanation": "The Genoese built the Galata Tower in 1348 as the main tower of their colony's fortifications.",
+      "topic": "sight",
+      "sightId": "istanbul-galata-tower"
+    },
+    {
+      "id": "istanbul-q13",
+      "prompt": "Which city replaced Istanbul as Turkey's capital in 1923?",
+      "options": ["İzmir", "Bursa", "Konya", "Ankara"],
+      "correct": 3,
+      "source": "https://en.wikipedia.org/wiki/Ankara",
+      "explanation": "In October 1923, just before the Republic of Turkey was proclaimed, Ankara replaced Istanbul as the capital.",
+      "topic": "history"
+    },
+    {
+      "id": "istanbul-q14",
+      "prompt": "What is a hamam, found all over Istanbul?",
+      "options": [
+        "A public bath",
+        "A covered market",
+        "A tea garden",
+        "A ferry pier"
+      ],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Hammam",
+      "explanation": "A hamam is a traditional public bath, and Istanbul has many historic ones.",
+      "topic": "culture"
+    },
+    {
+      "id": "istanbul-q15",
+      "prompt": "Which sea does the Bosphorus link to the Black Sea, on Istanbul's doorstep?",
+      "options": [
+        "The Aegean Sea",
+        "The Adriatic Sea",
+        "The Sea of Marmara",
+        "The Ionian Sea"
+      ],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Sea_of_Marmara",
+      "explanation": "The Sea of Marmara lies on Istanbul's doorstep. The Bosphorus links it to the Black Sea.",
+      "topic": "geography"
+    }
+  ]
+}
