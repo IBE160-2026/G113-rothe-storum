@@ -27,5 +27,31 @@ Brukeren leste spec-en for story 5.1, sjekket status på #143 og #146, og ba om 
 - **PR-teksten i #150:** «Avhengighet til 5.1» sier nå at `save.ts` allerede har `questionsUsed` og `lastAnswer`, så #146 trenger ikke legge dem inn. Dette er sjekket mot `src/app/save.ts` på `story-6-1-autosave`.
 - CI på #169 kjørte da loggen ble skrevet, og var ikke ferdig. Ingen kode er endret, og jeg har ikke kjørt tester lokalt.
 
+## 2026-12-10 kl. 10:09 — Albion812
+
+### Oppgave
+Brukeren ba meg pushe loggen og merge PR-ene til `v1.0-core` i rekkefølgen fra sjekklista. Brukeren spurte også om vi har testet på Android.
+
+### Plan
+- Merge én PR om gangen med vanlig merge-commit, uten å slette grenen. Det er repoets praksis, se #143.
+- Vente på grønn CI på `main` etter hver merge, og stoppe hvis noe blir rødt eller får konflikt.
+- Før #150 og #169: sjekke med `git merge-tree` at de merger rent mot `main`.
+
+### Resultat
+- **Merget i rekkefølge, med grønn CI (`check` og `e2e`) på `main` etter hver:**
+  - #159 → `2a8f537`
+  - #152 → `49afddd`
+  - #153 → `dbfe830`
+  - #150 → `d445ddb`
+  - #169 → `311a998`
+- **Pages-workflowen** gikk grønt (build og deploy) etter #153, #150 og #169. https://ibe160-2026.github.io/G113-rothe-storum/ svarer med HTTP 200, sjekket med curl etter #153.
+- **#150:** merget rent. Loggkonflikten sjekklista nevnte var allerede løst med `53662ef`.
+- **Android:** ikke testet. `accessibility-report.md` slår fast at «iOS Safari and Android were not tested», og sjekklista sier bare «a real phone». Brukeren tar mobiltesten senere i dag fra Pages-URL-en, før taggen. Android er nyttig å ta med fordi #152 gjelder Android-tilbakeknappen.
+- Taggen `v1.0-core` er ikke satt.
+
 ### Åpne punkter
-Ingen.
+Ingen nye issues. Det som gjenstår før taggen, står i «Before the tag» i `release-v1.0-core.md`:
+- en kort spillrunde på en ekte mobil, gjerne Android
+- go fra Thomas
+- taggen
+- `sprint-status.yaml` (#104)
