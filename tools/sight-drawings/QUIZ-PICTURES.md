@@ -9,10 +9,11 @@ Copenhagen (2026-12-10) set the method below. Claude's own first drafts were rej
 1. **Motifs:** pick 3 motifs tied to quiz questions (D1 `picture`). Under decision B (Christian, 2026-12-10) the picture is shown with the question before the player answers, and it may give a hint about the answer.
 2. **Reference photos:** search Wikimedia Commons with the API (with backoff: it answers HTTP 429 quickly). Keep only CC0, PD, CC BY or CC BY-SA. Look at every candidate before proposing it. Show Christian a local review page (thumbnail, file page link, author, licence, what will be left out) and wait for approval.
    - Prefer **one clear subject**: one pastry, one animal side-on, one free-standing building. Busy photos (a whole display case, a herd, a landmark between neighbours) produced weak drawings.
+   - When approving photos, ask whether landmarks in the background should be included rather than leaving them out by default (London: Christian wanted The Shard in). If a subject goes outside the frame, the subagent must report its assumption (London: the top of The Shard).
    - Download the approved photos at 1280 px into the scratchpad.
-3. **Design subagents:** one `general-purpose` subagent per picture, all in parallel, running in the background, with the brief below. Each owns only its script and SVG, and none commits.
+3. **Design subagents:** one `general-purpose` subagent per picture, all in parallel, running in the background, with the brief below. Each owns only its script and SVG, and none commits. A subagent that stops on a network error (ENOTFOUND) is resumed with SendMessage from its saved state. No work is lost.
 4. **Main-session review:** look at each render before Christian sees it, and send it back with concrete points if it is not ready. Typical points from Copenhagen are listed under "Lessons" below.
-5. **Contact sheet** for Christian: previous round, new round, reference photo; the city's 3 pictures next to its polaroids; dark mode; 320 px. Christian's feedback goes to the same subagent (SendMessage), which keeps its context.
+5. **Contact sheet** for Christian: previous round, new round, reference photo; the city's 3 pictures next to its polaroids; dark mode; 320 px. Christian's feedback goes to the same subagent (SendMessage), which keeps its context. Open the sheet on the reviewer's screen with `open`, don't just give the path. An "ok" given before the pictures have been seen is not approval (London).
 6. After approval: one local commit per city with the scripts and SVGs. The credits go into D1's `pictures` entries and the README later.
 
 ## Brief template
@@ -50,7 +51,7 @@ Ink recipe (approved by Christian for the street drawings, #112):
 ## Technical rules (NFR-7)
 Canvas 800×600. viewBox="0 0 800 600", the theme <style> block first, strokes in currentColor inside
 fill="none" groups, no <text>, scripts, images or external references, fills only inside <mask>.
-Python 3 standard library only. Under about 60 KB. Run `npx vitest run tests/content` at the end.
+Python 3 standard library only. Under about 60 KB. Christian can allow more for dark motifs (the London ravens: 80 KB). Run `npx vitest run tests/content` at the end.
 
 ## Working method
 1. A coordinate grid over the reference photo, mapped to 800×600.
@@ -77,3 +78,14 @@ Points the main session or Christian had to send back. Put the relevant ones in 
 - **Food:** a single item on a plate works. A whole display case did not. Watch for shapes that read as a face (round custard plus round nuts). Plates and dishes need clean, symmetric geometry in correct perspective, with some table showing around them. When Christian preferred a traced version over an idealised one, the subagent restored it from its saved code. Ask subagents to keep a copy of each round's script in their work folder.
 - **Trees:** cloud-like scalloped crowns read as cartoons. Use the polaroid tree language (lib `leafy()`/`tree()`, a shade side, a trunk with bark and roots).
 - **Empty areas:** a picture lighter than the polaroids looks like a colouring-book page next to them. Add moderate form hatching and a quiet background (a tree line, meadow texture, a few clouds and birds as in the polaroids).
+
+## Lessons from Tokyo and London
+
+- **Dark animals:**
+  - The Copenhagen rule "leave the lit back white" applies to light animals. A dark animal needs strokes over the whole body, not a white back (Tokyo, the tanuki).
+  - Ravens drawn with long, straight hatching became "striped sacks". What worked was curved strokes that follow the feathers, crosshatching in the shade, and white highlight edges only on the crown and shoulders, with the head darkest (London).
+  - That costs file size, so ask for an exception early.
+- **Texture that looks like text:** scribbled feather strokes read as handwriting (London). Check that no texture can be mistaken for lettering.
+- **Background in a square photo:** if a background motif disappears in the 4:3 crop, ask for variants (crop the motif, or make the subject smaller) and let Christian choose (London, the tower behind the ravens).
+- **Photo taken from above:** it needs a high horizon (Tokyo).
+- **Bushes in the background:** `leafy()` bushes there easily become wavy cloud shapes. A lawn that fades out worked better (Tokyo).
