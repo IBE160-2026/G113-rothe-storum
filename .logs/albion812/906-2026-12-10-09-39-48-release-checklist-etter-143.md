@@ -1,0 +1,31 @@
+# Release-sjekkliste etter #143
+
+## 2026-12-10 kl. 09:39 — Albion812
+
+### Oppgave
+Brukeren leste spec-en for story 5.1, sjekket status på #143 og #146, og ba om å få rettet det Thomas ba om i oppsummeringen sin på #146 (9.12): tabellen i #169 og avsnittet «Avhengighet til 5.1» i #150.
+
+### Plan
+- Lese `.docs/implementation-artifacts/spec-5-1-shift-and-question-sequence-rules.md` og oppsummere den.
+- Sjekke #143 og #146 med `gh`, inkludert reviews, kommentarer og om `v1.0-core` er tagget.
+- Vise forslag til endringer i `release-v1.0-core.md` og PR-tekstene i #169 og #150. Brukeren godkjente alle tre.
+- Gjøre fil-endringen i et midlertidig git-worktree, ikke i hovedmappen.
+
+### Resultat
+- **Status 10.12:**
+  - #143 er merget (`054c971`, 9.12).
+  - #146 er godkjent og har grønn CI, men holdes åpen til `v1.0-core` er tagget. Taggen finnes ikke ennå.
+  - #150, #152, #153, #159 og #169 er godkjent av Thomas.
+  - #150 ble prøveintegrert på `2e14eb9`, men godkjent på `53662ef`, som er en merge av `main`.
+- **Beslutning om spørsmål om severdigheter (Christian):** tanken var at quizen skulle ha minst ett spørsmål om det spilleren opplevde ved severdighetene. Slik det er nå, har hver by 2 spørsmål med `sightId` (FR-16), men ingenting sikrer at spilleren har besøkt akkurat den severdigheten, eller at spørsmålet havner i første skift. Det er bare innholdsrekkefølgen som avgjør det. Vi vurderte tre muligheter: A (tekst i 5.3), B (en schema-regel om plassering) og C (spørsmål ut fra albumet). Beslutning: **ingen endring, det står som det er.**
+- **`release-v1.0-core.md`:** committet som `0e3ac36` og pushet til `release-v1.0-core` (#169).
+  - Dato og `main` er oppdatert.
+  - Review-kolonnen viser at alle fire PR-ene er godkjent. For #150 står det at godkjent head er `53662ef`, og at CI må kjøres på nytt før merge.
+  - #143 er flyttet fra «stays out» til en egen avviksnote: bare dokumentasjon, så bygget er uendret.
+  - Merge-rekkefølgen etter taggen er nå #146 → #161 → #168.
+- **PR-teksten i #169:** oppdatert. Alle PR-ene er godkjent, og #143 er nevnt som merget før taggen.
+- **PR-teksten i #150:** «Avhengighet til 5.1» sier nå at `save.ts` allerede har `questionsUsed` og `lastAnswer`, så #146 trenger ikke legge dem inn. Dette er sjekket mot `src/app/save.ts` på `story-6-1-autosave`.
+- CI på #169 kjørte da loggen ble skrevet, og var ikke ferdig. Ingen kode er endret, og jeg har ikke kjørt tester lokalt.
+
+### Åpne punkter
+Ingen.
