@@ -14,7 +14,7 @@ Copenhagen (2026-12-10) set the method below. Claude's own first drafts were rej
 3. **Design subagents:** one `general-purpose` subagent per picture, all in parallel, running in the background, with the brief below. Each owns only its script and SVG, and none commits. A subagent that stops on a network error (ENOTFOUND) is resumed with SendMessage from its saved state. No work is lost.
 4. **Main-session review:** look at each render before Christian sees it, and send it back with concrete points if it is not ready. Typical points from Copenhagen are listed under "Lessons" below.
 5. **Contact sheet** for Christian: previous round, new round, reference photo; the city's 3 pictures next to its polaroids; dark mode; 320 px. Christian's feedback goes to the same subagent (SendMessage), which keeps its context. Open the sheet on the reviewer's screen with `open`, don't just give the path. An "ok" given before the pictures have been seen is not approval (London).
-6. After approval: one local commit per city with the scripts and SVGs. The credits go into D1's `pictures` entries and the README later.
+6. After approval: one local commit per city with the scripts and SVGs. The credits go into D1's `pictures` entries and the README later. The drawing's licence follows the rule in `tools/sight-drawings/README.md`: CC BY-SA 4.0 after a CC BY or CC BY-SA photo, CC0 1.0 after a PD or CC0 photo.
 
 ## Brief template
 
