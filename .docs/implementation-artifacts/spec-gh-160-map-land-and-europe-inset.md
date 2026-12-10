@@ -87,6 +87,7 @@ Golden values from the approved mockups (world units, `VIEW` = 98 21 241 111): i
 - `HIT_DIAMETER_PX` is 45, not 44: the browser lays the map out at 334.97 px, so an exact 44 px circle measured 43.996 px. Found by the e2e hit-circle check added in review.
 - The current-position halo (20 %, twice the marker radius) may touch a label (Rome's halo touches Istanbul's label box); the overlap tests check marker shapes, not halos.
 - `eslint.config.js`: `tools/**/*.mjs` gets Node globals for the new script.
+- After the walkthrough (2026-12-10), two independent checks: a trial merge with #168 (`origin/story-5-3-work-ui` 04bddfe) was conflict-free, with lint, 900/900 unit tests, the build and 64/64 e2e passing on the merged tree. A visual check covered 88 screenshots at 320, 375, 480 and 1280 px in light and dark. It led to two changes that Christian approved: Bergen's inset label moved from left to right, because "Bergen", "London" and "stamped" read as one block; and the no-route marker's map stroke became `ink-muted`, because `slot-dash` equals the coast colour (1.36:1 on land). Route lines crossing labels and the inset hiding a short stretch of the Sydney lines are accepted and documented in DESIGN → Region loupe.
 - Measured: `land.ts` 38.0 kB (WORLD_LAND 16.9 kB, EUROPE_LAND 20.5 kB; tolerances 0.25° and 0.06°).
 - Verified 2026-12-10 after review fixes: lint clean, 844/844 unit tests, build, 64/64 e2e (including axe, contrast and touch targets).
 

@@ -106,9 +106,11 @@
   stroke-width: 0.8;
 }
 
+/* gh-160: ink-muted, not slot-dash. On land, slot-dash is the coast colour
+   (1.36:1) and the marker all but disappears; ink-muted is ≈ 5:1 there. */
 .noRoute {
   fill: var(--color-unavailable);
-  stroke: var(--color-slot-dash);
+  stroke: var(--color-ink-muted);
   stroke-width: 0.6;
   stroke-dasharray: 1 0.8;
 }

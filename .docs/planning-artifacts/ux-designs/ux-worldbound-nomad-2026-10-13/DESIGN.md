@@ -432,7 +432,7 @@ components:
     stroke: '1.8px {colors.ink}'
   map-marker-no-route:
     fill: '{colors.unavailable}'
-    stroke: '1.5px dashed {colors.slot-dash}'
+    stroke: '1.5px dashed {colors.ink-muted} (gh-160; was slot-dash)'
   region-loupe:
     sea: '{colors.map-sea}'
     land: '{colors.map-land}'
@@ -844,7 +844,9 @@ A magnifier inset on the world map ([mockups/screens-core.html](mockups/screens-
 
 - **Frame:** a rounded rectangle (about 155 × 104 px at the 335 px map width), not a circle. It sits directly below Europe's source box, over Africa and the Atlantic, at about 3.86 px per degree (75/27 units per degree × 335/241 px per unit). The map height does not change, and there is no rim ring or shadow disc.
 - **Always shown (D2):** the Europe inset stays when the traveller is outside Europe, with Europe's stamps. This replaces "Outside Europe there is no Europe loupe" for now. There are no other regions' insets, and no Zoom tag, zoomed region or fare tags.
-- **Labels:** every Europe place is labelled in the inset at 8 SVG units (≈ 11 px), with a fixed side per place (Bergen left, Copenhagen right, London above, Paris right, Rome left, Istanbul left) and "stamped" under the name. "stamped" uses the same 8 units, not the mockups' 7.6 (10.6 px), so that it meets NFR-5. On the world map, Europe's markers are small (radius 1.5) and unlabelled. A world label that would fall under the inset (New York) moves above its marker.
+- **Labels:** every Europe place is labelled in the inset at 8 SVG units (≈ 11 px), with a fixed side per place (Bergen right, Copenhagen right, London above, Paris right, Rome left, Istanbul left) and "stamped" under the name. "stamped" uses the same 8 units, not the mockups' 7.6 (10.6 px), so that it meets NFR-5. On the world map, Europe's markers are small (radius 1.5) and unlabelled. A world label that would fall under the inset (New York) moves above its marker.
+- **No-route marker on the map:** the dashed edge is `ink-muted`, not `slot-dash`. On land, `slot-dash` is the coast colour (1.36:1) and the marker all but disappeared (visual check, 2026-12-10).
+- **Route lines and labels:** route lines are drawn under the labels and can cross them (for example "Istanbul" from Rome, "New York" from Bergen); the paper halo keeps the text readable. The inset also hides a short stretch of the Bergen→Sydney and Istanbul→Sydney lines at its top-right corner. Accepted for now.
 - **Weak point:** at 320 px the map text is about 9.5 px, as before; 375 px is the reference. A future Cape Town [EXT] would need the inset moved.
 
 #### Zoomed region

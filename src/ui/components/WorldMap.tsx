@@ -69,7 +69,7 @@ export type LabelSide = "left" | "right" | "above" | "below";
 
 /** Per-place label side in the inset, from the approved mockups (D3). */
 const INSET_LABEL_SIDE: Record<PlaceId, LabelSide> = {
-  home: "left",
+  home: "right",
   copenhagen: "right",
   london: "above",
   paris: "right",
