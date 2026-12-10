@@ -19,14 +19,14 @@ context:
 
 **Problem:** Work exists only where a full, reviewed question sequence is merged (Decision O). Today no city has one, so 5.1's rules and 5.3's quiz have nothing to run on, and UJ-3 (Amira in Tokyo) cannot be played.
 
-**Approach:** One content kit per city, for Copenhagen, Paris, Tokyo and London in that order (Decision S). Each kit has `content/questions/<destId>.json` (15 questions in 5.1's `Question` shape), 5 pictures (local food, local animals, local sights) in the polaroid line style, and a review table that follows NFR-8 and Decision T. Each city ships as its own reviewable unit. Copenhagen and Paris share one PR on `story-5-2-copenhagen-paris` (approved by Christian 2026-12-07). Lead Christian, reviewer Thomas.
+**Approach:** One content kit per city, for Copenhagen, Paris, Tokyo and London in that order (Decision S). Each kit has `content/questions/<destId>.json` (15 questions in 5.1's `Question` shape), 3 new pictures (local food, a local animal and one more local motif) in the polaroid line style, while its 2 sight questions show the city's existing sight polaroids (D3), and a review table that follows NFR-8 and Decision T. Each city ships as its own reviewable unit. Copenhagen and Paris share one PR on `story-5-2-copenhagen-paris` (approved by Christian 2026-12-07). Lead Christian, reviewer Thomas.
 
 **Decisions:**
 - One spec covers all four cities as one repeated kit (Christian, 2026-12-08, step 1 of bmad-build).
 - Copenhagen and Paris questions were drafted and checked on 2026-12-07 (`e26ee23`, `dea0e76`). This spec takes that work as is and does not redo it.
-- **D1 — Pictures are a schema field** (Christian, 2026-12-08). Each question file gets `pictures: [{ id, image, imageAlt, source, author, licence }]` with exactly 5 entries (`image` = `assets/quiz/<destId>-<id>.svg`, `imageAlt` ≤ 120 characters, as for the sights). A question gets an optional `picture` naming one of them. The schema rejects a `picture` that does not exist and a picture that no question uses. A question without `picture` shows none. This changes 5.1's schema, so Thomas must agree, on #146 or in this PR.
+- **D1 — Pictures are a schema field** (Christian, 2026-12-08). Each question file gets `pictures: [{ id, image, imageAlt, source, author, licence }]` with exactly 3 entries, the new drawings (`image` = `assets/quiz/<destId>-<id>.svg`, `imageAlt` ≤ 120 characters, as for the sights). A question gets an optional `picture` naming one of them. A sight question has no `picture`: `nextQuestion` shows its sight's own polaroid (`image` and `imageAlt` from `content/sights.json`), so the credit lives in one place (D3). The schema rejects a `picture` that does not exist, a picture that no question uses, and a `picture` on a sight question. Any other question without `picture` shows none. *(2026-12-10: 3 entries instead of 5, as a consequence of D3; Thomas informed on #161.)* This changes 5.1's schema, so Thomas must agree, on #146 or in this PR.
 - **D2 — The content merges only together with, or after, 5.3's shift screen** (Christian, 2026-12-08). Content PRs can be reviewed and approved before that. Reason: under Decision P, an available shift keeps the journey from ending. A question file on `main` without a quiz screen leaves a broke player neither stranded nor able to work. 5.2 cannot be `done` before 5.3.
-- **D3 — 5 new drawings per city, 20 in all** (Christian, 2026-12-08), as the final-week plan says. The sight pictures are new drawings, not the city's polaroids. Whether the sight question keeps the line "You saw this in your album" is 5.3's copy.
+- **D3 — 3 new drawings per city, 12 in all; the sight questions reuse the polaroids** (revised 2026-12-10). The two sight questions show the city's own sight polaroids from `public/assets/sights/`, so the quiz links to what the player has seen in the album. Each city gets 3 new drawings: local food, a local animal and one more local motif that is not one of its sights. *Originally (Christian, 2026-12-08): 5 new drawings per city, 20 in all, and the sight pictures were new drawings. Revised by Christian on 2026-12-10 to save drawing time; approved by Thomas on #140 (point 3).* Whether the sight question keeps the line "You saw this in your album" is 5.3's copy.
 - **D4 — One spec, kept whole above 1,600 tokens** (Christian, 2026-12-08).
 
 ## Boundaries & Constraints
@@ -38,7 +38,7 @@ context:
 - A distractor must not hint at another question's answer. A wrong option must not be guessable from era or style.
 - Pictures follow the photo rule (NFR-8): AI-drawn after a freely licensed reference photo, with source, author and licence recorded. There are no people and no stereotypes. Nothing under copyright is the main motif: no Little Mermaid, no Eiffel Tower at night, no picture centred on the Louvre pyramid. These limits are recorded in each review table.
 
-**Never:** no change to how the rules behave (D1 only adds the picture to `nextQuestion`), and none to the quiz screen, the copy or rank titles (5.1, 5.3). No change to `config.work` or `totalDays`. No questions for batch 2 cities (buffer, Thomas's cut rule). No picture of Edvard Eriksen's statue in any form.
+**Never:** no change to how the rules behave (D1 only adds the picture to `nextQuestion`), and none to the quiz screen, the copy or rank titles (5.1, 5.3). No change to `config.work` or `totalDays`. No batch 2 cities in this spec: they are a separate buffer item (Thomas, #140, 2026-12-10), merged only after this batch. No picture of Edvard Eriksen's statue in any form.
 
 </frozen-after-approval>
 
@@ -59,9 +59,9 @@ context:
 **Execution:**
 - [ ] `content/questions/tokyo.json`, then `london.json` — 15 questions each, 2 with `sightId`. Run the two-agent check and Christian's changes as for Copenhagen — FR-16, Decision T
 - [ ] `.docs/content-review/story-5-2-{tokyo,london}-questions.md` — review table and rounds. For Tokyo, also a stereotype section — NFR-8
-- [ ] `tools/sight-drawings/` (reuse `lib.py`) and `public/assets/quiz/` — 5 drawings per city (D3), after reference photos that Christian has approved, with a contact sheet per city — NFR-8
-- [ ] `src/content/schema.ts`, `src/rules/types.ts`, `src/rules/queries.ts`, `tests/content/questions.test.ts` — D1: `pictures` and `picture?`, rejection tests (unknown picture, unused picture, not 5, bad path), and `nextQuestion` gives the picture. Thomas agrees first — the picture link
-- [ ] `content/questions/copenhagen.json`, `paris.json` — add the 5 `pictures` and the `picture` links — D1
+- [ ] `tools/sight-drawings/` (reuse `lib.py`) and `public/assets/quiz/` — 3 new drawings per city (D3; the 2 sight pictures reuse `public/assets/sights/`), after reference photos that Christian has approved, with a contact sheet per city — NFR-8
+- [ ] `src/content/schema.ts`, `src/rules/types.ts`, `src/rules/queries.ts`, `tests/content/questions.test.ts` — D1: `pictures` and `picture?`, rejection tests (unknown picture, unused picture, not 3, bad path, `picture` on a sight question), and `nextQuestion` gives the picture, or the sight's polaroid for a sight question. Thomas agrees first — the picture link
+- [ ] `content/questions/copenhagen.json`, `paris.json` — add the 3 `pictures` and the `picture` links — D1
 - [ ] `tests/content/questions.test.ts`, `tests/rules/work.test.ts` — replace the two empty-folder tests. Add one test per shipped city: the file loads, and each sight answer appears in the sight's fact — FR-16
 - [ ] `README.md` — content and credits sections
 
@@ -69,7 +69,7 @@ context:
 - Given each shipped city, when content loads, then the schema accepts its file, and the city has work only once its city day has been spent (Decision C).
 - Given each sight question, then its correct option appears in the `fact` of its `sightId`.
 - Given each city's review table, then it has 15 rows with both verdicts and a source. Every change after a check is re-checked by both agents and listed. All 15 Christian boxes are ticked in the merged commit.
-- Given each city's file, then it has 5 pictures, each used by at least one question, each file present in `public/assets/quiz/`, and the schema rejects any break of D1.
+- Given each city's file, then it has 3 pictures, each used by at least one question and present in `public/assets/quiz/`; each sight question shows its sight's polaroid; and the schema rejects any break of D1.
 - Given each picture, then it has a source, author, licence and alt text, and a contact sheet goes in the PR for Thomas.
 - Given D2, then no commit on `main` has a question file without 5.3's shift screen.
 
@@ -95,4 +95,4 @@ context:
 
 ## AI Involvement
 
-Spec drafted by Claude Code (Opus 5.5) for Christian on 2026-12-08, from the epics, the 5.1 spec (#143/#146), Decision T and the 2026-12-07 session log. Claude found the merge risk in D2 while reading 5.1's `stuckPrompt` and `evaluateEnd`. Christian decided D1–D4 on 2026-12-08, choosing against Claude's recommendation on D3 (Claude had suggested reusing the polaroids).
+Spec drafted by Claude Code (Opus 5.5) for Christian on 2026-12-08, from the epics, the 5.1 spec (#143/#146), Decision T and the 2026-12-07 session log. Claude found the merge risk in D2 while reading 5.1's `stuckPrompt` and `evaluateEnd`. Christian decided D1–D4 on 2026-12-08, choosing against Claude's recommendation on D3 (Claude had suggested reusing the polaroids). On 2026-12-10 Christian revised D3 to reuse the polaroids, and Thomas approved it on #140. Claude recommended taking the sight pictures from `sights.json` rather than copying them into the question files (3 entries instead of 5 in D1), and Christian chose that.
