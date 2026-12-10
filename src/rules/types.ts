@@ -70,6 +70,19 @@ export interface ModeValues {
   totalDays: number;
 }
 
+/** Work values (FR-15, Story 5.1). Positive whole numbers (content schema). */
+export interface WorkValues {
+  /**
+   * Questions per shift; 5 until accommodation tiers exist (PRD §9.2). The
+   * 15 questions of a sequence divide into whole shifts (schema).
+   */
+  questionsPerShift: number;
+  /** Whole euros per correct answer. */
+  payPerCorrect: number;
+  /** Whole days a shift costs. */
+  daysPerShift: number;
+}
+
 export interface Config {
   /** Keyed by journey mode; Nomad (EXT) adds a record. */
   modes: { explorer: ModeValues } & Record<string, ModeValues>;
@@ -81,6 +94,8 @@ export interface Config {
     stampPenalty: number;
     price: number;
   };
+  /** [EXT] Work (Story 5.1). Required, also while no city has work. */
+  work: WorkValues;
 }
 
 /**
@@ -118,12 +133,44 @@ export interface Sight {
   licence: string;
 }
 
+/**
+ * One trivia question of a destination's sequence (FR-15, FR-16). The rules
+ * read only `correct` (and the position in the sequence). The other fields
+ * are for the quiz screen (5.3) and the fact check (5.2, NFR-8).
+ */
+export interface Question {
+  /** `{destId}-q01` … `{destId}-q15`, in sequence order. */
+  id: string;
+  /** Shown on the quiz card. The rules ignore it. */
+  prompt: string;
+  /** Shown on the quiz card. The rules ignore their text. */
+  options: [string, string, string, string];
+  /** Index of the one correct option. The only field the rules read. */
+  correct: 0 | 1 | 2 | 3;
+  /** The source page that confirms the answer (NFR-8 review table). Ignored by the rules. */
+  source: string;
+  /** Shown after the answer. Ignored by the rules. */
+  explanation?: string;
+  /** Lowercase kebab category, e.g. `food`, `animal`, `sight`, for the card's picture (5.3). Ignored by the rules. */
+  topic?: string;
+  /** Set on the 2 questions about the destination's sights (FR-16). Ignored by the rules. */
+  sightId?: string;
+}
+
+/** A destination's fixed, ordered list of 15 questions (FR-16, Decision O). */
+export interface QuestionSequence {
+  destId: PlaceId;
+  questions: Question[];
+}
+
 export interface Content {
   config: Config;
   home: Home;
   destinations: Destination[];
   routes: Route[];
   sights: Sight[];
+  /** [EXT] Work: a destination has work only when it has a sequence here. */
+  questions: QuestionSequence[];
 }
 
 /** Journey mode. `nomad` is [EXT] and not in content yet. */
@@ -164,6 +211,18 @@ export interface GameState {
   stamps: Stamp[];
   album: AlbumEntry[];
   cityDays: Record<PlaceId, number>;
+  /**
+   * [EXT] Questions used per destination (FR-16), so the next shift starts
+   * where the last one stopped. Missing means none used: a journey that has
+   * never worked a shift, or a save from before Work (6.1), needs no field.
+   */
+  questionsUsed?: Record<PlaceId, number>;
+  /**
+   * [EXT] The most recent answer (Story 5.1), so the quiz screen can show
+   * whether it was right only after it is stored. `question` is its index in
+   * the sequence at `at`. Missing when the last action was not an answer.
+   */
+  lastAnswer?: { at: PlaceId; question: number; choice: number };
   calledHome: boolean;
   outcome: Outcome | null;
   failReason: FailReason | null;
@@ -174,7 +233,8 @@ export type Action =
   | { type: "startJourney"; name: string; mode?: JourneyMode }
   | { type: "travel"; to: PlaceId; mode: TransportMode }
   | { type: "spendCityDay"; sightIds: string[] }
-  | { type: "callHome" };
+  | { type: "callHome" }
+  | { type: "answerQuestion"; choice: number };
 
 /** Closed reason union (AD-4). The UI maps each code to copy. */
 export type ReasonCode =
@@ -187,7 +247,12 @@ export type ReasonCode =
   | "AT_HOME"
   | "INVALID_SIGHTS"
   | "ALREADY_IN_ALBUM"
-  | "CALL_HOME_NOT_OFFERED";
+  | "CALL_HOME_NOT_OFFERED"
+  | "NO_WORK_HERE"
+  | "NO_CITY_DAY_HERE"
+  | "NO_QUESTIONS_LEFT"
+  | "INVALID_ANSWERS"
+  | "SHIFT_IN_PROGRESS";
 
 export type Result =
   { ok: true; state: GameState } | { ok: false; reason: ReasonCode };
@@ -333,3 +398,53 @@ export interface CallHomeStatus {
   /** `daysUsed + days`: days used once home. */
   daysUsedAfter: number;
 }
+
+/** A shift as the Map, the city-day card and the quiz show it (FR-15). */
+export interface ShiftStatus {
+  /** Exactly what `apply(answerQuestion)` accepts with a valid choice. */
+  available: boolean;
+  /** Why no question can be answered; `null` when one can. */
+  reason: ReasonCode | null;
+  /** A shift has started and not all its questions are answered. */
+  open: boolean;
+  /** Questions answered in the open shift; 0 when none is open. */
+  answeredInShift: number;
+  /** Questions not yet asked here; 0 where there is no work. */
+  questionsLeft: number;
+  questionsPerShift: number;
+  /** Whole euros per correct answer. */
+  payPerCorrect: number;
+  /** `questionsPerShift × payPerCorrect`. */
+  maxPay: number;
+  /**
+   * Days used once the shift is worked: today's when it is open (the day is
+   * already counted), `daysUsed + daysPerShift` when one can start, `null`
+   * when no shift is available (as `cityDayPlan`).
+   */
+  daysUsedAfter: number | null;
+  /** Starting the shift leaves home out of reach; never blocks. */
+  homeUnreachable: boolean;
+}
+
+/** A question as the quiz screen shows it, without the answer (AD-3). */
+export interface QuestionView {
+  id: string;
+  prompt: string;
+  options: [string, string, string, string];
+  topic: string | null;
+  sightId: string | null;
+  /** 1-based position in the shift. */
+  number: number;
+}
+
+/** The stored answer, as the quiz screen shows it after the player picks. */
+export interface AnswerView {
+  questionId: string;
+  choice: number;
+  correct: boolean;
+  correctOption: number;
+  explanation: string | null;
+}
+
+/** What the Map opens by itself when the player cannot go on (5.3). */
+export type StuckPrompt = "callHome" | null;

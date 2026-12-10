@@ -125,6 +125,13 @@ with the story that owns them.
 | FR-13 | The Can't-continue sheet cannot be dismissed; "See your journey" opens the summary | `tests/ui/CantContinue.test.tsx` | FR-13 can't-continue sheet, stranded › cannot be dismissed: no ×, Esc and the scrim do nothing; See your journey opens the summary |
 | FR-13 | A new journey that fails too shows the Can't-continue sheet again before the summary | `tests/ui/CantContinue.test.tsx` | FR-13 can't-continue sheet, stranded › a new journey that fails too shows the sheet again before the summary |
 | FR-13 | Out of days: the sheet names the city, shows no day bar, and opens the summary (UI part) | `tests/ui/CantContinue.test.tsx` | FR-13 can't-continue sheet, out of days › says You're out of days in Paris, with no day bar, then opens the summary |
+| FR-13 | [EXT] Call home offered but not fitting does not end the journey while a shift is available here (Decision P) | `tests/rules/work.test.ts` | FR-13 Decision P a shift prevents stranded (strict reading) › a city day that leaves call home offered but not fitting continues while a shift is available |
+| FR-13 | [EXT] A broke arrival without a city day here is stranded even where work exists (strict reading) | `tests/rules/work.test.ts` | FR-13 Decision P a shift prevents stranded (strict reading) › broke on arrival without a city day here is stranded, even where work exists |
+| FR-13 | [EXT] With the questions used up, the stranded rule applies as in the core | `tests/rules/work.test.ts` | FR-13 Decision P a shift prevents stranded (strict reading) › the last questions used up, broke and call home not fitting, is stranded |
+| FR-13 | [EXT] Out of days also needs no available shift (Decision P) | `tests/rules/work.test.ts` | FR-13 Decision P a shift prevents stranded (strict reading) › is not out of days while a shift is available |
+| FR-13 | [EXT] Every shift uses a day and questions, so the journey still ends | `tests/rules/work.test.ts` | FR-13 Decision P a shift prevents stranded (strict reading) › the journey still ends: the answer that uses the last questions ends it stranded |
+| FR-13 | [EXT] Broke on returning to a city with an earlier city day and questions left, the journey goes on | `tests/rules/work.test.ts` | FR-13 Decision P a shift prevents stranded (strict reading) › broke on returning to a city with an earlier city day and questions left, the journey goes on |
+| FR-13 | [EXT] Call home fits and a shift is available: both stay open, and the Map does not push call home | `tests/rules/work.test.ts` | FR-13 Decision P a shift prevents stranded (strict reading) › call home fits and a shift is available: the journey goes on with both, and the Map does not push call home |
 | FR-14 | The end state holds everything the summary reads: name, stamps, album, days used, money, outcome, `calledHome` (rules part, UJ-1) | `tests/rules/journeys.test.ts` | FR-6 FR-8 FR-10 FR-11 FR-21 FR-22 UJ-1 Ingrid reaches the goal (real content) › ends home after 16 days with €423, 5 stamps, 2 photos and the goal reached |
 | FR-14 | The end state holds `calledHome` and goal not reached after call home (rules part, UJ-2) | `tests/rules/end.test.ts` | FR-11 FR-12 FR-13 UJ-2 Jonas calls home from Rome (real content) › calls home at 10 days: 17 days, 3 stamps, €20, goal not reached |
 | FR-14 | A new journey can be started from an ended one (rules part of "New journey") | `tests/rules/travel.test.ts` | FR-4 FR-6 FR-7 FR-9 travel › rejected › rejects everything but startJourney after the journey ended |
@@ -160,6 +167,26 @@ and removes the entry here.
 | --- | --- | --- |
 | FR-1 | Starting a new journey discards one in progress after the player confirms | [EXT] saved journeys |
 | FR-9 | Every city day or sight whose cost exceeds money is shown as unavailable with the reason on screen (travel and call home are mapped above) | Story 2.4 |
+
+## Extension FRs (not SM-1): FR-15 and FR-16
+
+Work (Story 5.1) is [EXT], so FR-15 and FR-16 are not in SM-1 and the guard
+does not check this list. The tests are named by FR all the same.
+
+| FR | Consequence | Test file | Test (`describe › it`) |
+| --- | --- | --- | --- |
+| FR-15 | No work anywhere while content has no question sequence (Decision O) | `tests/rules/work.test.ts` | FR-15 work a shift › offers no work anywhere while content has no question sequence (Decision O) |
+| FR-15 | A shift pays €24 per correct answer and costs 1 day | `tests/rules/work.test.ts` | FR-15 work a shift › pays €24 per correct answer and costs 1 day: 4 of 5 correct gives €96 |
+| FR-15 | A shift gives no stamp, no album entry and no city day | `tests/rules/work.test.ts` | FR-15 work a shift › gives no stamp, no album entry and no city day |
+| FR-15 | Unavailable at home, without work, without a city day here (Decision C), with too few questions left (no partial shift) and with 0 days left, in a fixed order | `tests/rules/work.test.ts` | FR-15 work a shift › is unavailable with %s, the same in checkShift, shiftStatus and apply |
+| FR-15 | An invalid choice is rejected and never throws | `tests/rules/work.test.ts` | FR-15 work a shift › rejects %s with INVALID_ANSWERS and never throws (AD-4) |
+| FR-15 | The correct answer is shown after each question, only once the answer is stored (AD-3) | `tests/rules/work.test.ts` | FR-15 work a shift › shows the question without its answer, and the answer only once it is stored (AD-3) |
+| FR-15 | An open shift blocks travel, a city day and call home until its last answer | `tests/rules/work.test.ts` | FR-15 FR-16 an open shift › blocks travel, a city day and call home until its last answer, in apply and in the queries |
+| FR-16 | Leaving or reloading never asks an answered question again; a shift pays at most once | `tests/rules/work.test.ts` | FR-15 FR-16 an open shift › leaving the quiz or reloading never asks an answered question again, so a shift pays at most €120 |
+| FR-15 | A shift that uses the last day pays every answer before the journey ends | `tests/rules/work.test.ts` | FR-15 FR-16 an open shift › a shift that uses the last day pays every answer before the journey ends |
+| FR-16 | Each question is asked once; the next shift starts where the last stopped; used up gives no more work | `tests/rules/work.test.ts` | FR-16 question sequence › asks the 15 questions once each, in order, across three shifts, also after travelling away and back |
+| FR-16 | Exactly 15 questions, 2 of them about the destination's sights, in a fixed order, one file per destination | `tests/content/questions.test.ts` | FR-16 Decision O question files in content › rejects %s |
+| FR-15 FR-16 | UJ-3: two shifts in Tokyo pay €96 and €120, enough for Sydney | `tests/rules/work.test.ts` | FR-15 FR-16 UJ-3 Amira works two shifts in Tokyo (real content) › €240 after the Senso-ji city day, 4 and 5 correct → €456, the plane to Sydney → €156, a Sydney city day affordable |
 
 ## FR-20: save and resume (Story 6.1, [EXT])
 
