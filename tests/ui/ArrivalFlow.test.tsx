@@ -115,6 +115,7 @@ describe("Story 2.3 AC1 / FR-5 arrival card after travel", () => {
     const push = vi.spyOn(window.history, "pushState");
     const back = vi.spyOn(window.history, "back");
     startOnMap();
+    push.mockClear(); // #100: the journey guard, pushed at the start
     travelToCopenhagen();
     // The route sheet's back() and its popstate come first; then the
     // arrival card pushes its own entry (deferred push, #73 review).

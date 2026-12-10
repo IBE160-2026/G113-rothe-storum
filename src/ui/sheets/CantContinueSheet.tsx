@@ -10,8 +10,9 @@
 //   callHomeStatus().days − left (display only), last day = daysTotal().
 // - Out of days: "You're out of days in {city}." and the same line, no bar.
 // One primary, "See your journey", opens the Journey summary. It cannot be
-// dismissed: no ×, the scrim does nothing, Esc does nothing. Back is not
-// trapped; it leaves the page, as on the summary (spec-3-2 Design Notes, #100).
+// dismissed: no ×, the scrim does nothing, Esc does nothing. Back does
+// nothing either: App's journey guard keeps the player here, as on the Map and
+// the summary (#100, spec-gh-100). The sheet has no history entry of its own.
 // Dialog: role="dialog", aria-modal, labelled by the headline, initial focus
 // on the headline, Tab wraps inside (wrapTab).
 import { useEffect, useId, useRef, type KeyboardEvent } from "react";

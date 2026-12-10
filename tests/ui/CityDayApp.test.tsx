@@ -159,6 +159,8 @@ describe("Story 2.4 in the app / UJ-1 steps 4–5", () => {
     const push = vi.spyOn(window.history, "pushState");
     const back = vi.spyOn(window.history, "back");
     startOnMap();
+    // #100: the journey guard, pushed at the start, stays until Start.
+    push.mockClear();
     travelToCopenhagen();
     fireEvent.click(
       screen.getByRole("button", { name: copy.arrival.passThrough }),
@@ -251,6 +253,8 @@ describe("Story 2.4 in the app / UJ-1 steps 4–5", () => {
     const push = vi.spyOn(window.history, "pushState");
     const back = vi.spyOn(window.history, "back");
     startOnMap();
+    // #100: the journey guard, pushed at the start, stays until Start.
+    push.mockClear();
     await busAndPassThrough("Copenhagen");
     for (let i = 0; i < 13; i++) {
       await busAndPassThrough(i % 2 === 0 ? "Paris" : "Copenhagen");

@@ -26,6 +26,18 @@
 //   goes to its Export screen instead of Start. Vite replaces
 //   `import.meta.env.MODE` at build time, so the normal bundle drops the
 //   branch and the src/playtest/ chunk (AC 1).
+// - #100 (D4 of Stories 1.6, 3.2, 3.3): one "journey guard" history entry,
+//   the bottom useBackToClose instance, for as long as a journey runs or has
+//   ended. Pushed when the player begins a journey, popped silently when the
+//   screen becomes Start (or the playtest Export). A Back that pops it pushes
+//   it again and changes nothing, so Back on the Map, the Can't-continue sheet
+//   and the Journey summary keeps the player (EXPERIENCE → Back navigation).
+//   On the in-journey Intro, Back returns to the Map. Sheets and screens push
+//   their entries above it, so their own Back is unchanged. Chromium and
+//   Safari skip a guard re-pushed from `popstate` (no user activation): a
+//   second Back with no tap in between, however slow, leaves the page. Any
+//   tap activates it again. Not worked around; autosave (6.1) is the real
+//   mitigation (manual test 2026-12-07, #151).
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ContentProvider, useContent } from "../app/content";
@@ -92,6 +104,31 @@ function Screens({
   const passportButtonRef = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef<"passport" | "menu" | null>(null);
   const passportBack = useBackToClose(() => backToMap());
+  // #100: the journey guard (see the header). Its Back re-pushes it at once.
+  const journeyGuard = useBackToClose(() => onGuardBack());
+
+  function onGuardBack() {
+    journeyGuard.open();
+    // The Menu sheet has no history entry of its own, so its Back lands here:
+    // close it, the topmost sheet (EXPERIENCE → Back navigation).
+    if (menuOpen) {
+      closeMenu();
+      return;
+    }
+    if (screen.name === "intro" && screen.variant === "inJourney") {
+      setScreen({ name: "map" });
+    }
+  }
+
+  // #100: on Start the guard is gone, so Back keeps the browser default. Covers
+  // "New journey" after the end (toStart) and a rejected start (#50), which
+  // opened the guard in beginJourney. Keyed on the screen object, not its
+  // name: a rejected start goes Start → "starting" → Start within one render
+  // pass, so the name never changes in a commit. A second call is a no-op.
+  const closeJourneyGuard = journeyGuard.close;
+  useEffect(() => {
+    if (screen.name === "start") closeJourneyGuard({ silent: true });
+  }, [screen, closeJourneyGuard]);
 
   useEffect(() => {
     if (screen.name !== "map" || returnFocus.current === null) return;
@@ -144,6 +181,8 @@ function Screens({
   function beginJourney() {
     setEndSeen(false);
     setCallHomeAutoShownAt(null);
+    // From the click handler, so Chromium counts it as user-activated (#100).
+    journeyGuard.open();
     dispatch(startJourney({ name }));
     setScreen({ name: "starting" });
   }
@@ -211,6 +250,8 @@ function Screens({
       };
       const toStart = () => {
         setMenuOpen(false);
+        // #100: Start and the playtest Export are outside the journey.
+        journeyGuard.close({ silent: true });
         if (onJourneyOver) onJourneyOver();
         else setScreen({ name: "start" });
       };

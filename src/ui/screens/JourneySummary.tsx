@@ -5,8 +5,8 @@
 // money) and the content; it computes no rule (AD-2, AD-3).
 // - The only actions are "New journey", the polaroids (Polaroid sheet) and the
 //   reduced menu (D5). No travel, city-day or call-home control.
-// - Back is not trapped (D4): it leaves the page, as on the Map, until the
-//   navigation story gives both one history strategy.
+// - Back does nothing here: App's journey guard keeps the player, as on the
+//   Map (D4, resolved by #100, spec-gh-100).
 // - Failed journeys show the Can't-continue sheet first (Story 3.2, App);
 //   its "See your journey" opens this screen (D6).
 import { useEffect, useRef, type Ref } from "react";

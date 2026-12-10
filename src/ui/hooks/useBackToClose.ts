@@ -38,6 +38,18 @@ function ownerOf(event: Event): symbol | null {
   return owners.get(event) ?? null;
 }
 
+// #100: every popstate settles its owner, even when no instance is mounted to
+// hear it. The playtest Export unmounts the game right after "New journey"
+// closed the journey guard; without this its id stayed in `pending`, and every
+// later open() waited for a popstate that never came. Registered once, before
+// any instance's listener; ownerOf() decides once per event, so the instances
+// see the same owner.
+if (typeof window !== "undefined") {
+  window.addEventListener("popstate", (event) => {
+    ownerOf(event);
+  });
+}
+
 function remove(list: symbol[], id: symbol) {
   const i = list.lastIndexOf(id);
   if (i >= 0) list.splice(i, 1);

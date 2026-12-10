@@ -155,6 +155,8 @@ describe("#65 no history entry left behind", () => {
     const push = vi.spyOn(window.history, "pushState");
     const back = vi.spyOn(window.history, "back");
     startOnMap();
+    // #100: the journey guard, pushed at the start, stays below every sheet.
+    push.mockClear();
     // jsdom fires back()'s popstate later; wait for it, so the next sheet
     // pushes its entry at once (opened earlier, it pushes after the popstate,
     // see the #73 review tests below).
@@ -239,6 +241,7 @@ describe("#73 review: the late popstate after a confirmed trip", () => {
   it("finding 1: the arrival card, opened before the pending popstate, stays open", () => {
     const push = vi.spyOn(window.history, "pushState");
     startOnMap();
+    push.mockClear(); // #100: the journey guard, pushed at the start
     confirmCopenhagen();
     pop(); // the route sheet's late popstate
     expect(
