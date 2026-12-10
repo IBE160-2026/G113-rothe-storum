@@ -81,7 +81,7 @@ Samle batch 1 på `story-5-2-copenhagen-paris` (#161): merge Paris, Tokyo og Lon
 - Lisensen for Paris-tegningene er avklart etter den eksisterende regelen i `tools/sight-drawings/README.md`: CC BY-SA 4.0 etter CC BY- eller CC BY-SA-foto, CC0 1.0 etter PD- eller CC0-foto. Alle tre Paris-tegningene blir CC BY-SA 4.0. Av de 12 tegningene er det bare `tokyo-onigiri` og `london-tube` som blir CC0 1.0. Regelen er lagt inn i steg 6 i `QUIZ-PICTURES.md` (`05d111a`). Tabellen for alle 12 er postet på #176 (issuecomment-7601036332).
 
 ### Åpne punkter
-- Batch 1 merges ikke til main før #168 (D2, #158).
+- Batch 1 venter på at Thomas går gjennom #161. #179 skal gjøres før eller sammen med merge.
 
 ## 2026-12-10 kl. 22:41 — Albion812
 
@@ -115,7 +115,8 @@ Ta #155: legge bildefeltet (D1) inn i spørsmålsskjemaet og -filene, og derette
   - Playwright (e2e) er ikke kjørt.
 - #179 er opprettet: skiftskjermen i 5.3 skal vise quiz-bildet. Dette ble godkjent av Christian.
 - Kommentar til Thomas på PR #161 (issuecomment-7601470439). Den oppsummerer D1, tegningene, spec, README og testene, og ber om gjennomgang. Rekkefølgen er #168 før eller samtidig med denne PR-en (D2).
+- PR #168 (5.3) er merget til main (`2e59c39`) etter Christians ja. Den var godkjent av Thomas, og CI (check og e2e) var grønn. Branchen er ikke slettet. PR #161 er markert klar for gjennomgang. Batch-branchen kan merges med main uten konflikter (`git merge-tree`).
 
 ### Åpne punkter
 - #179: skiftskjermen skal vise `question.picture`, etter at #168 er merget.
-- Batch 1 merges ikke til main før #168 (D2, #158).
+- Batch 1 venter på at Thomas går gjennom #161. #179 skal gjøres før eller sammen med merge.
