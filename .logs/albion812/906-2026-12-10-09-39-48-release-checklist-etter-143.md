@@ -177,3 +177,27 @@ Ingen nye issues. Det som gjenstår, er:
 - #157 må oppdateres til 12 tegninger for batch 1
 - D3 i spec 5.2 må oppdateres
 - batch 1: #146 → #168 → #161
+
+## 2026-12-10 kl. 12:26 — Albion812
+
+### Oppgave
+Oppdatere #157 og D3 i spec 5.2 etter at Thomas godkjente gjenbruk av severdighetstegningene (#140, punkt 3).
+
+### Plan
+- To mulige løsninger for D1:
+  - **A:** 5 bilder per by, der 2 peker på polaroidene med kopiert kreditering.
+  - **B:** 3 bilder per by, og sight-spørsmålene henter bildet fra `sights.json`.
+- Claude foreslo først A, fordi vi hadde skrevet til Thomas at «skjemaet fra D1 endres ikke». Christian spurte om dette var anbefalingen. Claude svarte at B er bedre teknisk: én kilde for krediteringen og et enklere schema, uten merkostnad siden D1 ikke er implementert. Christian valgte B, med en melding til Thomas.
+- Spec-endringen ble gjort i et midlertidig worktree på `story-5-2-copenhagen-paris`.
+
+### Resultat
+- **Spec 5.2** (`45b25c2`, pushet til `story-5-2-copenhagen-paris`, #161):
+  - D3 er skrevet om til 3 nye tegninger per by (12 i alt), og sight-spørsmålene gjenbruker polaroidene. Den opprinnelige beslutningen og revisjonen er begge dokumentert.
+  - D1 har nå 3 oppføringer, og `picture` er forbudt på sight-spørsmål.
+  - Approach, Never (batch 2 er en egen buffer), oppgavene, akseptansekriteriet og AI involvement er oppdatert.
+- **#157:** tittelen er nå «12 quiz drawings (3 per city)», og teksten er oppdatert.
+- **#161:** FYI-kommentar til Thomas om 3 i stedet for 5 oppføringer, med A som alternativ hvis han vil det.
+- Worktreet er fjernet.
+
+### Åpne punkter
+Ingen nye. Thomas kan be om A på #161.
