@@ -147,3 +147,31 @@ Ingen nye issues før Thomas har svart. Hvis han sier ja:
 - PRD §9.2 og planen for siste uke må oppdateres (bufferen, og batch 2 ut av «Won't this time»)
 - #157 må oppdateres med tallet på tegninger
 - D3 i spec 5.2 må oppdateres
+
+## 2026-12-10 kl. 12:04 — Albion812
+
+### Oppgave
+Christian meldte at Thomas hadde gitt go, og ba meg sette taggen `v1.0-core`.
+
+### Plan
+- Lese svaret fra Thomas på #140 før tagging.
+- Sette en annotert tagg på commiten han godkjente, og pushe den.
+
+### Resultat
+- **Svar fra Thomas på #140 (11:03):**
+  1. Go for `v1.0-core`: ja, på `6f904c9` eller `dd7d69f`, som har lik kode.
+  2. Bufferen: først nei (11:03), så rettet (11:08). **Endelig beslutning 11:10: ja til begge, som valgfri buffer.**
+     - Work batch 2 og kartet (#160) går inn. Lydeffektene og postkortet går ut.
+     - Prioritet: kartet, så tegningene til batch 2, så resten av batch 2. Kuttrekkefølgen er omvendt, så kartet kuttes sist.
+     - Kuttregelen fra #147 gjelder uendret: ingenting fra bufferen merges før batch 1 (#146, #168, #161), og det som ikke er merget lørdag kveld, kommer ikke med.
+  3. D3, gjenbruk av severdighetstegningene: ja. Batch 1 trenger 12 nye tegninger, og #157 skal oppdateres.
+- **Taggen** `v1.0-core` er satt på `6f904c9` med meldingen «v1.0-core: core + autosave» og pushet til origin.
+- Etter det første svaret varslet Claude Christian om å stoppe en eventuell Roma-økt. Christian snakket med Thomas, og Thomas oppdaterte svaret (11:10). Planen står derfor, men med Thomas' prioritet: kartet foran batch 2. Christian hadde da 3 av 4 byer med spørsmål til batch 2 ferdig i det andre vinduet.
+
+### Åpne punkter
+Ingen nye issues. Det som gjenstår, er:
+- `sprint-status.yaml` (#104) og avkryssing av taggen i `release-v1.0-core.md`
+- PRD §9.2 og planen for siste uke må oppdateres: bufferen, prioriteten, og batch 2 ut av «Won't this time»
+- #157 må oppdateres til 12 tegninger for batch 1
+- D3 i spec 5.2 må oppdateres
+- batch 1: #146 → #168 → #161
