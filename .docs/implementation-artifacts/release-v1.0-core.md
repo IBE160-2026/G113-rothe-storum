@@ -1,6 +1,6 @@
 # Release checklist — `v1.0-core`
 
-**As of 2026-12-09**, `main` = `1b5627e`. Compiled by Claude Code (Opus 5.5) for Christian from GitHub (PR states, CI) and a trial integration (scratch, not pushed). For review stop 2 on Thursday 10 December (`sprint-plan.md` → Final week), where Thomas reviews and the tag is set. This file is a plan and a record. The tag is set by a person after the review, not by this PR.
+**As of 2026-12-10**, `main` = `a96b9fc`. Compiled by Claude Code (Opus 5.5) for Christian from GitHub (PR states, CI) and a trial integration (scratch, not pushed). For review stop 2 on Thursday 10 December (`sprint-plan.md` → Final week), where Thomas reviews and the tag is set. This file is a plan and a record. The tag is set by a person after the review, not by this PR.
 
 ## What `v1.0-core` is
 
@@ -12,20 +12,21 @@ The core game (Epics 1–4) plus autosave (Story 6.1, FR-20), online on GitHub P
 
 | PR | What | Head tested | CI | Review |
 |---|---|---|---|---|
-| #150 | Story 6.1: autosave and "Continue journey" (FR-20, AD-8) | `2e14eb9` | green | waiting for Thomas |
-| #153 | GitHub Pages workflow: publishes `main` (#141, Decision S) | `d2463a2` | green | waiting for Thomas |
-| #152 | #100: Back stays in the journey on the Map, Can't-continue and the summary | `bf1c371` | green | waiting for Thomas |
-| #159 | 4.5: README status as of 8 December | `9075990` | green | waiting for Thomas |
+| #150 | Story 6.1: autosave and "Continue journey" (FR-20, AD-8) | `2e14eb9` | green | approved by Thomas at `53662ef` (a merge of `main`; re-run CI before merge) |
+| #153 | GitHub Pages workflow: publishes `main` (#141, Decision S) | `d2463a2` | green | approved by Thomas (`d2463a2`) |
+| #152 | #100: Back stays in the journey on the Map, Can't-continue and the summary | `bf1c371` | green | approved by Thomas (`bf1c371`) |
+| #159 | 4.5: README status as of 8 December | `9075990` | green | approved by Thomas (`9075990`) |
 
 ## What stays out until the tag is set
 
 Work, which is built behind the tag (PRD §9.2):
 - #146 (5.1 rules)
-- #143 (the 5.1 spec)
 - #168 (5.3 screens; stacked on #146)
 - #161 (5.2 content; draft)
 
-**None of these may be merged before `v1.0-core` is tagged**, otherwise Work ends up in the fallback edition. #143 also brings an update of `release-readiness.md`, which is why this checklist is a separate file.
+**None of these may be merged before `v1.0-core` is tagged**, otherwise Work ends up in the fallback edition.
+
+**Deviation:** #143 (the 5.1 spec) was merged on 2026-12-09 as `054c971`, before this checklist was read. It is docs only (the spec and `release-readiness.md`), with no code, so the `v1.0-core` build is unchanged.
 
 ## Trial integration (2026-12-09, scratch, not pushed)
 
@@ -58,7 +59,7 @@ All tests were run by Claude Code on the Mac (local Chrome), not on CI.
 | Tag the merge commit: `git tag -a v1.0-core -m "v1.0-core: core + autosave"` and `git push origin v1.0-core` | Christian, after Thomas's go | ☐ |
 | `sprint-status.yaml` on `main` (6.1 done), in a separate `docs: sprint status` commit (#104) | Christian | ☐ |
 
-After the tag: Work PRs may be merged in the order 5.1 (#143, #146), then 5.2 (#161), then 5.3 (#168, retargeted to `main`).
+After the tag: Work PRs may be merged in the order 5.1 (#146), then 5.2 (#161), then 5.3 (#168, retargeted to `main`).
 
 ## Known limitations of `v1.0-core`
 
