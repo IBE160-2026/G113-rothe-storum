@@ -27,3 +27,21 @@ Christian ville ta de 12 tegningene til batch 1 (#157) før batch 2, i tråd med
 - Paris, Tokyo og London (9 tegninger) etter `QUIZ-PICTURES.md`. Hører til #157.
 - D1: `pictures` i spørsmålsfilene for København, med kreditering (kilde, forfatter, lisens) og alt-tekst. README-kreditering. Hører til #157 og #161.
 - Spec 5.2 bør få to oppføringer: løsning B (bildet vises før svaret, Christian 2026-12-10), og at hjortefotoet er fra Margam, ikke Dyrehaven. Hører til #157.
+
+## 2026-12-10 kl. 15:50 — Albion812
+
+### Oppgave
+Pushe København-tegningene og sette opp parallelt arbeid: én terminal per by for Paris, Tokyo og London.
+
+### Plan
+- Sjekket at bare de tre commitene fra økten var upushet. Pushet etter Christians «Push».
+- Christian valgte tre terminaler fremfor én terminal med 9 subagenter (Claude anbefalte tre terminaler hvis han ville styre én by av gangen, og nevnte at han blir flaskehalsen for godkjenninger).
+
+### Resultat
+- Pushet `45b25c2..3819865` til `story-5-2-copenhagen-paris` (PR #161 viser nå tegningene).
+- Opprettet branchene `story-5-2-quiz-{paris,tokyo,london}` fra `3819865`, i worktreene `.claude/worktrees/quiz-{paris,tokyo,london}`. Upstream er fjernet, så en `git push` ikke kan treffe batch 1-branchen ved et uhell.
+- Regler for terminalene: hver endrer bare sine egne quiz-filer (ikke `lib.py`, spec, README, `QUIZ-PICTURES.md` eller spørsmålsfiler). Loggnumrene er faste: Paris 903, Tokyo 902, London 901. Hver by merges inn i `story-5-2-copenhagen-paris` etter at Christian har godkjent den. Lærdommer samles i `QUIZ-PICTURES.md` etterpå.
+
+### Åpne punkter
+- Paris, Tokyo og London tegnes i hver sin terminal (#157).
+- Etterpå: merge av de tre branchene inn i `story-5-2-copenhagen-paris`, og oppdatering av `QUIZ-PICTURES.md` med nye lærdommer.
