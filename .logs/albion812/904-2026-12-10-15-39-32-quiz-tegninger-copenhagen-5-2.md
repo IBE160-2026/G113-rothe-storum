@@ -118,5 +118,5 @@ Ta #155: legge bildefeltet (D1) inn i spørsmålsskjemaet og -filene, og derette
 - PR #168 (5.3) er merget til main (`2e59c39`) etter Christians ja. Den var godkjent av Thomas, og CI (check og e2e) var grønn. Branchen er ikke slettet. PR #161 er markert klar for gjennomgang. Batch-branchen kan merges med main uten konflikter (`git merge-tree`).
 
 ### Åpne punkter
-- #179: skiftskjermen skal vise `question.picture`, etter at #168 er merget.
-- Batch 1 venter på at Thomas går gjennom #161. #179 skal gjøres før eller sammen med merge.
+- #179 tas fredag 11.12 (Christian). Først merges main med #168 inn i batch-branchen. Deretter vises `question.picture` på quizkortet i `ShiftScreen.tsx`, med en test for quiz-tegning, polaroid og ikke noe bilde.
+- Batch 1 venter på at Thomas går gjennom #161, og skal merges innen lørdag 12.12 kveld (stopp 4).
