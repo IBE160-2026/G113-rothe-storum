@@ -51,6 +51,9 @@ describe("Story 1.5 / FR-2 first-time intro", () => {
     click(copy.start.newJourney);
     click(copy.intro.letsGo);
     first.unmount();
+    // Story 6.1 saves the journey; without the save this checks only the
+    // intro flag (the saved journey is tested in Autosave.test.tsx).
+    window.localStorage.removeItem("worldbound.journey");
 
     render(<App storage={deviceStorage()} />);
     click(copy.start.newJourney);

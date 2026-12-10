@@ -286,7 +286,7 @@ Behavioural. Visual specs are in DESIGN.md → Components, under the same names,
 | First visit | Start → Intro | [CORE] | "New journey" goes through the Intro, then the Map. |
 | Storage unavailable | Start | [CORE] / [EXT] | [CORE] The intro shows every time (FR-2 assumption); nothing else changes. [EXT] One calm line on Start: "This browser can't save your journey." |
 | Reload mid-journey | Any | [CORE] | Returns to Start; the journey is lost (no saving in core); no unload warning. |
-| Reload mid-journey | Any | [EXT] | Restores the last committed game state and lands on the Map; an in-progress shift resumes at its next question; an ended journey lands on the Journey summary. Drafts and open sheets are never restored. |
+| Reload mid-journey | Any | [EXT] | Returns to Start with the Saved journey card, as on every open (one path, FR-20, UJ-6; Story 6.1 decision, Christian Storum 2026-12-07). "Continue journey" restores the last committed game state and lands on the Map; an in-progress shift resumes at its next question; an ended journey lands on the Journey summary (a failed one shows the Can't-continue sheet first). Drafts and open sheets are never restored. |
 | Returning, saved journey | Start | [EXT] | Saved journey card first. The intro is skipped. |
 | Unreadable save | Start | [EXT] | Info banner (ext-1 X1c), save discarded, empty form, intro flag kept (FR-20). |
 | Cold load | Any | [CORE] | [ASSUMPTION] No loading state. Content is local (NFR-3, NFR-7), so the first paint is the Start screen, or the error fallback if content fails validation (next row). |

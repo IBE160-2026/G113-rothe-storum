@@ -10,6 +10,10 @@
 // `end.*` keys for the Can't-continue sheet, which Story 3.2 adds.
 // Story 3.2 adds `call` / `call.noStamps` (Call home sheet), `end.stranded` /
 // `end.outOfDays` (Can't-continue sheet) and `map.card.callHome`.
+// Story 6.1 adds the saved journey on Start (`start.ext` "Welcome back" and
+// the replace line, `start.unreadable`, `start.storageOff`, "Continue
+// journey", the card's texts from mockup X1b) and the `menu` confirm strings,
+// which Start's confirm uses (EXPERIENCE → Confirm block).
 
 /** `{money}`, `{price}`: "€" + whole euros with a thousands comma. */
 function euros(amount: number): string {
@@ -47,6 +51,42 @@ export const copy = {
       help: "Goes on your passport:",
       passportMode: "EXPLORER PASSPORT",
     },
+    // Story 6.1, [EXT] (EXPERIENCE → start.ext, mockup X1b).
+    welcomeBack: "Welcome back",
+    continueJourney: "Continue journey",
+    // "Starting over replaces this journey. **We'll ask first.**"
+    replaces: "Starting over replaces this journey.",
+    askFirst: "We'll ask first.",
+    saved: {
+      // The card's accessible name (X1b): "Saved journey: Ingrid · Explorer ·
+      // Day 5 of 30 · Paris · €1,270 · 1/5".
+      label: (
+        name: string,
+        modeWord: string,
+        day: number,
+        total: number,
+        city: string,
+        money: number,
+        stamps: number,
+        goal: number,
+      ) =>
+        `Saved journey: ${name} · ${modeWord} · Day ${day} of ${total} · ${city} · ${euros(money)} · ${stamps}/${goal}`,
+      modeWord: { explorer: "Explorer", nomad: "Nomad" },
+      // "**Day 5** of 30", split so the day can be bold.
+      day: (day: number) => `Day ${day}`,
+      ofTotal: (total: number) => `of ${total}`,
+      money: (amount: number) => euros(amount),
+      stamps: (n: number, goal: number) => `${n} of ${goal} stamps`,
+    },
+    // "We couldn't read your saved journey, so it's been cleared. **Fresh
+    // start!**" (X1c).
+    unreadable: {
+      text: "We couldn't read your saved journey, so it's been cleared.",
+      fresh: "Fresh start!",
+      dismiss: "Dismiss",
+    },
+    // [ASSUMPTION] in EXPERIENCE.
+    storageOff: "This browser can't save your journey.",
   },
   intro: {
     heading: "How to play",
@@ -88,6 +128,18 @@ export const copy = {
     // nothing can be lost. The in-journey row with its confirm comes later.
     newJourney: "New journey",
     close: "Close",
+    // The New journey confirm (EXPERIENCE → menu). Story 6.1 uses it on Start
+    // with a saved journey; the Menu has no in-journey row (6.1 decision).
+    confirm: {
+      title: "Start a new journey?",
+      // `{journeyRef}` = "{name}'s journey" or "Your journey".
+      body: (journeyRef: string, city: string, day: number, stamps: number) =>
+        `${journeyRef} (${city}, Day ${day}, ${stampCount(stamps)}) will be lost. It can't be brought back.`,
+      journeyRef: (name: string | null) =>
+        name === null ? "Your journey" : `${name}'s journey`,
+      keep: "Keep my journey",
+      startOver: "Start over",
+    },
   },
   // Polaroid and Polaroid sheet (shared by Stories 2.4, 2.5 and 3.3). The meta
   // line is written in normal case and shown in caps by CSS (DESIGN →
