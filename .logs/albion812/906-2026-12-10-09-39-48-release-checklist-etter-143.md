@@ -107,3 +107,43 @@ Ingen nye issues. #122 og #160 finnes fra før. Før taggen gjenstår:
 - go fra Thomas
 - taggen
 - `sprint-status.yaml` (#104)
+
+## 2026-12-10 kl. 10:42 — Albion812
+
+### Oppgave
+Christian spurte når kartet kan oppdateres, og hvordan det står med å la alle 8 byene ha severdigheter og arbeid, «mest mulig likt». Christian har tid i dag og i morgen, vil kutte lydeffektene og postkortet, og vil ha alt låst søndag kl. 17:00. Han ba om et utkast til en beslutningskommentar til Thomas, og om å få det lagt ut på #140.
+
+### Plan
+- Kartlegge status: severdigheter per by, innholdet til 5.2 på `story-5-2-copenhagen-paris` (#161), og #155, #157, #158 og #168 opp mot de åpne punktene i `909-…-copenhagen-questions-5-2.md` (på 5.2-branchen).
+- Foreslå en plan og en kuttrekkefølge. Christian valgte å følge planen.
+- Vise utkastet før det ble lagt ut. Christian godkjente det.
+
+### Resultat
+- **Severdigheter:** alle 8 byene har 2 hver, med tegning. Det er ingenting å gjøre her.
+- **Arbeid, batch 1:**
+  - Spørsmålene er godkjent for alle fire byene.
+  - Schema-endringen for D1 er ikke laget, selv om #155 er lukket fordi Thomas godkjente den.
+  - Det finnes ingen quiztegninger (#157).
+  - #161 er et utkast og ligger 48 commits bak `main`.
+  - #168 (skiftskjermen til 5.3, #158) er godkjent og stablet på #146.
+- **Arbeid, batch 2** (Roma, Istanbul, New York, Sydney): ikke påbegynt.
+- **Forslag fra Claude, som Christian tok:** sight-spørsmålene gjenbruker polaroidene i `public/assets/sights/`. Da trengs 3 nye tegninger per by, altså 12 for batch 1 eller 24 for alle 8 byene, i stedet for 20 eller 40. Dette er en endring av D3.
+- **Kommentar på #140** (https://github.com/IBE160-2026/G113-rothe-storum/pull/140#issuecomment-7581796576), med tre ja/nei-punkter til Thomas:
+  1. go for `v1.0-core` på `6f904c9`
+  2. bytte i bufferen: lydeffektene og postkortet ut, Work batch 2 og kartet (#160 og #122) inn
+  3. endringen av D3
+
+  Kommentaren har også planen til Christian:
+  - i dag: spørsmålene til batch 2
+  - i kveld og fredag: tegninger og #161
+  - fredag: kartet
+  - lørdag: siste merge
+  - søndag til kl. 17: rettinger og refleksjonsrapport
+
+  Kuttrekkefølgen er det fulle kartet, så tegningene til batch 2, så hele batch 2.
+
+### Åpne punkter
+Ingen nye issues før Thomas har svart. Hvis han sier ja:
+- PRD §9.2 og planen for siste uke må oppdateres (bufferen, og batch 2 ut av «Won't this time»)
+- #157 må oppdateres med tallet på tegninger
+- D3 i spec 5.2 må oppdateres
