@@ -1,0 +1,58 @@
+# Publishes the normal build of main to GitHub Pages (spine → Hosting, PRD
+# Decision S, #141): https://ibe160-2026.github.io/G113-rothe-storum/
+# The site is served from a sub-path, so `--base` is set for this build only;
+# the local run, the tests and the playtest build are unchanged, and the
+# playtest build is never published. A static build: no server, keys or
+# secrets (NFR-3, NFR-9). It runs after the same lint and tests as CI, so a
+# red main is never published.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push waits instead of cancelling a deploy
+# that is already running.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+      - run: npm run build -- --base=/G113-rothe-storum/
+
+      - uses: actions/configure-pages@v6
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v5

@@ -24,7 +24,7 @@ Hver PR reviewes av det andre medlemmet før merge, og hvert medlem logger sine 
 
 ## Getting started
 
-WORLDBOUND: NOMAD is a mobile-first browser travel game built with Vite, React and TypeScript. It runs locally; no `.env` file, API keys or accounts are needed.
+WORLDBOUND: NOMAD is a mobile-first browser travel game built with Vite, React and TypeScript. It runs locally; no `.env` file, API keys or accounts are needed. An online edition of `main` is published to GitHub Pages at https://ibe160-2026.github.io/G113-rothe-storum/ by [`.github/workflows/pages.yml`](.github/workflows/pages.yml), after the same lint and tests as CI.
 
 **The game (PRD §1):** you leave Bergen with €1,500 and 30 days, travel between eight world destinations by plane, train or bus, and have to collect five passport stamps and be home before the days run out. Every choice trades time against money. A journey takes one sitting and is not saved. It is made for players on the phone they already carry, and for the course: the rules are small, deterministic and tested, and the content is reviewable data.
 
