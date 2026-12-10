@@ -77,9 +77,9 @@ Samle batch 1 på `story-5-2-copenhagen-paris` (#161): merge Paris, Tokyo og Lon
   - Playwright (e2e) er ikke kjørt.
 - Pushet `b680c02..c726511` etter Christians ja.
 - Worktreene `quiz-paris`, `quiz-tokyo` og `quiz-london` er slettet etter at Christian ba om det. Før slettingen var de rene og ferdig merget. Branchene finnes fortsatt.
+- `7d25de8`: spec 5.2 er oppdatert (#178). Tegneoppgaven er krysset av, og det er lagt inn en ny Implementation Notes-post med beslutning B, hjortefotoet fra Margam, 80 KB-unntaket for ravnene og The Shard tegnet ferdig. Den låste Intent-delen er urørt. Commiten har `Closes #178`.
 
 ### Åpne punkter
 - D1-kreditering i `pictures` og README for alle fire byene (#176 for London, tilsvarende for Paris og Tokyo). Avhenger av bildefeltet i #155.
-- Spec 5.2 skal oppdateres med løsning B, dådyrfotoet fra Margam, 80 KB-unntaket for ravnene og The Shard tegnet hel (#178).
 - Lisensen for Paris-tegningene, siden fotoene har ulike lisenser (nevnt på #177).
 - Batch 1 merges ikke til main før #168 (D2, #158).
