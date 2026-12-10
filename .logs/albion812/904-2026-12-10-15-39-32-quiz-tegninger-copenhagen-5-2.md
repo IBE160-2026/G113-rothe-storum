@@ -1,0 +1,29 @@
+# Quiztegninger København (Story 5.2, D3, #157)
+
+## 2026-12-10 kl. 15:39 — Albion812
+
+### Oppgave
+Christian ville ta de 12 tegningene til batch 1 (#157) før batch 2, i tråd med kuttregelen på #140. Han begynte med København: tre nye quizbilder (mat, dyr og ett motiv til) i samme stil som sight-polaroidene. Til slutt ba han om at instruksen til subagentene ble tatt vare på, så de neste byene går fortere.
+
+### Plan
+- Valgte motiver og koblet dem til spørsmålene. Christian valgte **løsning B**: bildet vises sammen med spørsmålet, før spilleren svarer, og vi godtar at det kan røpe litt av svaret. Dermed trengs ingen endring av quizskjermen i 5.3.
+- Fant referansefotoer på Wikimedia Commons og sjekket hver kandidat visuelt. Christian så dem på en lokal side, og de anbefalte bildene ble godkjent.
+- Laget egne førsteutkast (v1). Christian avviste dem: «Første utkast er langt ifra bra nok». Han ba om design-subagenter, instruert slik som for polaroidene og gatetegningene ([924-…-gatetegninger-etter-referansefoto.md](924-2026-11-29-20-48-19-gatetegninger-etter-referansefoto.md)).
+- Brukte én `general-purpose`-subagent per tegning, alle parallelt. De jobbet med rutenett og overlegg på fotoet, render i headless Chrome, utsnitt på zoom, sjekk i appstørrelse og i mørk modus. Hovedøkten kontrollerte hver runde og sendte tegninger tilbake før Christian så dem. Christian vurderte hver runde på et kontaktark i scratchpad.
+
+### Resultat
+- **Runde 1:** Claudes egne utkast (v1), avvist av Christian.
+- **Runde 2:** subagentene. Hovedøkten sendte hjorten tilbake én gang, fordi skraveringen gjorde dyrene stripete og flate.
+- **Runde 3:** Christian ba om nytt foto med ett wienerbrød, bedre hjorter (eller et nytt foto) og et frittstående tårn. Nye fotoer valgt av Claude: *Spandauer med creme.JPG* (Nillerdk, CC BY 3.0) og *Fallow Deer Buck – Margam Deer Park* (Mick Lobb, CC BY-SA 2.0). Hovedøkten sendte tilbake:
+  - hjorten, for å få bort kjønnsdusken og få mer tusj og bedre tre;
+  - spandaueren, som ble lest som kake og «ansikt». Det idealiserte forsøk 2 ble stivt.
+- **Runde 4:** Christian godkjente Rundetårn, valgte forsøk 1 av wienerbrødet («brush den, zoom pittelitt ut, rett opp i tallerkenen») og ba om en slankere hjort, litt mer utzoomet og med tettere gress. Han godkjente alle tre sammen med polaroidene: «det er greit. bra jobbet».
+- **Commit `1e22cf6`:** `tools/sight-drawings/quiz-copenhagen-{wienerbrod,deer,round-tower}.py` og `public/assets/quiz/copenhagen-*.svg` (40, 56 og 54 KB). Alle tre er CC BY-SA 4.0, og kreditlinjen står i første kommentarlinje i hvert skript.
+- **Commit `c6168f1`:** `tools/sight-drawings/QUIZ-PICTURES.md` med fremgangsmåten, en mal for instruksen til subagentene og lærdommene fra København.
+- **Verifisert av hovedøkten:** `npx vitest run tests/content` 120/120. Alle tre SVG-ene er sjekket mot innholdsreglene: viewBox, temaet først, ingen tekst, skript, bilder eller lenker, og fyll bare i maskene. Hele unit-test-suiten er ikke kjørt, fordi D1-skjemaet ikke finnes ennå.
+- Ingenting er pushet. Ingen issues er opprettet eller endret.
+
+### Åpne punkter
+- Paris, Tokyo og London (9 tegninger) etter `QUIZ-PICTURES.md`. Hører til #157.
+- D1: `pictures` i spørsmålsfilene for København, med kreditering (kilde, forfatter, lisens) og alt-tekst. README-kreditering. Hører til #157 og #161.
+- Spec 5.2 bør få to oppføringer: løsning B (bildet vises før svaret, Christian 2026-12-10), og at hjortefotoet er fra Margam, ikke Dyrehaven. Hører til #157.
