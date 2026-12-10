@@ -175,4 +175,25 @@ describe("UX-DR2 useBackToClose", () => {
     expect(upper).toHaveBeenCalledTimes(1);
     expect(lower).not.toHaveBeenCalled();
   });
+
+  it("#100: a popstate after every instance unmounted still settles the close, so the next open() pushes", () => {
+    // The playtest Export unmounts the game right after "New journey" closed
+    // the journey guard: its popstate reaches no instance.
+    const back = vi.spyOn(window.history, "back").mockImplementation(() => {});
+    const push = vi.spyOn(window.history, "pushState");
+    const first = renderHook(() => useBackToClose(() => {}));
+    act(() => first.result.current.open());
+    act(() => {
+      first.result.current.close({ silent: true });
+    });
+    first.unmount();
+    pop(); // the close's popstate, with no instance mounted
+
+    push.mockClear();
+    const next = renderHook(() => useBackToClose(() => {}));
+    act(() => next.result.current.open());
+    expect(push).toHaveBeenCalledTimes(1);
+    back.mockRestore();
+    push.mockRestore();
+  });
 });

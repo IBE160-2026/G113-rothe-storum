@@ -4,8 +4,16 @@
 //   otherwise straight to the journey (FR-2).
 // - Start → "How to play": intro, back to Start.
 // - Map → Menu → "How to play": intro, back to the journey.
-// The journey itself is never saved (PRD §9.7, Decision L); only the intro
-// flag and the last name are kept on the device (AD-8).
+// Story 6.1 (FR-20, AD-8, PRD Decision S): the normal build saves the game
+// after every accepted action (JourneyProvider `onCommit`). On open, a valid
+// save shows the Saved journey card on Start (the intro is skipped):
+// "Continue journey" restores it through the store and lands on the Map (or
+// the summary, after the Can't-continue sheet for a failed journey), with the
+// Call home auto-open marked as done at that place, so it does not repeat.
+// "New journey" asks first; "Start over" removes the save and shows the form
+// with the name prefilled. An unreadable save is removed and Start shows the
+// `start.unreadable` banner over an empty form; blocked storage shows the
+// `start.storageOff` line. UI state (screen, sheets, drafts) is never saved.
 // - Starting a journey goes to the Map only when the store shows that
 //   `startJourney` was accepted; on a rejection the player stays on Start (#50).
 // - Story 2.5: the Map's passport strip opens the Passport on the Stamps tab,
@@ -26,9 +34,22 @@
 //   goes to its Export screen instead of Start. Vite replaces
 //   `import.meta.env.MODE` at build time, so the normal bundle drops the
 //   branch and the src/playtest/ chunk (AC 1).
+// - #100 (D4 of Stories 1.6, 3.2, 3.3): one "journey guard" history entry,
+//   the bottom useBackToClose instance, for as long as a journey runs or has
+//   ended. Pushed when the player begins a journey, popped silently when the
+//   screen becomes Start (or the playtest Export). A Back that pops it pushes
+//   it again and changes nothing, so Back on the Map, the Can't-continue sheet
+//   and the Journey summary keeps the player (EXPERIENCE → Back navigation).
+//   On the in-journey Intro, Back returns to the Map. Sheets and screens push
+//   their entries above it, so their own Back is unchanged. Chromium and
+//   Safari skip a guard re-pushed from `popstate` (no user activation): a
+//   second Back with no tap in between, however slow, leaves the page. Any
+//   tap activates it again. Not worked around; autosave (6.1) is the real
+//   mitigation (manual test 2026-12-07, #151).
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ContentProvider, useContent } from "../app/content";
+import { parseSave, toSave } from "../app/save";
 import { createDeviceStorage, type DeviceStorage } from "../app/storage";
 import { JourneyProvider, useJourney } from "../app/store";
 import { startJourney } from "../rules/apply";
@@ -40,7 +61,7 @@ import { CityDayFlow } from "./screens/CityDayFlow";
 import { MapScreen } from "./screens/MapScreen";
 import { JourneySummary } from "./screens/JourneySummary";
 import { PassportScreen, type PassportTab } from "./screens/PassportScreen";
-import { StartScreen } from "./screens/StartScreen";
+import { savedSummary, StartScreen } from "./screens/StartScreen";
 import { useBackToClose } from "./hooks/useBackToClose";
 import {
   CantContinueSheet,
@@ -59,6 +80,28 @@ type Screen =
   /** Story 2.5: opened from the strip (Stamps) or Menu → "Album" (Album). */
   | { name: "passport"; tab: PassportTab };
 
+/** What Start shows on open (Story 6.1), read once when the app mounts. */
+interface Opening {
+  saved: GameState | null;
+  notice: "unreadable" | "storageOff" | null;
+}
+
+/**
+ * Reads the save without changing storage, so it is safe to run twice (React
+ * StrictMode); an unreadable save is removed by an effect.
+ */
+function readOpening(storage: DeviceStorage, content: Content): Opening {
+  if (!storage.persistent) return { saved: null, notice: "storageOff" };
+  const raw = storage.loadJourney();
+  if (raw === null) return { saved: null, notice: null };
+  const saved = parseSave(raw, content);
+  return saved === null
+    ? { saved: null, notice: "unreadable" }
+    : { saved, notice: null };
+}
+
+const NO_OPENING: Opening = { saved: null, notice: null };
+
 const PlaytestShell =
   import.meta.env.MODE === "playtest"
     ? lazy(() => import("../playtest/PlaytestShell"))
@@ -67,17 +110,35 @@ const PlaytestShell =
 function Screens({
   storage,
   onJourneyOver,
+  autosave = false,
 }: {
   storage: DeviceStorage;
   /** Story 4.6: the playtest build's Export, instead of Start after the end. */
   onJourneyOver?: () => void;
+  /** Story 6.1: the normal build reads the saved journey; playtest does not. */
+  autosave?: boolean;
 }) {
   const { state, dispatch } = useJourney();
+  const content = useContent();
+  const [opening] = useState(() =>
+    autosave ? readOpening(storage, content) : NO_OPENING,
+  );
+  const [saved, setSaved] = useState(opening.saved);
+  const [notice, setNotice] = useState(opening.notice);
   const [screen, setScreen] = useState<Screen>({ name: "start" });
-  const [name, setName] = useState(() => storage.lastName());
+  // X1c: after an unreadable save the form starts empty; the stored name is
+  // kept, not guessed into the field.
+  const [name, setName] = useState(() =>
+    opening.notice === "unreadable" ? "" : storage.lastName(),
+  );
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const content = useContent();
+
+  // An unreadable save is removed once (FR-20); the intro flag and the name
+  // stay. Idempotent, so StrictMode's second run changes nothing.
+  useEffect(() => {
+    if (opening.notice === "unreadable") storage.clearJourney();
+  }, [opening, storage]);
   /** Story 3.2: "See your journey" pressed on the Can't-continue sheet. */
   const [endSeen, setEndSeen] = useState(false);
   /** Story 3.2: the Call home sheet opened by itself at this place. */
@@ -92,6 +153,31 @@ function Screens({
   const passportButtonRef = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef<"passport" | "menu" | null>(null);
   const passportBack = useBackToClose(() => backToMap());
+  // #100: the journey guard (see the header). Its Back re-pushes it at once.
+  const journeyGuard = useBackToClose(() => onGuardBack());
+
+  function onGuardBack() {
+    journeyGuard.open();
+    // The Menu sheet has no history entry of its own, so its Back lands here:
+    // close it, the topmost sheet (EXPERIENCE → Back navigation).
+    if (menuOpen) {
+      closeMenu();
+      return;
+    }
+    if (screen.name === "intro" && screen.variant === "inJourney") {
+      setScreen({ name: "map" });
+    }
+  }
+
+  // #100: on Start the guard is gone, so Back keeps the browser default. Covers
+  // "New journey" after the end (toStart) and a rejected start (#50), which
+  // opened the guard in beginJourney. Keyed on the screen object, not its
+  // name: a rejected start goes Start → "starting" → Start within one render
+  // pass, so the name never changes in a commit. A second call is a no-op.
+  const closeJourneyGuard = journeyGuard.close;
+  useEffect(() => {
+    if (screen.name === "start") closeJourneyGuard({ silent: true });
+  }, [screen, closeJourneyGuard]);
 
   useEffect(() => {
     if (screen.name !== "map" || returnFocus.current === null) return;
@@ -142,8 +228,12 @@ function Screens({
   }, [screen.name, ended, closeCityDayBack]);
 
   function beginJourney() {
+    // The info banner stays until dismissed or a journey starts.
+    if (notice === "unreadable") setNotice(null);
     setEndSeen(false);
     setCallHomeAutoShownAt(null);
+    // From the click handler, so Chromium counts it as user-activated (#100).
+    journeyGuard.open();
     dispatch(startJourney({ name }));
     setScreen({ name: "starting" });
   }
@@ -153,6 +243,29 @@ function Screens({
     storage.setLastName(normalized.nameGiven ? normalized.travellerName : "");
     if (storage.introSeen()) beginJourney();
     else setScreen({ name: "intro", variant: "firstVisit" });
+  }
+
+  /** Story 6.1: "Continue journey" on the Saved journey card. */
+  function continueJourney() {
+    if (saved === null) return;
+    // A returning player: the intro stays skipped from now on.
+    storage.markIntroSeen();
+    setEndSeen(false);
+    // The Call home sheet opened by itself here before the reload, if it was
+    // offered at all; it does not open again (spec 6.1, I/O matrix).
+    setCallHomeAutoShownAt(saved.position);
+    dispatch({ type: "restore", game: saved });
+    setSaved(null);
+    setScreen({ name: "map" });
+  }
+
+  /** Story 6.1: "Start over" in Start's confirm. */
+  function startOver() {
+    if (saved === null) return;
+    storage.clearJourney();
+    storage.markIntroSeen();
+    setName(saved.nameGiven ? saved.travellerName : "");
+    setSaved(null);
   }
 
   function leaveIntro(variant: IntroVariant) {
@@ -188,6 +301,11 @@ function Screens({
           onNameChange={setName}
           onNewJourney={onNewJourney}
           onHowToPlay={() => setScreen({ name: "intro", variant: "fromStart" })}
+          saved={saved === null ? undefined : savedSummary(saved, content)}
+          onContinue={continueJourney}
+          onStartOver={startOver}
+          notice={notice ?? undefined}
+          onDismissNotice={() => setNotice(null)}
         />
       );
     case "intro":
@@ -211,6 +329,8 @@ function Screens({
       };
       const toStart = () => {
         setMenuOpen(false);
+        // #100: Start and the playtest Export are outside the journey.
+        journeyGuard.close({ silent: true });
         if (onJourneyOver) onJourneyOver();
         else setScreen({ name: "start" });
       };
@@ -305,6 +425,11 @@ function cantContinueOf(
 /** `storage` is injectable for tests; the app uses the browser's storage. */
 export function App({ storage }: { storage?: DeviceStorage }) {
   const [deviceStorage] = useState(() => storage ?? createDeviceStorage());
+  // Story 6.1: save the game after every accepted action. A write that throws
+  // is caught by the adapter, so the game keeps running.
+  const [saveGame] = useState(
+    () => (game: GameState) => deviceStorage.saveJourney(toSave(game)),
+  );
   if (PlaytestShell) {
     // A new JourneyProvider and device storage for every player, so nothing
     // from the previous session (journey, name, intro flag) carries over.
@@ -325,8 +450,8 @@ export function App({ storage }: { storage?: DeviceStorage }) {
   }
   return (
     <ContentProvider>
-      <JourneyProvider>
-        <Screens storage={deviceStorage} />
+      <JourneyProvider onCommit={saveGame}>
+        <Screens storage={deviceStorage} autosave />
       </JourneyProvider>
     </ContentProvider>
   );

@@ -187,3 +187,30 @@ does not check this list. The tests are named by FR all the same.
 | FR-16 | Each question is asked once; the next shift starts where the last stopped; used up gives no more work | `tests/rules/work.test.ts` | FR-16 question sequence › asks the 15 questions once each, in order, across three shifts, also after travelling away and back |
 | FR-16 | Exactly 15 questions, 2 of them about the destination's sights, in a fixed order, one file per destination | `tests/content/questions.test.ts` | FR-16 Decision O question files in content › rejects %s |
 | FR-15 FR-16 | UJ-3: two shifts in Tokyo pay €96 and €120, enough for Sydney | `tests/rules/work.test.ts` | FR-15 FR-16 UJ-3 Amira works two shifts in Tokyo (real content) › €240 after the Senso-ji city day, 4 and 5 correct → €456, the plane to Sydney → €156, a Sydney city day affordable |
+
+## FR-20: save and resume (Story 6.1, [EXT])
+
+FR-20 is not an SM-1 requirement, so its rows are listed here, after the
+Flagged section, where `tests/traceability.test.ts` does not read them (its
+guard accepts only SM-1 FRs in the main table, and `EXPECTED_ROWS` is
+unchanged). The paths are written in the same `describe › it` form. The
+Start confirm also covers the FR-1 [EXT] consequence flagged above
+("discards one in progress after the player confirms") for a saved journey
+on Start; the in-journey Menu has no "New journey" row (spec 6.1, Decisions).
+
+| FR | Consequence | Test file | Test (`describe › it`) |
+| --- | --- | --- | --- |
+| FR-20 | The journey is saved after every completed action, and never after a rejected one (store part) | `tests/app/store.test.tsx` | FR-20 restore and commit (Story 6.1) › calls onCommit after accepted actions only, never for a rejection or a restore |
+| FR-20 | The save is `{ schemaVersion: 1, state }` with the game state only (app part) | `tests/ui/Autosave.test.tsx` | FR-20 autosave after every accepted action › saves the new journey as { schemaVersion: 1, state } as soon as it starts |
+| FR-20 | A save round-trips unchanged, also an ended journey | `tests/app/save.test.ts` | FR-20 save format › round-trips a journey in progress unchanged |
+| FR-20 | Reopening with a saved journey offers "Continue journey" or "New journey"; the intro is skipped | `tests/ui/Autosave.test.tsx` | FR-20 FR-2 continue a saved journey › shows Welcome back and the card, not the form, and skips the intro without the intro flag |
+| FR-20 | A saved failed journey continues to the Can't-continue sheet first, then the Journey summary | `tests/ui/Autosave.test.tsx` | FR-20 FR-2 continue a saved journey › a saved failed journey shows the Can't-continue sheet first, then the summary |
+| FR-20 | Continue does not reopen the Call home sheet by itself (UI state is not restored) | `tests/ui/Autosave.test.tsx` | FR-20 FR-2 continue a saved journey › a journey where call home is offered continues without the Call home sheet opening by itself |
+| FR-20 | "New journey" with a saved journey asks first; "Keep my journey" keeps it | `tests/ui/Autosave.test.tsx` | FR-20 FR-1 New journey with a saved journey asks first › Keep my journey returns to the card unchanged; the confirm focuses its title |
+| FR-20 | "Start over" removes the save and the next start saves the new journey | `tests/ui/Autosave.test.tsx` | FR-20 FR-1 New journey with a saved journey asks first › Start over removes the save, prefills the name, and the next start saves the new journey |
+| FR-20 | A save that cannot be read (corrupt, other version, unknown id) is rejected | `tests/app/save.test.ts` | FR-20 save format › rejects %s |
+| FR-20 | An unreadable save is discarded with a message; the game does not crash | `tests/ui/Autosave.test.tsx` | FR-20 unreadable save and blocked storage › %s: removed, banner over an empty form, intro flag and name kept |
+| FR-20 | Blocked storage: no card, the can't-save line, the game plays in memory | `tests/ui/Autosave.test.tsx` | FR-20 unreadable save and blocked storage › storage blocked: no card, the can't-save line, and the game plays in memory |
+| FR-20 | A write that throws (quota full) keeps the game running | `tests/app/storage.test.ts` | AD-8 FR-20 saved journey storage (Story 6.1) › keeps the game running when the save write throws (quota full) |
+| FR-20 | Reload in the browser at 375 × 812: Continue lands on the Map with the same city, day and money, and the next trip works | `tests/e2e/autosave.spec.ts` | reload, Continue journey: the Map at the same city, day and money; the next trip works |
+| FR-20 | The playtest build never writes `worldbound.journey` | `tests/e2e-playtest/playtest.spec.ts` | AC 2, 3, 4, 7, 8, 10: UJ-1 is recorded, sent to the laptop, exported and deleted |

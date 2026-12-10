@@ -4,8 +4,10 @@
 // the rules on the real content first (spec-4-2 → Test data).
 // - The last days: two city days in Paris from Day 29 (the second warns that
 //   home can no longer be reached, Decision M, and then runs out of days).
-// - No save in the core (PRD Decision L): a reload ends the journey; the name
-//   and the intro flag survive, so New journey starts fresh with the name.
+// - A reload keeps the journey since Story 6.1 (FR-20, PRD Decision S; it was
+//   lost under Decision L): Start shows the saved card, and "Start over"
+//   starts fresh with the name prefilled. The full autosave flow is in
+//   autosave.spec.ts.
 // - A second journey after the end starts fresh: Day 1, €1,500, 0/5.
 import { expect, test } from "@playwright/test";
 import {
@@ -84,7 +86,7 @@ test.describe("Story 4.4 preparation at 375 × 812", () => {
     ).toBeVisible();
   });
 
-  test("a reload ends the journey (no save in the core); New journey starts fresh", async ({
+  test("after a reload, Start over starts fresh with the name (Story 6.1)", async ({
     page,
   }) => {
     await start(page, "Ada");
@@ -93,9 +95,8 @@ test.describe("Story 4.4 preparation at 375 × 812", () => {
     await expectStatus(page, 3, "€1,430");
 
     await page.reload();
-    await expect(
-      page.getByRole("button", { name: "New journey" }),
-    ).toBeVisible();
+    await page.getByRole("button", { name: "New journey" }).click();
+    await page.getByRole("button", { name: "Start over" }).click();
     await expect(page.getByLabel(/Your name/)).toHaveValue("Ada");
     await page.getByRole("button", { name: "New journey" }).click();
     await expectStatus(page, 1, "€1,500");
