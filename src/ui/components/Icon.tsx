@@ -56,6 +56,10 @@ const PATHS = {
   // strip's chevron. The rule note uses `info` above.
   compass: "M12 3a9 9 0 110 18 9 9 0 010-18zM16 8l-2.6 5.4L8 16l2.6-5.4z",
   chevron: "M10 7l5 5-5 5",
+  // Story 6.1 saved journey card and banner (mockup X1b/X1c `i-pin`,
+  // `i-restart`).
+  pin: "M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11zM12 7.5a2.5 2.5 0 110 5 2.5 2.5 0 010-5z",
+  restart: "M4 12a8 8 0 108-8 8 8 0 00-6.4 3.2M5 3.5V8h4.5",
 } as const;
 
 export type IconName = keyof typeof PATHS | TransportMode;

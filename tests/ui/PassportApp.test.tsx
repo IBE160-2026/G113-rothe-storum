@@ -24,6 +24,8 @@ function startOnMap() {
   storage.markIntroSeen();
   render(<App storage={storage} />);
   fireEvent.click(screen.getByRole("button", { name: copy.start.newJourney }));
+  // #100: the journey guard, pushed at the start, stays below every screen.
+  push.mockClear();
 }
 
 const strip = () => screen.getByRole("button", { name: /^Explorer passport/ });

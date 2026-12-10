@@ -114,7 +114,7 @@ Added 2026-11-24 (#35) so UI Stories 1.6 and 1.7 build against one listing; sour
 ### AD-8 — Persistence goes through one storage adapter
 - **Binds:** FR-2, FR-20, FR-24, NFR-9; EXPERIENCE Foundation → Persistence
 - **Prevents:** scattered `localStorage` calls that crash when storage is blocked
-- **Rule:** only `src/app/storage.ts` touches browser storage, with every access in try/catch and a working in-memory fallback. Core stores only the intro flag and the last traveller name. [EXT] The saved journey is `{ schemaVersion, state }`. An unreadable or mismatched save is discarded with a message (FR-20).
+- **Rule:** only `src/app/storage.ts` touches browser storage, with every access in try/catch and a working in-memory fallback. Core stores only the intro flag and the last traveller name. [EXT] The saved journey is `{ schemaVersion, state }` under `worldbound.journey`. An unreadable or mismatched save is discarded with a message (FR-20). Since PRD Decision S (2026-12-07), the saved journey ships with the core in `v1.0-core` (Story 6.1): `src/app/save.ts` validates it, and the store saves through an `onCommit` callback, never from the rules.
 
 ### AD-9 — Copy and tokens live in one place each
 - **Binds:** NFR-5, NFR-6; DESIGN.md tokens; EXPERIENCE Copy templates

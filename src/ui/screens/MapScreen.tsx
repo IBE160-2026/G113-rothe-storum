@@ -1,5 +1,7 @@
 // Map screen (Story 1.6; FR-3, FR-4, UX-DR2 – UX-DR4, NFR-4, NFR-5). The Map
 // is the root while a journey runs (EXPERIENCE → IA, Navigation model).
+// Browser Back with nothing open stays on the Map: App's journey guard history
+// entry sits under every sheet's entry and is pushed again when popped (#100).
 // - Top bar (logo, menu), status chips and passport strip (StatusBar).
 // - Simple SVG world map (WorldMap; MVP option A, see spec-1-6).
 // - Resting panel with destination chips, the complete non-map path.

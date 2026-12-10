@@ -88,7 +88,7 @@ context:
 
 ## Design Notes
 
-- **Back on Can't-continue:** EXPERIENCE says Back does nothing. Like 3.3 (D4, #100), 3.2 does not trap Back; it leaves the page. Recorded deviation; #100 covers both.
+- **Back on Can't-continue:** EXPERIENCE says Back does nothing. Like 3.3 (D4, #100), 3.2 does not trap Back; it leaves the page. Recorded deviation; #100 covers both. → Resolved 2026-12-07 by #100 (`spec-gh-100-back-trap.md`).
 - **Stranded numbers:** left = `daysRemaining()`, over = `callHomeStatus().days − daysRemaining()` (display only), last day = `daysTotal()`; `{days}` form ("1 day", "6 days").
 - **Map behind Can't-continue:** stays mounted and inert; chips read `JOURNEY_ENDED` behind the scrim, acceptable.
 - **`available` vs `offered`:** with `callHome.price` 0, offered + fits means available; if `available` is ever false the primary is unavailable with its reason.
