@@ -1,5 +1,31 @@
 {
   "destId": "paris",
+  "pictures": [
+    {
+      "id": "rooster",
+      "image": "assets/quiz/paris-rooster.svg",
+      "imageAlt": "Line drawing of a bird's head and neck with a large comb and wattles, a fence and a field behind.",
+      "source": "https://commons.wikimedia.org/wiki/File:Rooster_portrait,_France.jpg",
+      "author": "Claude (AI), after a photo by Clément Bardot",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "macaron",
+      "image": "assets/quiz/paris-macaron.svg",
+      "imageAlt": "Line drawing of three round almond biscuits with fillings, stacked on a table.",
+      "source": "https://commons.wikimedia.org/wiki/File:Stacked_macarons,_Paris_2010.jpg",
+      "author": "Claude (AI), after a photo by Betsy Weber",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "notre-dame",
+      "image": "assets/quiz/paris-notre-dame.svg",
+      "imageAlt": "Line drawing of a Gothic cathedral front with two square towers, a rose window and a thin spire.",
+      "source": "https://commons.wikimedia.org/wiki/File:NotreDameDeParis.jpg",
+      "author": "Claude (AI), after a photo by Sanchezn",
+      "licence": "CC BY-SA 4.0"
+    }
+  ],
   "questions": [
     {
       "id": "paris-q01",
@@ -41,7 +67,8 @@
       "correct": 3,
       "source": "https://en.wikipedia.org/wiki/Gallic_rooster",
       "explanation": "The Gallic rooster is a national symbol of France and a common mascot at football and rugby matches.",
-      "topic": "animal"
+      "topic": "animal",
+      "picture": "rooster"
     },
     {
       "id": "paris-q05",
@@ -74,7 +101,8 @@
       "correct": 2,
       "source": "https://en.wikipedia.org/wiki/Macaron",
       "explanation": "A macaron is two light almond meringue shells with a filling such as ganache, buttercream or jam.",
-      "topic": "food"
+      "topic": "food",
+      "picture": "macaron"
     },
     {
       "id": "paris-q08",
@@ -83,7 +111,8 @@
       "correct": 3,
       "source": "https://en.wikipedia.org/wiki/Notre-Dame_de_Paris_fire",
       "explanation": "The fire in April 2019 destroyed the spire and most of the roof. The cathedral reopened in December 2024.",
-      "topic": "sight"
+      "topic": "sight",
+      "picture": "notre-dame"
     },
     {
       "id": "paris-q09",

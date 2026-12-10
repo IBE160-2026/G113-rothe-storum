@@ -1,5 +1,31 @@
 {
   "destId": "copenhagen",
+  "pictures": [
+    {
+      "id": "deer",
+      "image": "assets/quiz/copenhagen-deer.svg",
+      "imageAlt": "Line drawing of a spotted animal with broad antlers standing in tall grass, a tree behind.",
+      "source": "https://commons.wikimedia.org/wiki/File:Fallow_Deer_Buck_-_Margam_Deer_Park_-_geograph.org.uk_-_2631547.jpg",
+      "author": "Claude (AI), after a photo by Mick Lobb",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "wienerbrod",
+      "image": "assets/quiz/copenhagen-wienerbrod.svg",
+      "imageAlt": "Line drawing of a round pastry with a custard centre and icing, on an eight-sided plate.",
+      "source": "https://commons.wikimedia.org/wiki/File:Spandauer_med_creme.JPG",
+      "author": "Claude (AI), after a photo by Nillerdk",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "round-tower",
+      "image": "assets/quiz/copenhagen-round-tower.svg",
+      "imageAlt": "Line drawing of a tall, round brick tower with arched windows and a small domed top.",
+      "source": "https://commons.wikimedia.org/wiki/File:Kopenhagen_(DK),_Runder_Turm_--_2017_--_1614.jpg",
+      "author": "Claude (AI), after a photo by Dietmar Rabich",
+      "licence": "CC BY-SA 4.0"
+    }
+  ],
   "questions": [
     {
       "id": "copenhagen-q01",
@@ -60,7 +86,8 @@
       "correct": 1,
       "source": "https://en.wikipedia.org/wiki/J%C3%A6gersborg_Dyrehave",
       "explanation": "Dyrehaven means \"the deer park\". More than 2,000 deer live there, most of them fallow deer. Bakken, the world's oldest amusement park still in operation, is in the forest too.",
-      "topic": "animal"
+      "topic": "animal",
+      "picture": "deer"
     },
     {
       "id": "copenhagen-q06",
@@ -74,7 +101,8 @@
       "correct": 2,
       "source": "https://en.wikipedia.org/wiki/Danish_pastry",
       "explanation": "In Austria it is called Kopenhagener Plunder, after Copenhagen. Austrian bakers are thought to have brought some of the baking techniques to Denmark.",
-      "topic": "food"
+      "topic": "food",
+      "picture": "wienerbrod"
     },
     {
       "id": "copenhagen-q07",
@@ -121,7 +149,8 @@
       "correct": 2,
       "source": "https://en.wikipedia.org/wiki/Rundet%C3%A5rn",
       "explanation": "The Round Tower, finished in 1642, has a wide spiral ramp that winds 7.5 times around the tower, almost all the way to the top. Peter the Great rode up it on horseback in 1716.",
-      "topic": "sight"
+      "topic": "sight",
+      "picture": "round-tower"
     },
     {
       "id": "copenhagen-q11",

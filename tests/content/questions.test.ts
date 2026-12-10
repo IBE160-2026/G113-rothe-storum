@@ -3,6 +3,7 @@
 // points 2, 3 and 5). Every rule fails with a ContentError that names the
 // file and the path, and content without work stays valid. The sequences here
 // are TEST sequences; the real questions are Story 5.2's.
+import { readdirSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   ContentError,
@@ -49,9 +50,14 @@ type Q = Record<string, unknown>;
 const q = (s: Sequence, i: number) => s.questions[i] as unknown as Q;
 
 describe("FR-16 Decision O question files in content", () => {
-  it("ships with an empty questions folder and the work values, so no destination has work yet", () => {
+  it("ships the four batch 1 cities' question files and the work values (Story 5.2)", () => {
     const content = loadContent();
-    expect(content.questions).toEqual([]);
+    expect(content.questions.map((s) => s.destId)).toEqual([
+      "copenhagen",
+      "london",
+      "paris",
+      "tokyo",
+    ]);
     expect(content.config.work).toEqual(WORK);
   });
 
@@ -154,6 +160,59 @@ describe("FR-16 Decision O question files in content", () => {
       'questions/paris.json: questions[9].sightId: "paris-eiffel-tower" is named twice (needs 2 different sights)',
     ],
     [
+      "2 pictures (D1)",
+      () => ({ paris: changed((s) => s.pictures.pop()) }),
+      "questions/paris.json: pictures: must have exactly 3 pictures",
+    ],
+    [
+      "a picture no question names (D1)",
+      () => ({ paris: changed((s) => delete q(s, 2).picture) }),
+      'questions/paris.json: pictures[2].id: "landmark" is not shown by any question',
+    ],
+    [
+      "a picture that does not exist (D1)",
+      () => ({ paris: changed((s) => (q(s, 5).picture = "cheese")) }),
+      'questions/paris.json: questions[5].picture: "cheese" is not one of the file\'s pictures',
+    ],
+    [
+      "a picture on a sight question (D1, D3)",
+      () => ({ paris: changed((s) => (q(s, 3).picture = "food")) }),
+      "questions/paris.json: questions[3].picture: must be left out on a sight question",
+    ],
+    [
+      "a picture path outside assets/quiz/<destId>-<id>.svg (D1)",
+      () => ({
+        paris: changed((s) => (s.pictures[0]!.image = "assets/quiz/food.svg")),
+      }),
+      'questions/paris.json: pictures[0].image: must be "assets/quiz/paris-food.svg"',
+    ],
+    [
+      "the same picture id twice (D1)",
+      () => ({ paris: changed((s) => (s.pictures[1]!.id = "food")) }),
+      'questions/paris.json: pictures[1].id: duplicate picture id "food"',
+    ],
+    [
+      "a picture without a licence (D1)",
+      () => ({
+        paris: changed((s) => delete (s.pictures[0] as Partial<Q>).licence),
+      }),
+      "questions/paris.json: pictures[0].licence",
+    ],
+    [
+      "a picture source that is not a URL (D1)",
+      () => ({
+        paris: changed((s) => (s.pictures[0]!.source = "Wikimedia")),
+      }),
+      "questions/paris.json: pictures[0].source: must be a URL",
+    ],
+    [
+      "picture alt text over 120 characters (D1)",
+      () => ({
+        paris: changed((s) => (s.pictures[0]!.imageAlt = "x".repeat(121))),
+      }),
+      "questions/paris.json: pictures[0].imageAlt: must be at most 120 characters",
+    ],
+    [
       "a file name that differs from its destId",
       () => ({ rome: paris() }),
       'questions/rome.json: destId: must equal the file name "rome"',
@@ -201,5 +260,97 @@ describe("FR-16 Decision O question files in content", () => {
       problems.some((p) => p.startsWith(problem)),
       problems.join("\n"),
     ).toBe(true);
+  });
+});
+
+// The real files (Story 5.2): the fact check behind each sight answer (FR-16)
+// and the D1 pictures, whose files and credits must match.
+const QUIZ_DIR = new URL("../../public/assets/quiz/", import.meta.url);
+const DRAWINGS_DIR = new URL("../../tools/sight-drawings/", import.meta.url);
+const SVG_THEME =
+  "<style>:root{color:#0a1826}@media (prefers-color-scheme:dark){:root{color:#f4efe1}}</style>";
+
+describe("Story 5.2 the shipped question files", () => {
+  const content = loadContent();
+  const pictures = content.questions.flatMap((s) => s.pictures);
+
+  it("FR-16 has each sight answer in that sight's fact", () => {
+    for (const sequence of content.questions) {
+      for (const question of sequence.questions) {
+        if (question.sightId === undefined) continue;
+        const sight = content.sights.find((s) => s.id === question.sightId);
+        // Lower case and without a leading "The", as the fact words it.
+        const answer = question.options[question.correct].replace(/^the /i, "");
+        expect(sight?.fact.toLowerCase(), question.id).toContain(
+          answer.toLowerCase(),
+        );
+      }
+    }
+  });
+
+  // Exact names catch case mismatches that macOS hides, and orphan files.
+  it("NFR-7 has exactly one quiz drawing per picture, named as in the files", () => {
+    const files = readdirSync(QUIZ_DIR).filter((f) => !f.startsWith("."));
+    expect(new Set(files)).toEqual(
+      new Set(pictures.map((p) => p.image.replace("assets/quiz/", ""))),
+    );
+    expect(files).toHaveLength(12);
+  });
+
+  it("NFR-7 has 4:3 themed SVG line drawings with no text, script or remote reference", () => {
+    for (const p of pictures) {
+      const svg = readFileSync(
+        new URL(p.image.replace("assets/quiz/", ""), QUIZ_DIR),
+        "utf8",
+      );
+      expect(svg, p.image).toContain('viewBox="0 0 800 600"');
+      const rootEnd = svg.indexOf(">", svg.indexOf("<svg")) + 1;
+      expect(
+        svg.slice(rootEnd).trimStart().startsWith(SVG_THEME),
+        p.image,
+      ).toBe(true);
+      expect(svg, p.image).toContain("currentColor");
+      expect(svg, p.image).not.toMatch(
+        /<(text|script|image|foreignObject|use)\b/i,
+      );
+      expect(svg, p.image).not.toMatch(/@import/i);
+      expect(svg, p.image).not.toMatch(/href\s*=\s*["']\s*(https?:|\/\/)/i);
+      expect(svg, p.image).not.toMatch(/url\(\s*["']?\s*(https?:|\/\/)/i);
+    }
+  });
+
+  it("NFR-8 credits each picture as its drawing script does", () => {
+    for (const p of pictures) {
+      const name = p.image.replace("assets/quiz/", "").replace(".svg", "");
+      const script = readFileSync(
+        new URL(`quiz-${name}.py`, DRAWINGS_DIR),
+        "utf8",
+      );
+      const credit =
+        script.split("\n").find((line) => line.startsWith("#")) ?? "";
+      expect(credit, name).toMatch(/^# Reference photo: File:/);
+      expect(credit, name).toContain(p.source);
+      expect(p.author, name).toMatch(/^Claude \(AI\), after a photo by /);
+      expect(credit, name).toContain(
+        ` by ${p.author.replace("Claude (AI), after a photo by ", "")} (`,
+      );
+      expect(p.imageAlt.startsWith("Line drawing of "), name).toBe(true);
+    }
+  });
+
+  it("NFR-8 licenses each drawing by its photo: CC0 after PD or CC0, else CC BY-SA 4.0", () => {
+    for (const p of pictures) {
+      const name = p.image.replace("assets/quiz/", "").replace(".svg", "");
+      const script = readFileSync(
+        new URL(`quiz-${name}.py`, DRAWINGS_DIR),
+        "utf8",
+      );
+      const free = /\((CC0|Public domain)\),/.test(script);
+      expect(p.licence, name).toBe(
+        free
+          ? "CC0 1.0 (AI-generated; any rights waived by the Worldbound team)"
+          : "CC BY-SA 4.0",
+      );
+    }
   });
 });

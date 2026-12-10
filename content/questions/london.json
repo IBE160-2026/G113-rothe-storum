@@ -1,5 +1,31 @@
 {
   "destId": "london",
+  "pictures": [
+    {
+      "id": "borough-market",
+      "image": "assets/quiz/london-borough-market.svg",
+      "imageAlt": "Line drawing of an iron-and-glass market hall on columns, with a tall glass spire behind.",
+      "source": "https://commons.wikimedia.org/wiki/File:Borough_Market_-_geograph.org.uk_-_3200051.jpg",
+      "author": "Claude (AI), after a photo by Stephen Armstrong",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "tube",
+      "image": "assets/quiz/london-tube.svg",
+      "imageAlt": "Line drawing of a train coming out of a round tunnel, with the rails leading in.",
+      "source": "https://commons.wikimedia.org/wiki/File:Why_London_Underground_is_nicknamed_The_Tube.jpg",
+      "author": "Claude (AI), after a photo by SPSmiler",
+      "licence": "CC0 1.0 (AI-generated; any rights waived by the Worldbound team)"
+    },
+    {
+      "id": "ravens",
+      "image": "assets/quiz/london-ravens.svg",
+      "imageAlt": "Line drawing of two large black birds side by side on a rail, with an onion-domed turret behind.",
+      "source": "https://commons.wikimedia.org/wiki/File:Jubilee_and_Munin,_Ravens,_Tower_of_London_2016-04-30.jpg",
+      "author": "Claude (AI), after a photo by Colin",
+      "licence": "CC BY-SA 4.0"
+    }
+  ],
   "questions": [
     {
       "id": "london-q01",
@@ -13,7 +39,8 @@
       "correct": 1,
       "source": "https://en.wikipedia.org/wiki/Borough_Market",
       "explanation": "Borough Market, by London Bridge, is one of London's oldest food markets. A market has been held near the bridge for centuries.",
-      "topic": "food"
+      "topic": "food",
+      "picture": "borough-market"
     },
     {
       "id": "london-q02",
@@ -89,7 +116,8 @@
       "correct": 0,
       "source": "https://en.wikipedia.org/wiki/London_Underground",
       "explanation": "Its first line, the Metropolitan Railway, opened in 1863 as the world's first underground railway.",
-      "topic": "history"
+      "topic": "history",
+      "picture": "tube"
     },
     {
       "id": "london-q08",
@@ -107,7 +135,8 @@
       "correct": 3,
       "source": "https://en.wikipedia.org/wiki/Ravens_of_the_Tower_of_London",
       "explanation": "At least six ravens are kept at the Tower. Legend says the kingdom and the Tower will fall if they ever leave.",
-      "topic": "animal"
+      "topic": "animal",
+      "picture": "ravens"
     },
     {
       "id": "london-q10",

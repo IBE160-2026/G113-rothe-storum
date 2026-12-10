@@ -1,5 +1,31 @@
 {
   "destId": "tokyo",
+  "pictures": [
+    {
+      "id": "onigiri",
+      "image": "assets/quiz/tokyo-onigiri.svg",
+      "imageAlt": "Line drawing of two triangular white snacks, each half-wrapped in a dark strip, on a tray.",
+      "source": "https://commons.wikimedia.org/wiki/File:Onigiri_002.jpg",
+      "author": "Claude (AI), after a photo by Ocdp",
+      "licence": "CC0 1.0 (AI-generated; any rights waived by the Worldbound team)"
+    },
+    {
+      "id": "tanuki",
+      "image": "assets/quiz/tokyo-tanuki.svg",
+      "imageAlt": "Line drawing of a young, fluffy animal with a dark eye mask, sniffing the grass.",
+      "source": "https://commons.wikimedia.org/wiki/File:Nyctereutes_procyonoides_viverrinus_-_juvenile_-_Miyajima,_Japan_-_20071002-03.jpg",
+      "author": "Claude (AI), after a photo by Micha L. Rieser",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "shinkansen",
+      "image": "assets/quiz/tokyo-shinkansen.svg",
+      "imageAlt": "Line drawing of a high-speed train with a rounded, bullet-shaped nose on a raised track.",
+      "source": "https://commons.wikimedia.org/wiki/File:Shinkansen_Zero_0%E7%B3%BB%E6%96%B0%E5%B9%B9%E7%B7%9A_(2144737199).jpg",
+      "author": "Claude (AI), after a photo by Yamaguchi Yoshiaki",
+      "licence": "CC BY-SA 4.0"
+    }
+  ],
   "questions": [
     {
       "id": "tokyo-q01",
@@ -13,7 +39,8 @@
       "correct": 0,
       "source": "https://en.wikipedia.org/wiki/Onigiri",
       "explanation": "Onigiri is a ball or triangle of rice, often wrapped in nori seaweed, with a filling such as salmon.",
-      "topic": "food"
+      "topic": "food",
+      "picture": "onigiri"
     },
     {
       "id": "tokyo-q02",
@@ -51,7 +78,8 @@
       "correct": 3,
       "source": "https://www.kahaku.go.jp/albums/abm.php?d=1240&f=abm00000827.pdf&n=BNMNS_A340201.pdf",
       "explanation": "Raccoon dogs, tanuki in Japanese, live in the Imperial Palace grounds, where researchers have studied what they eat.",
-      "topic": "animal"
+      "topic": "animal",
+      "picture": "tanuki"
     },
     {
       "id": "tokyo-q05",
@@ -84,7 +112,8 @@
       "correct": 1,
       "source": "https://en.wikipedia.org/wiki/T%C5%8Dkaid%C5%8D_Shinkansen",
       "explanation": "The Tokaido Shinkansen between Tokyo and Osaka opened on 1 October 1964, in time for the Tokyo Olympics.",
-      "topic": "history"
+      "topic": "history",
+      "picture": "shinkansen"
     },
     {
       "id": "tokyo-q08",

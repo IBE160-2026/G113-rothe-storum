@@ -265,13 +265,21 @@ export function nextQuestion(
 ): QuestionView | null {
   const check = checkShift(state, content);
   if (!check.ok) return null;
-  const { id, prompt, options, topic, sightId } = check.question;
+  const { id, prompt, options, topic, sightId, picture } = check.question;
+  const shown =
+    sightId !== undefined
+      ? content.sights.find((s) => s.id === sightId)
+      : sequenceAt(state, content)?.pictures.find((p) => p.id === picture);
   return {
     id,
     prompt,
     options: [...options],
     topic: topic ?? null,
     sightId: sightId ?? null,
+    picture:
+      shown === undefined
+        ? null
+        : { image: shown.image, imageAlt: shown.imageAlt },
     number: (check.index % content.config.work.questionsPerShift) + 1,
   };
 }
