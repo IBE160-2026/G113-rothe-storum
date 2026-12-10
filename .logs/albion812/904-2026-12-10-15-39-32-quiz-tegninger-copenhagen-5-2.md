@@ -81,5 +81,40 @@ Samle batch 1 på `story-5-2-copenhagen-paris` (#161): merge Paris, Tokyo og Lon
 - Lisensen for Paris-tegningene er avklart etter den eksisterende regelen i `tools/sight-drawings/README.md`: CC BY-SA 4.0 etter CC BY- eller CC BY-SA-foto, CC0 1.0 etter PD- eller CC0-foto. Alle tre Paris-tegningene blir CC BY-SA 4.0. Av de 12 tegningene er det bare `tokyo-onigiri` og `london-tube` som blir CC0 1.0. Regelen er lagt inn i steg 6 i `QUIZ-PICTURES.md` (`05d111a`). Tabellen for alle 12 er postet på #176 (issuecomment-7601036332).
 
 ### Åpne punkter
-- D1-kreditering i `pictures` og README for alle fire byene (#176 for London, tilsvarende for Paris og Tokyo). Avhenger av bildefeltet i #155.
+- Batch 1 merges ikke til main før #168 (D2, #158).
+
+## 2026-12-10 kl. 22:41 — Albion812
+
+### Oppgave
+Ta #155: legge bildefeltet (D1) inn i spørsmålsskjemaet og -filene, og deretter README-krediteringen (#176). Christian godkjente planen, alt-tekstene og en issue for visningen.
+
+### Plan
+- Merget `origin/main` inn i batch-branchen, fordi 5.1-skjemaet fra #146 bare fantes i main. Det ga ingen konflikter. Etterpå feilet bare de to testene som forventet tom spørsmålsmappe. `npm ci` måtte kjøres fordi main hadde fått `@axe-core/playwright`.
+- Thomas godkjente D1 på #155. Han ba om skjematester for antall bilder, kjent `picture`, påkrevd `licence` og `source`.
+- Claude anbefalte to commits: D1 med `Refs #176` og README med `Closes #176`. Christian valgte det.
+
+### Resultat
+- `7e8c179` D1:
+  - Typer: `QuizPicture`, `QuestionSequence.pictures` og `Question.picture`, pluss `QuestionView.picture`.
+  - Skjemaet avviser feil antall, ukjent eller ubrukt bilde, `picture` på et sight-spørsmål, feil sti, en id brukt to ganger, manglende lisens, `source` som ikke er en URL, og alt-tekst over 120 tegn.
+  - `nextQuestion` gir quiz-tegningen, severdighetens polaroid for et sight-spørsmål, eller `null`.
+  - De fire spørsmålsfilene har fått 3 bilder hver, koblet slik:
+    - København: q05, q06 og q10;
+    - Paris: q04, q07 og q08;
+    - Tokyo: q01, q04 og q07;
+    - London: q01, q07 og q09.
+  - Nye tester sjekker de ekte filene: at svaret på hvert sight-spørsmål står i faktaen, at hvert bilde har én SVG som følger NFR-7, og at kreditering og lisens stemmer med skriptet.
+- Fire alt-tekster røpet svaret (hjort, hane, risboller og mårhund). De ble skrevet om før Christian så dem.
+- `d759bc5` README:
+  - et avsnitt om spørsmålsfilene under «Editing game content»;
+  - quiz-tegningene og en krediteringstabell for alle 12 under «Content and image credits».
+  - Commiten har `Closes #176`.
+- Tester:
+  - `npx vitest run`: 58 filer, 829/829;
+  - `npm run lint`, `tsc -b` og `npm run build`: ok.
+  - Playwright (e2e) er ikke kjørt.
+- #179 er opprettet: skiftskjermen i 5.3 skal vise quiz-bildet. Dette ble godkjent av Christian.
+
+### Åpne punkter
+- #179: skiftskjermen skal vise `question.picture`, etter at #168 er merget.
 - Batch 1 merges ikke til main før #168 (D2, #158).
