@@ -170,8 +170,10 @@ Christian meldte at Thomas hadde gitt go, og ba meg sette taggen `v1.0-core`.
 
 ### Åpne punkter
 Ingen nye issues. Det som gjenstår, er:
-- `sprint-status.yaml` (#104) og avkryssing av taggen i `release-v1.0-core.md`
-- PRD §9.2 og planen for siste uke må oppdateres: bufferen, prioriteten, og batch 2 ut av «Won't this time»
+- ~~`sprint-status.yaml` (#104) og avkryssing av taggen i `release-v1.0-core.md`~~ Gjort: `333dda5` (taggen) og `docs: sprint status, 6-1 done (#150 merged)` (`epic-6: in-progress`, `6-1: done`).
+- ~~PRD §9.2 og planen for siste uke~~ Gjort i `333dda5`:
+  - PRD §9.2: buffer (a) kartet, (b) tegningene til batch 2, (c) resten av batch 2; lydeffektene og postkortet til «Won't this time»; ny endringslogg-linje for 2026-12-10.
+  - Planen for siste uke: en oppdateringsnote nederst. Tabellen er urørt, fordi planen er en godkjent beslutningsprotokoll.
 - #157 må oppdateres til 12 tegninger for batch 1
 - D3 i spec 5.2 må oppdateres
 - batch 1: #146 → #168 → #161
