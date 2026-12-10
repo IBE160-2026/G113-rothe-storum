@@ -1,5 +1,6 @@
 /* DESIGN.md → Map marker, map colours. Sizes are SVG units (degrees);
-   at 375 px one unit is about 1.56 px. */
+   the map is 335 px wide at the 375 px reference, so one unit is about
+   1.39 px. Text sizes are set in WorldMap.tsx (LABEL_SIZE). */
 
 .map {
   display: block;
@@ -10,6 +11,51 @@
 
 .sea {
   fill: var(--color-map-sea);
+}
+
+.land {
+  fill: var(--color-map-land);
+  fill-rule: evenodd;
+  stroke: var(--color-map-coast);
+  stroke-width: 0.8px;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* gh-160: Europe's source box on the world map, the dashed leaders to the
+   inset, and the inset frame (DESIGN → Region loupe, D1). */
+.sourceBox {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-opacity: 0.55;
+  stroke-width: 0.4;
+}
+
+.leader {
+  stroke: var(--color-ink);
+  stroke-opacity: 0.4;
+  stroke-width: 0.35;
+  stroke-dasharray: 1.2 1;
+}
+
+.insetSea {
+  fill: var(--color-map-sea);
+}
+
+.insetFrame {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 0.8;
+}
+
+.insetCaption {
+  fill: var(--color-ink-muted);
+  font-family: var(--font-map-label-family);
+  font-weight: var(--font-map-label-weight);
+  letter-spacing: 0.04em;
+  paint-order: stroke;
+  stroke: var(--color-background);
+  stroke-width: 1.4px;
 }
 
 .route {
@@ -70,7 +116,6 @@
 .label {
   fill: var(--color-ink);
   font-family: var(--font-map-label-family);
-  font-size: 7px;
   font-weight: var(--font-map-label-weight);
   paint-order: stroke;
   stroke: var(--color-background);
@@ -78,12 +123,10 @@
 }
 
 /* Story 2.5, D2: "stamped" under a stamped place's name, in ink-muted with
-   the same paper halo (DESIGN → Map → Markers). 7 units ≈ 11 px at 375 px
-   (NFR-5). */
+   the same paper halo (DESIGN → Map → Markers). */
 .subLabel {
   fill: var(--color-ink-muted);
   font-family: var(--font-map-label-family);
-  font-size: 7px;
   font-weight: 400;
   paint-order: stroke;
   stroke: var(--color-background);

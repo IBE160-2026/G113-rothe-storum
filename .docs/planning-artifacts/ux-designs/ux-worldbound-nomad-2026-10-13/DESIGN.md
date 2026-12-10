@@ -840,6 +840,13 @@ A magnifier inset on the world map ([mockups/screens-core.html](mockups/screens-
 | Zoom tag | Only on a zoomable region: a 70 × 24 px `primary` pill on the rim with an `on-primary-accent` zoom icon and "Zoom" in `on-primary`. It is a hint; the whole loupe is one button. |
 | Deferred | City-map insets (X3a-C style) are **not** in the MVP. |
 
+**Implemented (gh-160, 2026-12-10; [spec](../../../implementation-artifacts/spec-gh-160-map-land-and-europe-inset.md)).** The built map has Natural Earth land and one Europe inset. It differs from the loupe above in these points, decided by Christian after SVG mockups (D1–D3):
+
+- **Frame:** a rounded rectangle (about 155 × 104 px at the 335 px map width), not a circle. It sits directly below Europe's source box, over Africa and the Atlantic, at about 3.86 px per degree (75/27 units per degree × 335/241 px per unit). The map height does not change, and there is no rim ring or shadow disc.
+- **Always shown (D2):** the Europe inset stays when the traveller is outside Europe, with Europe's stamps. This replaces "Outside Europe there is no Europe loupe" for now. There are no other regions' insets, and no Zoom tag, zoomed region or fare tags.
+- **Labels:** every Europe place is labelled in the inset at 8 SVG units (≈ 11 px), with a fixed side per place (Bergen left, Copenhagen right, London above, Paris right, Rome left, Istanbul left) and "stamped" under the name. "stamped" uses the same 8 units, not the mockups' 7.6 (10.6 px), so that it meets NFR-5. On the world map, Europe's markers are small (radius 1.5) and unlabelled. A world label that would fall under the inset (New York) moves above its marker.
+- **Weak point:** at 320 px the map text is about 9.5 px, as before; 375 px is the reference. A future Cape Town [EXT] would need the inset moved.
+
 #### Zoomed region
 
 The zoomed region (MAP-Z) is drawn at the region's `zoomScale` (Europe: 10.6 px per degree). Every city is a `city-pill` with a leader line to its dot. "Back to world" is a `button-small` (with a back icon) top-left, always visible.

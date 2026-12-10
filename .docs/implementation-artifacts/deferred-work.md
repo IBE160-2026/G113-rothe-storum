@@ -65,3 +65,9 @@
 - source_spec: `.docs/implementation-artifacts/spec-6-1-autosave-and-continue-journey.md`
   summary: Test that the unreadable-save banner is gone when the player returns to Start after starting a journey in the same page load.
   evidence: Verification-gap review of Story 6.1 found no test for `setNotice(null)` in `beginJourney` (App.tsx); low value next to the Thursday cut.
+- source_spec: `.docs/implementation-artifacts/spec-gh-160-map-land-and-europe-inset.md`
+  summary: The clip boxes in tools/map/build-land.mjs are copied by hand from WorldMap (VIEW, EUROPE_BOX); add a test that the generated land covers them, or export the boxes from the generator.
+  evidence: Review gh-160 (E9, V3, B6). Changing EUROPE_BOX or INSET_FRAME without regenerating land.ts would leave straight coast cuts in the inset with every test green.
+- source_spec: `.docs/implementation-artifacts/spec-gh-160-map-land-and-europe-inset.md`
+  summary: Map text is about 9.5 px on a 320 px screen, under NFR-5's 11 px; pre-existing before gh-160.
+  evidence: Review gh-160 (B9). The map scales with the column width; tests check 11 px only at the 375 px reference. Documented as a weak point in DESIGN → Region loupe.

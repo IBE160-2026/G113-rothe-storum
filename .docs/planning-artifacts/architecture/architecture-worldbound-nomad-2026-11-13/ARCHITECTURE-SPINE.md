@@ -104,6 +104,7 @@ Added 2026-11-24 (#35) so UI Stories 1.6 and 1.7 build against one listing; sour
 - **Binds:** NFR-7, NFR-8, FR-3, FR-5, FR-19, FR-21
 - **Prevents:** rules that only work with the real content, or ids that drift between files
 - **Rule:** content is JSON in `/content`, validated by zod schemas in `src/content/schema.ts` at load and in a test. Ids are lowercase kebab (`copenhagen`, `copenhagen-tivoli`). `home` is the fixed id for Bergen. Every sight and photo record carries `source`, `author` and `licence`. Rules take a `Content` object as an argument, so tests use small fixtures from `tests/fixtures/`.
+- **Deviation (gh-160 D3, 2026-12-10):** the Europe inset's region data (bounds, inset frame, label side per place) is a UI constant in `src/ui/components/WorldMap.tsx`, not content. This deviates from NFR-7 and this rule; see `.docs/implementation-artifacts/spec-gh-160-map-land-and-europe-inset.md`.
 
 ### AD-8 — Persistence goes through one storage adapter
 - **Binds:** FR-2, FR-20, FR-24, NFR-9; EXPERIENCE Foundation → Persistence
@@ -161,7 +162,7 @@ The stack and paradigm were proposed by the AI agent as a technical recommendati
     rules/             # functional core: types.ts, apply.ts, queries.ts, money.ts, travel.ts, cityDay.ts, callHome.ts, end.ts
     content/           # schema.ts (zod), load.ts
     app/               # store.ts (useReducer around apply), storage.ts
-    ui/                # screens/, sheets/, components/, copy.ts, styles/tokens.css
+    ui/                # screens/, sheets/, components/, map/land.ts (generated), copy.ts, styles/tokens.css
     main.tsx
   tests/
     rules/             # one file per FR group, FR ids in describe()
@@ -170,9 +171,12 @@ The stack and paradigm were proposed by the AI agent as a technical recommendati
     ui/                # component tests (Testing Library)
     e2e/               # Playwright: UJ-1, UJ-2 at 375 px
     fixtures/          # small content sets and fixed game states
+  tools/               # generator scripts; tools/map/build-land.mjs writes src/ui/map/land.ts
   .docs/               # planning artifacts (BMAD), process docs
   .logs/               # session logs
 ```
+
+Map land (gh-160): the land shapes are not an asset in `public/assets/map/`. They are Natural Earth path data generated into `src/ui/map/land.ts` by `tools/map/build-land.mjs`.
 
 ```mermaid
 erDiagram
