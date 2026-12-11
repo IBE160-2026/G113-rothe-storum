@@ -168,10 +168,14 @@ and removes the entry here.
 | FR-1 | Starting a new journey discards one in progress after the player confirms | [EXT] saved journeys |
 | FR-9 | Every city day or sight whose cost exceeds money is shown as unavailable with the reason on screen (travel and call home are mapped above) | Story 2.4 |
 
-## Extension FRs (not SM-1): FR-15 and FR-16
+## Extension FRs (not SM-1): FR-15, FR-16 and FR-25
 
-Work (Story 5.1) is [EXT], so FR-15 and FR-16 are not in SM-1 and the guard
-does not check this list. The tests are named by FR all the same.
+Work (Stories 5.1 and 5.3) and the rank title (Story 5.3) are [EXT], so
+FR-15, FR-16 and FR-25 are not in SM-1 and the guard does not check this
+list. The tests are named by FR all the same. The Story 5.3 UI tests run in
+jsdom with a TEST sequence for Tokyo (`tests/ui/workFlow.tsx`), because the
+real content has no question files until 5.2; the Playwright shift test
+comes with the first city's content.
 
 | FR | Consequence | Test file | Test (`describe › it`) |
 | --- | --- | --- | --- |
@@ -187,6 +191,24 @@ does not check this list. The tests are named by FR all the same.
 | FR-16 | Each question is asked once; the next shift starts where the last stopped; used up gives no more work | `tests/rules/work.test.ts` | FR-16 question sequence › asks the 15 questions once each, in order, across three shifts, also after travelling away and back |
 | FR-16 | Exactly 15 questions, 2 of them about the destination's sights, in a fixed order, one file per destination | `tests/content/questions.test.ts` | FR-16 Decision O question files in content › rejects %s |
 | FR-15 FR-16 | UJ-3: two shifts in Tokyo pay €96 and €120, enough for Sydney | `tests/rules/work.test.ts` | FR-15 FR-16 UJ-3 Amira works two shifts in Tokyo (real content) › €240 after the Senso-ji city day, 4 and 5 correct → €456, the plane to Sydney → €156, a Sydney city day affordable |
+| FR-15 | Work is offered on the city-day card only after a city day here; before it "Plan the day" stays primary with "Spend a city day here first to find work." | `tests/ui/CityDayCard.test.tsx` | FR-15 city-day card, work variant (Story 5.3) › NO_CITY_DAY_HERE: Plan the day stays primary, with the hint to spend a city day first |
+| FR-15 | The card shows the shift's cost (1 day · 5 questions · up to €120) and starts it at once | `tests/ui/CityDayCard.test.tsx` | FR-15 city-day card, work variant (Story 5.3) › after a city day here: Work a shift, its cost, Start a shift and Plan another day |
+| FR-15 | No work in a city without a sequence; after a city day there the card says so (D3) | `tests/ui/CityDayCard.test.tsx` | FR-15 city-day card, work variant (Story 5.3) › NO_WORK_HERE after a city day there: No work in {city} on this trip. |
+| FR-16 | Used up: Start a shift is unavailable with "No more work in {city} — you've answered all 15 questions here." | `tests/ui/CityDayCard.test.tsx` | FR-15 city-day card, work variant (Story 5.3) › NO_QUESTIONS_LEFT, all 15 used: Start a shift is unavailable with its reason |
+| FR-15 | No shift with 0 days left: "No days left for a shift." | `tests/ui/CityDayCard.test.tsx` | FR-15 city-day card, work variant (Story 5.3) › NOT_ENOUGH_DAYS: No days left for a shift. |
+| FR-15 | UJ-3 in the app: each answer shows its feedback before "Next question"; the chips stay at the shift-start values until the result | `tests/ui/ShiftScreen.test.tsx` | FR-15 FR-16 UJ-3 a shift in Tokyo, end to end › each answer shows its feedback before Next question, and the chips stay at the shift-start values |
+| FR-15 | The Shift result: "4 of 5 correct · +€96", money and day before → after, the unlock line and the work left | `tests/ui/ShiftScreen.test.tsx` | FR-15 FR-16 UJ-3 a shift in Tokyo, end to end › the result shows 4 of 5 correct · +€96, money and day before → after, the unlock line and the work left; the chips catch up |
+| FR-15 | The correct answer is shown after each question: all rows lock, the pick and the right answer are named | `tests/ui/ShiftScreen.test.tsx` | FR-15 an answered question (EXPERIENCE → Answer row) › locks all four rows with aria-disabled, names the pick and the right answer, and a second tap changes nothing |
+| FR-16 | A sight question links to the visited sight's polaroid and returns to the question | `tests/ui/ShiftScreen.test.tsx` | FR-15 FR-16 the sight question (You saw this in your album) › opens the Senso-ji polaroid and returns to the question |
+| FR-15 | Back and Esc during a question do nothing (answers are committed) | `tests/ui/ShiftScreen.test.tsx` | FR-15 Back during a shift (EXPERIENCE → Back navigation) › browser Back and Esc do nothing on a question |
+| FR-15 | A last answer that ends the journey shows the result, then the Can't-continue sheet and the summary | `tests/ui/ShiftScreen.test.tsx` | FR-13 FR-15 a last answer that ends the journey › shows the Shift result first, then the Can't-continue sheet and the summary |
+| FR-15 | Call home is not pushed while a shift is available: no auto-open, both actions reachable (spec-5-1 R6) | `tests/ui/MapScreen.test.tsx` | FR-12 FR-15 Story 5.3 call home is not pushed while a shift is possible (R6) › with call home offered and a shift available, the sheet does not open by itself and both actions stay reachable |
+| FR-15 | work.unlock: what the pay brought within reach (solid), or the gap to the cheapest fare (dashed) | `tests/rules/workUi.test.ts` | FR-15 work.unlock after a shift (Story 5.3) › UJ-3 first shift: €240 → €336 brings Sydney (€300) within reach |
+| FR-25 | Goal reached: 5 → Tourist, 6–7 → Globetrotter, 8 → Worldbound | `tests/rules/rank.test.ts` | FR-25 rank title on the journey summary › goal reached with %i stamps gives %s |
+| FR-25 | No rank title without the goal, including call home | `tests/rules/rank.test.ts` | FR-25 rank title on the journey summary › gives no title after call home (Decision N) |
+| FR-25 | The title is a rules query that changes nothing | `tests/rules/rank.test.ts` | FR-25 rank title on the journey summary › changes nothing in the state |
+| FR-25 | Shown on the summary as text, next to "Goal reached" | `tests/ui/JourneySummary.test.tsx` | FR-25 rank title on the summary (Story 5.3, D4) › goal reached with %i stamps: Rank: %s, as text next to Goal reached |
+| FR-25 | Not shown when the goal was not reached, called home or failed | `tests/ui/JourneySummary.test.tsx` | FR-25 rank title on the summary (Story 5.3, D4) › shows no rank title when the goal was not reached, called home or failed |
 
 ## FR-20: save and resume (Story 6.1, [EXT])
 

@@ -62,6 +62,10 @@
 - The CI e2e job's 20-minute limit is not measured since the playtest step (build + Chromium + WebKit) was added. Check the job time on the first CI run of the 4.6 PR. → Done 2026-12-01: 3 min 23 s on #136, WebKit included.
 - `playtest-plan.md`, `playtest-report.md` (proposal §4.4, with renewed ticks) and the README line for the four `playtest` scripts wait for #102 to be merged. → Done 2026-12-01 (#136, after #102 was merged).
 
+
+- source_spec: `.docs/implementation-artifacts/spec-5-3-work-shift-ui-rank-titles-and-transport-icons.md`
+  summary: A "how you travelled" row of transport stamp badges on the Journey summary, with the large icons and stamp badges from the transport-icon style test.
+  evidence: The game state keeps no trip history, so the row needs a new state field, a change to 5.1's travel rule and 6.1's save check, and Thomas's review; deferred by Christian on 2026-12-08 (5.3 spec D2) as a buffer item for the Thursday stop.
 - source_spec: `.docs/implementation-artifacts/spec-6-1-autosave-and-continue-journey.md`
   summary: Test that the unreadable-save banner is gone when the player returns to Start after starting a journey in the same page load.
   evidence: Verification-gap review of Story 6.1 found no test for `setNotice(null)` in `beginJourney` (App.tsx); low value next to the Thursday cut.

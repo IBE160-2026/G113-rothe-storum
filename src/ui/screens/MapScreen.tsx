@@ -33,6 +33,11 @@
 // content, D1). Confirming dispatches `callHome` (apply decides) and the
 // Journey summary replaces the Map. A trip that ends the journey away from
 // home opens no arrival card (D4); App shows the Can't-continue sheet.
+// Story 5.3 (spec-5-1 R6): the auto-open waits on `stuckPrompt()`, so the
+// Call home sheet does not open by itself while a shift could save the
+// journey; the manual "Call home" buttons still follow `offered`, so both
+// actions stay reachable. The city-day card gets `shiftStatus()` for its
+// work variant, and "Start a shift" leaves the Map through `onStartShift`.
 import { useEffect, useRef, useState, type Ref } from "react";
 import { flushSync } from "react-dom";
 import { useContent } from "../../app/content";
@@ -43,6 +48,8 @@ import {
   cityDayStatus,
   daysTotal,
   routesFrom,
+  shiftStatus,
+  stuckPrompt,
   travelPreview,
 } from "../../rules/queries";
 import type { PlaceId, TransportMode } from "../../rules/types";
@@ -81,6 +88,8 @@ interface Props {
   callHomeAutoShownAt: PlaceId | null;
   /** Called when the Call home sheet opens by itself at `place`. */
   onCallHomeAutoShown: (place: PlaceId) => void;
+  /** [EXT] "Start a shift" / "Continue the shift" (Story 5.3). */
+  onStartShift?: () => void;
 }
 
 /** The one sheet open over the Map, if any. */
@@ -99,6 +108,7 @@ export function MapScreen({
   passportButtonRef,
   callHomeAutoShownAt,
   onCallHomeAutoShown,
+  onStartShift,
 }: Props) {
   const content = useContent();
   const { state, dispatch } = useJourney();
@@ -123,8 +133,10 @@ export function MapScreen({
 
   const position = game?.position ?? null;
   const offered = game !== null && callHomeStatus(game, content).offered;
+  // Story 5.3 (R6): opens by itself only when no shift can be worked here.
+  const stuck = game !== null && stuckPrompt(game, content) === "callHome";
   const autoPending =
-    offered && position !== null && callHomeAutoShownAt !== position;
+    stuck && position !== null && callHomeAutoShownAt !== position;
   const openBack = back.open;
 
   // Story 3.2: the once-per-stay auto-open. It waits until no sheet is open
@@ -318,6 +330,11 @@ export function MapScreen({
             onPlanDay={onPlanDay}
             onAbout={openAbout}
             onCallHome={offered ? openCallHome : undefined}
+            shift={shiftStatus(game, content)}
+            cityDaysHere={game.cityDays[game.position] ?? 0}
+            answeredHere={game.questionsUsed?.[game.position] ?? 0}
+            daysPerShift={content.config.work.daysPerShift}
+            onStartShift={onStartShift}
           />
         )}
         <RestingPanel
