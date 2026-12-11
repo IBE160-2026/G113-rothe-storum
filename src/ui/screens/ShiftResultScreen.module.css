@@ -1,0 +1,48 @@
+/* DESIGN.md → Shift result [EXT]: the Day complete layout (shared module)
+   without a stamp, plus a goal-style unlock line: solid with a check when a
+   fare came within reach, dashed with an open icon otherwise (DESIGN → Goal
+   line). Never red or green. */
+
+.unlockReached,
+.unlockGap {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  box-sizing: border-box;
+  min-height: var(--space-touch-min);
+  margin: 0;
+  padding: var(--space-2) var(--space-4) var(--space-2) var(--space-3);
+  border-radius: var(--radius-xl);
+  color: var(--color-ink);
+  font-family: var(--font-label-strong-family);
+  font-size: var(--font-label-strong-size);
+  line-height: var(--font-label-strong-line-height);
+}
+
+.unlockReached {
+  border: 2px solid var(--color-ink);
+  background: var(--color-surface-selected);
+  font-weight: 700;
+}
+
+.unlockGap {
+  border: 1.5px dashed var(--color-slot-dash);
+  background: var(--color-background);
+  font-weight: 600;
+}
+
+.unlockReached svg,
+.unlockGap svg {
+  flex: none;
+}
+
+.unlockGap svg {
+  color: var(--color-ink-muted);
+}
+
+.workLeft {
+  margin: 0;
+  color: var(--color-ink-body);
+  font-size: var(--font-meta-size);
+  text-align: center;
+}

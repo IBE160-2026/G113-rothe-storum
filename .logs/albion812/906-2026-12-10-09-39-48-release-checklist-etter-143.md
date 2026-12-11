@@ -201,3 +201,35 @@ Oppdatere #157 og D3 i spec 5.2 etter at Thomas godkjente gjenbruk av severdighe
 
 ### Åpne punkter
 Ingen nye. Thomas kan be om A på #161.
+
+## 2026-12-10 kl. 20:07 — Albion812
+
+### Oppgave
+Følge med på CI etter #146 og #168. Christian meldte at Thomas ikke fikk merget #168, så oppgaven ble å finne årsaken og gjøre PR-en klar til merge. Starte og stoppe `caffeinate` mens overvåkingen kjørte.
+
+### Plan
+- Undersøke #168: målgren, `mergeable` og sjekker.
+- Gjøre en prøvesammenslåing av `origin/main` inn i `story-5-3-work-ui` i et worktree i scratchpad (ikke i hovedmappa).
+- Løse konfliktene ved å beholde begge sider og kjøre samme steg som CI lokalt.
+- Etter Christians ja: committe, pushe, sette #168 til å peke mot `main` og vente på CI.
+
+### Resultat
+- **Årsak:** #168 pekte fortsatt mot `story-5-1-work-rules`, ikke `main`, og var i konflikt (DIRTY) med 6.1 (autolagring) og #100 (journey-vakten).
+- **Konflikter:** Fire filer, løst ved å beholde begge sider:
+  - `src/ui/App.tsx`: importene; skiftets tilbake-oppføring (5.3) og journey-vakten (#100) ligger side om side; `beginJourney` nullstiller både skiftet og varselet om ulesbar lagring.
+  - `src/ui/copy.ts`: kommentarlinjene for 5.3 og 6.1.
+  - `.docs/implementation-artifacts/deferred-work.md`: begge de nye punktene.
+  - `.docs/test-report/fr-test-map.md`: 5.3-radene i tabellen for utvidelser, og FR-20-seksjonen etter den.
+- **Lokale tester:** `npm run lint` OK, `npm run build` OK, `npm test` 868 av 868, `npm run test:e2e` 63 av 63 (Chromium og desktop).
+- **Commit og push:** `04bddfe` «Merge origin/main into story-5-3-work-ui» er pushet. #168 peker nå mot `main`.
+- **CI på `04bddfe`:** `check` og `e2e` er grønne. #168 står som CLEAN og APPROVED (godkjenningen ble stående etter pushen).
+- **#168 er ikke merget ennå.** Ved 20:07 var den fortsatt åpen. To vakter (2 t og 4 t) gikk ut på tid uten merge.
+- **`main`** er uendret på `23ac198`, med grønn CI og Pages.
+- `caffeinate` er stoppet, og worktreet i scratchpad er fjernet.
+
+### Åpne punkter
+- Thomas merger #168 (merge commit). Etterpå sjekkes CI og Pages på `main`, og så #161.
+- Thomas bør se kort på sammenslåingen i `App.tsx` før merge.
+- #161 viste UNSTABLE ved 20:03 og trenger fortsatt D1 (3 bilder), de 12 tegningene og tester.
+- Observasjon, ikke verifisert: «Continue journey» (`continueJourney` i `App.tsx`) ser ikke ut til å slå på journey-vakten (#100), siden bare `beginJourney` gjør det. Etter en gjenopptatt reise kan tilbake-knappen på kartet derfor muligens forlate siden. Det er ikke opprettet noe issue; det venter på Christians godkjenning.
+- Den lokale grenen `story-5-3-work-ui` i `.claude/worktrees/` står på `1263f49` og må hente ned endringene før videre arbeid der.

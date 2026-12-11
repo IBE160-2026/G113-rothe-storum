@@ -79,8 +79,9 @@ test("arrival, City day, Day complete and back to the Map at 375 px", async ({
   ).toBeVisible();
   await expect(page.getByText("€1,328")).toBeVisible();
 
-  // A second city day: browser Back on City day returns to the Map.
-  await page.getByRole("button", { name: "Plan the day" }).click();
+  // A second city day: browser Back on City day returns to the Map. It is
+  // planned from the work card, since Copenhagen has real work (Story 5.2).
+  await page.getByRole("button", { name: "Plan another day · €90" }).click();
   await expect(
     page.getByRole("heading", { level: 1, name: "Back in Copenhagen" }),
   ).toBeVisible();

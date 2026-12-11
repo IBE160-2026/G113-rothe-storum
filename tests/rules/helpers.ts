@@ -31,9 +31,20 @@ export function realRaw(): RawContent {
  * 5.2 writes those). The correct option of question i is `i % 4`; questions 4
  * and 10 are the sight questions.
  */
+/** The 3 TEST pictures of `sequenceFor`, shown by questions 1, 2 and 3. */
+export const TEST_PICTURES = ["food", "animal", "landmark"] as const;
+
 export function sequenceFor(destId: string, sightIds: [string, string]) {
   return {
     destId,
+    pictures: TEST_PICTURES.map((id) => ({
+      id,
+      image: `assets/quiz/${destId}-${id}.svg`,
+      imageAlt: `Line drawing of a test ${id}.`,
+      source: "https://example.org/test-photo",
+      author: "Claude (AI), after a photo by a test photographer",
+      licence: "CC BY-SA 4.0",
+    })),
     questions: Array.from({ length: 15 }, (_, i) => ({
       id: `${destId}-q${String(i + 1).padStart(2, "0")}`,
       prompt: `Test question ${String(i + 1)} about ${destId}?`,
@@ -43,6 +54,7 @@ export function sequenceFor(destId: string, sightIds: [string, string]) {
       ...(i === 0 ? { explanation: "A test explanation.", topic: "food" } : {}),
       ...(i === 3 ? { sightId: sightIds[0], topic: "sight" } : {}),
       ...(i === 9 ? { sightId: sightIds[1], topic: "sight" } : {}),
+      ...(i < 3 ? { picture: TEST_PICTURES[i] } : {}),
     })),
   };
 }

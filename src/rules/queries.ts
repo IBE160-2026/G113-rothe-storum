@@ -9,6 +9,7 @@ import {
 } from "./callHome";
 import { checkCityDay, destinationAt, stayPrice } from "./cityDay";
 import { checkTravel, homeUnreachableAfter } from "./travel";
+import { daysTotal } from "./days";
 import { checkShift, questionsUsedAt, sequenceAt, shiftOpen } from "./work";
 import type {
   AnswerView,
@@ -19,8 +20,10 @@ import type {
   GameState,
   PlaceId,
   QuestionView,
+  RankTitle,
   RouteView,
   ShiftStatus,
+  ShiftUnlock,
   StuckPrompt,
   Sight,
   SightPlanView,
@@ -265,13 +268,21 @@ export function nextQuestion(
 ): QuestionView | null {
   const check = checkShift(state, content);
   if (!check.ok) return null;
-  const { id, prompt, options, topic, sightId } = check.question;
+  const { id, prompt, options, topic, sightId, picture } = check.question;
+  const shown =
+    sightId !== undefined
+      ? content.sights.find((s) => s.id === sightId)
+      : sequenceAt(state, content)?.pictures.find((p) => p.id === picture);
   return {
     id,
     prompt,
     options: [...options],
     topic: topic ?? null,
     sightId: sightId ?? null,
+    picture:
+      shown === undefined
+        ? null
+        : { image: shown.image, imageAlt: shown.imageAlt },
     number: (check.index % content.config.work.questionsPerShift) + 1,
   };
 }
@@ -307,4 +318,79 @@ export function stuckPrompt(state: GameState, content: Content): StuckPrompt {
   if (state.outcome !== null) return null;
   if (!callHomeOffered(state, content)) return null;
   return checkShift(state, content).ok ? null : "callHome";
+}
+
+/**
+ * The rank title of a journey that reached the goal (FR-25, Decision U):
+ * every destination stamped → `worldbound`, more stamps than the goal →
+ * `globetrotter`, otherwise `tourist`. `null` for every other outcome,
+ * including call home and a journey still running. The thresholds come from
+ * content (`goalStamps`, the number of destinations), never new constants.
+ * A label only: it changes nothing in the journey.
+ */
+export function rankTitle(
+  state: GameState,
+  content: Content,
+): RankTitle | null {
+  if (state.outcome !== "goalReached") return null;
+  const stamps = state.stamps.length;
+  if (stamps >= content.destinations.length) return "worldbound";
+  if (stamps > content.config.goalStamps) return "globetrotter";
+  return "tourist";
+}
+
+/**
+ * What the money earned since `moneyBefore` brought within reach from here,
+ * for the Shift result (Story 5.3, EXPERIENCE → work.unlock). Among the fares
+ * of every route from the current position to a destination not stamped yet
+ * that still fit the days left (arriving by the last day) and keep home
+ * within reach after the trip, the cheapest priced above `moneyBefore` and
+ * within today's money is `reached`; when there is none, the cheapest still
+ * above today's money gives the `gap`. Ties keep content order. `null` when
+ * no fare is above `moneyBefore`, or once the journey has ended.
+ */
+export function shiftUnlock(
+  state: GameState,
+  content: Content,
+  moneyBefore: number,
+): ShiftUnlock | null {
+  if (state.outcome !== null) return null;
+  const total = daysTotal(state, content);
+  const fares = routesFrom(state, content)
+    .flatMap((route) =>
+      route.options.map((option) => ({ target: route.to, ...option })),
+    )
+    .filter(
+      (fare) =>
+        fare.arrivalDay <= total &&
+        fare.price > moneyBefore &&
+        // Only destinations not stamped yet, and never a trip after which
+        // home is out of reach (Christian, 2026-12-09, review #7/#8).
+        content.destinations.some((d) => d.id === fare.target) &&
+        !state.stamps.some((s) => s.id === fare.target) &&
+        !homeUnreachableAfter(state, fare.target, fare.days, content),
+    );
+  const cheapest = (list: typeof fares) =>
+    list.reduce<(typeof fares)[number] | undefined>(
+      (best, fare) =>
+        best === undefined || fare.price < best.price ? fare : best,
+      undefined,
+    );
+  const reached = cheapest(fares.filter((f) => f.price <= state.money));
+  if (reached !== undefined) {
+    return {
+      target: reached.target,
+      price: reached.price,
+      reached: true,
+      gap: 0,
+    };
+  }
+  const next = cheapest(fares.filter((f) => f.price > state.money));
+  if (next === undefined) return null;
+  return {
+    target: next.target,
+    price: next.price,
+    reached: false,
+    gap: next.price - state.money,
+  };
 }

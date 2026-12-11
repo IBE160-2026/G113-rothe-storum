@@ -78,10 +78,32 @@ function atAlpha(content: Content, patch: Partial<GameState> = {}): GameState {
 // Small fixture: home–alpha plane €100/1 d and bus €40/2 d, alpha–beta-town
 // train €80/1 d; alpha stay €50; 10 days; call home 3 days; goal 2 stamps.
 describe("FR-15 work a shift", () => {
-  it("offers no work anywhere while content has no question sequence (Decision O)", () => {
+  it("offers work only in the cities with a reviewed question file (Decision O, Story 5.2)", () => {
     const content = loadContent();
-    expect(content.questions).toEqual([]);
+    const withWork = new Set(content.questions.map((s) => s.destId));
+    // Batch 1 and batch 2 (Story 5.2): all eight cities have a reviewed file.
+    expect([...withWork].sort()).toEqual([
+      "copenhagen",
+      "istanbul",
+      "london",
+      "new-york",
+      "paris",
+      "rome",
+      "sydney",
+      "tokyo",
+    ]);
     for (const d of content.destinations) {
+      if (withWork.has(d.id)) {
+        const state = stateWith(content, {
+          position: d.id,
+          cityDays: { [d.id]: 1 },
+        });
+        expect(shiftStatus(state, content), d.id).toMatchObject({
+          available: true,
+          questionsLeft: 15,
+        });
+        continue;
+      }
       const state = stateWith(content, {
         position: d.id,
         cityDays: { [d.id]: 1 },
@@ -255,6 +277,10 @@ describe("FR-15 work a shift", () => {
       options: ["A", "B", "C", "D"],
       topic: "food",
       sightId: null,
+      picture: {
+        image: "assets/quiz/alpha-food.svg",
+        imageAlt: "Line drawing of a test food.",
+      },
       number: 1,
     });
     expect(question).not.toHaveProperty("correct");
@@ -587,6 +613,39 @@ describe("FR-13 Decision P a shift prevents stranded (strict reading)", () => {
       outcome: "failed",
       failReason: "stranded",
     });
+  });
+});
+
+describe("Story 5.2 D1 the picture with each question", () => {
+  /** The question after answering `answered` questions at alpha. */
+  function questionAfter(answered: number) {
+    const content = smallWork();
+    let state = atAlpha(content, { daysUsed: 2, money: 0 });
+    for (let i = 0; i < answered; i++) {
+      state = play(state, [answerQuestion({ choice: 0 })], content);
+    }
+    return nextQuestion(state, content);
+  }
+
+  it("shows the quiz drawing a question names", () => {
+    expect(questionAfter(1)?.picture).toEqual({
+      image: "assets/quiz/alpha-animal.svg",
+      imageAlt: "Line drawing of a test animal.",
+    });
+  });
+
+  it("shows the sight's own polaroid with a sight question (D3)", () => {
+    expect(questionAfter(3)).toMatchObject({
+      sightId: "alpha-one",
+      picture: {
+        image: "assets/sights/alpha-one.svg",
+        imageAlt: "Line drawing of Alpha One",
+      },
+    });
+  });
+
+  it("shows no picture with a question that names none", () => {
+    expect(questionAfter(4)?.picture).toBeNull();
   });
 });
 
