@@ -115,8 +115,9 @@ test("browser Back and Esc from Day complete return to the Map", async ({
   await expect(page.getByText("€1,340")).toBeVisible();
 
   await page
-    .getByRole("region", { name: "City day in Copenhagen — €90" })
-    .getByRole("button", { name: "Plan the day" })
+    // The work card, since Copenhagen has real work (Story 5.2, 5.3).
+    .getByRole("region", { name: "Work a shift" })
+    .getByRole("button", { name: "Plan another day · €90" })
     .click();
   await page.getByRole("button", { name: "End the day — €90" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText(

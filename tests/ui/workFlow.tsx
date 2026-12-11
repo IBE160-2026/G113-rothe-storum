@@ -43,7 +43,11 @@ export function workContent(content: Content, work: WorkOptions): Content {
       },
     },
     questions: [
-      { destId: tokyo.destId, questions: tokyo.questions as Question[] },
+      {
+        destId: tokyo.destId,
+        pictures: tokyo.pictures,
+        questions: tokyo.questions as Question[],
+      },
     ],
   };
 }
