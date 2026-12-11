@@ -155,4 +155,4 @@ Fortsette fra planen i forrige seksjon: merge `main` inn i batch-branchen, ta #1
 
 ### Åpne punkter
 - Thomas må gjennomgå `d2e2f92` og `f11940e` på #161 på nytt og godkjenne. Batch 1 skal merges innen lørdag 12.12 kveld (stopp 4). Dette følges opp på PR #161, ikke som ny issue.
-- Forslag, ikke opprettet: en issue for at UJ-3-testen bruker TEST-sekvensen for Tokyo i stedet for den ekte fila (Thomas' merknad, blokkerer ikke). Venter på Christians godkjenning.
+- #180: UJ-3-testen bruker TEST-sekvensen for Tokyo i stedet for den ekte fila (Thomas' merknad, blokkerer ikke). Opprettet etter Christians ja.
