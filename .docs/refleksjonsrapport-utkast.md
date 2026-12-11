@@ -1,6 +1,6 @@
 # Refleksjonsrapport – Programmering med KI (UTKAST)
 
-> **Om dette utkastet.** Laget med Claude Code (Opus 5.5) 2026-11-29 etter malen i [`.docs/reference/reflection-report-template.md`](reference/reflection-report-template.md). Oppdatert 2026-11-30 med det som har skjedd siden (mergene 29.11, gatetegningene i #112 og Story 2.5). Fakta i kapittel 1–3 er hentet fra repoet, og kilden står i parentes. Kapittel 4–7 har bare **stikkord og eksempler fra repoet** og **spørsmål dere svarer på med egne ord**. Meningene og refleksjonene der skal være gruppens egne, og 7.4 er tom med vilje.
+> **Om dette utkastet.** Laget med Claude Code (Opus 5.5) 2026-11-29 etter malen i [`.docs/reference/reflection-report-template.md`](reference/reflection-report-template.md). Oppdatert 2026-11-30 med det som har skjedd siden (mergene 29.11, gatetegningene i #112 og Story 2.5), og 2026-12-11 med tall og stikkord for 8.–11.12. Fakta i kapittel 1–3 er hentet fra repoet, og kilden står i parentes. Kapittel 4–7 har bare **stikkord og eksempler fra repoet** og **spørsmål dere svarer på med egne ord**. Meningene og refleksjonene der skal være gruppens egne, og 7.4 er tom med vilje.
 >
 > **Før innlevering:** sjekk at emnet tillater KI-hjelp til utkastet. Skriv i så fall åpent i 5.2 at utkastet er laget med Claude Code. Fjern denne boksen og alle `TODO`-merker. Tall som endrer seg (tester, PR-er, commits) skal oppdateres på innleveringsdagen.
 
@@ -43,17 +43,17 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 **Samarbeid og verktøy:**
 
 - **Git og GitHub:** én story ga én branch og én PR, og PR-en ble reviewet av det andre medlemmet før merge.
-  - Per 2026-11-30 er 54 PR-er merget og 6 åpne. Det er opprettet 66 issues, og 44 av dem er lukket.
+  - Per 2026-12-11 er 81 PR-er merget og 3 åpne. Det er opprettet 95 issues, og 71 av dem er lukket.
   - Åpne punkter ble ført som GitHub-issues via `gh`, etter krav fra faglærer (`8fb9603`).
   - Parallelle økter jobbet i egne git-worktrees, så de ikke kom i veien for hverandre.
-- **GitHub Actions:** kjører lint, tester og build på hver PR (#25). E2e kommer med Story 4.2 (#95).
+- **GitHub Actions:** kjører lint, tester og build på hver PR (#25), og e2e-testene fra Story 4.2 (#95). Fra 10.12 publiseres `main` også til GitHub Pages (#153).
 - `TODO`: Teams eller andre kanaler. Hvordan fungerte kommunikasjonen? (Avtalen om #11 ble for eksempel gjort muntlig og skrevet ned i issuet etterpå.)
 
 **KI i prosessen:**
 
 - **Hva KI gjorde:** Claude Code skrev planleggingsdokumenter, kode, tester og reviews i BMAD-arbeidsflyten.
 - **Hva gruppen bestemte:** krav, systemvalg, prioritering, godkjenning og merge (addendum til briefen, «roles»).
-- **Sesjonslogger:** hver økt ble logget med `sesjonslogg`-skillen i `.logs/<bruker>/`, med oppgave, plan, resultat og åpne punkter. Per 2026-11-30 finnes det 94 sesjonslogger på `main`.
+- **Sesjonslogger:** hver økt ble logget med `sesjonslogg`-skillen i `.logs/<bruker>/`, med oppgave, plan, resultat og åpne punkter. Per 2026-12-11 finnes det 132 sesjonslogger på `main`.
 - **Regler for KI:** `CLAUDE.md` setter reglene. KI-en skal ikke dikte opp historikk, ikke påstå at noe er testet uten å ha kjørt testen, og skal få eksplisitt «ja» før den skriver filer, committer, pusher eller oppretter issues.
 
 ### 2.3 Teknologi og verktøy
@@ -110,6 +110,11 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
   - **Siste uke planlagt på nytt** 6. desember med `bmad-brainstorming` (#140) og `bmad-correct-course` (#147, `sprint-change-proposal-2026-12-07.md`). Decisions R–U: 30 dager beholdes som et dokumentert avvik fra Decision J; autosave (6.1) først, deretter Work batch 1; to faktasjekk-agenter med review-tabell; rangtitler. Det er fire review-stopp, og «godkjent med endringer» er bindende (logg 910).
   - **Sikkerhetspunkt:** taggen `v0.9-pre-extension` (Thomas sin anbefaling, logg 910).
   - **Startet i siste uke:** 6.1 autosave (#150), 5.1 Work-reglene (Thomas, spec #143 og kode #146), 5.2 spørsmål for København og Paris, og Pages-workflowen (#153).
+- **Tillegg 11. desember (stikkord, tall oppdateres ved innlevering):**
+  - **Release `v1.0-core`:** release-PR #169 med sjekkliste og prøveintegrasjon. 10.12 ble #159, #152, #153, #150 og #169 merget i fast rekkefølge, med grønn CI etter hver. Mobiltesten ble først simulert i Chrome, så gjort på en ekte iPhone (Vivaldi, WebKit): 8 av 8 steg OK. Android er ikke testet. Taggen ble satt på `6f904c9` etter go fra Thomas på #140 (logg 906, `release-v1.0-core.md`). Thomas sin manuelle sjekk i Chrome på Mac er ført i #170.
+  - **Bufferen byttet 10.12:** lydeffektene og postkortet ut, Work batch 2 og kartet (#160) inn som valgfri buffer. Thomas svarte først nei, og endret til ja etter en samtale med Christian. D3 ble endret etter forslag fra Claude: sight-spørsmålene gjenbruker polaroidene, så det trengs 12 nye tegninger i stedet for 20 (logg 906, PRD §9.2).
+  - **Work i `main`:** 5.1 (#146) og 5.3 (#168) merget 10.12, og 5.2 batch 1 (#161: København, Paris, Tokyo, London) 11.12. `sprint-status.yaml` er oppdatert (`db56de8`).
+  - **Åpent 11.12:** batch 2 (#181: Roma, Istanbul, New York, Sydney, 60 spørsmål og 12 tegninger) venter på review og skal merges innen 12.12. Batch 2 har ingen egen spec; avviket er dokumentert i #171. Kartet (#160) er ikke merget.
 - `TODO`: status ved innlevering, inkludert om S4 (utvidelsen) ble gjennomført.
 
 ---
@@ -151,6 +156,9 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 - **I samme review:** et åpent skift i en by uten spørsmål kunne låse reisen (`shiftOpen`), slik at ingen handling var lov og reisen aldri sluttet. Funnet av to av tre review-linser hver for seg.
 - **Løsning:** lagringen ble rettet i #150 (`2e14eb9`, 11 nye tester). Låsen ble lagt inn som bindende endring i reviewen av #146, for Thomas å rette.
 - **KI sin rolle:** feilen i lagringen ble funnet fordi PR-ene ble testet sammen i et midlertidig worktree (802 tester), ikke hver for seg. `TODO`: refleksjon.
+- **Samme mønster igjen (10.–11. desember):**
+  - #161 var grønn alene, men feilet kombinert med `main` etter #146 og #168: 2 feil i `tsc -b` og 3 e2e-tester. Thomas fant det med en lokal merge og ba om endringer (review på #161). Testdataene og e2e-testene ble rettet (`d2e2f92`), og PR-en ble godkjent 11.12.
+  - #168 pekte fortsatt mot 5.1-grenen, ikke `main`, og hadde konflikt med 6.1 og #100. Thomas fikk derfor ikke merget den. Konfliktene ble løst ved å beholde begge sider, med 868 enhetstester og 63 e2e grønne (logg 906).
 
 ### 3.2 Samarbeidsutfordringer
 
@@ -187,6 +195,13 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
   - **Christian valgte annerledes enn Claude:** to subagenter var uenige om hvordan quiz-juksing skulle hindres. Claude anbefalte å levere alle fem svarene samlet. Christian valgte ett svar om gangen, fordi det følger FR-15 uten å tolke kravet. Christian valgte også inkrementell modus i `bmad-correct-course`, og Tokyo i stedet for Roma.
   - **Navn:** Claude rådet imot rangtittelen «Backpacker», fordi spillet ikke skal bruke navnet på et annet spill (PRD §1.1), og imot «Traveller», som er standardnavnet på spilleren.
   - **Begrensninger i verktøyet:** tillatelsessystemet i Claude Code stoppet merge av #140 og postingen av reviewen av #146. Christian merget #140 selv, og poster reviewen av #146 selv.
+- **Siste uke, 9.–11. desember:**
+  - **Review av 5.3:** 5 testhull ble lagt til, og 14 funn ble avvist, 9 av dem som feil (logg 909). Christian satte grensen for «A good day's work.» til 3 av 5 riktige; Claude hadde foreslått 1 av 5.
+  - **Quiztegningene (#157):** Christian avviste Claudes egne utkast, og hver tegning fikk deretter sin egen subagent. Hovedøkten sendte tegninger tilbake i flere runder, og fremgangsmåten ble lagret i `QUIZ-PICTURES.md` (logg 901–904).
+  - **Feil fra Claude som ble rettet:** fire alt-tekster røpet svaret og ble skrevet om før Christian så dem; den første e2e-testen for quizbildet antok feil at q02 ikke hadde bilde (testen ble rettet, ikke koden); Claude tolket et «ok» som godkjenning før Christian hadde sett bildene, og korrigerte det; Claude påsto at Paris og Tokyo gjensto, men de var ferdige (logg 901, 906).
+  - **Godkjenning uten egen testkjøring:** re-checken av #146 bygde på grønn CI og Thomas sin kjøring, og det står åpent i reviewen (logg 908).
+  - **Faktasjekken i batch 2:** to uavhengige subagenter i 3–4 runder og en egen kildesjekk uten Wikipedia; Christian godkjente alle radene (#181). Sjekken fant også upresise fakta i eksisterende `sights.json` (#172).
+  - **Driftsfeil:** subagenter stoppet på nettverksfeil (ENOTFOUND) og ble gjenopptatt uten at arbeid gikk tapt (logg 901, 902).
 - **Review-funn som ikke holdt (8. desember):** en review-linse påsto at #146 manglet radene for FR-15 og FR-16 i `fr-test-map.md`. Radene fantes; linsen hadde bare fått kodediffen.
 
 `TODO`: velg 2–3 av disse som de viktigste, og skriv hva *dere* lærte av dem.
@@ -202,7 +217,7 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 **Effektivitet og produktivitet:**
 
 - **Eksempler fra repoet:**
-  - 501 commits på `main`, 54 merget PR-er og 571 enhetstester på 2.5-grenen etter merge av `main` (per 30. november), for to personer på omtrent tre uker med utvikling;
+  - 855 commits på `main`, 81 merget PR-er, 886 enhetstester, 68 e2e-tester og 32 playtest-tester grønne i CI (per 11. desember), for to personer på omtrent fire uker med utvikling;
   - specer, tester og review per story;
   - faktasjekk av innholdet med websøk.
 - **Spørsmål:** Hvilke oppgaver gikk raskest? Hvor sparte dere ikke tid, for eksempel fordi dere måtte sjekke review-funn eller løse merge-konflikter?
@@ -222,7 +237,7 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 
 ### 4.2 Begrensninger og ulemper
 
-**Kvalitet og pålitelighet:** se 3.3. Omtrent halvparten av review-funnene ble avvist i flere runder. Også i siste uke var minst ett funn feil, fordi linsen bare så en del av endringen (8. desember).
+**Kvalitet og pålitelighet:** se 3.3. Omtrent halvparten av review-funnene ble avvist i flere runder. Også i siste uke var minst ett funn feil, fordi linsen bare så en del av endringen (8. desember). I reviewen av 5.3 ble 14 funn avvist og 5 testhull tatt (logg 909).
 
 - **Spørsmål:** Hva betyr det for hvor mye dere kan stole på KI som reviewer?
 
