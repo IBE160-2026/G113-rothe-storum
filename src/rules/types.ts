@@ -155,11 +155,41 @@ export interface Question {
   topic?: string;
   /** Set on the 2 questions about the destination's sights (FR-16). Ignored by the rules. */
   sightId?: string;
+  /**
+   * The id of one of the sequence's `pictures`, shown with the question
+   * (Story 5.2, D1). Never on a sight question, which shows its sight's own
+   * polaroid. Ignored by the rules.
+   */
+  picture?: string;
+}
+
+/**
+ * One of the 3 quiz drawings of a destination (Story 5.2, D1 and D3), credited
+ * like a sight's image.
+ */
+export interface QuizPicture {
+  /** Lowercase kebab id, unique in the sequence, e.g. `deer`. */
+  id: string;
+  /**
+   * `assets/quiz/{destId}-{id}.svg`, relative to the site root. Load it
+   * through `<img>`, never inline it (as `Sight.image`).
+   */
+  image: string;
+  /** Short alt text, at most 120 characters. */
+  imageAlt: string;
+  /** The reference photo's source page URL (NFR-8). */
+  source: string;
+  /** `Claude (AI), after a photo by …`. */
+  author: string;
+  /** The drawing's licence, e.g. "CC BY-SA 4.0". */
+  licence: string;
 }
 
 /** A destination's fixed, ordered list of 15 questions (FR-16, Decision O). */
 export interface QuestionSequence {
   destId: PlaceId;
+  /** Exactly 3, each shown by at least one question (Story 5.2, D1). */
+  pictures: QuizPicture[];
   questions: Question[];
 }
 
@@ -433,6 +463,11 @@ export interface QuestionView {
   options: [string, string, string, string];
   topic: string | null;
   sightId: string | null;
+  /**
+   * The picture shown with the question: the quiz drawing it names, or for a
+   * sight question its sight's polaroid. `null` when it has neither (D1).
+   */
+  picture: { image: string; imageAlt: string } | null;
   /** 1-based position in the shift. */
   number: number;
 }

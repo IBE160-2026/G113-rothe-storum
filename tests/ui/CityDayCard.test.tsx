@@ -114,7 +114,11 @@ const tokyoSequence = sequenceFor("tokyo", ["tokyo-senso-ji", "tokyo-skytree"]);
 const workContent: Content = {
   ...content,
   questions: [
-    { destId: "tokyo", questions: tokyoSequence.questions as Question[] },
+    {
+      destId: "tokyo",
+      pictures: tokyoSequence.pictures,
+      questions: tokyoSequence.questions as Question[],
+    },
   ],
 };
 

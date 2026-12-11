@@ -114,8 +114,15 @@ describe("Story 2.4 in the app / UJ-1 steps 4–5", () => {
         name: copy.status.stripLabel(1, 5, ["Copenhagen"]),
       }),
     ).toBeInTheDocument();
+    // Story 5.2: Copenhagen has real work, so after a city day there the
+    // card is the work variant (Story 5.3), with another city day as its
+    // second action.
+    const card = screen.getByRole("region", { name: copy.work.title });
     expect(
-      screen.getByText(copy.map.card.hintRepeat("Copenhagen")),
+      within(card).getByRole("button", { name: copy.work.start }),
+    ).toBeInTheDocument();
+    expect(
+      within(card).getByRole("button", { name: copy.work.planAnother(90) }),
     ).toBeInTheDocument();
   });
 
@@ -260,16 +267,15 @@ describe("Story 2.4 in the app / UJ-1 steps 4–5", () => {
       await busAndPassThrough(i % 2 === 0 ? "Paris" : "Copenhagen");
     }
     expect(screen.getByText(copy.status.day(29, 30))).toBeInTheDocument();
-    const planDay = () =>
-      fireEvent.click(
-        within(
-          screen.getByRole("region", {
-            name: copy.map.card.title("Paris", 80),
-          }),
-        ).getByRole("button", { name: copy.map.card.planDay }),
-      );
-
-    planDay();
+    // The first city day in Paris is on the core card; the second is on the
+    // work variant, since Paris has real work (Story 5.2, 5.3).
+    fireEvent.click(
+      within(
+        screen.getByRole("region", {
+          name: copy.map.card.title("Paris", 80),
+        }),
+      ).getByRole("button", { name: copy.map.card.planDay }),
+    );
     fireEvent.click(
       await screen.findByRole("button", { name: copy.cityDay.endDay(80) }),
     );
@@ -277,7 +283,12 @@ describe("Story 2.4 in the app / UJ-1 steps 4–5", () => {
       screen.getByRole("button", { name: copy.dayComplete.backToMap }),
     );
     await screen.findByRole("heading", { level: 1, name: copy.map.heading });
-    planDay();
+    fireEvent.click(
+      within(screen.getByRole("region", { name: copy.work.title })).getByRole(
+        "button",
+        { name: copy.work.planAnother(80) },
+      ),
+    );
     fireEvent.click(
       await screen.findByRole("button", { name: copy.cityDay.endDay(80) }),
     );

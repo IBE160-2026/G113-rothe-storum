@@ -1,0 +1,206 @@
+{
+  "destId": "tokyo",
+  "pictures": [
+    {
+      "id": "onigiri",
+      "image": "assets/quiz/tokyo-onigiri.svg",
+      "imageAlt": "Line drawing of two triangular white snacks, each half-wrapped in a dark strip, on a tray.",
+      "source": "https://commons.wikimedia.org/wiki/File:Onigiri_002.jpg",
+      "author": "Claude (AI), after a photo by Ocdp",
+      "licence": "CC0 1.0 (AI-generated; any rights waived by the Worldbound team)"
+    },
+    {
+      "id": "tanuki",
+      "image": "assets/quiz/tokyo-tanuki.svg",
+      "imageAlt": "Line drawing of a young, fluffy animal with a dark eye mask, sniffing the grass.",
+      "source": "https://commons.wikimedia.org/wiki/File:Nyctereutes_procyonoides_viverrinus_-_juvenile_-_Miyajima,_Japan_-_20071002-03.jpg",
+      "author": "Claude (AI), after a photo by Micha L. Rieser",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "shinkansen",
+      "image": "assets/quiz/tokyo-shinkansen.svg",
+      "imageAlt": "Line drawing of a high-speed train with a rounded, bullet-shaped nose on a raised track.",
+      "source": "https://commons.wikimedia.org/wiki/File:Shinkansen_Zero_0%E7%B3%BB%E6%96%B0%E5%B9%B9%E7%B7%9A_(2144737199).jpg",
+      "author": "Claude (AI), after a photo by Yamaguchi Yoshiaki",
+      "licence": "CC BY-SA 4.0"
+    }
+  ],
+  "questions": [
+    {
+      "id": "tokyo-q01",
+      "prompt": "What is Japanese onigiri?",
+      "options": [
+        "A rice ball, often wrapped in seaweed",
+        "A grilled chicken skewer",
+        "A noodle soup",
+        "A sweet bean cake"
+      ],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Onigiri",
+      "explanation": "Onigiri is a ball or triangle of rice, often wrapped in nori seaweed, with a filling such as salmon.",
+      "topic": "food",
+      "picture": "onigiri"
+    },
+    {
+      "id": "tokyo-q02",
+      "prompt": "What is the large gate at the entrance to Senso-ji called?",
+      "options": [
+        "The Dragon Gate",
+        "The Moon Gate",
+        "The Thunder Gate",
+        "The Lotus Gate"
+      ],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Sens%C5%8D-ji",
+      "explanation": "Visitors to Senso-ji enter through the Kaminarimon, or Thunder Gate, with its huge red lantern.",
+      "topic": "sight",
+      "sightId": "tokyo-senso-ji"
+    },
+    {
+      "id": "tokyo-q03",
+      "prompt": "What was Tokyo called before 1868?",
+      "options": ["Edo", "Kyoto", "Nara", "Osaka"],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Edo",
+      "explanation": "The city was called Edo until 1868, when it was renamed Tokyo, 'eastern capital'.",
+      "topic": "history"
+    },
+    {
+      "id": "tokyo-q04",
+      "prompt": "Which wild animal lives in the Imperial Palace grounds in central Tokyo?",
+      "options": [
+        "The snow monkey",
+        "The brown bear",
+        "The Japanese serow",
+        "The raccoon dog"
+      ],
+      "correct": 3,
+      "source": "https://www.kahaku.go.jp/albums/abm.php?d=1240&f=abm00000827.pdf&n=BNMNS_A340201.pdf",
+      "explanation": "Raccoon dogs, tanuki in Japanese, live in the Imperial Palace grounds, where researchers have studied what they eat.",
+      "topic": "animal",
+      "picture": "tanuki"
+    },
+    {
+      "id": "tokyo-q05",
+      "prompt": "What is real wasabi made from?",
+      "options": [
+        "Fermented soybeans",
+        "The grated root of a plant",
+        "Dried seaweed",
+        "Pickled plums"
+      ],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Wasabi",
+      "explanation": "Real wasabi is the grated rhizome, a root-like stem, of the wasabi plant. Outside Japan, the green paste served as wasabi is often made mainly from horseradish.",
+      "topic": "food"
+    },
+    {
+      "id": "tokyo-q06",
+      "prompt": "How tall is Tokyo Skytree?",
+      "options": ["333 metres", "452 metres", "634 metres", "828 metres"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Tokyo_Skytree",
+      "explanation": "Tokyo Skytree is 634 metres tall and opened in 2012. It is the world's tallest tower.",
+      "topic": "sight",
+      "sightId": "tokyo-skytree"
+    },
+    {
+      "id": "tokyo-q07",
+      "prompt": "In which year did the first shinkansen (bullet train) line, between Tokyo and Osaka, open?",
+      "options": ["1959", "1964", "1972", "1988"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/T%C5%8Dkaid%C5%8D_Shinkansen",
+      "explanation": "The Tokaido Shinkansen between Tokyo and Osaka opened on 1 October 1964, in time for the Tokyo Olympics.",
+      "topic": "history",
+      "picture": "shinkansen"
+    },
+    {
+      "id": "tokyo-q08",
+      "prompt": "Which is Japan's highest mountain, seen from Tokyo on clear days?",
+      "options": ["Mount Kita", "Mount Aso", "Mount Hakkōda", "Mount Fuji"],
+      "correct": 3,
+      "source": "https://en.wikipedia.org/wiki/Mount_Fuji",
+      "explanation": "Mount Fuji, 3,776 metres, is Japan's highest mountain. On clear days it can be seen from Tokyo, about 100 km away.",
+      "topic": "geography"
+    },
+    {
+      "id": "tokyo-q09",
+      "prompt": "Tokyo's Toyosu Market, which took over from Tsukiji in 2018, is famous for selling what?",
+      "options": ["Flowers", "Tea leaves", "Fish and seafood", "Silk"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Toyosu_Market",
+      "explanation": "Toyosu Market opened in October 2018 and took over Tsukiji's wholesale fish market. It is known for its tuna auctions.",
+      "topic": "food"
+    },
+    {
+      "id": "tokyo-q10",
+      "prompt": "Before 1868, Edo Castle stood where Tokyo's Imperial Palace is today. Who had their seat there?",
+      "options": [
+        "The Emperor of Japan",
+        "The Prime Minister of Japan",
+        "Dutch traders",
+        "The Tokugawa shoguns"
+      ],
+      "correct": 3,
+      "source": "https://sankan.kunaicho.go.jp/multilingual/lang/en/koukyo/index.html",
+      "explanation": "Edo Castle was the seat of the Tokugawa shoguns. In 1868 it became the Imperial Palace, where the Emperor of Japan lives today.",
+      "topic": "history"
+    },
+    {
+      "id": "tokyo-q11",
+      "prompt": "What does the Japanese greeting konnichiwa mean?",
+      "options": ["Thank you", "Hello", "Goodbye", "Excuse me"],
+      "correct": 1,
+      "source": "https://en.wiktionary.org/wiki/%E4%BB%8A%E6%97%A5%E3%81%AF",
+      "explanation": "Konnichiwa is a daytime greeting meaning 'good day' or 'good afternoon', used like 'hello'.",
+      "topic": "language"
+    },
+    {
+      "id": "tokyo-q12",
+      "prompt": "What is hanami?",
+      "options": [
+        "Viewing the cherry blossoms in spring",
+        "A tea ceremony",
+        "A summer fireworks festival",
+        "A short poem"
+      ],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Hanami",
+      "explanation": "Hanami means 'flower viewing'. In spring, people meet under the cherry trees in parks such as Ueno Park.",
+      "topic": "culture"
+    },
+    {
+      "id": "tokyo-q13",
+      "prompt": "Which gliding animal can be seen at night in the forests of Mount Takao, in western Tokyo?",
+      "options": [
+        "The fruit bat",
+        "The Japanese dormouse",
+        "The flying lemur",
+        "The giant flying squirrel"
+      ],
+      "correct": 3,
+      "source": "https://www.kankyo1.metro.tokyo.lg.jp/naturepark/english/know/park/introduction/toritu/meiji/animals_and_plants.html",
+      "explanation": "The Japanese giant flying squirrel is active at night and glides between the trees on flaps of skin between its legs.",
+      "topic": "animal"
+    },
+    {
+      "id": "tokyo-q14",
+      "prompt": "Which sport holds its big Tokyo tournaments at the Ryōgoku Kokugikan arena?",
+      "options": ["Judo", "Sumo", "Karate", "Baseball"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Ry%C5%8Dgoku_Kokugikan",
+      "explanation": "Ryōgoku Kokugikan hosts all three Tokyo grand sumo tournaments, in January, May and September.",
+      "topic": "sport"
+    },
+    {
+      "id": "tokyo-q15",
+      "prompt": "Which Tokyo station does Guinness World Records name the world's busiest?",
+      "options": ["Shibuya", "Tokyo Station", "Shinjuku", "Ueno"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Shinjuku_Station",
+      "explanation": "Guinness World Records names Shinjuku Station the world's busiest railway station, with millions of passengers a day.",
+      "topic": "culture"
+    }
+  ]
+}

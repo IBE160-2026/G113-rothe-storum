@@ -12,6 +12,7 @@ import type {
   ModeOption,
   Question,
   QuestionSequence,
+  QuizPicture,
   Route,
   Sight,
   WorkValues,
@@ -208,7 +209,6 @@ export const sightsFileSchema = z.strictObject({
 });
 
 // [EXT] A trivia question (FR-15): 4 distinct options, exactly one correct.
-// Story 5.2 adds its fact-check fields here.
 const questionSchema = z
   .strictObject({
     id: placeId,
@@ -219,6 +219,7 @@ const questionSchema = z
     explanation: text.optional(),
     topic: placeId.optional(),
     sightId: placeId.optional(),
+    picture: placeId.optional(),
   })
   .superRefine((question, ctx) => {
     if (!Array.isArray(question.options)) return;
@@ -232,11 +233,31 @@ const questionSchema = z
     }
   }) satisfies z.ZodType<Question>;
 
+/** Quiz drawings per question file (Story 5.2, D1 and D3). */
+export const PICTURES_PER_SEQUENCE = 3;
+
+// One quiz drawing, credited like a sight (Story 5.2, D1). Its image path is
+// checked against the destId in sequenceSchema.
+const quizPictureSchema = z.strictObject({
+  id: placeId,
+  image: z.string(),
+  imageAlt: text.max(120, "must be at most 120 characters"),
+  source: z.url({ message: "must be a URL (the reference photo, NFR-8)" }),
+  author: text,
+  licence: text,
+}) satisfies z.ZodType<QuizPicture>;
+
 // The ids are `{destId}-q01` … `{destId}-q15` in order, so the fixed order is
 // visible in the file and a moved question is caught.
 const sequenceSchema = z
   .strictObject({
     destId: placeId,
+    pictures: z
+      .array(quizPictureSchema)
+      .length(
+        PICTURES_PER_SEQUENCE,
+        `must have exactly ${PICTURES_PER_SEQUENCE} pictures`,
+      ),
     questions: z
       .array(questionSchema)
       .length(
@@ -266,7 +287,68 @@ const sequenceSchema = z
         message: `has ${sightQuestions} sight questions (needs exactly ${SIGHT_QUESTIONS})`,
       });
     }
+    checkPictures(sequence, ctx);
   }) satisfies z.ZodType<QuestionSequence>;
+
+/**
+ * D1: each picture has its own id and the path `assets/quiz/{destId}-{id}.svg`,
+ * each question's `picture` names one of them, a sight question has none (it
+ * shows its sight's polaroid), and every picture is shown by some question.
+ */
+function checkPictures(
+  sequence: { destId: string; pictures: QuizPicture[]; questions: Question[] },
+  ctx: z.RefinementCtx,
+): void {
+  if (!Array.isArray(sequence.pictures)) return;
+  const ids = new Set<string>();
+  sequence.pictures.forEach((p, i) => {
+    if (ids.has(p.id)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["pictures", i, "id"],
+        message: `duplicate picture id "${p.id}"`,
+      });
+    }
+    ids.add(p.id);
+    const image = `assets/quiz/${sequence.destId}-${p.id}.svg`;
+    if (p.image !== image) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["pictures", i, "image"],
+        message: `must be "${image}"`,
+      });
+    }
+  });
+  if (!Array.isArray(sequence.questions)) return;
+  const used = new Set<string>();
+  sequence.questions.forEach((q, i) => {
+    if (q.picture === undefined) return;
+    used.add(q.picture);
+    const at = ["questions", i, "picture"];
+    if (q.sightId !== undefined) {
+      ctx.addIssue({
+        code: "custom",
+        path: at,
+        message: "must be left out on a sight question (it shows the sight)",
+      });
+    } else if (!ids.has(q.picture)) {
+      ctx.addIssue({
+        code: "custom",
+        path: at,
+        message: `"${q.picture}" is not one of the file's pictures`,
+      });
+    }
+  });
+  sequence.pictures.forEach((p, i) => {
+    if (!used.has(p.id)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["pictures", i, "id"],
+        message: `"${p.id}" is not shown by any question`,
+      });
+    }
+  });
+}
 
 // One file per destination, content/questions/<destId>.json (spine, Content
 // files), keyed here by the file name. A missing folder entry means no work

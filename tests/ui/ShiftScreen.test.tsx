@@ -6,6 +6,7 @@
 // i % 4; question 4 (index 3) is about Senso-ji, which is in the album.
 import { act, fireEvent, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import sightsJson from "../../content/sights.json";
 import { copy } from "../../src/ui/copy";
 import {
   answer,
@@ -301,6 +302,57 @@ describe("FR-15 FR-16 the sight question (You saw this in your album)", () => {
     expect(
       screen.getByRole("button", { name: copy.work.sawInAlbum }),
     ).toHaveFocus();
+  });
+});
+
+// #179 (spec 5.2 decision B): the card shows `QuestionView.picture` with the
+// question, before the answer. TEST questions 1–3 name a quiz drawing,
+// question 4 is about Senso-ji and question 5 has no picture.
+describe("FR-15 the question's picture (spec 5.2 D1, decision B; #179)", () => {
+  const card = () =>
+    screen.getByRole("heading", { level: 1 }).closest("section") as HTMLElement;
+
+  it("shows the quiz drawing, the sight's polaroid, or no picture", async () => {
+    const sensoJi = sightsJson.sights.find((s) => s.id === "tokyo-senso-ji");
+    if (sensoJi === undefined) throw new Error("tokyo-senso-ji is missing");
+    await startTheShift();
+
+    // Question 1: the quiz drawing, on the card before any answer.
+    const drawing = within(card()).getByRole("img", {
+      name: "Line drawing of a test food.",
+    });
+    expect(drawing).toHaveAttribute("src", "/assets/quiz/tokyo-food.svg");
+    expect(
+      screen.getByRole("button", { name: optionName(0) }),
+    ).not.toHaveAttribute("aria-disabled");
+    // It stays while the feedback is shown.
+    answer(right(0));
+    expect(
+      within(card()).getByRole("img", { name: "Line drawing of a test food." }),
+    ).toBeInTheDocument();
+    next();
+    expect(
+      within(card()).getByRole("img", {
+        name: "Line drawing of a test animal.",
+      }),
+    ).toHaveAttribute("src", "/assets/quiz/tokyo-animal.svg");
+    for (const i of [1, 2]) {
+      answer(right(i));
+      next();
+    }
+
+    // Question 4, a sight question: the sight's own polaroid and alt text.
+    expect(
+      within(card()).getByRole("img", { name: sensoJi.imageAlt }),
+    ).toHaveAttribute("src", `/${sensoJi.image}`);
+    answer(right(3));
+    next();
+
+    // Question 5: no picture at all.
+    expect(
+      screen.getByRole("heading", { level: 1, name: /Test question 5/ }),
+    ).toBeInTheDocument();
+    expect(within(card()).queryByRole("img")).toBeNull();
   });
 });
 

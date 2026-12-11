@@ -13,6 +13,10 @@
 //   earnings pill shows the money earned since the start, from the state.
 // - "You saw this in your album" (a question about a sight in the album)
 //   opens that Polaroid sheet and returns to the question.
+// - The question's picture (`QuestionView.picture`: the quiz drawing, or the
+//   sight's polaroid for a sight question) sits on the card under the
+//   question, before the answer (spec 5.2, decision B; #179). Loaded through
+//   <img> with its `imageAlt`, never inlined.
 // - Back and Esc do nothing here (App keeps the history entry).
 import { useEffect, useRef, useState } from "react";
 import { useContent } from "../../app/content";
@@ -138,6 +142,15 @@ export function ShiftScreen({ run, onNext, onFinish }: Props) {
           >
             {current.prompt}
           </h1>
+          {current.picture && (
+            <img
+              className={styles.picture}
+              src={`${import.meta.env.BASE_URL}${current.picture.image}`}
+              alt={current.picture.imageAlt}
+              width={800}
+              height={600}
+            />
+          )}
         </section>
 
         <ul className={styles.answers}>
