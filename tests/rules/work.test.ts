@@ -81,10 +81,15 @@ describe("FR-15 work a shift", () => {
   it("offers work only in the cities with a reviewed question file (Decision O, Story 5.2)", () => {
     const content = loadContent();
     const withWork = new Set(content.questions.map((s) => s.destId));
+    // Batch 1 and batch 2 (Story 5.2): all eight cities have a reviewed file.
     expect([...withWork].sort()).toEqual([
       "copenhagen",
+      "istanbul",
       "london",
+      "new-york",
       "paris",
+      "rome",
+      "sydney",
       "tokyo",
     ]);
     for (const d of content.destinations) {

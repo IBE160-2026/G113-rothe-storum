@@ -50,12 +50,16 @@ type Q = Record<string, unknown>;
 const q = (s: Sequence, i: number) => s.questions[i] as unknown as Q;
 
 describe("FR-16 Decision O question files in content", () => {
-  it("ships the four batch 1 cities' question files and the work values (Story 5.2)", () => {
+  it("ships the eight cities' question files, batch 1 and 2, and the work values (Story 5.2)", () => {
     const content = loadContent();
     expect(content.questions.map((s) => s.destId)).toEqual([
       "copenhagen",
+      "istanbul",
       "london",
+      "new-york",
       "paris",
+      "rome",
+      "sydney",
       "tokyo",
     ]);
     expect(content.config.work).toEqual(WORK);
@@ -294,7 +298,7 @@ describe("Story 5.2 the shipped question files", () => {
     expect(new Set(files)).toEqual(
       new Set(pictures.map((p) => p.image.replace("assets/quiz/", ""))),
     );
-    expect(files).toHaveLength(12);
+    expect(files).toHaveLength(24);
   });
 
   it("NFR-7 has 4:3 themed SVG line drawings with no text, script or remote reference", () => {
@@ -326,14 +330,24 @@ describe("Story 5.2 the shipped question files", () => {
         new URL(`quiz-${name}.py`, DRAWINGS_DIR),
         "utf8",
       );
-      const credit =
-        script.split("\n").find((line) => line.startsWith("#")) ?? "";
-      expect(credit, name).toMatch(/^# Reference photo: File:/);
-      expect(credit, name).toContain(p.source);
-      expect(p.author, name).toMatch(/^Claude \(AI\), after a photo by /);
-      expect(credit, name).toContain(
-        ` by ${p.author.replace("Claude (AI), after a photo by ", "")} (`,
+      // One credit line per reference photo; the first is the source.
+      const credits = script
+        .split("\n")
+        .filter((line) => line.startsWith("# Reference photo: File:"));
+      expect(credits.length, name).toBeGreaterThan(0);
+      expect(credits[0], name).toContain(p.source);
+      const by = /^Claude \(AI\), after (?:a photo|photos) by (.+)$/.exec(
+        p.author,
       );
+      expect(by, name).not.toBeNull();
+      const photographers = by?.[1].split(" and ") ?? [];
+      expect(photographers, name).toHaveLength(credits.length);
+      for (const who of photographers) {
+        expect(
+          credits.some((line) => line.includes(` by ${who} (`)),
+          `${name}: ${who}`,
+        ).toBe(true);
+      }
       expect(p.imageAlt.startsWith("Line drawing of "), name).toBe(true);
     }
   });

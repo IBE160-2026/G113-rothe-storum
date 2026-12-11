@@ -180,11 +180,11 @@ test.describe("Story 4.2 whole journeys", () => {
     await start(page, "Jonas");
     await travel(page, "New York", "Plane", 350);
     await cityDay(page, "New York", 110);
-    // Two more city days there: no new stamp (repeat visit).
+    // Two more city days there: no new stamp (repeat visit). New York has
+    // work since Story 5.2 batch 2, so they are planned from the work card.
     for (let i = 0; i < 2; i++) {
       await page
-        .getByRole("region", { name: "City day in New York — €110" })
-        .getByRole("button", { name: "Plan the day" })
+        .getByRole("button", { name: "Plan another day · €110" })
         .click();
       await expect(
         page.getByRole("heading", { level: 1, name: "Back in New York" }),
@@ -205,8 +205,10 @@ test.describe("Story 4.2 whole journeys", () => {
     await travel(page, "London", "Train", 90);
     await cityDay(page, "London", 100);
     await travel(page, "Rome", "Plane", 140);
-    // The last city day in Rome; back on the Map, Call home opens by itself,
-    // once for this stay (FR-12, Story 3.2). "Not now" keeps him in Rome.
+    // The last city day in Rome. Rome has work since Story 5.2 batch 2, so a
+    // shift could pay his way out: Call home is offered but the Map does not
+    // open it by itself (Decision P). Its auto-open is covered in
+    // tests/ui/CallHome.test.tsx.
     await (
       await arrived(page, "Rome")
     )
@@ -214,13 +216,10 @@ test.describe("Story 4.2 whole journeys", () => {
       .click();
     await page.getByRole("button", { name: "End the day — €70" }).click();
     await page.getByRole("button", { name: "Back to the map" }).click();
-    const autoCall = page.getByRole("dialog", { name: "Call home" });
-    await expect(autoCall).toBeVisible();
-    await expect(
-      autoCall.getByText("Calling home ends your journey without the goal."),
-    ).toBeVisible();
-    await autoCall.getByRole("button", { name: "Not now" }).click();
     await expect(page.getByRole("dialog")).toHaveCount(0);
+    await expect(
+      page.getByRole("button", { name: "Start a shift" }),
+    ).toBeVisible();
 
     await expectStatus(page, 11, "€20");
     // Every route out of Rome is unaffordable (FR-9), home included: short
@@ -248,16 +247,15 @@ test.describe("Story 4.2 whole journeys", () => {
       await expect(page.getByRole("dialog")).toHaveCount(0);
     }
     // A second city day here is unavailable too, with its reason.
-    const card = page.getByRole("region", { name: "City day in Rome — €70" });
     await expect(
-      card.getByRole("button", { name: "Plan the day" }),
+      page.getByRole("button", { name: "Plan another day · €70" }),
     ).toHaveAttribute("aria-disabled", "true");
     await expect(
-      card.getByText("Not enough for a night here (you have €20)"),
+      page.getByText("Not enough for a night here (you have €20)"),
     ).toBeVisible();
 
-    // Call home from the city-day card (FR-12): confirm it.
-    await card.getByRole("button", { name: "Call home" }).click();
+    // He calls home instead of working, from the work card (FR-12).
+    await page.getByRole("button", { name: "Call home" }).click();
     const call = page.getByRole("dialog", { name: "Call home" });
     await expect(call).toBeVisible();
     await noHorizontalScroll(page);
