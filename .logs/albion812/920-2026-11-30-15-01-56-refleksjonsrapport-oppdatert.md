@@ -44,3 +44,20 @@ Christian spurte hvordan det sto med refleksjonsrapporten, og ba deretter om å 
 
 ### Åpne punkter
 - Ingen nye issues. Punktene i #126 er uendret: KI-hjelp til utkastet, student-ID og dato, tall på innleveringsdagen og format. Kapittel 4–7 og 7.4 skrives av gruppen.
+
+## 2026-12-11 kl. 18:10 — Albion812
+
+### Oppgave
+Christian ba om å rette utkastet etter at batch 2 (#181) ble merget mens forrige oppdatering ble pushet.
+
+### Plan
+- Sjekket merge-tidspunktet med `gh` (16:58 UTC, `9c6fc06`) og sprint-status-commiten `44072bf` (Epic 5 ferdig).
+- Rettet bare linjene som ble feil, og PR-tallene.
+
+### Resultat
+- **`b080066`** på `reflection-report-draft`: 2.4 sier nå at #181 er merget 11.12 og at Epic 5 er ferdig; bare kartet (#160) står som åpent. 82 merget PR-er i 2.2 og 4.1.
+- **`44dd0ea`:** antall åpne PR-er rettet fra 2 til 4. Jeg skrev først 2, men en ny sjekk viste at #182 og #183 var åpnet like før.
+- Begge er pushet til #126. Prettier er grønn.
+
+### Åpne punkter
+Ingen nye. Tallene endrer seg fortsatt og oppdateres på innleveringsdagen (sjekklista i #126).
