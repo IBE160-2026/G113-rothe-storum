@@ -12,7 +12,11 @@ import {
   travel,
 } from "../../src/rules/apply";
 import { evaluateEnd } from "../../src/rules/end";
-import { callHomeStatus, routesFrom } from "../../src/rules/queries";
+import {
+  callHomeStatus,
+  routesFrom,
+  shiftStatus,
+} from "../../src/rules/queries";
 import type {
   Action,
   Content,
@@ -364,6 +368,10 @@ describe("FR-13 FR-11 end rules", () => {
 
 describe("FR-11 FR-12 FR-13 UJ-2 Jonas calls home from Rome (real content)", () => {
   const content = deepFreeze(loadContent());
+  const noWorkInRome: Content = deepFreeze({
+    ...loadContent(),
+    questions: loadContent().questions.filter((q) => q.destId !== "rome"),
+  });
   const fresh = () =>
     started(applyFrozen(null, startJourney({ name: "Jonas" }), content));
   const city = (...sightIds: string[]) => spendCityDay({ sightIds });
@@ -432,6 +440,9 @@ describe("FR-11 FR-12 FR-13 UJ-2 Jonas calls home from Rome (real content)", () 
   });
 
   it("the same situation at 24 days used ends stranded with 4 stamps", () => {
+    // UJ-2 as the PRD tells it has no work in Rome; since Story 5.2 batch 2
+    // Rome has a question file, so the core rule is checked without it.
+    const content = noWorkInRome;
     // 14 more days: buses London → Paris → Rome, then three Rome ↔ Paris
     // round trips by bus, so the last Rome city day leaves €20 at 24 days.
     const bus = (to: string) => travel({ to, mode: "bus" });
@@ -478,6 +489,58 @@ describe("FR-11 FR-12 FR-13 UJ-2 Jonas calls home from Rome (real content)", () 
       ok: false,
       reason: "JOURNEY_ENDED",
     });
+  });
+
+  it("Decision P with work in Rome (batch 2) the same situation at 24 days used goes on", () => {
+    // 14 more days: buses London → Paris → Rome, then three Rome ↔ Paris
+    // round trips by bus, so the last Rome city day leaves €20 at 24 days.
+    const bus = (to: string) => travel({ to, mode: "bus" });
+    const late: Action[] = [
+      travel({ to: "new-york", mode: "plane" }),
+      city(),
+      travel({ to: "paris", mode: "plane" }),
+      city(),
+      bus("london"),
+      city(),
+      bus("paris"),
+      bus("rome"),
+      bus("paris"),
+      bus("rome"),
+      bus("paris"),
+      bus("rome"),
+      bus("paris"),
+      bus("rome"),
+    ];
+    const before = play(fresh(), late, content);
+    expect(before).toMatchObject({
+      position: "rome",
+      money: 90,
+      daysUsed: 23,
+      outcome: null,
+    });
+
+    const end = started(applyFrozen(before, city(), content));
+    expect(end).toMatchObject({
+      position: "rome",
+      money: 20,
+      daysUsed: 24,
+      calledHome: false,
+      outcome: null,
+      failReason: null,
+    });
+    expect(end.stamps.map((s) => s.id)).toEqual([
+      "new-york",
+      "paris",
+      "london",
+      "rome",
+    ]);
+    // €20 buys no route out, but a shift here and now can pay for one.
+    expect(
+      routesFrom(end, content)
+        .flatMap((r) => r.options)
+        .some((o) => o.available),
+    ).toBe(false);
+    expect(shiftStatus(end, content)).toMatchObject({ available: true });
   });
 });
 

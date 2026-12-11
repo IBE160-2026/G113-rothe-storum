@@ -1,0 +1,211 @@
+{
+  "destId": "sydney",
+  "pictures": [
+    {
+      "id": "pavlova",
+      "image": "assets/quiz/sydney-pavlova.svg",
+      "imageAlt": "Line drawing of a round meringue cake topped with cream and strawberries on a plate.",
+      "source": "https://commons.wikimedia.org/wiki/File:Pavlova_garnished_with_cream_and_strawberries.jpg",
+      "author": "Claude (AI), after a photo by brett jordan",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "humpback-whale",
+      "image": "assets/quiz/sydney-humpback-whale.svg",
+      "imageAlt": "Line drawing of a large whale with very long pale flippers swimming under the sea surface.",
+      "source": "https://commons.wikimedia.org/wiki/File:Humpback_Whale_underwater_shot.jpg",
+      "author": "Claude (AI), after a photo by NOAA Photo Library",
+      "licence": "CC0 1.0 (AI-generated; any rights waived by the Worldbound team)"
+    },
+    {
+      "id": "bondi-beach",
+      "image": "assets/quiz/sydney-bondi-beach.svg",
+      "imageAlt": "Line drawing of a long curved sandy beach with surf, a small lifeguard tower and a town on the hill behind.",
+      "source": "https://commons.wikimedia.org/wiki/File:(1)Bondi_Beach_011.jpg",
+      "author": "Claude (AI), after a photo by Sardaka",
+      "licence": "CC BY-SA 4.0"
+    }
+  ],
+  "questions": [
+    {
+      "id": "sydney-q01",
+      "prompt": "Which Danish architect designed the Sydney Opera House?",
+      "options": [
+        "Arne Jacobsen",
+        "Jørn Utzon",
+        "Bjarke Ingels",
+        "Alvar Aalto"
+      ],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Sydney_Opera_House",
+      "explanation": "Danish architect Jørn Utzon designed the Sydney Opera House, which opened in 1973.",
+      "topic": "sight",
+      "sightId": "sydney-opera-house"
+    },
+    {
+      "id": "sydney-q02",
+      "prompt": "Which birds in Sydney have learned to open wheelie bins to find food?",
+      "options": [
+        "Sulphur-crested cockatoos",
+        "Emus",
+        "Pelicans",
+        "Kookaburras"
+      ],
+      "correct": 0,
+      "source": "https://australian.museum/blog/amri-news/contact-tracing-of-cockatoos-reveals-spread-of-foraging-culture/",
+      "explanation": "Sulphur-crested cockatoos in Sydney have learned to flip open the lids of wheelie bins, and other birds copy the trick.",
+      "topic": "animal"
+    },
+    {
+      "id": "sydney-q03",
+      "prompt": "What is the Sydney Harbour Bridge's nickname?",
+      "options": [
+        "The Big Arch",
+        "The Steel Rainbow",
+        "The Coathanger",
+        "The Iron Bow"
+      ],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Sydney_Harbour_Bridge",
+      "explanation": "The Sydney Harbour Bridge opened in 1932. Its arch shape earned it the nickname \"the Coathanger\".",
+      "topic": "sight",
+      "sightId": "sydney-harbour-bridge"
+    },
+    {
+      "id": "sydney-q04",
+      "prompt": "In which year did the First Fleet arrive at Sydney Cove?",
+      "options": ["1688", "1770", "1788", "1851"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/First_Fleet",
+      "explanation": "The First Fleet arrived at Sydney Cove in January 1788 and founded the British colony of New South Wales.",
+      "topic": "history"
+    },
+    {
+      "id": "sydney-q05",
+      "prompt": "Sydney is one of Australia's two largest cities, but which city is the capital of Australia?",
+      "options": ["Melbourne", "Canberra", "Brisbane", "Perth"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Canberra",
+      "explanation": "Canberra, a city planned and built to be the capital, is the capital of Australia.",
+      "topic": "geography"
+    },
+    {
+      "id": "sydney-q06",
+      "prompt": "Which Sydney beach is home to the Icebergs pool?",
+      "options": [
+        "Manly Beach",
+        "Coogee Beach",
+        "Cronulla Beach",
+        "Bondi Beach"
+      ],
+      "correct": 3,
+      "source": "https://en.wikipedia.org/wiki/Bondi_Icebergs_Club",
+      "explanation": "The Bondi Icebergs pool lies at the south end of Bondi Beach.",
+      "topic": "sight",
+      "picture": "bondi-beach"
+    },
+    {
+      "id": "sydney-q07",
+      "prompt": "Which meringue dessert, named after a Russian ballerina, is popular in Australia?",
+      "options": ["Lamington", "Pavlova", "Anzac biscuit", "Vanilla slice"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Pavlova",
+      "explanation": "The pavlova, a meringue dessert, is named after the Russian ballerina Anna Pavlova.",
+      "topic": "food",
+      "picture": "pavlova"
+    },
+    {
+      "id": "sydney-q08",
+      "prompt": "Which dark, salty spread made from yeast extract is an Australian classic?",
+      "options": ["Vegemite", "Nutella", "Golden syrup", "Peanut butter"],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Vegemite",
+      "explanation": "Vegemite is a thick, dark Australian spread made from brewers' yeast extract.",
+      "topic": "food"
+    },
+    {
+      "id": "sydney-q09",
+      "prompt": "Which sport is played in the State of Origin series between New South Wales and Queensland?",
+      "options": [
+        "Rugby league",
+        "Australian rules football",
+        "Cricket",
+        "Rugby union"
+      ],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/State_of_Origin_series",
+      "explanation": "The State of Origin series is a rugby league contest between New South Wales and Queensland.",
+      "topic": "sport"
+    },
+    {
+      "id": "sydney-q10",
+      "prompt": "In which year did Sydney host the Summer Olympic Games?",
+      "options": ["1956", "1992", "2000", "2008"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/2000_Summer_Olympics",
+      "explanation": "Sydney hosted the Summer Olympic Games in 2000.",
+      "topic": "history"
+    },
+    {
+      "id": "sydney-q11",
+      "prompt": "Which mountains west of Sydney are known for a coloured haze thought to come from their eucalyptus trees?",
+      "options": [
+        "The Blue Mountains",
+        "The Snowy Mountains",
+        "The Grampians",
+        "The Flinders Ranges"
+      ],
+      "correct": 0,
+      "source": "https://en.wikipedia.org/wiki/Blue_Mountains_(New_South_Wales)",
+      "explanation": "The haze over the Blue Mountains is thought to come from compounds released into the air by the many eucalyptus trees.",
+      "topic": "geography"
+    },
+    {
+      "id": "sydney-q12",
+      "prompt": "Which harbourside hub on Sydney Cove, close to the Opera House, is the centre of Sydney's ferry network?",
+      "options": [
+        "Darling Harbour",
+        "Barangaroo",
+        "The Rocks",
+        "Circular Quay"
+      ],
+      "correct": 3,
+      "source": "https://en.wikipedia.org/wiki/Circular_Quay",
+      "explanation": "Circular Quay, on Sydney Cove near the Opera House, is the hub of Sydney's ferry network.",
+      "topic": "sight"
+    },
+    {
+      "id": "sydney-q13",
+      "prompt": "Which amusement park, with a giant face at its entrance, sits on Sydney Harbour?",
+      "options": ["Dreamworld", "Luna Park", "Movie World", "Wet'n'Wild"],
+      "correct": 1,
+      "source": "https://en.wikipedia.org/wiki/Luna_Park_Sydney",
+      "explanation": "Luna Park Sydney, with its giant face entrance, opened in 1935 at Milsons Point on the harbour.",
+      "topic": "culture"
+    },
+    {
+      "id": "sydney-q14",
+      "prompt": "Which whales pass Sydney's coast on their yearly migration?",
+      "options": [
+        "Beluga whales",
+        "Narwhals",
+        "Grey whales",
+        "Humpback whales"
+      ],
+      "correct": 3,
+      "source": "https://www.sydney.com/things-to-do/nature-and-parks/whale-watching",
+      "explanation": "Humpback whales pass Sydney's coast each year, from about May to November.",
+      "topic": "animal",
+      "picture": "humpback-whale"
+    },
+    {
+      "id": "sydney-q15",
+      "prompt": "Sydney Harbour is one part of which larger natural harbour?",
+      "options": ["Botany Bay", "Port Phillip", "Port Jackson", "Moreton Bay"],
+      "correct": 2,
+      "source": "https://en.wikipedia.org/wiki/Port_Jackson",
+      "explanation": "Port Jackson includes Sydney Harbour, Middle Harbour and North Harbour, and the whole of it is often just called Sydney Harbour.",
+      "topic": "geography"
+    }
+  ]
+}
