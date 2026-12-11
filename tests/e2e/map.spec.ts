@@ -50,91 +50,109 @@ test("map, route sheet, Esc and browser Back at 375 px", async ({ page }) => {
 // inset shows both names with "stamped" under them, measured in the browser
 // with the real font's widths: no inset text overlaps another text or a
 // marker shape or leaves the inset, and every map text is at least 11 px.
-test("gh-160 #122: Paris and Copenhagen stamped, readable in the inset at 375 × 812", async ({
-  page,
-}) => {
-  await start(page, "Ingrid");
-  await travel(page, "Copenhagen", "Bus", 70);
-  await cityDay(page, "Copenhagen", 90);
-  await travel(page, "Paris", "Bus", 70);
-  await cityDay(page, "Paris", 80);
-
-  const inset = page.locator('[data-inset="europe"]');
-  for (const id of ["paris", "copenhagen"]) {
-    await expect(
-      inset.locator(`[data-inset-place="${id}"] [data-sublabel]`),
-    ).toHaveText("stamped");
-  }
-
-  const problems = await page.evaluate(() => {
-    const out: string[] = [];
-    const svg = document.querySelector<SVGSVGElement>(
-      '[data-testid="world-map"]',
-    );
-    const ctm = svg?.getScreenCTM();
-    if (!svg || !ctm) return ["no map"];
-    type Box = { left: number; right: number; top: number; bottom: number };
-    const hit = (a: Box, b: Box) =>
-      a.left < b.right - 0.01 &&
-      b.left < a.right - 0.01 &&
-      a.top < b.bottom - 0.01 &&
-      b.top < a.bottom - 0.01;
-    // Real rendered width; height from the baseline, 0.75 em above to
-    // 0.25 em below (the font's line box is 1.35 em, taller than its glyphs).
-    const textBox = (t: SVGTextElement): Box => {
-      const r = t.getBoundingClientRect();
-      const em = parseFloat(getComputedStyle(t).fontSize) * ctm.a;
-      const base = ctm.f + Number(t.getAttribute("y")) * ctm.d;
-      return {
-        left: r.left,
-        right: r.right,
-        top: base - 0.75 * em,
-        bottom: base + 0.25 * em,
-      };
-    };
-    for (const t of svg.querySelectorAll("text")) {
-      const px = parseFloat(getComputedStyle(t).fontSize) * ctm.a;
-      if (px < 11) out.push(`${t.textContent} ${px.toFixed(1)} px`);
-    }
-    const inset = svg.querySelector('[data-inset="europe"]');
-    const frame = inset?.querySelector("rect")?.getBoundingClientRect();
-    const texts = [...(inset?.querySelectorAll("text") ?? [])];
-    // The marker shape: the last circle or rect in each inset group (the
-    // current position's first circle is its 20 % halo).
-    const markers = [...svg.querySelectorAll("[data-inset-place]")].map((g) => {
-      const shapes = g.querySelectorAll("circle, rect");
-      return shapes[shapes.length - 1].getBoundingClientRect();
-    });
-    texts.forEach((a, i) => {
-      const box = textBox(a);
-      if (
-        frame &&
-        (box.left < frame.left ||
-          box.right > frame.right ||
-          box.top < frame.top ||
-          box.bottom > frame.bottom)
-      )
-        out.push(`${a.textContent} outside the inset`);
-      for (const b of texts.slice(i + 1))
-        if (hit(box, textBox(b)))
-          out.push(`${a.textContent} × ${b.textContent}`);
-      markers.forEach((m, k) => {
-        if (hit(box, m)) out.push(`${a.textContent} × marker ${k}`);
+// It runs twice: with the platform's font, and with a wide fallback font.
+// "Avenir Next" exists on Apple devices only; Linux (CI) falls back to DejaVu
+// Sans and other systems to their own fonts, so the layout must hold for a
+// wide font too. Verdana (macOS, Windows) has nearly DejaVu Sans' widths.
+const LABEL_FONTS = [
+  { name: "the platform font", family: null },
+  {
+    name: "a wide fallback font",
+    family: 'Verdana, "DejaVu Sans", sans-serif',
+  },
+];
+for (const font of LABEL_FONTS)
+  test(`gh-160 #122: Paris and Copenhagen stamped, readable in the inset at 375 × 812, ${font.name}`, async ({
+    page,
+  }) => {
+    await start(page, "Ingrid");
+    if (font.family)
+      await page.addStyleTag({
+        content: `:root { --font-map-label-family: ${font.family} !important; }`,
       });
-    });
-    return out;
-  });
-  expect(problems).toEqual([]);
+    await travel(page, "Copenhagen", "Bus", 70);
+    await cityDay(page, "Copenhagen", 90);
+    await travel(page, "Paris", "Bus", 70);
+    await cityDay(page, "Paris", 80);
 
-  // Every pointer target's hit circle (the first circle in its group) is at
-  // least 44 px wide as rendered at 375 × 812, measured in the browser.
-  const hitWidths = await page
-    .locator('[data-testid="world-map"] [data-target]')
-    .evaluateAll((groups) =>
-      groups.map(
-        (g) => g.querySelector("circle")!.getBoundingClientRect().width,
-      ),
-    );
-  expect(hitWidths.length).toBeGreaterThan(0);
-  for (const w of hitWidths) expect(w).toBeGreaterThanOrEqual(44);
-});
+    const inset = page.locator('[data-inset="europe"]');
+    for (const id of ["paris", "copenhagen"]) {
+      await expect(
+        inset.locator(`[data-inset-place="${id}"] [data-sublabel]`),
+      ).toHaveText("stamped");
+    }
+
+    const problems = await page.evaluate(() => {
+      const out: string[] = [];
+      const svg = document.querySelector<SVGSVGElement>(
+        '[data-testid="world-map"]',
+      );
+      const ctm = svg?.getScreenCTM();
+      if (!svg || !ctm) return ["no map"];
+      type Box = { left: number; right: number; top: number; bottom: number };
+      const hit = (a: Box, b: Box) =>
+        a.left < b.right - 0.01 &&
+        b.left < a.right - 0.01 &&
+        a.top < b.bottom - 0.01 &&
+        b.top < a.bottom - 0.01;
+      // Real rendered width; height from the baseline, 0.75 em above to
+      // 0.25 em below (the font's line box is 1.35 em, taller than its glyphs).
+      const textBox = (t: SVGTextElement): Box => {
+        const r = t.getBoundingClientRect();
+        const em = parseFloat(getComputedStyle(t).fontSize) * ctm.a;
+        const base = ctm.f + Number(t.getAttribute("y")) * ctm.d;
+        return {
+          left: r.left,
+          right: r.right,
+          top: base - 0.75 * em,
+          bottom: base + 0.25 * em,
+        };
+      };
+      for (const t of svg.querySelectorAll("text")) {
+        const px = parseFloat(getComputedStyle(t).fontSize) * ctm.a;
+        if (px < 11) out.push(`${t.textContent} ${px.toFixed(1)} px`);
+      }
+      const inset = svg.querySelector('[data-inset="europe"]');
+      const frame = inset?.querySelector("rect")?.getBoundingClientRect();
+      const texts = [...(inset?.querySelectorAll("text") ?? [])];
+      // The marker shape: the last circle or rect in each inset group (the
+      // current position's first circle is its 20 % halo).
+      const markers = [...svg.querySelectorAll("[data-inset-place]")].map(
+        (g) => {
+          const shapes = g.querySelectorAll("circle, rect");
+          return shapes[shapes.length - 1].getBoundingClientRect();
+        },
+      );
+      texts.forEach((a, i) => {
+        const box = textBox(a);
+        if (
+          frame &&
+          (box.left < frame.left ||
+            box.right > frame.right ||
+            box.top < frame.top ||
+            box.bottom > frame.bottom)
+        )
+          out.push(`${a.textContent} outside the inset`);
+        for (const b of texts.slice(i + 1))
+          if (hit(box, textBox(b)))
+            out.push(`${a.textContent} × ${b.textContent}`);
+        markers.forEach((m, k) => {
+          if (hit(box, m)) out.push(`${a.textContent} × marker ${k}`);
+        });
+      });
+      return out;
+    });
+    expect(problems).toEqual([]);
+
+    // Every pointer target's hit circle (the first circle in its group) is at
+    // least 44 px wide as rendered at 375 × 812, measured in the browser.
+    const hitWidths = await page
+      .locator('[data-testid="world-map"] [data-target]')
+      .evaluateAll((groups) =>
+        groups.map(
+          (g) => g.querySelector("circle")!.getBoundingClientRect().width,
+        ),
+      );
+    expect(hitWidths.length).toBeGreaterThan(0);
+    for (const w of hitWidths) expect(w).toBeGreaterThanOrEqual(44);
+  });

@@ -52,12 +52,12 @@ export const LABEL_SIZE = 8;
 const LABEL_GAP = 1.2;
 
 /**
- * Europe's source box on the world map (lon −8…32.3, lat 63.5…36.5) and the
+ * Europe's source box on the world map (lon −8…35.2, lat 63.5…36.5) and the
  * inset frame that magnifies it at K units per degree (D1). The inset sits
  * below the source box, over Africa and the Atlantic.
  */
 const K = 75 / 27;
-export const INSET_FRAME = { x: 122, y: 55.5, width: 112, height: 75 } as const;
+export const INSET_FRAME = { x: 122, y: 55.5, width: 120, height: 75 } as const;
 export const EUROPE_BOX = {
   x: 172,
   y: 26.5,

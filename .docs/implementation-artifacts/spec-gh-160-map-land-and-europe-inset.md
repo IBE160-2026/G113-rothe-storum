@@ -36,7 +36,7 @@ context:
 
 ## Decisions (Christian, 2026-12-10, after SVG mockups)
 
-- **D1 (1a):** The inset is a rounded rectangle, about 155 × 104 px at the 335 px map width, placed directly below Europe's source box, over Africa and the Atlantic, at about 3.8 px per degree. The map height does not change. A world label that would fall under the inset (New York) moves above its marker.
+- **D1 (1a):** The inset is a rounded rectangle, about 155 × 104 px at the 335 px map width (about 167 × 104 px from 2026-12-11, see Spec Change Log), placed directly below Europe's source box, over Africa and the Atlantic, at about 3.8 px per degree. The map height does not change. A world label that would fall under the inset (New York) moves above its marker.
 - **D2 (2a):** The inset is always shown, also outside Europe.
 - **D3 (3a):** Region data (bounds, inset frame, label side for each place) is a UI constant in `WorldMap`. It needs no content or schema change, and this deviation from Map Data / NFR-7 is documented.
 - **Known caveats (accepted):** London's label sits close below Bergen's, and the overlap test guards it. On a 320 px screen, map labels are about 9.5 px (the same as today; 375 px is the DESIGN reference), which is documented as a weak point against NFR-5. A future Cape Town (EXT) would need the inset moved.
@@ -70,7 +70,7 @@ context:
 
 Inset geometry is world-map degree units. `inset(x, y) = frameOrigin + (p − europeOrigin) · k`. The land is drawn in a `<g transform>` with a scaled stroke (`vector-effect: non-scaling-stroke`). Markers and labels are placed at the transformed point with world-unit sizes, so they keep the same on-screen size as on the world map (EXPERIENCE Inset rule).
 
-Golden values from the approved mockups (world units, `VIEW` = 98 21 241 111): inset frame x 122, y 55.5, w 112, h 75, rx 5; inset top-left lon −8, lat 63.5; k = 75 / 27 units per degree. Europe source box on the world map spans lon −8…32.3 and lat 63.5…36.5, with two faint dashed leaders from its bottom corners to the inset's top corners. The "EUROPE" caption sits top-right inside the frame. Label sides: Bergen left, Copenhagen right, London above (with "stamped" under its name, both above the marker), Paris right, Rome left, Istanbul left. Label font is 8 units (≈ 11 px at 335 px), and "stamped" is 7.6. Europe markers on the world map have radius 1.5 and no labels. Natural Earth GeoJSON: `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_{110m,50m}_land.geojson`. Download it outside the repo; it is never committed.
+Golden values from the approved mockups (world units, `VIEW` = 98 21 241 111): inset frame x 122, y 55.5, w 112 (120 from 2026-12-11, see Spec Change Log), h 75, rx 5; inset top-left lon −8, lat 63.5; k = 75 / 27 units per degree. Europe source box on the world map spans lon −8…32.3 and lat 63.5…36.5, with two faint dashed leaders from its bottom corners to the inset's top corners. The "EUROPE" caption sits top-right inside the frame. Label sides: Bergen left, Copenhagen right, London above (with "stamped" under its name, both above the marker), Paris right, Rome left, Istanbul left. Label font is 8 units (≈ 11 px at 335 px), and "stamped" is 7.6. Europe markers on the world map have radius 1.5 and no labels. Natural Earth GeoJSON: `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/v5.1.2/geojson/ne_{110m,50m}_land.geojson`. Download it outside the repo; it is never committed.
 
 ## Verification
 
@@ -90,8 +90,11 @@ Golden values from the approved mockups (world units, `VIEW` = 98 21 241 111): i
 - After the walkthrough (2026-12-10), two independent checks: a trial merge with #168 (`origin/story-5-3-work-ui` 04bddfe) was conflict-free, with lint, 900/900 unit tests, the build and 64/64 e2e passing on the merged tree. A visual check covered 88 screenshots at 320, 375, 480 and 1280 px in light and dark. It led to two changes that Christian approved: Bergen's inset label moved from left to right, because "Bergen", "London" and "stamped" read as one block; and the no-route marker's map stroke became `ink-muted`, because `slot-dash` equals the coast colour (1.36:1 on land). Route lines crossing labels and the inset hiding a short stretch of the Sydney lines are accepted and documented in DESIGN → Region loupe.
 - Measured: `land.ts` 38.0 kB (WORLD_LAND 16.9 kB, EUROPE_LAND 20.5 kB; tolerances 0.25° and 0.06°).
 - Verified 2026-12-10 after review fixes: lint clean, 844/844 unit tests, build, 64/64 e2e (including axe, contrast and touch targets).
+- 2026-12-11, PR #184: the inset is 120 units wide, not 112 (see Spec Change Log). `land.ts` regenerated with the script: 38.7 kB (EUROPE_LAND 110 rings, 21.1 kB). The gh-160 e2e check now also runs with a wide fallback font (Verdana, nearly DejaVu Sans' widths); it failed before the change and passes after it. Verified on the merged tree (`main` with #146, #161, #168, #181): lint and `tsc -b` clean, 919/919 unit tests, build, 66/66 e2e.
 
 ## Spec Change Log
+
+- **2026-12-11, D1 frame width 112 → 120 units (Christian, after a before/after contact sheet).** CI on PR #184 failed the gh-160 e2e check in Chromium on Linux: "Copenhagen outside the inset" and "EUROPE × Bergen". The label font is "Avenir Next", which only Apple devices have; Linux falls back to DejaVu Sans, which is wider (Copenhagen 55.5 units against 48.0). A search over every label side and caption corner, with and without "stamped", found no layout that fits both fonts in a 112-unit frame. A 120-unit frame (about 167 × 104 px; the inset now reaches about lon 35.2) fits both, with everything else as approved: position, scale, label sides, caption top-right and map height. Thomas (UX owner) reviews it on #184.
 
 ## Review Triage Log
 

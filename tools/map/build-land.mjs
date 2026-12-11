@@ -31,7 +31,7 @@ const BASE = `https://raw.githubusercontent.com/nvkelso/natural-earth-vector/${R
 
 // Must match src/ui/components/WorldMap.tsx (VIEW and EUROPE_BOX).
 const VIEW = { x: 98, y: 21, width: 241, height: 111 };
-const EUROPE = { x: 172, y: 26.5, width: 112 / (75 / 27), height: 27 };
+const EUROPE = { x: 172, y: 26.5, width: 120 / (75 / 27), height: 27 };
 
 // Tolerances chosen by measurement (gh-160, 2026-12-10). Path data for both
 // layers at world / Europe tolerance: 0.1° / 0.03° → 57.9 kB, 0.15° / 0.04°
