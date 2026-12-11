@@ -89,3 +89,15 @@ Points the main session or Christian had to send back. Put the relevant ones in 
 - **Background in a square photo:** if a background motif disappears in the 4:3 crop, ask for variants (crop the motif, or make the subject smaller) and let Christian choose (London, the tower behind the ravens).
 - **Photo taken from above:** it needs a high horizon (Tokyo).
 - **Bushes in the background:** `leafy()` bushes there easily become wavy cloud shapes. A lawn that fades out worked better (Tokyo).
+
+## Lessons from batch 2 (Rome, Istanbul, New York, Sydney)
+
+- **Candidates:** draw 4 candidates per city instead of 3, so Christian can drop the weakest. Ring-shaped pastry is hard: the bagel still read as a doughnut after 13 rounds (its hole read as an eye) and was replaced by cheesecake. Food and animals work best zoomed out, with less detail (the café series).
+- **Things that read as something else:** cream that reads as bread (maritozzo), a drum that reads as balloons (Pantheon), trees that read as baobabs or clouds (Central Park), cat faces that read as emoji, a tablecloth that reads as TV static (pavlova), and paths that read as map lines (Bondi). Check each render for this before Christian sees it.
+- **Wide landscapes** (Bondi; Three Sisters and Bondi Icebergs were dropped after 9–17 rounds): give each plane its own texture (sand, water, grass, town), so sand and grass do not look the same. Draw the town as varied buildings, not a wall of boxes. Avoid cartoon clouds and a large empty sky. A small zoom (1.12) fixed a picture that had first too much foreground, then too much sky.
+- **Whales:** the tail flukes are horizontal, not a vertical fish tail. The body is full, not eel-thin, and the flipper stays separate from the body. Crosshatching over a large body reads as a net. Leave out stripes for deep water. Parts outside the photo (the flukes) are drawn from the species' shape and noted in the script.
+- **Two photos, one choice:** when no single photo is clearly best, draw one version from each and let Christian choose (Bondi G and I).
+- **Deliberate changes from the photo** (a perch made horizontal, flats behind the Rome cats removed, a lifeguard tower added) are noted in the script, next to the credit.
+- **SVG bug:** an empty `M` in path data hid the wave crests. If part of a drawing is missing, check the path data.
+- **Credits:** line 1 must say `(Public domain)` or `(CC0)` exactly, or the licence test fails. A drawing made from two photos credits both: "after photos by A and B".
+- **No picture is fine:** a question without `picture` shows no picture (no empty box), so a weak drawing can be dropped without changing the question (the Sydney cockatoo).
