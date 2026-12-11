@@ -43,7 +43,7 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 **Samarbeid og verktøy:**
 
 - **Git og GitHub:** én story ga én branch og én PR, og PR-en ble reviewet av det andre medlemmet før merge.
-  - Per 2026-12-11 er 82 PR-er merget og 2 åpne. Det er opprettet 95 issues, og 71 av dem er lukket.
+  - Per 2026-12-11 er 82 PR-er merget og 4 åpne. Det er opprettet 95 issues, og 71 av dem er lukket.
   - Åpne punkter ble ført som GitHub-issues via `gh`, etter krav fra faglærer (`8fb9603`).
   - Parallelle økter jobbet i egne git-worktrees, så de ikke kom i veien for hverandre.
 - **GitHub Actions:** kjører lint, tester og build på hver PR (#25), og e2e-testene fra Story 4.2 (#95). Fra 10.12 publiseres `main` også til GitHub Pages (#153).
