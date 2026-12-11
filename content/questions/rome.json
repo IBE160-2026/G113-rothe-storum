@@ -1,5 +1,31 @@
 {
   "destId": "rome",
+  "pictures": [
+    {
+      "id": "maritozzo",
+      "image": "assets/quiz/rome-maritozzo.svg",
+      "imageAlt": "Line drawing of a round bun split open and filled high with whipped cream, beside a cup of espresso on a saucer.",
+      "source": "https://commons.wikimedia.org/wiki/File:%E3%83%9E%E3%83%AA%E3%83%88%E3%83%83%E3%83%84%E3%82%A9.jpg",
+      "author": "Claude (AI), after a photo by ノボホショコロトソ",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "cats",
+      "image": "assets/quiz/rome-cats.svg",
+      "imageAlt": "Line drawing of tall ancient columns among ruins, with two small animals walking and sitting in the grass.",
+      "source": "https://commons.wikimedia.org/wiki/File:Sacred_area_in_Largo_di_Torre_Argentina_06.jpg",
+      "author": "Claude (AI), after photos by John Samuel and Wknight94",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "trevi-fountain",
+      "image": "assets/quiz/rome-trevi-fountain.svg",
+      "imageAlt": "Line drawing of a large baroque fountain with statues and rocks in front of a palace facade.",
+      "source": "https://commons.wikimedia.org/wiki/File:Fontaine_Trevi_-_Rome.jpg",
+      "author": "Claude (AI), after a photo by Wilfredo Rodríguez (Wilfredor)",
+      "licence": "CC0 1.0 (AI-generated; any rights waived by the Worldbound team)"
+    }
+  ],
   "questions": [
     {
       "id": "rome-q01",
@@ -54,7 +80,8 @@
       "correct": 2,
       "source": "https://en.wikipedia.org/wiki/Trevi_Fountain",
       "explanation": "Tradition says that a coin thrown into the Trevi Fountain means you will return to Rome.",
-      "topic": "culture"
+      "topic": "culture",
+      "picture": "trevi-fountain"
     },
     {
       "id": "rome-q07",
@@ -63,7 +90,8 @@
       "correct": 0,
       "source": "https://en.wikipedia.org/wiki/Largo_di_Torre_Argentina",
       "explanation": "A cat sanctuary in the ruins of the ancient temples cares for the cats that live there.",
-      "topic": "animal"
+      "topic": "animal",
+      "picture": "cats"
     },
     {
       "id": "rome-q08",
@@ -86,7 +114,8 @@
       "correct": 1,
       "source": "https://www.wantedinrome.com/news/maritozzo-a-sweet-tradition-in-rome.html",
       "explanation": "The maritozzo is a sweet Roman bun packed with whipped cream, traditionally eaten for breakfast in Rome.",
-      "topic": "food"
+      "topic": "food",
+      "picture": "maritozzo"
     },
     {
       "id": "rome-q10",

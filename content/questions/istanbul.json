@@ -1,5 +1,31 @@
 {
   "destId": "istanbul",
+  "pictures": [
+    {
+      "id": "simit",
+      "image": "assets/quiz/istanbul-simit.svg",
+      "imageAlt": "Line drawing of a twisted ring of bread covered in seeds, lying on a paper napkin.",
+      "source": "https://commons.wikimedia.org/wiki/File:Simit-2x.JPG",
+      "author": "Claude (AI), after a photo by Barbarossa",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "street-cat",
+      "image": "assets/quiz/istanbul-street-cat.svg",
+      "imageAlt": "Line drawing of an animal lying on a stone wall by the water, with a domed mosque and minarets behind.",
+      "source": "https://commons.wikimedia.org/wiki/File:Cat_near_Kabata%C5%9F_in_Istanbul,_20260605_1734_1298.jpg",
+      "author": "Claude (AI), after a photo by Jakub Hałun",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "blue-mosque",
+      "image": "assets/quiz/istanbul-blue-mosque.svg",
+      "imageAlt": "Line drawing of a large mosque with cascading domes and six slender minarets.",
+      "source": "https://commons.wikimedia.org/wiki/File:Sultan_Ahmed_Mosque_2022_5.jpg",
+      "author": "Claude (AI), after a photo by kallerna",
+      "licence": "CC BY-SA 4.0"
+    }
+  ],
   "questions": [
     {
       "id": "istanbul-q01",
@@ -64,7 +90,8 @@
       "correct": 1,
       "source": "https://en.wikipedia.org/wiki/Kedi_(2016_film)",
       "explanation": "The documentary Kedi follows seven of Istanbul's many street cats, some of which are cared for by local people.",
-      "topic": "animal"
+      "topic": "animal",
+      "picture": "street-cat"
     },
     {
       "id": "istanbul-q07",
@@ -78,7 +105,8 @@
       "correct": 3,
       "source": "https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul",
       "explanation": "The Sultan Ahmed Mosque is popularly called the Blue Mosque, after the blue colours of its interior decoration.",
-      "topic": "sight"
+      "topic": "sight",
+      "picture": "blue-mosque"
     },
     {
       "id": "istanbul-q08",
@@ -101,7 +129,8 @@
       "correct": 0,
       "source": "https://en.wikipedia.org/wiki/Simit",
       "explanation": "The simit is a ring of bread crusted with sesame seeds, sold by street vendors across Istanbul.",
-      "topic": "food"
+      "topic": "food",
+      "picture": "simit"
     },
     {
       "id": "istanbul-q10",

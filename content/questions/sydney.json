@@ -1,5 +1,31 @@
 {
   "destId": "sydney",
+  "pictures": [
+    {
+      "id": "pavlova",
+      "image": "assets/quiz/sydney-pavlova.svg",
+      "imageAlt": "Line drawing of a round meringue cake topped with cream and strawberries on a plate.",
+      "source": "https://commons.wikimedia.org/wiki/File:Pavlova_garnished_with_cream_and_strawberries.jpg",
+      "author": "Claude (AI), after a photo by brett jordan",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "humpback-whale",
+      "image": "assets/quiz/sydney-humpback-whale.svg",
+      "imageAlt": "Line drawing of a large whale with very long pale flippers swimming under the sea surface.",
+      "source": "https://commons.wikimedia.org/wiki/File:Humpback_Whale_underwater_shot.jpg",
+      "author": "Claude (AI), after a photo by NOAA Photo Library",
+      "licence": "CC0 1.0 (AI-generated; any rights waived by the Worldbound team)"
+    },
+    {
+      "id": "bondi-beach",
+      "image": "assets/quiz/sydney-bondi-beach.svg",
+      "imageAlt": "Line drawing of a long curved sandy beach with surf, a small lifeguard tower and a town on the hill behind.",
+      "source": "https://commons.wikimedia.org/wiki/File:(1)Bondi_Beach_011.jpg",
+      "author": "Claude (AI), after a photo by Sardaka",
+      "licence": "CC BY-SA 4.0"
+    }
+  ],
   "questions": [
     {
       "id": "sydney-q01",
@@ -75,7 +101,8 @@
       "correct": 3,
       "source": "https://en.wikipedia.org/wiki/Bondi_Icebergs_Club",
       "explanation": "The Bondi Icebergs pool lies at the south end of Bondi Beach.",
-      "topic": "sight"
+      "topic": "sight",
+      "picture": "bondi-beach"
     },
     {
       "id": "sydney-q07",
@@ -84,7 +111,8 @@
       "correct": 1,
       "source": "https://en.wikipedia.org/wiki/Pavlova",
       "explanation": "The pavlova, a meringue dessert, is named after the Russian ballerina Anna Pavlova.",
-      "topic": "food"
+      "topic": "food",
+      "picture": "pavlova"
     },
     {
       "id": "sydney-q08",
@@ -167,7 +195,8 @@
       "correct": 3,
       "source": "https://www.sydney.com/things-to-do/nature-and-parks/whale-watching",
       "explanation": "Humpback whales pass Sydney's coast each year, from about May to November.",
-      "topic": "animal"
+      "topic": "animal",
+      "picture": "humpback-whale"
     },
     {
       "id": "sydney-q15",

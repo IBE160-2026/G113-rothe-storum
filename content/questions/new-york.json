@@ -1,5 +1,31 @@
 {
   "destId": "new-york",
+  "pictures": [
+    {
+      "id": "cheesecake",
+      "image": "assets/quiz/new-york-cheesecake.svg",
+      "imageAlt": "Line drawing of a slice of smooth, creamy cake with a crumb base on a plate, a fork beside it.",
+      "source": "https://commons.wikimedia.org/wiki/File:New_York_Cheesecake_-_12387181333.jpg",
+      "author": "Claude (AI), after a photo by Thriving Vegetarian",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "peregrine-falcon",
+      "image": "assets/quiz/new-york-peregrine-falcon.svg",
+      "imageAlt": "Line drawing of a bird of prey perched on a stone ledge high above a city skyline.",
+      "source": "https://commons.wikimedia.org/wiki/File:Falco_peregrinus_-perching_on_building-8.jpg",
+      "author": "Claude (AI), after a photo by slagheap from Canada",
+      "licence": "CC BY-SA 4.0"
+    },
+    {
+      "id": "central-park",
+      "image": "assets/quiz/new-york-central-park.svg",
+      "imageAlt": "Line drawing of an arched iron footbridge over a lake in a park, with trees and tall buildings behind.",
+      "source": "https://commons.wikimedia.org/wiki/File:Bow_Bridge_with_the_Central_Park_South_skyline,_Central_Park,_Manhattan,_New_York.jpg",
+      "author": "Claude (AI), after a photo by Christian David",
+      "licence": "CC BY-SA 4.0"
+    }
+  ],
   "questions": [
     {
       "id": "new-york-q01",
@@ -50,7 +76,8 @@
       "correct": 3,
       "source": "https://www.amny.com/news/peregrine-falcon-nyc-1.36858953/",
       "explanation": "Peregrine falcons nest on bridges and tall buildings in New York City. They are often called the fastest animals on Earth.",
-      "topic": "animal"
+      "topic": "animal",
+      "picture": "peregrine-falcon"
     },
     {
       "id": "new-york-q06",
@@ -106,7 +133,8 @@
       "correct": 1,
       "source": "https://en.wikipedia.org/wiki/Cheesecake",
       "explanation": "New York-style cheesecake has a cream cheese base.",
-      "topic": "food"
+      "topic": "food",
+      "picture": "cheesecake"
     },
     {
       "id": "new-york-q11",
@@ -171,7 +199,8 @@
       "correct": 2,
       "source": "https://en.wikipedia.org/wiki/Strawberry_Fields_(memorial)",
       "explanation": "Strawberry Fields, a memorial to John Lennon in Central Park, is named after the Beatles song \"Strawberry Fields Forever\". It lies near the Dakota, the building where he lived.",
-      "topic": "sight"
+      "topic": "sight",
+      "picture": "central-park"
     }
   ]
 }

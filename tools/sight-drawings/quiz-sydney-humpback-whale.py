@@ -1,4 +1,4 @@
-# Reference photo: File:Humpback Whale underwater shot.jpg by NOAA Photo Library (public domain, PD-USGov-NOAA), https://commons.wikimedia.org/wiki/File:Humpback_Whale_underwater_shot.jpg
+# Reference photo: File:Humpback Whale underwater shot.jpg by NOAA Photo Library (Public domain), https://commons.wikimedia.org/wiki/File:Humpback_Whale_underwater_shot.jpg
 # Drawing licence: CC0
 # Quiz picture for sydney-q14 (Story 5.2, D1/D3). A humpback whale seen from the side under water, rising a little to the right.
 # The body, the head and the long pectoral fin are traced from the photo (photo x,y -> 0.62x-8, 0.62y+140), zoomed out so
