@@ -43,7 +43,7 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 **Samarbeid og verktøy:**
 
 - **Git og GitHub:** én story ga én branch og én PR, og PR-en ble reviewet av det andre medlemmet før merge.
-  - Per 2026-12-11 er 81 PR-er merget og 3 åpne. Det er opprettet 95 issues, og 71 av dem er lukket.
+  - Per 2026-12-11 er 82 PR-er merget og 2 åpne. Det er opprettet 95 issues, og 71 av dem er lukket.
   - Åpne punkter ble ført som GitHub-issues via `gh`, etter krav fra faglærer (`8fb9603`).
   - Parallelle økter jobbet i egne git-worktrees, så de ikke kom i veien for hverandre.
 - **GitHub Actions:** kjører lint, tester og build på hver PR (#25), og e2e-testene fra Story 4.2 (#95). Fra 10.12 publiseres `main` også til GitHub Pages (#153).
@@ -114,7 +114,8 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
   - **Release `v1.0-core`:** release-PR #169 med sjekkliste og prøveintegrasjon. 10.12 ble #159, #152, #153, #150 og #169 merget i fast rekkefølge, med grønn CI etter hver. Mobiltesten ble først simulert i Chrome, så gjort på en ekte iPhone (Vivaldi, WebKit): 8 av 8 steg OK. Android er ikke testet. Taggen ble satt på `6f904c9` etter go fra Thomas på #140 (logg 906, `release-v1.0-core.md`). Thomas sin manuelle sjekk i Chrome på Mac er ført i #170.
   - **Bufferen byttet 10.12:** lydeffektene og postkortet ut, Work batch 2 og kartet (#160) inn som valgfri buffer. Thomas svarte først nei, og endret til ja etter en samtale med Christian. D3 ble endret etter forslag fra Claude: sight-spørsmålene gjenbruker polaroidene, så det trengs 12 nye tegninger i stedet for 20 (logg 906, PRD §9.2).
   - **Work i `main`:** 5.1 (#146) og 5.3 (#168) merget 10.12, og 5.2 batch 1 (#161: København, Paris, Tokyo, London) 11.12. `sprint-status.yaml` er oppdatert (`db56de8`).
-  - **Åpent 11.12:** batch 2 (#181: Roma, Istanbul, New York, Sydney, 60 spørsmål og 12 tegninger) venter på review og skal merges innen 12.12. Batch 2 har ingen egen spec; avviket er dokumentert i #171. Kartet (#160) er ikke merget.
+  - **Batch 2 merget 11.12:** #181 (Roma, Istanbul, New York, Sydney, 60 spørsmål og 12 tegninger) ble merget samme dag (`9c6fc06`), og Epic 5 er satt til ferdig i `sprint-status.yaml` (`44072bf`). Batch 2 har ingen egen spec; avviket er dokumentert i #171.
+  - **Åpent 11.12:** kartet (#160) er ikke merget.
 - `TODO`: status ved innlevering, inkludert om S4 (utvidelsen) ble gjennomført.
 
 ---
@@ -217,7 +218,7 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 **Effektivitet og produktivitet:**
 
 - **Eksempler fra repoet:**
-  - 855 commits på `main`, 81 merget PR-er, 886 enhetstester, 68 e2e-tester og 32 playtest-tester grønne i CI (per 11. desember), for to personer på omtrent fire uker med utvikling;
+  - 855 commits på `main`, 82 merget PR-er, 886 enhetstester, 68 e2e-tester og 32 playtest-tester grønne i CI (per 11. desember), for to personer på omtrent fire uker med utvikling;
   - specer, tester og review per story;
   - faktasjekk av innholdet med websøk.
 - **Spørsmål:** Hvilke oppgaver gikk raskest? Hvor sparte dere ikke tid, for eksempel fordi dere måtte sjekke review-funn eller løse merge-konflikter?
