@@ -120,3 +120,39 @@ Ta #155: legge bildefeltet (D1) inn i spørsmålsskjemaet og -filene, og derette
 ### Åpne punkter
 - #179 tas fredag 11.12 (Christian). Først merges main med #168 inn i batch-branchen. Deretter vises `question.picture` på quizkortet i `ShiftScreen.tsx`, med en test for quiz-tegning, polaroid og ikke noe bilde.
 - Batch 1 venter på at Thomas går gjennom #161, og skal merges innen lørdag 12.12 kveld (stopp 4).
+
+## 2026-12-11 kl. 09:13 — Albion812
+
+### Oppgave
+Fortsette fra planen i forrige seksjon: merge `main` inn i batch-branchen, ta #179 (vise bildet på quizkortet), teste og pushe. Christian ga to skjermbilder av planen fra i går kveld, og sa ja til den reviderte planen og til commit og push.
+
+### Plan
+- Ved oppstart fant Claude at Thomas hadde bedt om endringer på #161 (2026-12-10 kl. 23:05). Etter merge med `main` ga branchen 2 tsc-feil og 17 tester som feilet. Planen ble utvidet: først Thomas' rettinger, så #179. Christian godkjente det.
+- Claude anbefalte å følge Thomas' løsning (`pictures` i fiksturene) og ikke gjøre feltet valgfritt i typen, fordi skjemaet krever det. Christian godtok det.
+- To commits: rettingene med `Refs #161`, og #179 med `Closes #179`.
+
+### Resultat
+- `b695a50`: merget `origin/main` (#146 og #168) inn uten konflikter. Feilene Thomas fant, ble gjenskapt.
+- `d2e2f92` (`Refs #161`):
+  - `pictures` er lagt inn i fiksturene `tests/ui/CityDayCard.test.tsx` og `tests/ui/workFlow.tsx`;
+  - `CityDayApp.test.tsx` forventer nå arbeidskortet etter første bydag («Work a shift», «Plan another day · €X»).
+  - Tre e2e-tester feilet av samme grunn, og Thomas kunne ikke se det fordi bygget stoppet på tsc. Disse er rettet: `accessibility.spec.ts`, `city-day.spec.ts` og `pre-playtest.spec.ts`.
+- `f11940e` (`Closes #179`):
+  - `ShiftScreen.tsx` viser `question.picture` som `<img>` med `imageAlt`, under spørsmålet og før svaret (løsning B).
+  - Bug funnet med Playwright-skjermbilde på 375×812: bildet skjøv tilbakemeldingen under den festede knappen, så fokus landet på tekst som var dekket. Rettet med `scroll-margin-bottom` i `ShiftScreen.module.css`.
+  - Ny enhetstest i `ShiftScreen.test.tsx` for de tre tilfellene: quiz-tegning, polaroid og ikke noe bilde.
+  - Ny e2e-test `tests/e2e/shift-picture.spec.ts` på den ekte København-fila: Tivoli-polaroiden på q02, hjorten på q05 med alt-tekst og et bilde som laster, og tilbakemeldingen over knappen.
+  - Claudes første versjon av e2e-testen antok feil at q01–q04 ikke har bilde, men q02 er et sight-spørsmål. Testen ble rettet, ikke koden.
+  - Mutasjonssjekk: begge testene feiler når endringen fjernes.
+- Skjermbilder i lys og mørk modus på 375 px viser at tegningen følger fargemodusen.
+- Tester på `f11940e`:
+  - lint og `tsc -b`: ok;
+  - `npx vitest run`: 63 filer, 886/886;
+  - `npm run build`: ok;
+  - Playwright: 64/64.
+- Pushet `a4b198a..f11940e` etter Christians ja. Kommentar til Thomas på #161 (issuecomment-7614299575). CI var i gang da loggen ble skrevet.
+- #179 lukkes automatisk når #161 merges til `main`.
+
+### Åpne punkter
+- Thomas må gjennomgå `d2e2f92` og `f11940e` på #161 på nytt og godkjenne. Batch 1 skal merges innen lørdag 12.12 kveld (stopp 4). Dette følges opp på PR #161, ikke som ny issue.
+- Forslag, ikke opprettet: en issue for at UJ-3-testen bruker TEST-sekvensen for Tokyo i stedet for den ekte fila (Thomas' merknad, blokkerer ikke). Venter på Christians godkjenning.
