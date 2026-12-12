@@ -121,3 +121,39 @@ Thomas sine rettelser i retroen (#185) og Christians bekreftelse av Epic 4, en a
 - #118 tastatursjekk på Mac; #151 Android ved README-testen (#187).
 - Thomas reviewer #189, #191 og `2f68d47`/`c6e5878` i #185.
 - Christians egne vurderinger i retroen (#185).
+
+## 2026-12-12 kl. 22:12 — Albion812
+
+### Oppgave
+Ny VoiceOver-runde over UJ-1, tastatursjekken (#118), og README-testen med en person utenfor gruppen (Story 4.5, AC1) over Teams, med Android-sjekken av #151 til slutt. Resultatene skulle føres inn, og README-hullene rettes.
+
+### Plan
+- Christians resultater kopieres ordrett. Uklare svar avklares med ham før de føres inn.
+- Lagrede reiser (`worldbound.journey` i localStorage) gjør at tastaturtesten når arkene uten å spille fram dit. Begge ble sjekket med skript før de ble gitt til Christian.
+- README-testen følger reglene og malen i spec 4.5 (#187). Oppskriften lå på Christians skrivebord (`readme-test-oppskrift-2026-12-12.md`).
+
+### Resultat
+- **UJ-1 med VoiceOver (ny runde):** Christian brukte det nye skjemaet med Pages `4d4f494`. Funnet «Day complete leses to ganger» ble rettet i **PR #192** (`1487c3a`): `aria-hidden` på eyebrow-linjen på første dag, og en test som feiler uten rettelsen. Rapporten `voiceover-uj1-2026-12-12.md` med Christians skjema ordrett ligger i `3e47a05`. Det ble lagt en kommentar på #151 om Z-sveipet (7b).
+- **Tastatursjekk #118:** Christian testet i Chrome med Pages `5cdd7f2`. Skjemaet er ført inn ordrett i **PR #193** (`Closes #118`).
+- **README-testen (Story 4.5, AC1):** kjørt 20.36–21.22 av en person utenfor gruppen, med pseudonymet «Jespenskov Wedowski» etter Christians valg. Testen gikk på Windows 11 med Edge, commit `5cdd7f2`, og stoppeklokka viste 45:38.
+  - Forsøk 1 ble stoppet fordi README ikke hadde noe `git clone`-steg. Klone-kommandoene ble gitt i Teams-chatten.
+  - Testpersonen trengte hjelp etter Install.
+  - Uten spillingen etter første by tok testen ca. 18 min.
+  - `npm test` besto (antallet ble ikke notert), og `npm run test:e2e` ga 66.
+  - **Christians vurdering: AC1 ikke oppfylt.**
+- **PR #187:** `ac9e128` merget main inn, `092888f` la inn skjemaet (`.docs/test-report/readme-run-2026-12-12.md`) og spec 4.5 (AC1 ❌), og `c5a50c5` la til Quick start, Git og en Windows-merknad i README. Kommentar på PR-en. Prettier og lint grønne.
+- **Android (#151):** dobbel Back på kartet forlot spillet. Telefonen var en Samsung S25 Ultra med Android 17 og Chrome 158. Kommentar på #151 (issuecomment-7659946207). Issuen står åpen.
+- **«Goal not reached» med 5 stempler:** riktig etter reglene. Å ringe hjem avslutter reisen uten mål (`src/rules/end.ts`), og Call home-arket sier det selv. Testpersonen forventet likevel «goal reached».
+- **Rettet underveis, etter at Christian sa fra:**
+  - Skjemaet fikk først detaljer han ikke hadde sagt: et klokkeslett, en mappe, hjelpen han ga ordrett og at testpersonen spurte. Alt dette ble fjernet.
+  - Claude regnet først ut 9,5 min ut fra 37 min. Riktig tall er ca. 18 min, regnet ut fra stoppeklokka.
+  - Windows-brukernavnet ble fjernet fra rapporten, fordi repoet er offentlig.
+
+### Åpne punkter
+- Thomas reviewer #187, #192 og #193, og `2f68d47`/`c6e5878` i #185.
+- #151: dobbel Back forlater spillet på Android. Bekreftet og åpent.
+- VoiceOver 7a: Passport-skjermen er ikke testet (Story 4.3).
+- Funn 5 i README-testen: «Map» i albumet fører til en ny side, ikke tilbake til kartet. Ikke ført som issue ennå, fordi det venter på Christians godkjenning.
+- AC1 er ikke oppfylt. Quick start er ikke prøvd av en ekstern tester.
+- Christians egne vurderinger i retroen (#185).
+- Søndag: docs-PR (README-status og `release-readiness.md`), repo-sjekk på den endelige commiten, release-tag og rydding.
