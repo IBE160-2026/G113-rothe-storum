@@ -149,16 +149,22 @@ Ny VoiceOver-runde over UJ-1, tastatursjekken (#118), og README-testen med en pe
   - Pages-lenken ble lagt øverst i Quick start (`50d9efe`, #187).
   - Fremdriftsmodellen for kvelden ligger på Christians skrivebord (`fremdrift-2026-12-12-kveld.svg`).
 - **Beslutning (Christian, 12.12 kveld):** siste merge flyttes fra lørdag kveld (Stop 4) til søndag 13.12 før frysen kl. 17. Christians ord: «Jeg føler vi ligger bra ann. vi har mulighet til å flytte litt på tidsskjemaet. Thomas kan reviewe og merge imorgen.» Beslutningen er ført inn i `sprint-plan.md` (`38c910e`, #187). Thomas har ikke bekreftet den ennå.
+- **#194 og #151 (Christian: «ja, gjør A for #194 og før #151 som kjent begrensning»):**
+  - **PR #195** med Thomas som reviewer. `83c7f3d`: Passport åpnet fra Day complete viser «‹ Back» i stedet for «‹ Map». Det gjøres med en ny prop `backTo`, og oppførselen er uendret. Commiten inneholder også tester, EXPERIENCE og spec 2.5, og `Closes #194`.
+  - `316f3e7`: #151 er ført som kjent begrensning i spec #100 og i kommentaren i `App.tsx`. Kladden til release-readiness er oppdatert lokalt (`e017552`, ikke pushet).
+  - Sjekket: lint og tsc rene, 930/930 enhetstester og 66 e2e. Mutasjonssjekk: uten `backTo="dayComplete"` feiler 2 tester.
+  - #151 lukkes som «not planned» etter merge.
+- **Prøvemerge** av #187, #192, #193 og #195 oppå main (`trial-merge-1212`): ingen konflikter, 930/930 enhetstester, 66 e2e og 16 playtest. En melding til Thomas med rekkefølge og tidsbruk ligger på Christians utklippstavle.
 - **Rettet underveis, etter at Christian sa fra:**
   - Skjemaet fikk først detaljer han ikke hadde sagt: et klokkeslett, en mappe, hjelpen han ga ordrett og at testpersonen spurte. Alt dette ble fjernet.
   - Claude regnet først ut 9,5 min ut fra 37 min. Riktig tall er ca. 18 min, regnet ut fra stoppeklokka.
   - Windows-brukernavnet ble fjernet fra rapporten, fordi repoet er offentlig.
 
 ### Åpne punkter
-- Thomas reviewer og merger #187, #192 og #193 søndag før frysen kl. 17, og bekrefter flyttingen av Stop 4. Han reviewer også `2f68d47`/`c6e5878` i #185.
-- #151: dobbel Back forlater spillet på Android. Bekreftet og åpent.
+- Thomas reviewer og merger #187, #192, #193 og #195 søndag før frysen kl. 17, og bekrefter flyttingen av Stop 4. Han reviewer også `2f68d47`/`c6e5878` i #185.
+- #151: føres som kjent begrensning (#195); lukkes som «not planned» etter merge.
 - VoiceOver 7a: Passport-skjermen er ikke testet (Story 4.3).
-- #194: «Map» i albumet fører til en ny side, ikke tilbake til kartet (funn 5 i README-testen).
+- #194: rettes i #195 (venter review).
 - AC1 er ikke oppfylt. Quick start er ikke prøvd av en ekstern tester.
 - Christians egne vurderinger i retroen (#185).
 - Søndag: docs-PR (README-status og `release-readiness.md`), repo-sjekk på den endelige commiten, release-tag og rydding.
