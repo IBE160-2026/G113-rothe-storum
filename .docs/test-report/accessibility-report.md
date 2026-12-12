@@ -52,7 +52,7 @@
 
 ## VoiceOver pass (to be done by a person, Story 4.3)
 
-**Not done yet.** Planned for Thomas in the final week (#140). About 15 minutes. Record who, when, the device, the browser and the build commit, and tick only what was heard.
+**Done 2026-12-12** by Christian on an iPhone (iOS 27.2.1, Safari, Pages `4d4f494`), not on a Mac: `voiceover-uj1-2026-12-12.md`. Everything else as expected, with these exceptions: the Day complete stamp sentence was read twice (fixed, `1487c3a`); the Passport screen itself (step 6, second half) was not opened, so it is **not tested**; the escape gesture on a sheet left the game to the Start screen with "Continue journey" (#151). Planned for Thomas in the final week (#140); run by Christian instead. The table below is the original plan.
 
 **Setup:** an iPhone (Settings → Accessibility → VoiceOver; triple-click the side button if the shortcut is on) with Safari, or a Mac with VoiceOver (Cmd+F5) and Safari, on `npm run preview -- --host` from `main`. Swipe right to move, double-tap to activate (on the Mac: VO+arrows, VO+Space).
 
@@ -75,5 +75,5 @@ Anything that is not heard, read twice, or in the wrong order is a finding: note
 - Chrome only. Playwright has no Firefox or WebKit for macOS 13; iOS Safari and Android were not tested.
 - 200 % text is simulated with a 200 % root font size, not the browser's text-size setting.
 - No screen reader was used. **Recommended:** a 10-minute VoiceOver pass (Safari or Chrome) by Thomas or Christian over UJ-1, recorded here.
-- **Work screens (2026-12-12):** VoiceOver checked by Christian on an iPhone, all points passed (`voiceover-work-2026-12-12.md`, #166). axe found `label-content-name-mismatch` (WCAG 2.5.3) on the answer buttons and the passport strip; a known limitation for voice control (#190). The UJ-1 pass above is still open.
+- **Work screens (2026-12-12):** VoiceOver checked by Christian on an iPhone, all points passed (`voiceover-work-2026-12-12.md`, #166). axe found `label-content-name-mismatch` (WCAG 2.5.3) on the answer buttons and the passport strip; a known limitation for voice control (#190). The UJ-1 pass was done later the same day (see VoiceOver pass).
 - This is not a full WCAG 2.2 audit; it covers the checks in Story 4.3 and epic-4-context.
