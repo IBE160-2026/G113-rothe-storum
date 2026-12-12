@@ -78,6 +78,25 @@ An examiner can run the game and the tests from the README alone, and the reposi
 
 **The tester's own words (optional):** what was unclear, what would have helped.
 
+### Optional, after the README run: double Back on an Android phone (#151)
+
+Not part of AC1 and not timed. #151 asks whether a quick second Back can leave the game on a real phone; Thomas's check covered Chrome on a Mac only, not Android (#170). If the tester has an Android phone:
+
+1. Open the online edition in Chrome on the phone: https://ibe160-2026.github.io/G113-rothe-storum/
+2. Start a journey and stay on the Map. Press Back twice quickly. Expected: the player stays on the Map; the game is not left.
+3. If there is time, do the same on the Can't-continue sheet and on the Journey summary.
+
+| Field | Value |
+|---|---|
+| Phone model, Android version | |
+| Chrome version | |
+| Map: double Back | ☐ stays ☐ leaves the game |
+| Can't-continue: double Back | ☐ stays ☐ leaves ☐ not tried |
+| Journey summary: double Back | ☐ stays ☐ leaves ☐ not tried |
+| Notes | |
+
+The result is copied to #151; if every tried screen stays, #151 can be closed.
+
 ## AI Involvement
 
 README changes and the checks by Claude Code (Opus 5.5) on Thomas's instruction; Christian reviews the PR (4.5 is shared).
