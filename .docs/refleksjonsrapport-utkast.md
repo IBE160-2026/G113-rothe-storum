@@ -85,7 +85,20 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 - **Arkitektur, epics og sprint-plan** (13. november, `a738f38`), med tidslinjen S0–S4 frem mot 15. desember. Planen ble rettet etter Thomas sin review av PR #4 (`a940fd4`). UI startet da allerede i S1, så S2 ikke skulle bli overbelastet.
 - **Konkurrentresearch og idémyldring om lagring** (16. november). KI anbefalte autolagring i kjernen, men gruppen avviste det og la lagring i utvidelsen (Decision L, logg 995).
 - **KI-bruk:** BMAD-skills for brief, PRD, arkitektur, UX, epics og sprint-plan. Promptene og beslutningene står i sesjonsloggene og i `.memlog.md` i hver planleggingsmappe.
-- `TODO`: hvilke prompts var viktigst? Lenk til loggene eller lim inn utdrag. Malen ber om **alle** steg.
+- **Viktige prompts (stikkord, samlet fra loggene 12.12).** «Ordrett» betyr at brukerens egne ord står i kilden; «referat» betyr at loggen gjengir forespørselen. Ingen `.memlog.md` har ordrette prompts, og Thomas sine logger har nesten bare referater.
+  1. Okt, gruppen (referat): spillet skal ikke beskrives som bare en web-app, men som et responsivt nettleserspill for PC, nettbrett og mobil. → scope i briefen skrevet om (`briefs/brief-worldbound-nomad-2026-09-15/.memlog.md:24`).
+  2. 13.10, Thomas (referat): en siste KI-kvalitetssjekk av UX-spesifikasjonen før første commit. → 5 rettelser; KI-forslag som var merket som beslutninger, ble merket om (`ux/ux-worldbound-nomad-2026-10-13/.memlog.md:50`).
+  3. 13.11, Christian (ordrett): «Ingen commit/push uten eksplisitt godkjenning». → arbeidsregelen for hele prosjektet (logg 999:6).
+  4. 13.11, Christian (ordrett, `CLAUDE.md:85`): «Never claim that functionality has been tested unless the tests have actually been executed.» → loggene skiller mellom det som ble kjørt og det som ikke ble kjørt.
+  5. 16.11, Christian (referat): reisekoden fra idémyldringen ble avvist, og Christian ba om en anbefaling i stedet for MoSCoW-tabellen. → lagring etter hver handling ble Must (#13; logg 995:11, 24).
+  6. 19.11, Christian (ordrett): «løse problemene med arkitekturen først». → arkitekturen rettet før code review av 1.2 (logg 989:6).
+  7. 28.11, Thomas (referat): finn hvorfor testen av bydagen av og til får tidsavbrudd, og rett det «uten å svekke testen». → rettelsen av #82 (`thomas-rothe/994`:6).
+  8. 28.–29.11, Christian (ordrett): «Sett igang med alle punktene», etter at gatetegningene ble vurdert mot NFR-8. → NFR-8 «ikke godkjent» og nye tegninger i #112 (logg 936:33, 924:6).
+  9. 30.11, Christian (ordrett): «Tenk at dere er designere, arkitekter og turister på tur.» → instruksen til tegne-agentene (chat-historikk 30.11, ikke i loggene).
+  10. 2.12, Thomas (ordrett, Teams): «Jeg godkjenner at vi skal gjøre alt digitalt…» → hele playtesten digital (#137; logg 912:6).
+  11. 6.12, Christian (referat): ukesplan for Epic 5–7; Christian ga opp to av sine egne idéer etter at Claude sa imot. → planen for siste uke (#140; logg 910:6, 25).
+  12. 10.12, Christian (ordrett): «Første utkast er langt ifra bra nok». → én design-subagent per quiz-tegning (logg 904:11).
+- `TODO`: velg hvilke prompts som skal med, og skriv hvorfor de var viktige for *dere*.
 
 **Fase 2: Utvikling (16. november – nå)**
 
@@ -283,7 +296,7 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
   - Christian sto for alle ideene i idémyldringen om lagring. KI kom med ett forslag (en reisekode), og det ble avvist (logg 995);
   - forslaget «CPH» på stempelet ble avvist til fordel for hele bynavnet (logg 948);
   - gatetegningene: regelen i EXPERIENCE var, fritt gjengitt, vanlige gater og ikke landemerker. Christian endret retningen til byenes kjente gater, med begrunnelsen at «brukerne måtte få en følelse av at de var i den byen de faktisk var der. Med den originale teksten, ble det bare åtte gangsk like gater». Den låste teksten ble stående, og avviket er dokumentert (spec-gh-106, NFR-8 i `public/assets/streets/README.md`);
-  - instruksen til tegne-agentene var Christians: «Tenk at dere er designere, arkitekter og turister på tur.»
+  - instruksen til tegne-agentene var Christians: «Tenk at dere er designere, arkitekter og turister på tur.» (chat-historikk 30.11, ikke i loggene)
 - **Spørsmål:** Styrte KI hvilke løsninger dere vurderte?
 
 ### 4.3 Sammenligning: Med og uten KI
