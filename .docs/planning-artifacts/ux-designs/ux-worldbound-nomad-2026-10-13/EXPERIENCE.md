@@ -69,7 +69,7 @@ Nothing is charged until the player taps a commit button. Esc, the browser Back 
 | Zoomed region | "Back to world" | Back to the world map; focus returns to the loupe button. |
 | City day | "‹ Map" | Back to the Map; the draft (sights, choice) is discarded. |
 | Day complete | "Back to the map" | Back to the Map. [EXT] After a night departure: to the next Arrival fact card. |
-| Passport | "‹ Map" | Back to the screen it was opened from (Map or Day complete). |
+| Passport | "‹ Map"; "‹ Back" when opened from Day complete (#194) | Back to the screen it was opened from (Map or Day complete). |
 | Intro | First visit: none. Reopened: × | First visit: back to Start. Reopened: back to where it was opened. |
 | Shift (question) [EXT] | None | Does nothing: answers are committed, and the shift ends on its result screen. |
 | Shift result [EXT] | "Back to the map" | Back to the Map. |
@@ -199,7 +199,7 @@ Behavioural. Visual specs are in DESIGN.md → Components, under the same names,
 |---|---|---|
 | Logo | [CORE] | Not interactive in-journey. Never accompanied by NOMAD or a mode badge. |
 | Menu button | [CORE] | Opens the Menu sheet. 44 px hit area. On every screen. |
-| Back control | [CORE] | "‹ Map" on City day and Passport. Follows IA → Back navigation; never commits anything. |
+| Back control | [CORE] | "‹ Map" on City day and Passport; "‹ Back" on the Passport opened from Day complete, which returns there (#194). Follows IA → Back navigation; never commits anything. |
 | Focus ring | [CORE] | Shown on keyboard focus (`:focus-visible`) on every control; never removed. Uses the map variant on map surfaces. |
 | Navy block | [CORE] | Decorative container, never interactive; links inside it (feedback box) are ordinary text links. |
 | Buttons | [CORE] | At most one `button-primary` per screen or sheet; its label names the action and price. A `text-link` navigates without committing. Confirms: in **data-loss** confirms (New journey) the safe action is primary; in **goal-action** confirms (Travel home, Call home) the commit is primary and the safe exit is secondary. Initial focus never lands on a button in a confirm. |

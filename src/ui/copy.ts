@@ -633,6 +633,8 @@ export const copy = {
   passport: {
     pageTitle: "Passport — Worldbound",
     back: "Map",
+    // #194: opened from Day complete, "‹" returns to Day complete, not the Map.
+    backDayComplete: "Back",
     statusLine: (day: number, total: number, money: number) =>
       `Day ${day} of ${total} · ${euros(money)}`,
     // Shown in caps by CSS, so screen readers do not spell it out.

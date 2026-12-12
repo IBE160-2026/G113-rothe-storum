@@ -128,6 +128,8 @@ Implemented 2026-11-28 by an implementation subagent from this spec, on `story-2
 
 ## Spec Change Log
 
+**2026-12-12 — #194, the Passport's back label from Day complete (Christian: "ja, gjør A for #194").** In the README run on 12 December, the tester opened the album with "View album" and pressed "‹ Map", expecting the Map; it returned to Day complete, as this spec decided. The behaviour is kept; the label now says where it goes. `PassportScreen` has a `backTo` prop (`"map"` by default, `"dayComplete"` from `CityDayFlow`), and from Day complete the button reads "‹ Back" (`copy.passport.backDayComplete`). Esc and browser Back are unchanged. EXPERIENCE → IA → Back navigation and Back control updated. Tests: `PassportApp.test.tsx` asserts "‹ Back" and no "‹ Map" from Day complete; the Map opener still finds "Map"; `passport.spec.ts` clicks "Back". Mutation check by Claude: without `backTo="dayComplete"`, 2 tests fail.
+
 **2026-11-30 — merge of `main` (after #91 and #101) and #123 (Christian: "kjør på").**
 - Merge conflicts resolved in `App.tsx`, `copy.ts`, `MenuSheet.tsx` and `fr-test-map.md`:
   - Menu order "How to play", "Album" (while the journey runs), "New journey" (only after it has ended, 3.3 D5), per EXPERIENCE → menu.

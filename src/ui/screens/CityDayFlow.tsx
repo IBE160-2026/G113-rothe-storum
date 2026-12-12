@@ -90,6 +90,7 @@ export function CityDayFlow({ onDone }: Props) {
             game={game}
             initialTab="album"
             onBack={leavePassport}
+            backTo="dayComplete"
           />
         )}
       </>
