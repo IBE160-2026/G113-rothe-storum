@@ -48,6 +48,8 @@ An examiner can run the game and the tests from the README alone, and the reposi
 
 **Gaps fixed in this PR:** README → Prerequisites names Git and the Windows PowerShell setting; a numbered **Quick start** (clone, install, play and how to stop, tests) comes before Install. The fixes have not been tried by an outside tester.
 
+**Quick start, checked by Claude Code (2026-12-12, about 22:45; not an outside tester):** a fresh `git clone` in an empty folder, then `git checkout story-4-5-readme-test` (`38c910e`, so that Quick start is in the README), with an empty npm cache and an empty Playwright browser folder (`npm_config_cache` and `PLAYWRIGHT_BROWSERS_PATH` set to new folders). macOS, Node 26.8.1, npm 11.19.0, fast home network. Every Quick start command in order: clone and `cd`, `npm install` (2 s, exit 0), `npx playwright install chromium` (14 s), `npm test` 930/930 (9 s), `npm run dev` answered on http://localhost:5173 with the Worldbound page (checked with `curl`, not played) and was stopped, `npm run test:e2e` 66/66 (23 s). About 1 minute in all. This shows the commands work in this order; it does not replace a run by someone outside the team (AC1).
+
 **Optional Android check (#151):** on a Samsung Galaxy S25 Ultra (Android 17, Chrome 158), double Back on the Map left the game. Can't-continue and Journey summary were not tried. The result is copied to #151, which stays open.
 
 ## AI Involvement
