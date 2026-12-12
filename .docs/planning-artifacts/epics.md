@@ -457,6 +457,7 @@ So that I am never stuck and always know the result.
 **Given** UJ-2 (Jonas) scripted as actions
 **When** it runs
 **Then** he calls home from Rome with €20 after 10 days used and ends at 17 days with 3 stamps, "Called home", goal not reached; on day 25 the same situation ends as stranded
+**And** [EXT] with Rome's question file present (Story 5.2, batch 2), the day-25 case is not stranded while a shift is available (FR-13, Decision P); the day-25 stranded case runs on real content without Rome's question file, and the day-11 call home runs on the full real content
 
 ### Story 3.2: Call home and can't-continue sheets (UI)
 

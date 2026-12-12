@@ -56,7 +56,7 @@ All tests were run by Claude Code on the Mac (local Chrome), not on CI.
 | CI green on `main` after the last merge | both | ☑ 2026-12-10: CI and Pages green on `dd7d69f` |
 | The Pages URL answers: https://ibe160-2026.github.io/G113-rothe-storum/ | Christian | ☑ 2026-12-10: HTTP 200 |
 | A short play on a real phone from the Pages URL: start, travel, a city day, reload, "Continue journey" | Christian | ☑ 2026-12-10: iPhone, Vivaldi (WebKit), `311a998`. All 8 steps OK, including Back closing a sheet and staying in the journey on the Map. Known map-label overlap in Copenhagen (#122). |
-| Tag the merge commit: `git tag -a v1.0-core -m "v1.0-core: core + autosave"` and `git push origin v1.0-core` | Christian, after Thomas's go | ☐ |
+| Tag the merge commit: `git tag -a v1.0-core -m "v1.0-core: core + autosave"` and `git push origin v1.0-core` | Christian, after Thomas's go | ☑ 2026-12-10, `v1.0-core` on `6f904c9` (Thomas's go on #140) |
 | `sprint-status.yaml` on `main` (6.1 done), in a separate `docs: sprint status` commit (#104) | Christian | ☐ |
 
 ### Manual check in Chrome on a Mac (Thomas, reported 2026-12-10)

@@ -10,6 +10,9 @@
 // `end.*` keys for the Can't-continue sheet, which Story 3.2 adds.
 // Story 3.2 adds `call` / `call.noStamps` (Call home sheet), `end.stranded` /
 // `end.outOfDays` (Can't-continue sheet) and `map.card.callHome`.
+// Story 5.3 adds `work.*` (city-day card work variant, Shift, Shift result;
+// EXPERIENCE → work, work.unlock, work.left, work.unavailable, a11y answer
+// names), `rank.*` (FR-25, D4) and `titles.shift` / `titles.shiftResult`.
 // Story 6.1 adds the saved journey on Start (`start.ext` "Welcome back" and
 // the replace line, `start.unreadable`, `start.storageOff`, "Continue
 // journey", the card's texts from mockup X1b) and the `menu` confirm strings,
@@ -430,6 +433,93 @@ export const copy = {
       newJourney: "New journey",
     },
   },
+  // Story 5.3 (FR-15, FR-16; EXPERIENCE → Copy templates → work, work.unlock,
+  // work.left, work.unavailable, a11y). The numbers come from shiftStatus(),
+  // lastAnswer(), shiftUnlock() and the game state; the UI only formats them.
+  work: {
+    title: "Work a shift",
+    meta: (days: number, questions: number, maxPay: number) =>
+      `${dayCount(days)} · ${questions} questions · up to ${euros(maxPay)}`,
+    noStay: "No stay cost on a work day",
+    start: "Start a shift",
+    // Story 5.3 Design Notes: a shift that is open when the Map shows the card.
+    continue: "Continue the shift",
+    planAnother: (price: number) => `Plan another day · ${euros(price)}`,
+    correct: (pay: number) => `Correct! +${euros(pay)}`,
+    wrong: "Not this time · +€0",
+    sawInAlbum: "You saw this in your album",
+    next: "Next question",
+    // Story 5.3: the button after the shift's last answer (no EXPERIENCE
+    // string existed; added there with this story).
+    finish: "See the shift result",
+    complete: (city: string) => `Shift complete · ${city}`,
+    goodDay: "A good day's work.",
+    // DESIGN → Question card: the caps caption "QUESTION 2" (caps by CSS).
+    question: (n: number) => `Question ${n}`,
+    // DESIGN → Progress dots: "1 right so far / 3 to go".
+    progress: (right: number, toGo: number) =>
+      `${right} right so far / ${toGo} to go`,
+    progressLabel: "Shift progress",
+    dot: {
+      correct: (n: number) => `Question ${n}: right`,
+      missed: (n: number) => `Question ${n}: missed`,
+      current: (n: number) => `Question ${n}: now`,
+      pending: (n: number) => `Question ${n}: to come`,
+      // Design Notes: a resumed shift does not know earlier answers.
+      answered: (n: number) => `Question ${n}: answered`,
+    },
+    // DESIGN → Earnings pill: "€24 so far".
+    soFar: (amount: number) => `${euros(amount)} so far`,
+    rightAnswer: "Right answer",
+    yourAnswer: "Your answer",
+    letters: ["A", "B", "C", "D"],
+    // EXPERIENCE → a11y: answer names before and after locking.
+    a11y: {
+      option: (letter: string, answer: string) => `${letter}, ${answer}`,
+      wrongPick: (letter: string, answer: string) =>
+        `${letter}, ${answer}, your answer, wrong`,
+      right: (letter: string, answer: string) =>
+        `${letter}, ${answer}, right answer`,
+      rightPick: (letter: string, answer: string) =>
+        `${letter}, ${answer}, your answer, right answer`,
+    },
+    result: (right: number, of: number, pay: number) =>
+      `${right} of ${of} correct · +${euros(pay)}`,
+    money: "Money",
+    day: "Day",
+    stay: "Stay",
+    amount: (amount: number) => euros(amount),
+    dayValue: (n: number) => `Day ${n}`,
+    unlock: {
+      reached: (target: string, price: number) =>
+        `${target} (${euros(price)}) is now within reach.`,
+      gap: (gap: number, target: string) => `${euros(gap)} to go for ${target}`,
+    },
+    left: (city: string, questions: number, shifts: number) =>
+      `Work left in ${city}: ${questions} questions, enough for ${
+        shifts === 1 ? "1 more shift" : `${shifts} more shifts`
+      }.`,
+    unavailable: {
+      noCityDay: "Spend a city day here first to find work.",
+      usedUp: (city: string, total: number) =>
+        `No more work in ${city} — you've answered all ${total} questions here.`,
+      tooFew: "Not enough questions left for a full shift here.",
+      noDays: "No days left for a shift.",
+      // Story 5.3, D3 (Christian 2026-12-08): after a city day in a city
+      // without a question sequence.
+      noWork: (city: string) => `No work in ${city} on this trip.`,
+    },
+    backToMap: "Back to the map",
+  },
+  // FR-25 rank title (Story 5.3, D4): a mark next to "Goal reached".
+  rank: {
+    label: (title: string) => `Rank: ${title}`,
+    title: {
+      tourist: "Tourist",
+      globetrotter: "Globetrotter",
+      worldbound: "Worldbound",
+    },
+  },
   // Before/after boxes (#89): read between the two values instead of "→".
   beforeAfter: {
     to: "to",
@@ -444,6 +534,8 @@ export const copy = {
     cityDay: (city: string) => `City day in ${city} — Worldbound`,
     dayComplete: "Day complete — Worldbound",
     journeySummary: "Journey summary — Worldbound",
+    shift: "Shift — Worldbound",
+    shiftResult: "Shift result — Worldbound",
     error: "Travel interrupted — Worldbound",
   },
   error: {

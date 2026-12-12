@@ -54,13 +54,21 @@ import { createDeviceStorage, type DeviceStorage } from "../app/storage";
 import { JourneyProvider, useJourney } from "../app/store";
 import { startJourney } from "../rules/apply";
 import { normalizeName } from "../rules/journey";
-import { callHomeStatus, daysRemaining, daysTotal } from "../rules/queries";
+import {
+  callHomeStatus,
+  daysRemaining,
+  daysTotal,
+  shiftStatus,
+} from "../rules/queries";
 import type { Content, GameState, PlaceId } from "../rules/types";
 import { IntroScreen, type IntroVariant } from "./screens/IntroScreen";
 import { CityDayFlow } from "./screens/CityDayFlow";
 import { MapScreen } from "./screens/MapScreen";
 import { JourneySummary } from "./screens/JourneySummary";
 import { PassportScreen, type PassportTab } from "./screens/PassportScreen";
+import { ShiftResultScreen } from "./screens/ShiftResultScreen";
+import { ShiftScreen } from "./screens/ShiftScreen";
+import type { ShiftRun } from "./screens/shiftRun";
 import { savedSummary, StartScreen } from "./screens/StartScreen";
 import { useBackToClose } from "./hooks/useBackToClose";
 import {
@@ -78,7 +86,11 @@ type Screen =
   /** Story 2.4: City day → Day complete, opened by "Plan the day". */
   | { name: "cityDay" }
   /** Story 2.5: opened from the strip (Stamps) or Menu → "Album" (Album). */
-  | { name: "passport"; tab: PassportTab };
+  | { name: "passport"; tab: PassportTab }
+  /** Story 5.3: one question at a time, opened by "Start a shift". */
+  | { name: "shift" }
+  /** Story 5.3: after the shift's last answer. */
+  | { name: "shiftResult" };
 
 /** What Start shows on open (Story 6.1), read once when the app mounts. */
 interface Opening {
@@ -153,6 +165,20 @@ function Screens({
   const passportButtonRef = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef<"passport" | "menu" | null>(null);
   const passportBack = useBackToClose(() => backToMap());
+  // Story 5.3: the shift's snapshot and its one history entry. On the
+  // question screen a Back pops the entry and `reopenShift` pushes it again,
+  // so Back does nothing; on the result it returns to the Map.
+  const [shiftRun, setShiftRun] = useState<ShiftRun | null>(null);
+  const reopenShift = useRef<() => void>(() => undefined);
+  const shiftBack = useBackToClose(() => {
+    if (screen.name === "shift") reopenShift.current();
+    else leaveShiftResult();
+  });
+  const openShiftBack = shiftBack.open;
+  useEffect(() => {
+    reopenShift.current = openShiftBack;
+  }, [openShiftBack]);
+
   // #100: the journey guard (see the header). Its Back re-pushes it at once.
   const journeyGuard = useBackToClose(() => onGuardBack());
 
@@ -227,7 +253,38 @@ function Screens({
     }
   }, [screen.name, ended, closeCityDayBack]);
 
+  /** "Start a shift" / "Continue the shift" on the city-day card. */
+  function openShift() {
+    if (state.game === null) return;
+    const status = shiftStatus(state.game, content);
+    if (!status.available) return;
+    setShiftRun({
+      moneyBefore: state.game.money,
+      daysUsedBefore: state.game.daysUsed,
+      // A shift that is already open (6.1 reload) has answers this screen
+      // never saw: neutral "Answered" dots (Design Notes).
+      results: Array.from({ length: status.answeredInShift }, () => null),
+      resumed: status.open,
+    });
+    shiftBack.open();
+    setScreen({ name: "shift" });
+  }
+
+  function recordAnswer(correct: boolean) {
+    setShiftRun((run) =>
+      run === null ? run : { ...run, results: [...run.results, correct] },
+    );
+  }
+
+  /** "Back to the map" (and Esc, Back) on the Shift result. */
+  function leaveShiftResult() {
+    shiftBack.close({ silent: true });
+    setShiftRun(null);
+    setScreen({ name: "map" });
+  }
+
   function beginJourney() {
+    setShiftRun(null);
     // The info banner stays until dismissed or a journey starts.
     if (notice === "unreadable") setNotice(null);
     setEndSeen(false);
@@ -294,6 +351,27 @@ function Screens({
   }
 
   switch (screen.name) {
+    case "shift":
+      if (shiftRun === null) return null;
+      return (
+        <ShiftScreen
+          run={shiftRun}
+          onNext={recordAnswer}
+          onFinish={(correct) => {
+            recordAnswer(correct);
+            setScreen({ name: "shiftResult" });
+          }}
+        />
+      );
+    case "shiftResult":
+      if (shiftRun === null || state.game === null) return null;
+      return (
+        <ShiftResultScreen
+          game={state.game}
+          run={shiftRun}
+          onDone={leaveShiftResult}
+        />
+      );
     case "start":
       return (
         <StartScreen
@@ -369,6 +447,7 @@ function Screens({
               passportButtonRef={passportButtonRef}
               callHomeAutoShownAt={callHomeAutoShownAt}
               onCallHomeAutoShown={setCallHomeAutoShownAt}
+              onStartShift={openShift}
             />
           )}
           {cantContinue !== null && (

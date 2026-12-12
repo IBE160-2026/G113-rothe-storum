@@ -12,6 +12,11 @@
       "days": 3,
       "stampPenalty": 1,
       "price": 0
+    },
+    "work": {
+      "questionsPerShift": 5,
+      "payPerCorrect": 24,
+      "daysPerShift": 1
     }
   },
   "destinations": {

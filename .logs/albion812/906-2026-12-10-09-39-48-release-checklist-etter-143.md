@@ -147,3 +147,89 @@ Ingen nye issues før Thomas har svart. Hvis han sier ja:
 - PRD §9.2 og planen for siste uke må oppdateres (bufferen, og batch 2 ut av «Won't this time»)
 - #157 må oppdateres med tallet på tegninger
 - D3 i spec 5.2 må oppdateres
+
+## 2026-12-10 kl. 12:04 — Albion812
+
+### Oppgave
+Christian meldte at Thomas hadde gitt go, og ba meg sette taggen `v1.0-core`.
+
+### Plan
+- Lese svaret fra Thomas på #140 før tagging.
+- Sette en annotert tagg på commiten han godkjente, og pushe den.
+
+### Resultat
+- **Svar fra Thomas på #140 (11:03):**
+  1. Go for `v1.0-core`: ja, på `6f904c9` eller `dd7d69f`, som har lik kode.
+  2. Bufferen: først nei (11:03), så rettet (11:08). **Endelig beslutning 11:10: ja til begge, som valgfri buffer.**
+     - Work batch 2 og kartet (#160) går inn. Lydeffektene og postkortet går ut.
+     - Prioritet: kartet, så tegningene til batch 2, så resten av batch 2. Kuttrekkefølgen er omvendt, så kartet kuttes sist.
+     - Kuttregelen fra #147 gjelder uendret: ingenting fra bufferen merges før batch 1 (#146, #168, #161), og det som ikke er merget lørdag kveld, kommer ikke med.
+  3. D3, gjenbruk av severdighetstegningene: ja. Batch 1 trenger 12 nye tegninger, og #157 skal oppdateres.
+- **Taggen** `v1.0-core` er satt på `6f904c9` med meldingen «v1.0-core: core + autosave» og pushet til origin.
+- Etter det første svaret varslet Claude Christian om å stoppe en eventuell Roma-økt. Christian snakket med Thomas, og Thomas oppdaterte svaret (11:10). Planen står derfor, men med Thomas' prioritet: kartet foran batch 2. Christian hadde da 3 av 4 byer med spørsmål til batch 2 ferdig i det andre vinduet.
+
+### Åpne punkter
+Ingen nye issues. Det som gjenstår, er:
+- ~~`sprint-status.yaml` (#104) og avkryssing av taggen i `release-v1.0-core.md`~~ Gjort: `333dda5` (taggen) og `docs: sprint status, 6-1 done (#150 merged)` (`epic-6: in-progress`, `6-1: done`).
+- ~~PRD §9.2 og planen for siste uke~~ Gjort i `333dda5`:
+  - PRD §9.2: buffer (a) kartet, (b) tegningene til batch 2, (c) resten av batch 2; lydeffektene og postkortet til «Won't this time»; ny endringslogg-linje for 2026-12-10.
+  - Planen for siste uke: en oppdateringsnote nederst. Tabellen er urørt, fordi planen er en godkjent beslutningsprotokoll.
+- #157 må oppdateres til 12 tegninger for batch 1
+- D3 i spec 5.2 må oppdateres
+- batch 1: #146 → #168 → #161
+
+## 2026-12-10 kl. 12:26 — Albion812
+
+### Oppgave
+Oppdatere #157 og D3 i spec 5.2 etter at Thomas godkjente gjenbruk av severdighetstegningene (#140, punkt 3).
+
+### Plan
+- To mulige løsninger for D1:
+  - **A:** 5 bilder per by, der 2 peker på polaroidene med kopiert kreditering.
+  - **B:** 3 bilder per by, og sight-spørsmålene henter bildet fra `sights.json`.
+- Claude foreslo først A, fordi vi hadde skrevet til Thomas at «skjemaet fra D1 endres ikke». Christian spurte om dette var anbefalingen. Claude svarte at B er bedre teknisk: én kilde for krediteringen og et enklere schema, uten merkostnad siden D1 ikke er implementert. Christian valgte B, med en melding til Thomas.
+- Spec-endringen ble gjort i et midlertidig worktree på `story-5-2-copenhagen-paris`.
+
+### Resultat
+- **Spec 5.2** (`45b25c2`, pushet til `story-5-2-copenhagen-paris`, #161):
+  - D3 er skrevet om til 3 nye tegninger per by (12 i alt), og sight-spørsmålene gjenbruker polaroidene. Den opprinnelige beslutningen og revisjonen er begge dokumentert.
+  - D1 har nå 3 oppføringer, og `picture` er forbudt på sight-spørsmål.
+  - Approach, Never (batch 2 er en egen buffer), oppgavene, akseptansekriteriet og AI involvement er oppdatert.
+- **#157:** tittelen er nå «12 quiz drawings (3 per city)», og teksten er oppdatert.
+- **#161:** FYI-kommentar til Thomas om 3 i stedet for 5 oppføringer, med A som alternativ hvis han vil det.
+- Worktreet er fjernet.
+
+### Åpne punkter
+Ingen nye. Thomas kan be om A på #161.
+
+## 2026-12-10 kl. 20:07 — Albion812
+
+### Oppgave
+Følge med på CI etter #146 og #168. Christian meldte at Thomas ikke fikk merget #168, så oppgaven ble å finne årsaken og gjøre PR-en klar til merge. Starte og stoppe `caffeinate` mens overvåkingen kjørte.
+
+### Plan
+- Undersøke #168: målgren, `mergeable` og sjekker.
+- Gjøre en prøvesammenslåing av `origin/main` inn i `story-5-3-work-ui` i et worktree i scratchpad (ikke i hovedmappa).
+- Løse konfliktene ved å beholde begge sider og kjøre samme steg som CI lokalt.
+- Etter Christians ja: committe, pushe, sette #168 til å peke mot `main` og vente på CI.
+
+### Resultat
+- **Årsak:** #168 pekte fortsatt mot `story-5-1-work-rules`, ikke `main`, og var i konflikt (DIRTY) med 6.1 (autolagring) og #100 (journey-vakten).
+- **Konflikter:** Fire filer, løst ved å beholde begge sider:
+  - `src/ui/App.tsx`: importene; skiftets tilbake-oppføring (5.3) og journey-vakten (#100) ligger side om side; `beginJourney` nullstiller både skiftet og varselet om ulesbar lagring.
+  - `src/ui/copy.ts`: kommentarlinjene for 5.3 og 6.1.
+  - `.docs/implementation-artifacts/deferred-work.md`: begge de nye punktene.
+  - `.docs/test-report/fr-test-map.md`: 5.3-radene i tabellen for utvidelser, og FR-20-seksjonen etter den.
+- **Lokale tester:** `npm run lint` OK, `npm run build` OK, `npm test` 868 av 868, `npm run test:e2e` 63 av 63 (Chromium og desktop).
+- **Commit og push:** `04bddfe` «Merge origin/main into story-5-3-work-ui» er pushet. #168 peker nå mot `main`.
+- **CI på `04bddfe`:** `check` og `e2e` er grønne. #168 står som CLEAN og APPROVED (godkjenningen ble stående etter pushen).
+- **#168 er ikke merget ennå.** Ved 20:07 var den fortsatt åpen. To vakter (2 t og 4 t) gikk ut på tid uten merge.
+- **`main`** er uendret på `23ac198`, med grønn CI og Pages.
+- `caffeinate` er stoppet, og worktreet i scratchpad er fjernet.
+
+### Åpne punkter
+- Thomas merger #168 (merge commit). Etterpå sjekkes CI og Pages på `main`, og så #161.
+- Thomas bør se kort på sammenslåingen i `App.tsx` før merge.
+- #161 viste UNSTABLE ved 20:03 og trenger fortsatt D1 (3 bilder), de 12 tegningene og tester.
+- Observasjon, ikke verifisert: «Continue journey» (`continueJourney` i `App.tsx`) ser ikke ut til å slå på journey-vakten (#100), siden bare `beginJourney` gjør det. Etter en gjenopptatt reise kan tilbake-knappen på kartet derfor muligens forlate siden. Det er ikke opprettet noe issue; det venter på Christians godkjenning.
+- Den lokale grenen `story-5-3-work-ui` i `.claude/worktrees/` står på `1263f49` og må hente ned endringene før videre arbeid der.

@@ -54,8 +54,13 @@ test.describe("Story 4.4 preparation at 375 × 812", () => {
     await page.getByRole("button", { name: "Back to the map" }).click();
     await expect(page.getByText("Day 30 of 30", { exact: true })).toBeVisible();
 
-    // Day 30: the city day is still possible, but the warning says so.
-    await card.getByRole("button", { name: "Plan the day" }).click();
+    // Day 30: the city day is still possible, but the warning says so. Paris
+    // has real work (Story 5.2), so after a city day the card is the work
+    // variant (Story 5.3) and another city day is its second action.
+    await page
+      .getByRole("region", { name: "Work a shift" })
+      .getByRole("button", { name: "Plan another day · €80" })
+      .click();
     await expect(
       page.getByRole("heading", { level: 1, name: "Back in Paris" }),
     ).toBeFocused();
