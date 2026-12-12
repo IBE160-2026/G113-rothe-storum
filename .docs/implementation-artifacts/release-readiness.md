@@ -70,7 +70,7 @@ These issues stay open after submission and are documented, not fixed:
 | Issue | What |
 |---|---|
 | #166 | VoiceOver on the Work screens not checked by a person |
-| #151 | double Back on a phone with the travel guard not checked by a person (optional check on Android during the README run, #187) |
+| #151 | Two Backs with no tap in between leave the game: Chrome 158 on a Mac and Safari on iPhone (7.12), and Chrome 158 on Android, a Samsung Galaxy S25 Ultra (12.12, README run, #187). The browsers skip a history entry added without a tap; not worked around. Autosave (6.1) keeps the journey: "Continue journey" on Start. Closed as a known limitation |
 | #118 | Story 3.2: manual keyboard check and screenshot of out-of-days |
 | #119 | Story 2.4: two tests postponed from Story 3.2 |
 | #165 | no Playwright e2e for a Work shift (UJ-3) with the first city |
