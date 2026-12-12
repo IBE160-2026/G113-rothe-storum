@@ -2,7 +2,9 @@
 
 > **Om dette utkastet.** Laget med Claude Code (Opus 5.5) 2026-11-29 etter malen i [`.docs/reference/reflection-report-template.md`](reference/reflection-report-template.md). Oppdatert 2026-11-30 med det som har skjedd siden (mergene 29.11, gatetegningene i #112 og Story 2.5), og 2026-12-11 med tall og stikkord for 8.–11.12. Fakta i kapittel 1–3 er hentet fra repoet, og kilden står i parentes. Kapittel 4–7 har bare **stikkord og eksempler fra repoet** og **spørsmål dere svarer på med egne ord**. Meningene og refleksjonene der skal være gruppens egne, og 7.4 er tom med vilje.
 >
-> **Før innlevering:** sjekk at emnet tillater KI-hjelp til utkastet. Skriv i så fall åpent i 5.2 at utkastet er laget med Claude Code. Fjern denne boksen og alle `TODO`-merker. Tall som endrer seg (tester, PR-er, commits) skal oppdateres på innleveringsdagen.
+> **KI-regelen for rapporten (bekreftet av Christian 2026-12-12):** KI-hjelp er tillatt og oppfordres til det tekniske (fakta, tall, kilder, struktur), men refleksjonen og analysene skal være gruppens egne. KI skal brukes målrettet og fornuftig. Derfor har Claude bare lagt inn fakta med kilder, tall og spørsmål; vurderingene i kapittel 3.3 og 4–7 og hele 7.4 skrives av dere.
+>
+> **Før innlevering:** skriv åpent i 5.2 hvordan KI er brukt i rapporten. Fjern denne boksen og alle `TODO`-merker. Tall som endrer seg (tester, PR-er, commits) skal oppdateres på innleveringsdagen.
 
 ## 1. Gruppeinformasjon
 
@@ -320,7 +322,7 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
   - KI-styring nevnes i PR-beskrivelsene;
   - tilbakemeldingene fra faglærer er merket «utarbeidet med KI-støtte»;
   - prosessen bak gatetegningene er lagt i repoet som kontaktark per runde, med det som ble forkastet og rettet (`gh-106-process/`, #112).
-- `TODO`: skriv at dette utkastet er laget med Claude Code, hvis emnet tillater det.
+- `TODO`: skriv med egne ord hvordan KI er brukt i rapporten: Claude Code samlet fakta, tall og kilder fra repoet og laget stikkord og spørsmål; refleksjonen og analysene er deres egne (emnet tillater KI-hjelp til det tekniske).
 - **Spørsmål:** Hva hadde skjedd om dere ikke var åpne om KI-bruken?
 
 ### 5.3 Påvirkning på læring og kompetanse
