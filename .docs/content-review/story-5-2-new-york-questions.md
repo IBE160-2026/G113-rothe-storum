@@ -89,7 +89,7 @@ Both checkers looked for stereotyped content about New Yorkers, Americans or any
 
 ## Other findings from the checks
 
-- **Empire State Building sight fact** (`content/sights.json`): "just over 13 months". Wikipedia says "thirteen and a half months" and the official site "one year and 45 days" (A, source check). The sight fact is core content reviewed in Story 2.2 and is left as is.
+- **Empire State Building sight fact** (`content/sights.json`): "just over 13 months". Wikipedia says "thirteen and a half months" and the official site "one year and 45 days" (A, source check). The sight fact is core content reviewed in Story 2.2 and is left as is. **Corrected 2026-12-12 (#172):** the fact now says "about 13 and a half months" (Wikipedia: "opened thirteen and a half months afterward on May 1, 1931"; esbnyc.com: "one year and 45 days"); "1931" is still in the fact.
 - **q05 red-tailed hawks:** they also nest on Manhattan buildings (Pale Male on Fifth Avenue), so "the fastest animals on Earth" must stay in the prompt (A, B).
 - **q13 manatees:** they have very rarely strayed to New York in summer, never as a returning winter population (B), so the option cannot be argued.
 - **q04:** the Dutch briefly retook the city in 1673–74 as New Orange (B); the explanation does not claim otherwise.

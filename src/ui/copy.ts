@@ -187,6 +187,8 @@ export const copy = {
     // Story 2.5, D2: the muted second line under a stamped place's name
     // label (DESIGN → Map → Markers: "stamped" underneath in ink-muted).
     stampedLabel: "stamped",
+    // gh-160: the caption inside the Europe inset (DESIGN → Region loupe).
+    europeInset: "EUROPE",
     key: {
       here: "You're here",
       home: "Home",
@@ -459,6 +461,9 @@ export const copy = {
     // DESIGN → Progress dots: "1 right so far / 3 to go".
     progress: (right: number, toGo: number) =>
       `${right} right so far / ${toGo} to go`,
+    // A resumed shift (6.1 reload) does not know whether its earlier answers
+    // were right, so it says only what is left (#167).
+    progressResumed: (toGo: number) => `${toGo} to go`,
     progressLabel: "Shift progress",
     dot: {
       correct: (n: number) => `Question ${n}: right`,
