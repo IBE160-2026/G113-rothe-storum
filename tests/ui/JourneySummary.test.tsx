@@ -354,7 +354,7 @@ describe("FR-25 rank title on the summary (Story 5.3, D4)", () => {
   it.each([
     [5, copy.rank.title.tourist],
     [6, copy.rank.title.globetrotter],
-    [7, copy.rank.title.globetrotter],
+    [7, copy.rank.title.worldbound],
     [8, copy.rank.title.worldbound],
   ])(
     "goal reached with %i stamps: Rank: %s, as text next to Goal reached",

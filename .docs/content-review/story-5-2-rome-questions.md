@@ -98,7 +98,7 @@ Both checkers looked for stereotyped content about Italy, Italians or any commun
 
 ## Other findings from the checks
 
-- **Colosseum sight fact** (`content/sights.json`): "completed in AD 80 under Emperor Titus". Wikipedia says the same, but History.com says Titus dedicated it in AD 80 and that the final stages were completed under Domitian (B, source check). The sight fact is core content reviewed in Story 2.2 and is left as is; q02 now asks who opened it, and "Titus" is still in the fact.
+- **Colosseum sight fact** (`content/sights.json`): "completed in AD 80 under Emperor Titus". Wikipedia says the same, but History.com says Titus dedicated it in AD 80 and that the final stages were completed under Domitian (B, source check). The sight fact is core content reviewed in Story 2.2 and is left as is; q02 now asks who opened it, and "Titus" is still in the fact. **Corrected 2026-12-12 (#172):** the fact now says "opened by Emperor Titus in AD 80" (History.com: "In A.D. 80, Vespasian's son Titus opened the Colosseum"; Wikipedia, Inaugural games of the Colosseum), so it no longer claims the completion; "Titus" is still in the fact.
 - **q04 woodpecker:** in some versions of the legend a woodpecker also fed the twins (A, B). It must never be added as a wrong option.
 - **q07 and q12:** Julius Caesar was killed in the Curia of Pompey, which lies in Largo di Torre Argentina. q07's explanation leaves this out so that it does not give away q12 (Claude's choice when drafting; B asked about it in round 3).
 - **q14 Ducati and Moto Guzzi** are best known for motorcycles, so Lambretta is the only strong wrong option (B). Both made scooters in the 1950s; accepted as is.

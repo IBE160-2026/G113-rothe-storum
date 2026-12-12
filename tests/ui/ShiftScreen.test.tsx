@@ -4,9 +4,18 @@
 // files yet, so the content loader is wrapped with a TEST sequence for Tokyo
 // and UJ-3's money (workFlow.tsx). TEST question i has the right option
 // i % 4; question 4 (index 3) is about Senso-ji, which is in the album.
-import { act, fireEvent, screen, within } from "@testing-library/react";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import sightsJson from "../../content/sights.json";
+import { createDeviceStorage } from "../../src/app/storage";
+import { App } from "../../src/ui/App";
 import { copy } from "../../src/ui/copy";
 import {
   answer,
@@ -353,6 +362,50 @@ describe("FR-15 the question's picture (spec 5.2 D1, decision B; #179)", () => {
       screen.getByRole("heading", { level: 1, name: /Test question 5/ }),
     ).toBeInTheDocument();
     expect(within(card()).queryByRole("img")).toBeNull();
+  });
+});
+
+describe("FR-15 FR-20 a shift resumed after a reload (#167)", () => {
+  it("the pill and right so far count this shift; a resumed shift leaves both out", async () => {
+    await startTheShift();
+    answer(right(0));
+    expect(screen.getByTestId("earnings")).toHaveTextContent(
+      copy.work.soFar(24),
+    );
+    expect(screen.getByText(copy.work.progress(1, 4))).toBeInTheDocument();
+    next();
+    answer(right(1));
+    next();
+
+    // A reload: a new App on the same localStorage (Story 6.1).
+    cleanup();
+    render(<App storage={createDeviceStorage(window.localStorage)} />);
+    fireEvent.click(
+      screen.getByRole("button", { name: copy.start.continueJourney }),
+    );
+    await screen.findByRole("heading", { level: 1, name: copy.map.heading });
+    fireEvent.click(
+      await screen.findByRole("button", { name: copy.work.continue }),
+    );
+    await screen.findByRole("heading", {
+      level: 1,
+      name: "Test question 3 about tokyo?",
+    });
+
+    // €48 and two right answers came before the reload; "€0 so far" and
+    // "0 right so far" would be wrong.
+    expect(screen.queryByTestId("earnings")).toBeNull();
+    expect(screen.queryByText(/right so far/)).toBeNull();
+    expect(
+      screen.getByText(copy.work.progressResumed(3), { selector: "p" }),
+    ).toBeInTheDocument();
+    answer(right(2));
+    expect(screen.queryByTestId("earnings")).toBeNull();
+    expect(screen.queryByText(/right so far/)).toBeNull();
+    expect(
+      screen.getByText(copy.work.progressResumed(2), { selector: "p" }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveTextContent(copy.work.correct(24));
   });
 });
 

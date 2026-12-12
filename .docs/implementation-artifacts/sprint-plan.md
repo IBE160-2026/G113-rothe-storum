@@ -87,4 +87,4 @@ Both team members write and review tests for the rules logic (1.3, 1.4, 2.1, 3.1
 | Only one person visible in the history | Both lead stories and both review PRs. |
 | EXT tempts before CORE is stable | SM-C1: no EXT while core tests or the playtest fail. |
 | Work's effect on SM-2b is unmeasured | Recorded as a hypothesis (PRD Decision R), not a result. |
-| 8 stamps (Worldbound) may not be reachable with work in only four cities | Checked in the balance test with Work (Sat 12); if it is not reachable, the title is kept and the finding is recorded. |
+| 8 stamps (Worldbound) may not be reachable with work in only four cities | Checked in the balance test with Work (Sat 12); if it is not reachable, the title is kept and the finding is recorded. **Outcome (12.12, #148):** 8 is not reachable at €24 (the cheapest 8-stamp journey is €45 short), 7 is. Deviation, approved by Thomas: Worldbound moves to 7–8 stamps; the finding is kept in `tests/balance/balance.test.ts`. |

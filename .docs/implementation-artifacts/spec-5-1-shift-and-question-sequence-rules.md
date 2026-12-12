@@ -2,7 +2,7 @@
 title: 'Story 5.1 — Shift and question sequence rules'
 type: 'feature'
 created: '2026-12-06'
-status: 'in-review'
+status: 'done'
 baseline_commit: 'c6c9686'
 route: 'direct'
 context:

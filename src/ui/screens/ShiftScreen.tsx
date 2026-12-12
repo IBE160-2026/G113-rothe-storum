@@ -11,6 +11,11 @@
 // - The status chips stay at their shift-start values (`run`), because the
 //   rules pay per answer and add the day at the first one (spec-5-1 R3); the
 //   earnings pill shows the money earned since the start, from the state.
+//   A resumed shift (6.1 reload) leaves the pill out and says only "{n} to
+//   go": its earlier answers were paid before `moneyBefore` and their
+//   results are not saved, so the pill and "right so far" would undercount
+//   (#167; the Shift result already drops +€X and "{n} of 5" for a resumed
+//   run).
 // - "You saw this in your album" (a question about a sight in the album)
 //   opens that Polaroid sheet and returns to the question.
 // - The question's picture (`QuestionView.picture`: the quiz drawing, or the
@@ -124,12 +129,18 @@ export function ShiftScreen({ run, onNext, onFinish }: Props) {
         <div className={styles.progress}>
           <ProgressDots states={dots} />
           <p className={styles.progressText}>
-            {copy.work.progress(right, toGo)}
+            {run.resumed
+              ? copy.work.progressResumed(toGo)
+              : copy.work.progress(right, toGo)}
           </p>
-          <p className={styles.pill} data-testid="earnings">
-            <Icon name="coin" size={18} className={styles.pillIcon} />
-            <span className={styles.pillValue}>{copy.work.soFar(earned)}</span>
-          </p>
+          {!run.resumed && (
+            <p className={styles.pill} data-testid="earnings">
+              <Icon name="coin" size={18} className={styles.pillIcon} />
+              <span className={styles.pillValue}>
+                {copy.work.soFar(earned)}
+              </span>
+            </p>
+          )}
         </div>
 
         <section className={styles.card} aria-labelledby="shift-question">

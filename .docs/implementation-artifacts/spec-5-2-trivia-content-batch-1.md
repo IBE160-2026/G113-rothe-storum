@@ -2,7 +2,7 @@
 title: 'Story 5.2 — Trivia content, batch 1'
 type: 'feature'
 created: '2026-12-08'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '3de4b82d69ca48bb482702dddc393a669b9e5f77'
 route: 'dispatch'
 review_loop_iteration: 0
@@ -57,13 +57,13 @@ context:
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] `content/questions/tokyo.json`, then `london.json` — 15 questions each, 2 with `sightId`. Run the two-agent check and Christian's changes as for Copenhagen — FR-16, Decision T
-- [ ] `.docs/content-review/story-5-2-{tokyo,london}-questions.md` — review table and rounds. For Tokyo, also a stereotype section — NFR-8
+- [x] `content/questions/tokyo.json`, then `london.json` — 15 questions each, 2 with `sightId`. Run the two-agent check and Christian's changes as for Copenhagen — FR-16, Decision T
+- [x] `.docs/content-review/story-5-2-{tokyo,london}-questions.md` — review table and rounds. For Tokyo, also a stereotype section — NFR-8
 - [x] `tools/sight-drawings/` (reuse `lib.py`) and `public/assets/quiz/` — 3 new drawings per city (D3; the 2 sight pictures reuse `public/assets/sights/`), after reference photos that Christian has approved, with a contact sheet per city — NFR-8 *(done 2026-12-10: all 12, approved by Christian; the credits wait for D1)*
-- [ ] `src/content/schema.ts`, `src/rules/types.ts`, `src/rules/queries.ts`, `tests/content/questions.test.ts` — D1: `pictures` and `picture?`, rejection tests (unknown picture, unused picture, not 3, bad path, `picture` on a sight question), and `nextQuestion` gives the picture, or the sight's polaroid for a sight question. Thomas agrees first — the picture link
-- [ ] `content/questions/copenhagen.json`, `paris.json` — add the 3 `pictures` and the `picture` links — D1
-- [ ] `tests/content/questions.test.ts`, `tests/rules/work.test.ts` — replace the two empty-folder tests. Add one test per shipped city: the file loads, and each sight answer appears in the sight's fact — FR-16
-- [ ] `README.md` — content and credits sections
+- [x] `src/content/schema.ts`, `src/rules/types.ts`, `src/rules/queries.ts`, `tests/content/questions.test.ts` — D1: `pictures` and `picture?`, rejection tests (unknown picture, unused picture, not 3, bad path, `picture` on a sight question), and `nextQuestion` gives the picture, or the sight's polaroid for a sight question. Thomas agrees first — the picture link
+- [x] `content/questions/copenhagen.json`, `paris.json` — add the 3 `pictures` and the `picture` links — D1
+- [x] `tests/content/questions.test.ts`, `tests/rules/work.test.ts` — replace the two empty-folder tests. Add one test per shipped city: the file loads, and each sight answer appears in the sight's fact — FR-16
+- [x] `README.md` — content and credits sections
 
 **Acceptance Criteria:**
 - Given each shipped city, when content loads, then the schema accepts its file, and the city has work only once its city day has been spent (Decision C).
@@ -88,6 +88,8 @@ context:
 ## Spec Change Log
 
 ## Review Triage Log
+
+Not filled in here. The findings per city are in the review tables in `.docs/content-review/story-5-2-*-questions.md` and in the PR reviews. Status set to `done` and the tasks ticked on 2026-12-12 after a check against `main` (`a2b72ed`): the four question files and their review tables, `pictures`/`picture` in the schema and `nextQuestion`, the three pictures in Copenhagen and Paris, the per-city tests ("FR-16 has each sight answer in that sight's fact") and the README content and credits sections exist (retrospective #185, X5).
 
 ## Verification
 

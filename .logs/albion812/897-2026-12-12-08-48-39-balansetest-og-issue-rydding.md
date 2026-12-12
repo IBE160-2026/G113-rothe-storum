@@ -26,3 +26,98 @@ Finne en løsning som gjør topptittelen «Worldbound» mulig å nå, siden bala
 - Reviews som må godkjennes i kveld: #184, #183, #182, #170, #185 og #186 (#172).
 - Søndag: dokumentasjons-PR med README-status og ny `release-readiness.md`, rettelser i #163 og #125.
 - Kjente begrensninger som blir stående: #166, #151, #118, #119, #165, #180, #175, #149, #144, #145.
+
+## 2026-12-12 kl. 09:16 — Albion812
+
+### Oppgave
+Fortsettelse mens vi venter på Thomas: forklare retrospektiven (#185), stikkord til refleksjonsrapporten (3.3 og 4.2), forklare og planlegge README-testen med en person utenfor gruppen (4.5), kjøre e2e på #148-grenen og rette utdatert dokumentasjon.
+
+### Plan
+- Stikkord bare som fakta med kilder og spørsmål, etter KI-regelen Christian bekreftet: KI-hjelp er tillatt til det tekniske, men refleksjonen og analysene skal være gruppens egne.
+- Kildene til hvert nytt punkt kontrollert mot PR-er, logger og specer før de ble skrevet inn.
+- README-testen flyttes til søndag før frysen, så kodefeil kan rettes; malen i spec 4.5.
+
+### Resultat
+- **Refleksjonsrapporten** (gren `reflection-report-draft`, PR #126, pushet): `f186650` stikkord i 3.3 (quiz-juksing #143, Call home som kunne vinne #70, race-funnene i #73 testet på ekte iPhone, spec 3.3 D8, UJ-2-testen, absolutte stier, retro X1 og X4, #148 i dag) og 4.2 (nytt avsnitt om styring og ansvar); `8f824c3` varselboksen og 5.2 beskriver KI-regelen. Rapporten har 4 929 ord. UJ-2-punktet er merket for sjekk: retrospektiven sier Christian rettet testen, logg 969 sier bare «jeg rettet».
+- **README-testen (4.5):** observasjonsmal i `spec-4-5-readme-runnability-and-repository-check.md` (regler, faktatabell, seks steg med tider, funn og konklusjon), PR #187 med Thomas som reviewer. Forslag: én observerer, den andre retter funn.
+- **#148-grenen:** `npm run test:e2e` 64/64 og `npm run test:e2e:playtest` 16/16 på `39edc48`.
+- **Dokumentasjon** (PR #188, `Closes #163`, `Closes #125`): `epic-5-context.md` og `epics.md` stemmer med 5.1 og D3; `spec-5-1` og `spec-5-2` satt til `done`, 5.2-oppgavene krysset av etter sjekk mot `main` `a2b72ed`; mappetreet i ARCHITECTURE-SPINE stemmer med `src/`. Lint grønn; prøvemerge mot #182 uten konflikt.
+- Tilleggsmelding til Thomas om #187 og README-testen lagt på utklippstavlen for Christian.
+
+### Åpne punkter
+- Thomas svarer ja/nei på #148, og ser på #184, #183, #182, #170, #185, #186, #187 og #188.
+- Finne en person utenfor gruppen til README-testen søndag formiddag (4.5, #187).
+- Retrospektiven (#185) gjøres sammen: Epic 4-status, 4.4 til `done`, `b28db9e`, Thomas sine logger.
+- Refleksjonsrapporten: gruppen skriver vurderingene i 3.3 og kapittel 4–7 og 7.4; liste over viktige prompts (linje 86) gjenstår.
+
+## 2026-12-12 kl. 09:26 — Albion812
+
+### Oppgave
+Liste over de viktigste promptene til refleksjonsrapporten, en valgfri Android-sjekk i README-testen, og et statusbilde i samme format som fredagens fremdriftsbilde.
+
+### Plan
+- En lesende subagent søkte gjennom alle logger og `.memlog.md`-filer etter prompts som styrte prosjektet; de ordrette sitatene ble kontrollert mot kildene før de ble lagt inn.
+- Android-sjekken legges etter README-testen, utenfor AC1, for å lukke hullet i #151 (Thomas testet bare Chrome på Mac).
+
+### Resultat
+- **Prompt-listen** i refleksjonsrapporten 2.4 (`6cd9bc8`, `reflection-report-draft`, pushet): 12 prompts fra oktober til 10.12, fra både Christian og Thomas, merket «ordrett» eller «referat», med kilde og hva de førte til. Funn: ingen `.memlog.md` har ordrette prompts, og Thomas sine logger har nesten bare referater.
+- **Designer-sitatet** «Tenk at dere er designere, arkitekter og turister på tur.» i 4.2 fantes ikke i noen logg eller fil i repoet. Det ble funnet i chat-historikken (Christian, 30.11 kl. 08:04), og kilden står nå som «chat-historikk 30.11, ikke i loggene».
+- **Android-sjekk** (dobbel Back, #151) som valgfri seksjon i observasjonsmalen i spec 4.5 (`1aa23ea`, PR #187, pushet).
+- **Statusbilde** `fremdrift-2026-12-12-formiddag.svg` på Christians skrivebord, i samme format som fredagens (baner, dagskolonner, NÅ-linje). Ikke i repoet.
+
+### Åpne punkter
+- Uendret fra seksjonen kl. 09:16. I tillegg: testpersonen bør helst ha en Android-telefon, så #151 kan lukkes (#187).
+
+## 2026-12-12 kl. 12:55 — Albion812
+
+### Oppgave
+Kladd til `release-readiness.md`, review av #170, prøvesammenslåing av alle åpne PR-er, merge av det Thomas godkjente, sprint-status, og implementering av alternativ D på #148 etter Thomas sitt ja.
+
+### Plan
+- Kladden lages på en lokal gren og pushes ikke før docs-PR-en søndag.
+- Alle åpne PR-er slås sammen lokalt i en midlertidig worktree (`trial-merge-1212`) for å finne konflikter og en trygg rekkefølge før merge.
+- D implementeres etter specen `spec-gh-148-balance-test-with-work.md` på `gh-148-balance-work`, etter at grenen har fått inn ny `main`.
+
+### Resultat
+- **Kladd `release-readiness.md`** (`7d3f163`, lokal gren `release-readiness-draft`, ikke pushet): status per 12.12, åpne PR-er, de 10 kjente begrensningene, testtall med commit og hvem som kjørte dem, steg til innlevering og tomme tabeller for kvelden og søndag.
+- **#170:** påstandene sjekket mot loggene 907 og 909. Review-kommentar postet, deretter godkjent av Christian på `75bc37e` etter at Thomas hadde sjekket den commiten.
+- **Prøvesammenslåing** av ni grener på `origin/main`: én konflikt (#184 mot #188 i `ARCHITECTURE-SPINE.md`). Etter `npm ci`: lint, Prettier og `tsc -b` grønt, `npm test` 923/923, e2e 66/66, playtest e2e 16/16. `node_modules` i hovedmappa er utdatert (mangler `@axe-core/playwright`), så `tsc -b` feiler der.
+- **Thomas (10:57–11:03):** godkjente #183, #186, #184, #182 og #188; JA til D på #148; kommentar på #185 med fire rettelser og beslutningene Epic 4 `accepted-with-open-items` og 4.4 `done`.
+- **Merget:** #183 `ca66189`, #186 `6c99123`, #184 `246dbbd`, #182 `0fd689c`, #170 `35dc13c`, og #188 `6660efc` etter at konflikten ble løst i `bd79139` (mappetreet fra #188 pluss `map/land.ts (generated)`). Lukket automatisk: #167, #172, #160, #122, #163, #125. CI og Pages grønne på `main`.
+- **`sprint-status.yaml`** (`af2a187`, pushet): 4.4 `done`. `epic-4` står fortsatt som `in-progress`, fordi `accepted-with-open-items` ikke er en gyldig status i fila; beslutningen føres i retroen (#185).
+- **#148 alternativ D** (`203066f`, PR #189 med Thomas som reviewer):
+  - `config.worldboundStamps: 7`; zod sjekker at den er over `goalStamps` og ikke over antall destinasjoner; `rankTitle` faller tilbake til alle destinasjoner uten feltet.
+  - Tester: 7 → Worldbound (regel og oppsummering), tre innholdstester, og et balansetilfelle for at terskelen 7 kan nås.
+  - Dokumenter: PRD (FR-25, Decision U, Revision Log), `fr-test-map.md`, `sprint-plan.md`, `EXPERIENCE.md`, `epic-5-context.md` og specen.
+  - Kjørt lokalt: lint, `tsc -b`, `npm test` 930/930, e2e 66/66, playtest e2e 16/16. Mutasjon `worldboundStamps: 8`: nøyaktig de fire 7-stempel-testene feiler. CI grønn på #189.
+  - **Feil underveis:** `git checkout -- content/config.json` etter mutasjonssjekken satte config tilbake til versjonen uten `worldboundStamps`. Oppdaget i `git status` før commit; feltet ble lagt inn igjen, og hele suiten ble kjørt på nytt.
+
+### Åpne punkter
+- Thomas reviewer #189 i kveld; ellers gjelder alternativ A (#148).
+- Retrospektiven (#185): Thomas sine fire rettelser og begge sine egne vurderinger.
+- README-testen søndag formiddag (#187), gjerne med en Android-telefon for #151.
+- Docs-PR søndag: README-status og `release-readiness.md` (kladd `7d3f163`).
+- Rydding søndag: merga grener på GitHub, worktreen `trial-merge-1212`, `npm ci` i hovedmappa.
+
+## 2026-12-12 kl. 14:12 — Albion812
+
+### Oppgave
+Thomas sine rettelser i retroen (#185) og Christians bekreftelse av Epic 4, en axe-sjekk og VoiceOver-sjekklister, og å føre inn Christians VoiceOver-tester.
+
+### Plan
+- Retro-rettelsene sjekkes mot kildene før de føres inn; bare fakta, ingen vurderinger.
+- Forventet opplesning i sjekklistene hentes fra appens tilgjengelighetstre (midlertidige Playwright-skript på `main` `ff44b18`, slettet etterpå), ikke gjettes.
+- Christians resultater kopieres ordrett; uklare svar avklares med ham før de føres inn.
+
+### Resultat
+- **Retro #185** (`retro-epics-1-5`, pushet): `2f68d47` Thomas sine fire rettelser (#148 målt og D besluttet; Thomas sine logger stopper 7.12 ved `ee723a9`, sjekket mot alle remote-grener; A1 og A2 avgjort; Epic 4-beslutningen og A3/Q1). `c6e5878` Christian bekrefter Epic 4 `accepted-with-open-items`. Thomas hadde selv lagt inn sine egne refleksjoner i `2628d9e`.
+- **axe** (Chromium, 375 px, lyst og mørkt, `main` `ff44b18`): `label-content-name-mismatch` (WCAG 2.5.3) på svarknappene og pass-stripen; skiftresultatet uten avvik. Ført som kjent begrensning i **#190** (godkjent av Christian), ikke rettet før frysen.
+- **VoiceOver for Work-skjermene (#166):** Christian testet 12.12 kl. 13:30 på iPhone (iOS 27.2.1, Safari, Pages `ff44b18`); alle 14 punktene bestått. Funn: dansk uttale (kjent begrensning). PR **#191** (`b0f1f4d`, `Closes #166`, Thomas som reviewer) med rapporten `voiceover-work-2026-12-12.md` (skjemaet ordrett), spec 5.3 og `accessibility-report.md`.
+- **VoiceOver for kjernen (UJ-1):** ført inn i #191 som bestått (`1890c39`), men Christian trakk resultatet tilbake samme dag fordi han hadde fylt ut skjemaet for raskt. Revertert i `2624cb8`, og PR-beskrivelsen er rettet. Nytt skjema med ja/nei per punkt og et eget spørsmål om dobbel opplesning ligger på Christians skrivebord (`voiceover-uj1-sjekkliste-ny.md`).
+- Skjermopptakene ligger hos Christian, ikke i repoet.
+
+### Åpne punkter
+- VoiceOver-runden for UJ-1 kjøres på nytt av Christian i dag (Story 4.3).
+- #118 tastatursjekk på Mac; #151 Android ved README-testen (#187).
+- Thomas reviewer #189, #191 og `2f68d47`/`c6e5878` i #185.
+- Christians egne vurderinger i retroen (#185).

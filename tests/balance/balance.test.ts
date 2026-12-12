@@ -17,7 +17,7 @@
 // addendum §6 model). That model is complete, because a journey ended by call
 // home never reaches the goal (PRD Decision N, #66).
 import { describe, expect, it } from "vitest";
-import { loadContent, parseContent } from "../../src/content/load";
+import { loadContent } from "../../src/content/load";
 import {
   answerQuestion,
   apply,
@@ -26,12 +26,7 @@ import {
   travel,
 } from "../../src/rules/apply";
 import type { Action, Content, GameState } from "../../src/rules/types";
-import {
-  deepFreeze,
-  realRaw,
-  sequenceFor,
-  withSequences,
-} from "../rules/helpers";
+import { deepFreeze } from "../rules/helpers";
 
 const EUROPE = ["copenhagen", "istanbul", "london", "paris", "rome"].join(",");
 
@@ -56,8 +51,11 @@ function keyOf(state: GameState): string {
 /**
  * `withWork`: right after a city day at a destination with a question
  * sequence, the search also tries 1, 2 or 3 shifts with every answer right
- * (the most Work can pay). It never works on a later visit, so it shows a
- * lower bound of what Work allows (Story 5.1, Christian's review of #143).
+ * (the most Work can pay). It never works on a later visit, and that loses
+ * nothing: a shift costs a day and no stay, so a later shift moved to right
+ * after the first city day keeps the days used, pays sooner and still meets
+ * its preconditions. So the search gives the true maximum of what Work
+ * allows (Story 5.1, Christian's review of #143, #148).
  */
 function search(
   content: Content,
@@ -187,27 +185,63 @@ describe("SM-3 FR-6 FR-8 FR-11 FR-21 balance (real content)", () => {
       expect(set.split(",")).toHaveLength(content.config.goalStamps);
     }
   });
+});
 
-  it("Work in the four batch 1 cities (TEST questions, every answer right) keeps every goal set and lets six or more stamps reach home", () => {
-    const working = deepFreeze(
-      parseContent(
-        withSequences(realRaw(), [
-          sequenceFor("copenhagen", ["copenhagen-tivoli", "copenhagen-nyhavn"]),
-          sequenceFor("paris", ["paris-eiffel-tower", "paris-louvre"]),
-          sequenceFor("london", [
-            "london-tower-of-london",
-            "london-british-museum",
-          ]),
-          sequenceFor("tokyo", ["tokyo-senso-ji", "tokyo-skytree"]),
-        ]),
-      ),
-    );
-    const base = search(content, false);
-    const work = search(working, false, true);
+/** The number of stamps in each set, highest first. */
+function stampCounts(sets: Iterable<string>): number[] {
+  return [...new Set([...sets].map((set) => set.split(",").length))].sort(
+    (a, b) => b - a,
+  );
+}
+
+// #148: Work in all eight cities on the real questions (#161, #181), every
+// answer right. Measured on 2026-12-12 at €24 per answer: goal sets with 5, 6
+// and 7 stamps, never 8; the cheapest 8-stamp journey costs €2,985 and is €45
+// short. These cases pin that finding: if content later makes 8 reachable,
+// the rank titles (FR-25, Decision U) must be looked at again. Decision (D,
+// Thomas on #148): Worldbound at `config.worldboundStamps` = 7, which the
+// search shows is reachable.
+describe("SM-3 FR-15 FR-25 balance with Work in all eight cities (real content, #148)", () => {
+  const content = deepFreeze(loadContent());
+  let cached: { base: SearchResult; work: SearchResult; album: SearchResult };
+  // Three exhaustive searches, run once: about 5 s alone, more under a full run.
+  const searches = () =>
+    (cached ??= {
+      base: search(content, false),
+      work: search(content, false, true),
+      album: search(content, true, true),
+    });
+
+  it("every destination has a real question sequence", () => {
+    const withQuestions = content.questions.map((q) => q.destId).sort();
+    expect(withQuestions).toEqual(content.destinations.map((d) => d.id).sort());
+  });
+
+  it("Work keeps every goal set of the core", () => {
+    const { base, work } = searches();
     for (const set of base.goalSets.keys()) {
       expect(work.goalSets.has(set)).toBe(true);
     }
-    expect(work.sixPlusHome).not.toEqual([]);
-    // Two exhaustive searches: about 5 s alone, more under a full run.
+  }, 60_000);
+
+  it("7 stamps reach the goal, also with a full photo album", () => {
+    const { work, album } = searches();
+    expect(stampCounts(work.goalSets.keys())).toContain(7);
+    expect(stampCounts(album.goalSets.keys())).toContain(7);
+  }, 60_000);
+
+  it("the Worldbound threshold (7) is a journey a player can make", () => {
+    const { work } = searches();
+    expect(content.config.worldboundStamps).toBe(7);
+    expect(stampCounts(work.goalSets.keys())).toContain(
+      content.config.worldboundStamps,
+    );
+  }, 60_000);
+
+  it("8 stamps (every destination) never arrive home (#148)", () => {
+    const { work, album } = searches();
+    const homeCounts = stampCounts([...work.sixPlusHome, ...album.sixPlusHome]);
+    expect(homeCounts).not.toContain(content.destinations.length);
+    expect(stampCounts(work.goalSets.keys())).not.toContain(8);
   }, 60_000);
 });

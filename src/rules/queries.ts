@@ -322,10 +322,12 @@ export function stuckPrompt(state: GameState, content: Content): StuckPrompt {
 
 /**
  * The rank title of a journey that reached the goal (FR-25, Decision U):
- * every destination stamped → `worldbound`, more stamps than the goal →
- * `globetrotter`, otherwise `tourist`. `null` for every other outcome,
- * including call home and a journey still running. The thresholds come from
- * content (`goalStamps`, the number of destinations), never new constants.
+ * `config.worldboundStamps` or more (default: every destination) →
+ * `worldbound`, more stamps than the goal → `globetrotter`, otherwise
+ * `tourist`. `null` for every other outcome, including call home and a
+ * journey still running. The thresholds come from content, never new
+ * constants. #148: at €24 a shift no journey can bring 8 stamps home, so the
+ * real content sets the threshold to 7.
  * A label only: it changes nothing in the journey.
  */
 export function rankTitle(
@@ -334,7 +336,9 @@ export function rankTitle(
 ): RankTitle | null {
   if (state.outcome !== "goalReached") return null;
   const stamps = state.stamps.length;
-  if (stamps >= content.destinations.length) return "worldbound";
+  const worldbound =
+    content.config.worldboundStamps ?? content.destinations.length;
+  if (stamps >= worldbound) return "worldbound";
   if (stamps > content.config.goalStamps) return "globetrotter";
   return "tourist";
 }

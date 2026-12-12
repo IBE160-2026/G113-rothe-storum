@@ -907,6 +907,18 @@ describe("NFR-7 AR-6 content", () => {
         "callHome.price",
       ],
       [
+        "Worldbound threshold not above the goal",
+        (r) => (r.config.worldboundStamps = r.config.goalStamps),
+        "config.json",
+        "worldboundStamps",
+      ],
+      [
+        "Worldbound threshold above the number of destinations",
+        (r) => (r.config.worldboundStamps = 3),
+        "config.json",
+        "worldboundStamps",
+      ],
+      [
         "negative call-home stamp penalty",
         (r) => (r.config.callHome.stampPenalty = -1),
         "config.json",
@@ -914,6 +926,33 @@ describe("NFR-7 AR-6 content", () => {
       ],
     ])("rejects %s", (_name, defect, file, path) => {
       expectProblem(withDefect(defect), file, path);
+    });
+  });
+
+  describe("FR-25 Worldbound threshold (#148)", () => {
+    it("loads content without worldboundStamps (every destination)", () => {
+      expect(fixture("valid-small.json")).not.toHaveProperty(
+        "config.worldboundStamps",
+      );
+      expect(() =>
+        parseContent(fixture("valid-small.json") as RawContent),
+      ).not.toThrow();
+    });
+
+    it("names the goal when the threshold is not above it", () => {
+      expectProblem(
+        withDefect((r) => (r.config.worldboundStamps = 2)),
+        "config.json: worldboundStamps",
+        "must be above goalStamps (2)",
+      );
+    });
+
+    it("names the destinations when the threshold is above them", () => {
+      expectProblem(
+        withDefect((r) => (r.config.worldboundStamps = 3)),
+        "config.json: worldboundStamps",
+        "is 3, but there are only 2 destinations",
+      );
     });
   });
 

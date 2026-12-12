@@ -87,6 +87,11 @@ export interface Config {
   /** Keyed by journey mode; Nomad (EXT) adds a record. */
   modes: { explorer: ModeValues } & Record<string, ModeValues>;
   goalStamps: number;
+  /**
+   * The stamps for the Worldbound rank (FR-25, #148). Leave it out and it is
+   * the number of destinations; above `goalStamps`, at most the destinations.
+   */
+  worldboundStamps?: number;
   /** Whole euros per city day, before the destination's cost factor. */
   baseAccommodationPrice: number;
   callHome: {
@@ -487,7 +492,7 @@ export type StuckPrompt = "callHome" | null;
 /**
  * The rank title on the summary of a journey that reaches the goal (FR-25,
  * Story 5.3): `tourist` at the goal, `globetrotter` above it, `worldbound`
- * with every destination stamped.
+ * from `config.worldboundStamps` (7 in the real content, #148).
  */
 export type RankTitle = "tourist" | "globetrotter" | "worldbound";
 
