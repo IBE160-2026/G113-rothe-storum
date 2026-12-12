@@ -67,3 +67,34 @@ Liste over de viktigste promptene til refleksjonsrapporten, en valgfri Android-s
 
 ### Åpne punkter
 - Uendret fra seksjonen kl. 09:16. I tillegg: testpersonen bør helst ha en Android-telefon, så #151 kan lukkes (#187).
+
+## 2026-12-12 kl. 12:55 — Albion812
+
+### Oppgave
+Kladd til `release-readiness.md`, review av #170, prøvesammenslåing av alle åpne PR-er, merge av det Thomas godkjente, sprint-status, og implementering av alternativ D på #148 etter Thomas sitt ja.
+
+### Plan
+- Kladden lages på en lokal gren og pushes ikke før docs-PR-en søndag.
+- Alle åpne PR-er slås sammen lokalt i en midlertidig worktree (`trial-merge-1212`) for å finne konflikter og en trygg rekkefølge før merge.
+- D implementeres etter specen `spec-gh-148-balance-test-with-work.md` på `gh-148-balance-work`, etter at grenen har fått inn ny `main`.
+
+### Resultat
+- **Kladd `release-readiness.md`** (`7d3f163`, lokal gren `release-readiness-draft`, ikke pushet): status per 12.12, åpne PR-er, de 10 kjente begrensningene, testtall med commit og hvem som kjørte dem, steg til innlevering og tomme tabeller for kvelden og søndag.
+- **#170:** påstandene sjekket mot loggene 907 og 909. Review-kommentar postet, deretter godkjent av Christian på `75bc37e` etter at Thomas hadde sjekket den commiten.
+- **Prøvesammenslåing** av ni grener på `origin/main`: én konflikt (#184 mot #188 i `ARCHITECTURE-SPINE.md`). Etter `npm ci`: lint, Prettier og `tsc -b` grønt, `npm test` 923/923, e2e 66/66, playtest e2e 16/16. `node_modules` i hovedmappa er utdatert (mangler `@axe-core/playwright`), så `tsc -b` feiler der.
+- **Thomas (10:57–11:03):** godkjente #183, #186, #184, #182 og #188; JA til D på #148; kommentar på #185 med fire rettelser og beslutningene Epic 4 `accepted-with-open-items` og 4.4 `done`.
+- **Merget:** #183 `ca66189`, #186 `6c99123`, #184 `246dbbd`, #182 `0fd689c`, #170 `35dc13c`, og #188 `6660efc` etter at konflikten ble løst i `bd79139` (mappetreet fra #188 pluss `map/land.ts (generated)`). Lukket automatisk: #167, #172, #160, #122, #163, #125. CI og Pages grønne på `main`.
+- **`sprint-status.yaml`** (`af2a187`, pushet): 4.4 `done`. `epic-4` står fortsatt som `in-progress`, fordi `accepted-with-open-items` ikke er en gyldig status i fila; beslutningen føres i retroen (#185).
+- **#148 alternativ D** (`203066f`, PR #189 med Thomas som reviewer):
+  - `config.worldboundStamps: 7`; zod sjekker at den er over `goalStamps` og ikke over antall destinasjoner; `rankTitle` faller tilbake til alle destinasjoner uten feltet.
+  - Tester: 7 → Worldbound (regel og oppsummering), tre innholdstester, og et balansetilfelle for at terskelen 7 kan nås.
+  - Dokumenter: PRD (FR-25, Decision U, Revision Log), `fr-test-map.md`, `sprint-plan.md`, `EXPERIENCE.md`, `epic-5-context.md` og specen.
+  - Kjørt lokalt: lint, `tsc -b`, `npm test` 930/930, e2e 66/66, playtest e2e 16/16. Mutasjon `worldboundStamps: 8`: nøyaktig de fire 7-stempel-testene feiler. CI grønn på #189.
+  - **Feil underveis:** `git checkout -- content/config.json` etter mutasjonssjekken satte config tilbake til versjonen uten `worldboundStamps`. Oppdaget i `git status` før commit; feltet ble lagt inn igjen, og hele suiten ble kjørt på nytt.
+
+### Åpne punkter
+- Thomas reviewer #189 i kveld; ellers gjelder alternativ A (#148).
+- Retrospektiven (#185): Thomas sine fire rettelser og begge sine egne vurderinger.
+- README-testen søndag formiddag (#187), gjerne med en Android-telefon for #151.
+- Docs-PR søndag: README-status og `release-readiness.md` (kladd `7d3f163`).
+- Rydding søndag: merga grener på GitHub, worktreen `trial-merge-1212`, `npm ci` i hovedmappa.
