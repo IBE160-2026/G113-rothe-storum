@@ -205,6 +205,21 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
   - **Driftsfeil:** subagenter stoppet på nettverksfeil (ENOTFOUND) og ble gjenopptatt uten at arbeid gikk tapt (logg 901, 902).
 - **Review-funn som ikke holdt (8. desember):** en review-linse påsto at #146 manglet radene for FR-15 og FR-16 i `fr-test-map.md`. Radene fantes; linsen hadde bare fått kodediffen.
 
+- **Fra retrospektiven (#185, X3) – menneskelig review som rettet KI, ikke nevnt over:**
+  - **Quiz-juksing (5.1):** i specen viste quizen riktig svar før svaret var lagret. En spiller kunne gå ut og ta quizen på nytt med kjente svar, og få €120 hver gang. Christian fant det i sin review av specen (#143), og det ble rettet med ett svar om gangen (#146).
+  - **Call home kunne vinne spillet (25.11):** KI-økten (correct course) valgte først alternativ B (strengere straff). Thomas spurte i #70 om en reise som ringte hjem fortsatt kunne telle som «Goal reached», og alternativ E (Call home teller aldri som mål) erstattet B (`sprint-change-proposal-2026-11-25.md`, Decision N).
+  - **To «viktige» race-funn i #73** ble nedgradert til «lav» etter at Christian testet dem i Chromium, WebKit, Firefox og på en ekte iPhone (kommentarer på #73, 27.11).
+  - **Spec 3.3:** Claudes anbefaling D8 («Traveller's journey») var i strid med EXPERIENCE.md; Christian bestemte at den skulle rettes (R1 i specen).
+  - **UJ-2-testen (3.1):** subagentens test gikk en annen vei enn PRD-historien til samme tilstand, og ble skrevet om til å følge PRD-en (logg 969). *Sjekk:* retrospektiven sier at Christian rettet den; loggen sier bare «jeg rettet».
+  - **Absolutte lokale stier** i en spec ble funnet av review-laget Blind Hunter og fjernet før commit (logg 935).
+- **Fra retrospektiven (X1) – styring som sviktet:** tre ganger ble det merget uten gyldig godkjenning: #41, #47 og #53 (23.–24.11, uten review), #137 (merget mens Thomas hadde «changes requested», og playtesten kjørte på den commiten) og `b28db9e` (en PRD-endring committet 20 sekunder etter Thomas' godkjenning av #181, etter instruks fra Claude i en parallell økt).
+- **Fra retrospektiven (X4) – reviews skrevet av KI:** mange reviews ble formulert av Claude og lagt ut fra deres kontoer, med en signatur om at den tekniske sjekken er Claudes og beslutningen er deres. Noen sier «delegated authority for this session» (#150, #152, #153, #161, #168, #169). I #135 nektet den KI-skrevne reviewen å godkjenne fordi PR-en hadde endret omfang, og Thomas la til fem egne beslutninger.
+- **12. desember – balansetesten (#148):**
+  - Søket viste at 8 stempler («Worldbound») ikke kan nås: det mangler €45. Claude anbefalte først å beholde tittelen og dokumentere funnet (som planen sa), og laget så en spec for å øke betalingen fra €24 til €25. En uavhengig review fant 18 tester som ville feile.
+  - Christian spurte om severdigheter kreves for stempel, og foreslo så å flytte tittelgrensen i stedet. Fem elicitation-metoder viste at €25 bare ville gitt én rute uten feil svar, og at en regel om maks 7 stempler ville gitt samme utfall som å flytte tittelen, men med mer kode. Christian valgte å flytte tittelen til 7 (venter på Thomas).
+  - Claude skrev et klokkeslett i en logg uten å sjekke klokka (08:15 i stedet for 07:54), og en påstand om at kartet «ikke var startet» uten å sjekke. Begge ble rettet.
+  - Claudes første versjon av balansetesten feilet også i et case som ikke skulle feile; mutasjonssjekken med €25 avslørte det.
+
 `TODO`: velg 2–3 av disse som de viktigste, og skriv hva *dere* lærte av dem.
 
 ---
@@ -240,7 +255,19 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 
 **Kvalitet og pålitelighet:** se 3.3. Omtrent halvparten av review-funnene ble avvist i flere runder. Også i siste uke var minst ett funn feil, fordi linsen bare så en del av endringen (8. desember). I reviewen av 5.3 ble 14 funn avvist og 5 testhull tatt (logg 909).
 
+- **Flere eksempler (retrospektiven, X3):** quiz-juksing i 5.1-specen, Call home som kunne vinne spillet, en spec-anbefaling i strid med EXPERIENCE (3.3, D8) og to race-funn som var overdrevne (#73). Alle ble funnet av et menneske, ikke av KI-reviewen (se 3.3).
+- **KI som foreslår for raskt (12.12, #148):** Claude laget en spec for å øke betalingen før alternativene var undersøkt; det var Christians spørsmål og forslag som førte til en enklere løsning (se 3.3).
 - **Spørsmål:** Hva betyr det for hvor mye dere kan stole på KI som reviewer?
+
+**Styring og ansvar:**
+
+- **Eksempler:**
+  - tre tilfeller av merge uten gyldig godkjenning, ett av dem etter instruks fra KI i en parallell økt (retrospektiven, X1);
+  - reviews skrevet av KI og lagt ut fra deres kontoer, med signatur (X4);
+  - tillatelsessystemet i Claude Code stoppet enkelte handlinger, som en push til `main` uten eksplisitt ja.
+- **Spørsmål:**
+  - Hvem eier en review som KI har skrevet og dere har lagt ut?
+  - Ble godkjenning en vane snarere enn en kontroll? Hva ville stoppet det (for eksempel branch protection med «dismiss stale approvals»)?
 
 **Avhengighet og forståelse:**
 
