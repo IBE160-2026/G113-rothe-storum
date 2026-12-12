@@ -98,17 +98,33 @@ const workSchema = z
     message: `must divide the ${QUESTIONS_PER_SEQUENCE} questions of a sequence into whole shifts`,
   }) satisfies z.ZodType<WorkValues>;
 
-export const configSchema = z.strictObject({
-  modes,
-  goalStamps: z.number().int().positive(),
-  baseAccommodationPrice: wholeEuros.positive(),
-  callHome: z.strictObject({
-    days: wholeDays.positive(),
-    stampPenalty: z.number().int().nonnegative(),
-    price: wholeEuros.nonnegative(),
-  }),
-  work: workSchema,
-}) satisfies z.ZodType<Config>;
+export const configSchema = z
+  .strictObject({
+    modes,
+    goalStamps: z.number().int().positive(),
+    worldboundStamps: z.number().int().positive().optional(),
+    baseAccommodationPrice: wholeEuros.positive(),
+    callHome: z.strictObject({
+      days: wholeDays.positive(),
+      stampPenalty: z.number().int().nonnegative(),
+      price: wholeEuros.nonnegative(),
+    }),
+    work: workSchema,
+  })
+  // The Worldbound rank is above the goal (FR-25, #148); that it is not above
+  // the number of destinations is a cross-file check (checkWorldbound).
+  .superRefine((config, ctx) => {
+    if (
+      config.worldboundStamps !== undefined &&
+      config.worldboundStamps <= config.goalStamps
+    ) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["worldboundStamps"],
+        message: `must be above goalStamps (${config.goalStamps})`,
+      });
+    }
+  }) satisfies z.ZodType<Config>;
 
 const homeSchema = z.strictObject({
   id: z.literal("home"),
@@ -497,6 +513,24 @@ function checkSightCount(
   }
 }
 
+/** A Worldbound threshold no journey can reach (FR-25, #148). Reads config and destinations. */
+function checkWorldbound(
+  config: z.infer<typeof configSchema>,
+  places: DestinationsFile,
+  issue: Issue,
+): void {
+  const count = places.destinations.length;
+  if (
+    config.worldboundStamps !== undefined &&
+    config.worldboundStamps > count
+  ) {
+    issue(
+      ["config", "worldboundStamps"],
+      `is ${config.worldboundStamps}, but there are only ${count} destinations`,
+    );
+  }
+}
+
 /** Sequences for unknown places or home (Decision O). Reads destinations and questions. */
 function checkSequenceDestinations(
   places: DestinationsFile,
@@ -554,6 +588,8 @@ const filesOf = (payload: { value: unknown }) =>
         questions?: unknown;
       }
     | undefined;
+const configValid = (payload: { value: unknown }) =>
+  configSchema.safeParse(filesOf(payload)?.config).success;
 const destinationsValid = (payload: { value: unknown }) =>
   destinationsFileSchema.safeParse(filesOf(payload)?.destinations).success;
 const routesValid = (payload: { value: unknown }) =>
@@ -575,6 +611,11 @@ export const contentFilesSchema = z
   .superRefine((value, ctx) => checkPlaces(value.destinations, issuer(ctx)), {
     when: destinationsValid,
   })
+  .superRefine(
+    (value, ctx) =>
+      checkWorldbound(value.config, value.destinations, issuer(ctx)),
+    { when: (payload) => configValid(payload) && destinationsValid(payload) },
+  )
   .superRefine((value, ctx) => checkRoutes(value.routes.routes, issuer(ctx)), {
     when: routesValid,
   })
