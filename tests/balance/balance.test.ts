@@ -198,7 +198,9 @@ function stampCounts(sets: Iterable<string>): number[] {
 // answer right. Measured on 2026-12-12 at €24 per answer: goal sets with 5, 6
 // and 7 stamps, never 8; the cheapest 8-stamp journey costs €2,985 and is €45
 // short. These cases pin that finding: if content later makes 8 reachable,
-// the rank titles (FR-25, Decision U) must be looked at again.
+// the rank titles (FR-25, Decision U) must be looked at again. Decision (D,
+// Thomas on #148): Worldbound at `config.worldboundStamps` = 7, which the
+// search shows is reachable.
 describe("SM-3 FR-15 FR-25 balance with Work in all eight cities (real content, #148)", () => {
   const content = deepFreeze(loadContent());
   let cached: { base: SearchResult; work: SearchResult; album: SearchResult };
@@ -226,6 +228,14 @@ describe("SM-3 FR-15 FR-25 balance with Work in all eight cities (real content, 
     const { work, album } = searches();
     expect(stampCounts(work.goalSets.keys())).toContain(7);
     expect(stampCounts(album.goalSets.keys())).toContain(7);
+  }, 60_000);
+
+  it("the Worldbound threshold (7) is a journey a player can make", () => {
+    const { work } = searches();
+    expect(content.config.worldboundStamps).toBe(7);
+    expect(stampCounts(work.goalSets.keys())).toContain(
+      content.config.worldboundStamps,
+    );
   }, 60_000);
 
   it("8 stamps (every destination) never arrive home (#148)", () => {

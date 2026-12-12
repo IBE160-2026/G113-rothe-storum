@@ -2,7 +2,7 @@
 title: 'gh-148: balance test with Work in all eight cities, and "Worldbound" at 7 stamps'
 type: 'chore'
 created: '2026-12-12'
-status: 'draft'
+status: 'review'
 route: 'dispatch'
 review_loop_iteration: 0
 context:
@@ -70,11 +70,11 @@ Measured on `main` `6dfcdba` (2026-12-12), Work in all 8 cities, every answer ri
 ## Tasks & Acceptance
 
 **Execution:**
-- [ ] Ask Thomas (comment on #148) for yes/no on D before code.
-- [ ] Config, schema, type, `rankTitle` -- threshold from content.
-- [ ] `rank.test.ts`, `JourneySummary.test.tsx`, content test -- 7 → Worldbound, the new check.
-- [ ] `tests/balance/balance.test.ts` -- matrix cases with a 60 s time-out; comment fix.
-- [ ] `fr-test-map.md`, `prd.md`, `sprint-plan.md`, `EXPERIENCE.md` -- titles, finding, decision and deviation.
+- [x] Ask Thomas (comment on #148) for yes/no on D before code.
+- [x] Config, schema, type, `rankTitle` -- threshold from content.
+- [x] `rank.test.ts`, `JourneySummary.test.tsx`, content test -- 7 → Worldbound, the new check.
+- [x] `tests/balance/balance.test.ts` -- matrix cases with a 60 s time-out; comment fix.
+- [x] `fr-test-map.md`, `prd.md`, `sprint-plan.md`, `EXPERIENCE.md` -- titles, finding, decision and deviation.
 
 **Acceptance Criteria:**
 - Given the real content at €24, when `npx vitest run tests/balance` runs, then all cases pass: 7 reachable (also with a full album), 8 not.
@@ -83,6 +83,12 @@ Measured on `main` `6dfcdba` (2026-12-12), Work in all 8 cities, every answer ri
 - Given the PR, then it names the deviation from the plan, asks Thomas to approve, gives the €45 finding, and says `sprint-status.yaml` needs no change.
 
 ## Implementation Notes
+
+- Thomas said yes to D on #148 (2026-12-12 11:02). Implemented the same day.
+- `worldboundStamps` is checked in two places: above `goalStamps` inside `configSchema` (one file), and at most the number of destinations as a cross-file check (`checkWorldbound`, run when config and destinations are valid).
+- Extra tests beyond the Code Map: `rankTitle` without the field falls back to every destination; a balance case that the threshold in content (7) is a reachable goal set. The goal-of-6 case in `rank.test.ts` now sets `worldboundStamps: 8` so 7 stays Globetrotter there.
+- `epic-5-context.md` rank line updated (Thomas's note in the review of #182), unlike the other historical files.
+- Verified (Claude, local): lint, `tsc -b`, `npm test` 930/930, `test:e2e` 66/66, `test:e2e:playtest` 16/16. Mutation: `worldboundStamps: 8` fails exactly the four 7-stamp cases (rank, summary, real-content threshold, balance threshold).
 
 ## Spec Change Log
 

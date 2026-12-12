@@ -1,7 +1,8 @@
 // FR-25 rank title (Story 5.3, PRD §4.16, Decision U). `rankTitle` reads the
 // final state: only a journey that reached the goal has a title, by its
-// stamps, with the thresholds from content (`goalStamps`, the number of
-// destinations). The real content has 8 destinations and a goal of 5.
+// stamps, with the thresholds from content (`goalStamps`,
+// `worldboundStamps`). The real content has 8 destinations, a goal of 5 and
+// Worldbound at 7: no journey brings 8 stamps home at €24 a shift (#148).
 import { describe, expect, it } from "vitest";
 import { loadContent } from "../../src/content/load";
 import { rankTitle } from "../../src/rules/queries";
@@ -20,19 +21,32 @@ function ended(stamps: number, patch: Partial<GameState>): GameState {
 }
 
 describe("FR-25 rank title on the journey summary", () => {
-  it("the real content has 8 destinations and a goal of 5 stamps", () => {
+  it("the real content has 8 destinations, a goal of 5 stamps and Worldbound at 7", () => {
     expect(ids).toHaveLength(8);
     expect(content.config.goalStamps).toBe(5);
+    expect(content.config.worldboundStamps).toBe(7);
   });
 
   it.each([
     [5, "tourist"],
     [6, "globetrotter"],
-    [7, "globetrotter"],
+    [7, "worldbound"],
     [8, "worldbound"],
   ] as const)("goal reached with %i stamps gives %s", (stamps, title) => {
     const state = ended(stamps, { outcome: "goalReached" });
     expect(rankTitle(state, content)).toBe(title);
+  });
+
+  it("without worldboundStamps, Worldbound needs every destination", () => {
+    const config = { ...content.config };
+    delete config.worldboundStamps;
+    const noThreshold = { ...content, config };
+    expect(rankTitle(ended(7, { outcome: "goalReached" }), noThreshold)).toBe(
+      "globetrotter",
+    );
+    expect(rankTitle(ended(8, { outcome: "goalReached" }), noThreshold)).toBe(
+      "worldbound",
+    );
   });
 
   it("gives no title when the goal was not reached, whatever the stamps", () => {
@@ -65,7 +79,7 @@ describe("FR-25 rank title on the journey summary", () => {
   it("takes its thresholds from content: a goal of 6 makes 6 stamps a Tourist", () => {
     const six = deepFreeze({
       ...content,
-      config: { ...content.config, goalStamps: 6 },
+      config: { ...content.config, goalStamps: 6, worldboundStamps: 8 },
     });
     const state = ended(6, { outcome: "goalReached" });
     expect(rankTitle(state, six)).toBe("tourist");
