@@ -45,7 +45,8 @@
 //   Safari skip a guard re-pushed from `popstate` (no user activation): a
 //   second Back with no tap in between, however slow, leaves the page. Any
 //   tap activates it again. Not worked around; autosave (6.1) is the real
-//   mitigation (manual test 2026-12-07, #151).
+//   mitigation (manual test 2026-12-07, #151). Confirmed on Android (Chrome
+//   158, 2026-12-12, README run) and kept as a known limitation (#151).
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { ContentProvider, useContent } from "../app/content";
