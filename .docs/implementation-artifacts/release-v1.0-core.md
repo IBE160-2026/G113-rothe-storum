@@ -57,7 +57,7 @@ All tests were run by Claude Code on the Mac (local Chrome), not on CI.
 | The Pages URL answers: https://ibe160-2026.github.io/G113-rothe-storum/ | Christian | ☑ 2026-12-10: HTTP 200 |
 | A short play on a real phone from the Pages URL: start, travel, a city day, reload, "Continue journey" | Christian | ☑ 2026-12-10: iPhone, Vivaldi (WebKit), `311a998`. All 8 steps OK, including Back closing a sheet and staying in the journey on the Map. Known map-label overlap in Copenhagen (#122). |
 | Tag the merge commit: `git tag -a v1.0-core -m "v1.0-core: core + autosave"` and `git push origin v1.0-core` | Christian, after Thomas's go | ☑ 2026-12-10, `v1.0-core` on `6f904c9` (Thomas's go on #140) |
-| `sprint-status.yaml` on `main` (6.1 done), in a separate `docs: sprint status` commit (#104) | Christian | ☐ |
+| `sprint-status.yaml` on `main` (6.1 done), in a separate `docs: sprint status` commit (#104) | Christian | ☑ 2026-12-10: `7536af8` |
 
 ### Manual check in Chrome on a Mac (Thomas, reported 2026-12-10)
 
@@ -79,7 +79,7 @@ Played by Thomas in Google Chrome on macOS. This is desktop Chrome, **not an And
 
 Thomas: "Det fungerte som det skulle, etter hva jeg kunne forvente."
 
-**Automated checks on the same build (Claude Code, 2026-12-09, local Chrome):**
+**Automated checks on the same game code (the trial integration of 2026-12-09, not the build above; Claude Code, local Chrome):**
 - lint and build: clean;
 - `npm test`: 752 passed;
 - `npm run test:e2e`: 63 passed;
@@ -89,7 +89,8 @@ After the tag: Work PRs may be merged in the order 5.1 (#146), then 5.2 (#161), 
 
 ## Known limitations of `v1.0-core`
 
-- **Not tested:** VoiceOver by a person (4.3); Firefox; Android on a real phone (none was available; desktop Chrome on a Mac was played instead, see above, and #151's double-Back steps were run by Christian on Chrome for Mac on 2026-12-07). WebKit on a real iPhone is covered only by the short play above (Vivaldi on iOS, 2026-12-10).
+- **Not tested:** VoiceOver by a person (4.3); Firefox; Android on a real phone (none was available; desktop Chrome on a Mac was played instead, see above).
+- **Two Backs in a row leave the game (#151, open).** Christian ran #151's steps on 2026-12-07: one Back is always caught, but two Backs in a row without a tap in between left the game in Chrome on a Mac (on the Map and on the summary) and in Safari on an iPhone (on the Map). Chrome skips a history entry added without user activation, so #100 cannot catch the second Back. Autosave (6.1) is the mitigation: the player gets "Continue journey" and loses nothing. Chrome on Android is not tested. WebKit on a real iPhone is covered only by the short play above (Vivaldi on iOS, 2026-12-10).
 - **The README run by someone outside the team** (4.5 AC1) has not been done.
 - **Not in this edition:** Work (Epic 5) and everything in the buffer (PRD §9.2).
 
