@@ -32,8 +32,51 @@ An examiner can run the game and the tests from the README alone, and the reposi
 
 ## Still to do (before the deadline)
 
-- The final run by someone outside the team (AC1), and the repository check again on the final commit (AC2).
+- The run by someone outside the team (AC1), planned for Sunday 13 December before the freeze (see the observation below), and the repository check again on the final commit (AC2).
 - "How to play" is covered by the game description; a screenshot is not required by the acceptance criteria and is not added.
+
+## README run by someone outside the team (AC1): observation
+
+**Planned:** Sunday 13 December, before the 17:00 feature freeze, so that a code gap can still be fixed. This moves the run from Monday 14 December in `sprint-plan.md` (Final week); after the freeze only documentation, logs and `sprint-status.yaml` change, so nothing that affects install, tests or the game. The commit tested is recorded below, and the repository check on the final commit (AC2) confirms the code is the same.
+
+**Rules for the run**
+- The tester gets only the repository link, https://github.com/IBE160-2026/G113-rothe-storum, and follows only `README.md`. No spoken explanation.
+- Git and a Node.js version from README → Prerequisites are installed beforehand; the clock starts at `git clone`.
+- One team member observes (in person or by screen share), times each step and notes every pause or question. If help is needed, give it, and write down exactly what was said: it is a README gap.
+- The tester is named only with consent; otherwise by role (for example "student in another IBE160 group").
+
+**The run**
+
+| Field | Value |
+|---|---|
+| Date and time | |
+| Tester (role, name only with consent) | |
+| Observer | |
+| Commit tested (`git rev-parse --short HEAD`) | |
+| OS and version | |
+| `node -v` / `npm -v` | |
+| Browser used to play | |
+| Network (home, campus, mobile) | |
+
+| # | Step (README section) | Start | End | Minutes | Result | Pauses, questions, help |
+|---|---|---|---|---|---|---|
+| 1 | `git clone …` and `cd` into the folder | | | | | |
+| 2 | `npm install` (Install) | | | | | |
+| 3 | `npx playwright install chromium` (Install; on macOS 13 see the Chrome note) | | | | | |
+| 4 | `npm test` (Scripts) | | | | tests passed: | |
+| 5 | `npm run dev`, open http://localhost:5173, start a journey and travel once | | | | | |
+| 6 | `npm run test:e2e` (Scripts) | | | | tests passed: | |
+| | **Total** (AC1: under 10 minutes) | | | | | |
+
+**Findings**
+
+| # | What happened | README gap or code defect | Fixed in (commit or PR) |
+|---|---|---|---|
+| | | | |
+
+**Verdict:** AC1 ☐ met ☐ met after fixes ☐ not met. Short reason:
+
+**The tester's own words (optional):** what was unclear, what would have helped.
 
 ## AI Involvement
 
