@@ -341,6 +341,11 @@ describe("Story 2.4 AC4 / FR-10 FR-22 Day complete", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       "Istanbul, stamped. Istanbul stamp added to your passport. 5 of 5.",
     );
+    // The visible eyebrow says the same, so a screen reader hears it once,
+    // in the headline (VoiceOver UJ-1 pass, 2026-12-12).
+    const eyebrow = screen.getByText("Istanbul stamp added to your passport");
+    expect(eyebrow).toBeVisible();
+    expect(eyebrow).toHaveAttribute("aria-hidden", "true");
     expect(
       screen.getByText(
         "A full day, well spent. That's 5 of 5 — now get home to Bergen.",
