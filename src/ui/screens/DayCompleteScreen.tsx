@@ -98,7 +98,10 @@ export function DayCompleteScreen({
               />
             </div>
           )}
-          <p className={styles.eyebrow}>
+          {/* On a first day the headline already announces the stamp to a
+              screen reader (titleFirstSr), so the eyebrow is hidden from it:
+              VoiceOver read the sentence twice (UJ-1 pass, 2026-12-12). */}
+          <p className={styles.eyebrow} aria-hidden={firstDay || undefined}>
             {firstDay
               ? copy.dayComplete.eyebrowFirst(city)
               : copy.dayComplete.eyebrowRepeat}
