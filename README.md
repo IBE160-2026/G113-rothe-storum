@@ -43,7 +43,9 @@ On Windows, PowerShell may refuse to run `npm` ("running scripts is disabled on 
 
 ### Quick start
 
-Run these in a terminal, one at a time:
+**Just want to play?** Open https://ibe160-2026.github.io/G113-rothe-storum/ in a browser. Nothing to install.
+
+To run the game on your own machine and run the tests, use a terminal and run these one at a time:
 
 1. Get the code and go into its folder:
 
