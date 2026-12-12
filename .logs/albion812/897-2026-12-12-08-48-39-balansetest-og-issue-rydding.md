@@ -144,16 +144,21 @@ Ny VoiceOver-runde over UJ-1, tastatursjekken (#118), og README-testen med en pe
 - **PR #187:** `ac9e128` merget main inn, `092888f` la inn skjemaet (`.docs/test-report/readme-run-2026-12-12.md`) og spec 4.5 (AC1 ❌), og `c5a50c5` la til Quick start, Git og en Windows-merknad i README. Kommentar på PR-en. Prettier og lint grønne.
 - **Android (#151):** dobbel Back på kartet forlot spillet. Telefonen var en Samsung S25 Ultra med Android 17 og Chrome 158. Kommentar på #151 (issuecomment-7659946207). Issuen står åpen.
 - **«Goal not reached» med 5 stempler:** riktig etter reglene. Å ringe hjem avslutter reisen uten mål (`src/rules/end.ts`), og Call home-arket sier det selv. Testpersonen forventet likevel «goal reached».
+- **Etter loggen kl. 22:12:**
+  - Albumfunnet ble opprettet som **#194** etter Christians ja.
+  - Pages-lenken ble lagt øverst i Quick start (`50d9efe`, #187).
+  - Fremdriftsmodellen for kvelden ligger på Christians skrivebord (`fremdrift-2026-12-12-kveld.svg`).
+- **Beslutning (Christian, 12.12 kveld):** siste merge flyttes fra lørdag kveld (Stop 4) til søndag 13.12 før frysen kl. 17. Christians ord: «Jeg føler vi ligger bra ann. vi har mulighet til å flytte litt på tidsskjemaet. Thomas kan reviewe og merge imorgen.» Beslutningen er ført inn i `sprint-plan.md` (`38c910e`, #187). Thomas har ikke bekreftet den ennå.
 - **Rettet underveis, etter at Christian sa fra:**
   - Skjemaet fikk først detaljer han ikke hadde sagt: et klokkeslett, en mappe, hjelpen han ga ordrett og at testpersonen spurte. Alt dette ble fjernet.
   - Claude regnet først ut 9,5 min ut fra 37 min. Riktig tall er ca. 18 min, regnet ut fra stoppeklokka.
   - Windows-brukernavnet ble fjernet fra rapporten, fordi repoet er offentlig.
 
 ### Åpne punkter
-- Thomas reviewer #187, #192 og #193, og `2f68d47`/`c6e5878` i #185.
+- Thomas reviewer og merger #187, #192 og #193 søndag før frysen kl. 17, og bekrefter flyttingen av Stop 4. Han reviewer også `2f68d47`/`c6e5878` i #185.
 - #151: dobbel Back forlater spillet på Android. Bekreftet og åpent.
 - VoiceOver 7a: Passport-skjermen er ikke testet (Story 4.3).
-- Funn 5 i README-testen: «Map» i albumet fører til en ny side, ikke tilbake til kartet. Ikke ført som issue ennå, fordi det venter på Christians godkjenning.
+- #194: «Map» i albumet fører til en ny side, ikke tilbake til kartet (funn 5 i README-testen).
 - AC1 er ikke oppfylt. Quick start er ikke prøvd av en ekstern tester.
 - Christians egne vurderinger i retroen (#185).
 - Søndag: docs-PR (README-status og `release-readiness.md`), repo-sjekk på den endelige commiten, release-tag og rydding.
