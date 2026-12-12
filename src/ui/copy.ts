@@ -187,6 +187,8 @@ export const copy = {
     // Story 2.5, D2: the muted second line under a stamped place's name
     // label (DESIGN → Map → Markers: "stamped" underneath in ink-muted).
     stampedLabel: "stamped",
+    // gh-160: the caption inside the Europe inset (DESIGN → Region loupe).
+    europeInset: "EUROPE",
     key: {
       here: "You're here",
       home: "Home",
