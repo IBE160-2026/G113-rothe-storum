@@ -164,17 +164,19 @@ The stack and paradigm were proposed by the AI agent as a technical recommendati
   content/             # game data (NFR-7): config.json, destinations.json, routes.json, sights.json; [EXT] questions/*.json
   public/assets/       # sights/, streets/, map/, brand/, icons/ ([EXT] sounds/) — paths per EXPERIENCE → Content Assets
   src/
-    rules/             # functional core: types.ts, apply.ts, queries.ts, money.ts, travel.ts, cityDay.ts, callHome.ts, end.ts
+    rules/             # functional core: types.ts, apply.ts, queries.ts, money.ts, days.ts, journey.ts, travel.ts, cityDay.ts, callHome.ts, end.ts; [EXT] work.ts, shiftOpen.ts
     content/           # schema.ts (zod), load.ts
-    app/               # store.ts (useReducer around apply), storage.ts
-    ui/                # screens/, sheets/, components/, copy.ts, styles/tokens.css
+    app/               # store.ts (useReducer around apply), content.tsx (useContent), storage.ts (the one adapter, AD-8), save.ts (the saved journey, 6.1)
+    ui/                # App.tsx, screens/, sheets/, components/, hooks/ (useBackToClose, usePolaroidSheet, useDocumentTitle), styles/ (tokens.css), copy.ts;
+                       #   cityDayReason.ts, workReason.ts, dayLabel.ts: small copy pickers shared by several screens (they pick a string, the reason comes from a query, AD-3)
+    playtest/          # the optional playtest build only (Story 4.6, `npm run build:playtest`); not in the game build
     main.tsx
   tests/
     rules/             # one file per FR group, FR ids in describe()
     content/           # schema validation of real content
     balance/           # SM-3
     ui/                # component tests (Testing Library)
-    e2e/               # Playwright: UJ-1, UJ-2 at 375 px
+    e2e/               # Playwright: UJ-1, UJ-2 and the screens at 375 px; shared steps in helpers.ts
     fixtures/          # small content sets and fixed game states
   .docs/               # planning artifacts (BMAD), process docs
   .logs/               # session logs
