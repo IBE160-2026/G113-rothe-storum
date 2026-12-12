@@ -98,3 +98,26 @@ Kladd til `release-readiness.md`, review av #170, prøvesammenslåing av alle å
 - README-testen søndag formiddag (#187), gjerne med en Android-telefon for #151.
 - Docs-PR søndag: README-status og `release-readiness.md` (kladd `7d3f163`).
 - Rydding søndag: merga grener på GitHub, worktreen `trial-merge-1212`, `npm ci` i hovedmappa.
+
+## 2026-12-12 kl. 14:12 — Albion812
+
+### Oppgave
+Thomas sine rettelser i retroen (#185) og Christians bekreftelse av Epic 4, en axe-sjekk og VoiceOver-sjekklister, og å føre inn Christians VoiceOver-tester.
+
+### Plan
+- Retro-rettelsene sjekkes mot kildene før de føres inn; bare fakta, ingen vurderinger.
+- Forventet opplesning i sjekklistene hentes fra appens tilgjengelighetstre (midlertidige Playwright-skript på `main` `ff44b18`, slettet etterpå), ikke gjettes.
+- Christians resultater kopieres ordrett; uklare svar avklares med ham før de føres inn.
+
+### Resultat
+- **Retro #185** (`retro-epics-1-5`, pushet): `2f68d47` Thomas sine fire rettelser (#148 målt og D besluttet; Thomas sine logger stopper 7.12 ved `ee723a9`, sjekket mot alle remote-grener; A1 og A2 avgjort; Epic 4-beslutningen og A3/Q1). `c6e5878` Christian bekrefter Epic 4 `accepted-with-open-items`. Thomas hadde selv lagt inn sine egne refleksjoner i `2628d9e`.
+- **axe** (Chromium, 375 px, lyst og mørkt, `main` `ff44b18`): `label-content-name-mismatch` (WCAG 2.5.3) på svarknappene og pass-stripen; skiftresultatet uten avvik. Ført som kjent begrensning i **#190** (godkjent av Christian), ikke rettet før frysen.
+- **VoiceOver for Work-skjermene (#166):** Christian testet 12.12 kl. 13:30 på iPhone (iOS 27.2.1, Safari, Pages `ff44b18`); alle 14 punktene bestått. Funn: dansk uttale (kjent begrensning). PR **#191** (`b0f1f4d`, `Closes #166`, Thomas som reviewer) med rapporten `voiceover-work-2026-12-12.md` (skjemaet ordrett), spec 5.3 og `accessibility-report.md`.
+- **VoiceOver for kjernen (UJ-1):** ført inn i #191 som bestått (`1890c39`), men Christian trakk resultatet tilbake samme dag fordi han hadde fylt ut skjemaet for raskt. Revertert i `2624cb8`, og PR-beskrivelsen er rettet. Nytt skjema med ja/nei per punkt og et eget spørsmål om dobbel opplesning ligger på Christians skrivebord (`voiceover-uj1-sjekkliste-ny.md`).
+- Skjermopptakene ligger hos Christian, ikke i repoet.
+
+### Åpne punkter
+- VoiceOver-runden for UJ-1 kjøres på nytt av Christian i dag (Story 4.3).
+- #118 tastatursjekk på Mac; #151 Android ved README-testen (#187).
+- Thomas reviewer #189, #191 og `2f68d47`/`c6e5878` i #185.
+- Christians egne vurderinger i retroen (#185).
