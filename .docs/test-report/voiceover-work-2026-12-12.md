@@ -2,7 +2,7 @@
 
 **Tested by:** Christian Storum, 2026-12-12 at 13:30, on his own iPhone (iOS 27.2.1) with Safari and VoiceOver. **Build:** the online edition of `main` (GitHub Pages, `ff44b18`). **Evidence:** a screen recording kept by Christian, not in the repository (large binary, may show private notifications).
 
-**Scope:** the Work screens only (#166): the shift question, the answers before and after a pick, the feedback, the progress dots, the quiz pictures and the Shift result, on the real Copenhagen questions. **Not in scope:** the VoiceOver pass over the core (UJ-1) in `accessibility-report.md`, done separately the same day (`voiceover-uj1-2026-12-12.md`).
+**Scope:** the Work screens only (#166): the shift question, the answers before and after a pick, the feedback, the progress dots, the quiz pictures and the Shift result, on the real Copenhagen questions. **Not in scope:** the VoiceOver pass over the core (UJ-1) in `accessibility-report.md`, which is still open.
 
 The checklist was written by Claude Code from the code (the expected names) and an automatic axe check; the results, findings and conclusion below are Christian's own, copied from his filled-in sheet. Before the test, axe (Chromium, 375 px, light and dark) found one rule on the question screens and the Map: `label-content-name-mismatch` (WCAG 2.5.3); tracked in #190 as a known limitation (it affects voice control, not VoiceOver, which this check confirms).
 
