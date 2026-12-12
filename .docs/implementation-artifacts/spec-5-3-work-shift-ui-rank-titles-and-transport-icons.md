@@ -100,7 +100,7 @@ context:
 - `npm run test:e2e` and `npm run test:e2e:playtest` -- green, unchanged
 
 **Manual checks:**
-- With a local TEST question file (not committed): UJ-3 in Tokyo at 375 px, light and dark, VoiceOver reads the answer names and the feedback.
+- With a local TEST question file (not committed): UJ-3 in Tokyo at 375 px, light and dark, VoiceOver reads the answer names and the feedback. **Done 2026-12-12 by Christian** on the real Copenhagen questions (iPhone, iOS 27.2.1, Safari, Pages `ff44b18`): all 14 points passed, including the Shift result headline read first; Danish words such as "Dyrehaven" get English pronunciation (known limitation). Report: `.docs/test-report/voiceover-work-2026-12-12.md` (#166).
 
 ## Implementation Notes
 
