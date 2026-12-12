@@ -155,13 +155,17 @@ Ny VoiceOver-runde over UJ-1, tastatursjekken (#118), og README-testen med en pe
   - Sjekket: lint og tsc rene, 930/930 enhetstester og 66 e2e. Mutasjonssjekk: uten `backTo="dayComplete"` feiler 2 tester.
   - #151 lukkes som «not planned» etter merge.
 - **Prøvemerge** av #187, #192, #193 og #195 oppå main (`trial-merge-1212`): ingen konflikter, 930/930 enhetstester, 66 e2e og 16 playtest. En melding til Thomas med rekkefølge og tidsbruk ligger på Christians utklippstavle.
+- **Status mot sensorveiledningen (Christian: «Kan du sjekke hvordan vi ligger ann…»):** Claude gikk gjennom de sju kriteriene med fakta fra repoet. Kriterium 6 (README og kjørbarhet) var det svakeste, og ingen av varseltegnene i kapittel 5 ble funnet. Christian sa «Ja sett igang» til statuslinja, skjermbildet og en kontroll fra fersk kloning:
+  - **PR #196** (`621c3f9`, Thomas som reviewer, merges etter #187): `.docs/readme/worldbound-screens.png` viser tre telefonskjermer fra Pages, tatt med et midlertidig Playwright-skript som ikke er committet. Statuslinja i README er oppdatert til 12.12.
+  - **Quick start fra fersk kloning** (`c10d826`, ført inn i spec 4.5 i #187): tom npm-cache og tom mappe for Playwright-nettleseren, macOS, Node 26.8.1. Alle kommandoene gikk i rekkefølge på ca. 1 min: 930/930 enhetstester, dev-serveren svarte og ble stoppet, og 66 e2e. Dette er ikke en test med en person utenfor gruppen.
+  - Prøvemerge av #187, #192, #193, #195 og #196 oppå main: ingen konflikter. En oppdatert melding til Thomas ligger på utklippstavlen.
 - **Rettet underveis, etter at Christian sa fra:**
   - Skjemaet fikk først detaljer han ikke hadde sagt: et klokkeslett, en mappe, hjelpen han ga ordrett og at testpersonen spurte. Alt dette ble fjernet.
   - Claude regnet først ut 9,5 min ut fra 37 min. Riktig tall er ca. 18 min, regnet ut fra stoppeklokka.
   - Windows-brukernavnet ble fjernet fra rapporten, fordi repoet er offentlig.
 
 ### Åpne punkter
-- Thomas reviewer og merger #187, #192, #193 og #195 søndag før frysen kl. 17, og bekrefter flyttingen av Stop 4. Han reviewer også `2f68d47`/`c6e5878` i #185.
+- Thomas reviewer og merger #187, #192, #193, #195 og #196 (etter #187) søndag før frysen kl. 17, og bekrefter flyttingen av Stop 4. Han reviewer også `2f68d47`/`c6e5878` i #185.
 - #151: føres som kjent begrensning (#195); lukkes som «not planned» etter merge.
 - VoiceOver 7a: Passport-skjermen er ikke testet (Story 4.3).
 - #194: rettes i #195 (venter review).
