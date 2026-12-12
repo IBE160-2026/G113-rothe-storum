@@ -26,3 +26,26 @@ Finne en løsning som gjør topptittelen «Worldbound» mulig å nå, siden bala
 - Reviews som må godkjennes i kveld: #184, #183, #182, #170, #185 og #186 (#172).
 - Søndag: dokumentasjons-PR med README-status og ny `release-readiness.md`, rettelser i #163 og #125.
 - Kjente begrensninger som blir stående: #166, #151, #118, #119, #165, #180, #175, #149, #144, #145.
+
+## 2026-12-12 kl. 09:16 — Albion812
+
+### Oppgave
+Fortsettelse mens vi venter på Thomas: forklare retrospektiven (#185), stikkord til refleksjonsrapporten (3.3 og 4.2), forklare og planlegge README-testen med en person utenfor gruppen (4.5), kjøre e2e på #148-grenen og rette utdatert dokumentasjon.
+
+### Plan
+- Stikkord bare som fakta med kilder og spørsmål, etter KI-regelen Christian bekreftet: KI-hjelp er tillatt til det tekniske, men refleksjonen og analysene skal være gruppens egne.
+- Kildene til hvert nytt punkt kontrollert mot PR-er, logger og specer før de ble skrevet inn.
+- README-testen flyttes til søndag før frysen, så kodefeil kan rettes; malen i spec 4.5.
+
+### Resultat
+- **Refleksjonsrapporten** (gren `reflection-report-draft`, PR #126, pushet): `f186650` stikkord i 3.3 (quiz-juksing #143, Call home som kunne vinne #70, race-funnene i #73 testet på ekte iPhone, spec 3.3 D8, UJ-2-testen, absolutte stier, retro X1 og X4, #148 i dag) og 4.2 (nytt avsnitt om styring og ansvar); `8f824c3` varselboksen og 5.2 beskriver KI-regelen. Rapporten har 4 929 ord. UJ-2-punktet er merket for sjekk: retrospektiven sier Christian rettet testen, logg 969 sier bare «jeg rettet».
+- **README-testen (4.5):** observasjonsmal i `spec-4-5-readme-runnability-and-repository-check.md` (regler, faktatabell, seks steg med tider, funn og konklusjon), PR #187 med Thomas som reviewer. Forslag: én observerer, den andre retter funn.
+- **#148-grenen:** `npm run test:e2e` 64/64 og `npm run test:e2e:playtest` 16/16 på `39edc48`.
+- **Dokumentasjon** (PR #188, `Closes #163`, `Closes #125`): `epic-5-context.md` og `epics.md` stemmer med 5.1 og D3; `spec-5-1` og `spec-5-2` satt til `done`, 5.2-oppgavene krysset av etter sjekk mot `main` `a2b72ed`; mappetreet i ARCHITECTURE-SPINE stemmer med `src/`. Lint grønn; prøvemerge mot #182 uten konflikt.
+- Tilleggsmelding til Thomas om #187 og README-testen lagt på utklippstavlen for Christian.
+
+### Åpne punkter
+- Thomas svarer ja/nei på #148, og ser på #184, #183, #182, #170, #185, #186, #187 og #188.
+- Finne en person utenfor gruppen til README-testen søndag formiddag (4.5, #187).
+- Retrospektiven (#185) gjøres sammen: Epic 4-status, 4.4 til `done`, `b28db9e`, Thomas sine logger.
+- Refleksjonsrapporten: gruppen skriver vurderingene i 3.3 og kapittel 4–7 og 7.4; liste over viktige prompts (linje 86) gjenstår.
