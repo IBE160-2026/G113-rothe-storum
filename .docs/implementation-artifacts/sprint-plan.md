@@ -45,6 +45,8 @@ Source: the final-week plan, `.docs/brainstorming/brainstorm-final-week-epics-5-
 
 **Stop rules:** 6.1 not merged by Thu 10 in the evening → cut, and `v1.0-core` is the core alone. Not merged by Sat 12 in the evening → not submitted.
 
+**Change to Stop 4 (Christian Storum, 2026-12-12, evening):** the last merge moves from Saturday evening to Sunday 13 December, before the 17:00 freeze. Thomas reviews and merges #187 (README run and Quick start), #192 (a one-line accessibility fix in `DayCompleteScreen.tsx` with a test) and #193 (keyboard check) on Sunday. The reason: these PRs were opened on Saturday evening after the manual tests, and the plan has room for one more day. Nothing else moves: the freeze stays at 17:00 on Sunday, and no new features are merged. Thomas has not confirmed the change yet; he does so in his review on Sunday. The README run (4.5) was done on Saturday 12 December, not Monday 14.
+
 **Buffer** (PRD §9.2): only with a new confirmation from Thomas, asked at Stop 2 (Thu 10). Buffer work may start once confirmed, but is merged only after batch 1 and only by Stop 4 (Sat 12): (a) Work batch 2, (b) sound effects, (c) the postcard. **Cut rule (Thomas Rothe, 2026-12-07, review of #147):** the buffer is optional and not promised. It is cut automatically if the core, autosave (6.1), Work batch 1 or the required documentation is not finished. This also applies to the sounds and the postcard.
 
 | Day | Christian | Thomas | Stop |
