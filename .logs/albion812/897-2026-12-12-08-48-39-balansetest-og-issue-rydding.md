@@ -49,3 +49,21 @@ Fortsettelse mens vi venter på Thomas: forklare retrospektiven (#185), stikkord
 - Finne en person utenfor gruppen til README-testen søndag formiddag (4.5, #187).
 - Retrospektiven (#185) gjøres sammen: Epic 4-status, 4.4 til `done`, `b28db9e`, Thomas sine logger.
 - Refleksjonsrapporten: gruppen skriver vurderingene i 3.3 og kapittel 4–7 og 7.4; liste over viktige prompts (linje 86) gjenstår.
+
+## 2026-12-12 kl. 09:26 — Albion812
+
+### Oppgave
+Liste over de viktigste promptene til refleksjonsrapporten, en valgfri Android-sjekk i README-testen, og et statusbilde i samme format som fredagens fremdriftsbilde.
+
+### Plan
+- En lesende subagent søkte gjennom alle logger og `.memlog.md`-filer etter prompts som styrte prosjektet; de ordrette sitatene ble kontrollert mot kildene før de ble lagt inn.
+- Android-sjekken legges etter README-testen, utenfor AC1, for å lukke hullet i #151 (Thomas testet bare Chrome på Mac).
+
+### Resultat
+- **Prompt-listen** i refleksjonsrapporten 2.4 (`6cd9bc8`, `reflection-report-draft`, pushet): 12 prompts fra oktober til 10.12, fra både Christian og Thomas, merket «ordrett» eller «referat», med kilde og hva de førte til. Funn: ingen `.memlog.md` har ordrette prompts, og Thomas sine logger har nesten bare referater.
+- **Designer-sitatet** «Tenk at dere er designere, arkitekter og turister på tur.» i 4.2 fantes ikke i noen logg eller fil i repoet. Det ble funnet i chat-historikken (Christian, 30.11 kl. 08:04), og kilden står nå som «chat-historikk 30.11, ikke i loggene».
+- **Android-sjekk** (dobbel Back, #151) som valgfri seksjon i observasjonsmalen i spec 4.5 (`1aa23ea`, PR #187, pushet).
+- **Statusbilde** `fremdrift-2026-12-12-formiddag.svg` på Christians skrivebord, i samme format som fredagens (baner, dagskolonner, NÅ-linje). Ikke i repoet.
+
+### Åpne punkter
+- Uendret fra seksjonen kl. 09:16. I tillegg: testpersonen bør helst ha en Android-telefon, så #151 kan lukkes (#187).
