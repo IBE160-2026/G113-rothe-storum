@@ -30,26 +30,17 @@ Prosjektet hadde to mål fra starten (product brief, `briefs/brief-worldbound-no
 1. **Produktmålet:** et lite, men helhetlig spill som kan spilles fra start til slutt.
 2. **Forskningsmålet:** å undersøke hvordan KI-agenter fungerer gjennom hele utviklingssyklusen, etter prinsippet «AI proposes, humans decide», med sporbarhet i Git fra prompt til rettet versjon.
 
-`TODO`: én eller to setninger med egne ord om hvorfor dere valgte nettopp dette prosjektet.
+Vi valgte dette prosjektet, fordi vi tenkte det kunne være kult å prøve å lage et spill inspirert av et klassisk reisespill fra slutten av 90-tallet. Vi tenkte at med dagens teknologi og verktøy, ville vi kunne lage bedre grafikk, og flyt i spillet. Vi valgte det også fordi at alle andre prosjekter vi så på, følte vi at det var et stort behov for en database, eller materiale vi ikke hadde tilgang til. Med valget av denne oppgaven, ville alt vi trengte være tilgjengelig på internett, og i vår egen fantasi.
 
 ### 2.2 Arbeidsmetodikk
 
-**Oppgavefordeling.** Fordelingen ble bestemt i issue #5 og justert 2026-11-27 i #11 (README, sprint-plan):
+**Oppgavefordeling.**
 
-- **Christian:** planlegging, regler (`src/rules/`), innhold, oppsett, CI og regeltester. Fra #11 også Story 2.5, 3.2 og 3.3, som er UI.
-- **Thomas:** UX-spesifikasjon og UI (Story 1.5–1.7, 2.3, 2.4), e2e-tester (4.2) og tilgjengelighet (4.3).
-- **Begge:** playtest (4.4), README og repo-sjekk (4.5).
-
-Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte på én person.
+Vi fordelte oppgavene etter hvert som de oppstod, og etter veiledning fra Claude og BMAD-rammeverket. Etter et innledende møte der vi ble enig om prosjekt og retning, startet vi å utforske litt hver for oss, før vi slo det sammen til Product brief og etter hvert PRD når product brief var godkjent. Vi brainstormet, foreslo for hverandre, og staket ut en kurs. Etter det foreslo Claude og BMAD en fordeling, som vi ble enige om (#5, justert i #11). Etter hvert som vi nærmet oss fristen tok den som hadde overskudd unna oppgaver. Den andre var hele tiden involvert i prosessen, med reviews, tester, innspill og bidrag.
 
 **Samarbeid og verktøy:**
 
-- **Git og GitHub:** én story ga én branch og én PR, og PR-en ble reviewet av det andre medlemmet før merge.
-  - Per 2026-12-11 er 82 PR-er merget og 4 åpne. Det er opprettet 95 issues, og 71 av dem er lukket.
-  - Åpne punkter ble ført som GitHub-issues via `gh`, etter krav fra faglærer (`8fb9603`).
-  - Parallelle økter jobbet i egne git-worktrees, så de ikke kom i veien for hverandre.
-- **GitHub Actions:** kjører lint, tester og build på hver PR (#25), og e2e-testene fra Story 4.2 (#95). Fra 10.12 publiseres `main` også til GitHub Pages (#153).
-- `TODO`: Teams eller andre kanaler. Hvordan fungerte kommunikasjonen? (Avtalen om #11 ble for eksempel gjort muntlig og skrevet ned i issuet etterpå.)
+Vi brukte Git og GitHub i tråd med faglærers krav. Dette fungerte bra med PR-er og issues. I tillegg har vi hatt jevnlig kommunikasjon over Teams med dialog, screenshots og instruksjoner fra Claude. Da slapp man å leite opp ting, og det som ble postet på Teams, var direkte kommunikasjon mellom oss. I tillegg har vi hatt videomøter over Teams, når det har vært viktige ting som måtte avklares, eller dersom vi har hatt misforståelser i kommunikasjonen. Det digitale samarbeidet har fungert utmerket.
 
 **KI i prosessen:**
 
@@ -75,6 +66,7 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 **Fase 1: Planlegging (september – 19. november)**
 
 - **Product brief** (15. september). Faglærer ga tilbakemelding 6. oktober:
+
   - reglene måtte konkretiseres;
   - innholdsmengden måtte bestemmes;
   - det trengtes én primærspiller.
@@ -86,6 +78,7 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 - **Konkurrentresearch og idémyldring om lagring** (16. november). KI anbefalte autolagring i kjernen, men gruppen avviste det og la lagring i utvidelsen (Decision L, logg 995).
 - **KI-bruk:** BMAD-skills for brief, PRD, arkitektur, UX, epics og sprint-plan. Promptene og beslutningene står i sesjonsloggene og i `.memlog.md` i hver planleggingsmappe.
 - **Viktige prompts (stikkord, samlet fra loggene 12.12).** «Ordrett» betyr at brukerens egne ord står i kilden; «referat» betyr at loggen gjengir forespørselen. Ingen `.memlog.md` har ordrette prompts, og Thomas sine logger har nesten bare referater.
+
   1. Okt, gruppen (referat): spillet skal ikke beskrives som bare en web-app, men som et responsivt nettleserspill for PC, nettbrett og mobil. → scope i briefen skrevet om (`briefs/brief-worldbound-nomad-2026-09-15/.memlog.md:24`).
   2. 13.10, Thomas (referat): en siste KI-kvalitetssjekk av UX-spesifikasjonen før første commit. → 5 rettelser; KI-forslag som var merket som beslutninger, ble merket om (`ux/ux-worldbound-nomad-2026-10-13/.memlog.md:50`).
   3. 13.11, Christian (ordrett): «Ingen commit/push uten eksplisitt godkjenning». → arbeidsregelen for hele prosjektet (logg 999:6).
@@ -194,6 +187,7 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 ### 3.3 KI-spesifikke utfordringer
 
 - **Review-funn fra KI som ikke holdt:**
+
   - Story 1.2: 33 funn, og 18 ble forkastet med begrunnelse (logg 988);
   - Story 1.4: 27 funn, og 14 ble avvist (logg 979);
   - stempelkomponenten: 12 av 23 funn ble avvist etter at Christian spurte «sikker?» (logg 947);
@@ -203,22 +197,25 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 - **KI som overser noe:** i CI-oppsettet overså Claude først en advarsel om utdatert kode (`DEP0169`). Den ble bare funnet fordi loggsøket ble kjørt på nytt (logg 990).
 - **Påstander om testing:** PR-beskrivelser oppga testtall som ikke lenger stemte med koden (reviewen av #95).
 - **Gatetegningene (#106, #112):** KI tegnet de åtte gatetegningene som SVG-linjekunst med Python-skript, etter referansefoto fra Wikimedia Commons.
+
   - Christian avviste første versjon etter NFR-8 29. november. Tegningene ble laget på nytt over fem runder med review-subagenter, og Christian ga rettelser by for by (logg 924, `gh-106-process/README.md` i #112).
   - Christian: «bildene som er revidert av agent, er bedre enn dine første utkast».
   - Feil KI ikke så selv, men som ble funnet ved gjennomgang: Roma «ligner for mye på Paris», Sydney «kunne vært hvor som helst», og i det tyrkiske flagget gikk en fold gjennom halvmånen. Senere pekte stjernen feil vei. Det siste ble funnet av hovedøkten i en forstørret sjekk.
   - Prosessen er dokumentert med kontaktark for hver runde, inkludert ideer som ble forkastet.
 - **Hvordan det ble håndtert:**
+
   - hvert funn ble sjekket mot koden før det ble rettet;
   - en triage-logg med begrunnelse per funn;
   - regelen i `CLAUDE.md` om aldri å påstå at noe er testet uten å ha kjørt testen;
   - mutasjonssjekker som viser at testene kan feile.
-
 - **Siste uke (logg 910):**
+
   - **Claude sa imot to av Christians idéer:** at Work ikke skulle koste dager (bryter SM-3 og SM-C2), og at fakta bare skulle stikkprøves (svekker NFR-8). Christian endret begge. Claude påpekte også at 30 dager avviker fra Decision J, og det ble skrevet ned som avvik.
   - **Christian valgte annerledes enn Claude:** to subagenter var uenige om hvordan quiz-juksing skulle hindres. Claude anbefalte å levere alle fem svarene samlet. Christian valgte ett svar om gangen, fordi det følger FR-15 uten å tolke kravet. Christian valgte også inkrementell modus i `bmad-correct-course`, og Tokyo i stedet for Roma.
   - **Navn:** Claude rådet imot rangtittelen «Backpacker», fordi spillet ikke skal bruke navnet på et annet spill (PRD §1.1), og imot «Traveller», som er standardnavnet på spilleren.
   - **Begrensninger i verktøyet:** tillatelsessystemet i Claude Code stoppet merge av #140 og postingen av reviewen av #146. Christian merget #140 selv, og poster reviewen av #146 selv.
 - **Siste uke, 9.–11. desember:**
+
   - **Review av 5.3:** 5 testhull ble lagt til, og 14 funn ble avvist, 9 av dem som feil (logg 909). Christian satte grensen for «A good day's work.» til 3 av 5 riktige; Claude hadde foreslått 1 av 5.
   - **Quiztegningene (#157):** Christian avviste Claudes egne utkast, og hver tegning fikk deretter sin egen subagent. Hovedøkten sendte tegninger tilbake i flere runder, og fremgangsmåten ble lagret i `QUIZ-PICTURES.md` (logg 901–904).
   - **Feil fra Claude som ble rettet:** fire alt-tekster røpet svaret og ble skrevet om før Christian så dem; den første e2e-testen for quizbildet antok feil at q02 ikke hadde bilde (testen ble rettet, ikke koden); Claude tolket et «ok» som godkjenning før Christian hadde sett bildene, og korrigerte det; Claude påsto at Paris og Tokyo gjensto, men de var ferdige (logg 901, 906).
@@ -226,8 +223,8 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
   - **Faktasjekken i batch 2:** to uavhengige subagenter i 3–4 runder og en egen kildesjekk uten Wikipedia; Christian godkjente alle radene (#181). Sjekken fant også upresise fakta i eksisterende `sights.json` (#172).
   - **Driftsfeil:** subagenter stoppet på nettverksfeil (ENOTFOUND) og ble gjenopptatt uten at arbeid gikk tapt (logg 901, 902).
 - **Review-funn som ikke holdt (8. desember):** en review-linse påsto at #146 manglet radene for FR-15 og FR-16 i `fr-test-map.md`. Radene fantes; linsen hadde bare fått kodediffen.
-
 - **Fra retrospektiven (#185, X3) – menneskelig review som rettet KI, ikke nevnt over:**
+
   - **Quiz-juksing (5.1):** i specen viste quizen riktig svar før svaret var lagret. En spiller kunne gå ut og ta quizen på nytt med kjente svar, og få €120 hver gang. Christian fant det i sin review av specen (#143), og det ble rettet med ett svar om gangen (#146).
   - **Call home kunne vinne spillet (25.11):** KI-økten (correct course) valgte først alternativ B (strengere straff). Thomas spurte i #70 om en reise som ringte hjem fortsatt kunne telle som «Goal reached», og alternativ E (Call home teller aldri som mål) erstattet B (`sprint-change-proposal-2026-11-25.md`, Decision N).
   - **To «viktige» race-funn i #73** ble nedgradert til «lav» etter at Christian testet dem i Chromium, WebKit, Firefox og på en ekte iPhone (kommentarer på #73, 27.11).
@@ -237,11 +234,13 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 - **Fra retrospektiven (X1) – styring som sviktet:** tre ganger ble det merget uten gyldig godkjenning: #41, #47 og #53 (23.–24.11, uten review), #137 (merget mens Thomas hadde «changes requested», og playtesten kjørte på den commiten) og `b28db9e` (en PRD-endring committet 20 sekunder etter Thomas' godkjenning av #181, etter instruks fra Claude i en parallell økt).
 - **Fra retrospektiven (X4) – reviews skrevet av KI:** mange reviews ble formulert av Claude og lagt ut fra deres kontoer, med en signatur om at den tekniske sjekken er Claudes og beslutningen er deres. Noen sier «delegated authority for this session» (#150, #152, #153, #161, #168, #169). I #135 nektet den KI-skrevne reviewen å godkjenne fordi PR-en hadde endret omfang, og Thomas la til fem egne beslutninger.
 - **12. desember – balansetesten (#148):**
+
   - Søket viste at 8 stempler («Worldbound») ikke kan nås: det mangler €45. Claude anbefalte først å beholde tittelen og dokumentere funnet (som planen sa), og laget så en spec for å øke betalingen fra €24 til €25. En uavhengig review fant 18 tester som ville feile.
   - Christian spurte om severdigheter kreves for stempel, og foreslo så å flytte tittelgrensen i stedet. Fem elicitation-metoder viste at €25 bare ville gitt én rute uten feil svar, og at en regel om maks 7 stempler ville gitt samme utfall som å flytte tittelen, men med mer kode. Christian valgte å flytte tittelen til 7, og Thomas godkjente det (alternativ D; #189, merget 12.12, `a401cb9`).
   - Claude skrev et klokkeslett i en logg uten å sjekke klokka (08:15 i stedet for 07:54), og en påstand om at kartet «ikke var startet» uten å sjekke. Begge ble rettet.
   - Claudes første versjon av balansetesten feilet også i et case som ikke skulle feile; mutasjonssjekken med €25 avslørte det.
 - **12.–13. desember – feil fra Claude som ble rettet (sesjonslogg 897 og sesjonsloggen 13.12):** de tre første ble rettet etter at Christian sa fra; de to siste fant Claude selv, den ene fordi Christians svar ikke stemte med skjemaet.
+
   - Skjemaet fra README-testen fikk først detaljer Christian ikke hadde sagt: et klokkeslett, en mappe, hjelpen han ga ordrett og at testpersonen spurte. Alt ble fjernet.
   - Claude regnet først ut 9,5 min ut fra 37 min; riktig tall var ca. 18 min, regnet ut fra stoppeklokka.
   - Et Windows-brukernavn ble fjernet fra testrapporten fordi repoet er offentlig.
