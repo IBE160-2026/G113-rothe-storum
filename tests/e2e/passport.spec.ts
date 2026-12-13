@@ -2,7 +2,7 @@
 // the Map's strip opens the Passport on the Stamps tab, arrow keys switch
 // tabs, browser Back returns to the Map with focus on the strip; Day
 // complete → "View album" opens the Album tab, a print opens the Polaroid
-// sheet, Back closes only the sheet, and "‹ Map" returns to the same Day
+// sheet, Back closes only the sheet, and "‹ Back" (#194) returns to the same Day
 // complete. No horizontal scroll, also at 320 px with 200 % text.
 import { expect, test, type Page } from "@playwright/test";
 
@@ -59,7 +59,7 @@ test("strip → Stamps tab, arrow keys, Back to the Map at 375 px", async ({
   ).toBeAttached();
 });
 
-test("Day complete → View album → print → Back → ‹ Map → Day complete", async ({
+test("Day complete → View album → print → Back → ‹ Back → Day complete", async ({
   page,
 }) => {
   await newJourney(page);
@@ -95,7 +95,8 @@ test("Day complete → View album → print → Back → ‹ Map → Day complet
   await expect(print).toBeFocused();
   await expect(passport(page)).toBeVisible();
 
-  await page.getByRole("button", { name: "Map", exact: true }).click();
+  // #194: from Day complete the button is "‹ Back" and returns there.
+  await page.getByRole("button", { name: "Back", exact: true }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Copenhagen, stamped.",
   );

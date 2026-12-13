@@ -44,9 +44,20 @@ interface Props {
   initialTab: PassportTab;
   /** "‹ Map" and Esc: back to the screen the Passport was opened from. */
   onBack: () => void;
+  /**
+   * Where "‹" returns to, for its label: the Map ("‹ Map", the default) or
+   * Day complete ("‹ Back"). From Day complete the button returns there, so
+   * "Map" promised the wrong screen (#194, README run 2026-12-12).
+   */
+  backTo?: "map" | "dayComplete";
 }
 
-export function PassportScreen({ game, initialTab, onBack }: Props) {
+export function PassportScreen({
+  game,
+  initialTab,
+  onBack,
+  backTo = "map",
+}: Props) {
   const content = useContent();
   const [tab, setTab] = useState<PassportTab>(initialTab);
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -128,7 +139,9 @@ export function PassportScreen({ game, initialTab, onBack }: Props) {
             onClick={onBack}
           >
             <span aria-hidden="true">‹</span>
-            {copy.passport.back}
+            {backTo === "dayComplete"
+              ? copy.passport.backDayComplete
+              : copy.passport.back}
           </button>
           <p className={styles.status}>
             {copy.passport.statusLine(

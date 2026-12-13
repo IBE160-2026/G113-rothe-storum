@@ -2,8 +2,8 @@
 // Story 2.5 through the app (FR-3, FR-13, FR-22, UX-DR1, UX-DR2): the three
 // openers of the Passport and the way back to each (spec-2-5, I/O matrix):
 // the Map's strip (Stamps tab), Menu → "Album" (Album tab) and Day complete →
-// "View album" (Album tab, back to the same Day complete). "‹ Map", Esc and
-// browser Back return to the opener, and no history entry is left behind.
+// "View album" (Album tab, back to the same Day complete). "‹ Map" (from Day
+// complete "‹ Back", #194), Esc and browser Back return to the opener, and no history entry is left behind.
 import {
   fireEvent,
   render,
@@ -139,7 +139,7 @@ describe("Story 2.5 opener: Menu → Album", () => {
 });
 
 describe("Story 2.5 opener: Day complete → View album", () => {
-  it("FR-22 opens the Album tab with the new print; ‹ Map returns to the same Day complete", async () => {
+  it("FR-22 opens the Album tab with the new print; ‹ Back returns to the same Day complete", async () => {
     startOnMap();
     await toDayComplete();
     const viewAlbum = screen.getByRole("button", {
@@ -170,7 +170,14 @@ describe("Story 2.5 opener: Day complete → View album", () => {
       screen.getByRole("img", { name: copy.passport.stampLabel("Copenhagen") }),
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: copy.passport.back }));
+    // #194: from Day complete the button says "‹ Back", not "‹ Map", since
+    // it returns to Day complete (README run, 2026-12-12).
+    expect(
+      screen.queryByRole("button", { name: copy.passport.back }),
+    ).toBeNull();
+    fireEvent.click(
+      screen.getByRole("button", { name: copy.passport.backDayComplete }),
+    );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       copy.dayComplete.titleFirst("Copenhagen"),
     );
@@ -185,7 +192,7 @@ describe("Story 2.5 opener: Day complete → View album", () => {
     );
   });
 
-  it("the stamp moment does not replay after View album and ‹ Map", async () => {
+  it("the stamp moment does not replay after View album and ‹ Back", async () => {
     startOnMap();
     await toDayComplete();
     const wrapper = () =>
@@ -198,7 +205,9 @@ describe("Story 2.5 opener: Day complete → View album", () => {
       screen.getByRole("button", { name: copy.dayComplete.viewAlbum }),
     );
     await passportHeading();
-    fireEvent.click(screen.getByRole("button", { name: copy.passport.back }));
+    fireEvent.click(
+      screen.getByRole("button", { name: copy.passport.backDayComplete }),
+    );
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
       copy.dayComplete.titleFirst("Copenhagen"),
     );
