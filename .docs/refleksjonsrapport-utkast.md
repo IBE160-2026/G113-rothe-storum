@@ -8,7 +8,7 @@
 
 ## 1. Gruppeinformasjon
 
-**Gruppenavn:** G113 – Worldbound (repo `IBE160-2026/G113-rothe-storum`)
+**Gruppenavn:** G113 – Worldbound IBE160-2026/G113-rothe-storum)
 
 **Gruppemedlemmer:**
 
@@ -23,7 +23,7 @@
 
 ### 2.1 Oversikt over prosjektet
 
-WORLDBOUND: NOMAD er et nettleserbasert reisespill for mobil. Spilleren starter i Bergen med €1 500 og 30 dager, reiser mellom destinasjoner med fly, tog eller buss, bruker bydager på severdigheter og samler stempler i passet. Målet er å komme hjem i tide med nok stempler (PRD, `.docs/planning-artifacts/prds/`).
+WORLDBOUND: NOMAD er et nettleserbasert reisespill for mobil. Spilleren starter i Bergen med €1 500 og 30 dager, reiser mellom destinasjoner med fly, tog eller buss, bruker bydager på severdigheter og samler stempler i passet. Målet er å komme hjem i tide med nok stempler (PRD,
 
 Prosjektet hadde to mål fra starten (product brief, `briefs/brief-worldbound-nomad-2026-09-15/brief.md`):
 
