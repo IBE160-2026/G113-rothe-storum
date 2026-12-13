@@ -51,3 +51,33 @@ Christian ville ha en rolig morgenøkt før frysen kl. 17. Utgangspunktet var pr
 - Refleksjonsrapporten må ned til 3 000–5 000 ord. Dere velger hva som blir igjen i 2.4 og 3.3, tar stilling til de sju 🟥-setningene og skriver 5.2 (KI-bruk i rapporten), 3.2, kapittel 4–7 og 7.4. Meldingen til Thomas spør om hans del. → **#198**
 - Christians egne vurderinger i retroen (#185).
 - Issuene #198 og #199 er opprettet etter Christians godkjenning («Du kan det … dersom det er det som står i reglene»). De andre punktene har allerede PR-er.
+
+## 2026-12-13 kl. 15:09 — Albion812
+
+### Oppgave
+Etter pausen ba Christian om en sjekk av om Thomas hadde merget PR-ene. Deretter ville han ha den lokale rapporten oppdatert, #199 gjennomført, #197 tatt ut av draft og #199 lukket.
+
+### Plan
+- Sjekke merge- og review-status og lese kommentarene til Thomas.
+- Hente Thomas sine commits til rapporten med en ren fast-forward.
+- Gjennomføre #199: sprint-status, #151 og release-readiness. Testene kjøres på nytt på main etter mergene.
+
+### Resultat
+- **Thomas merget #187, #192, #193, #195 og #196** ca. kl. 11.58 (`f039f4a`, `4f0bdb3`, `bc3c255`, `fb85202`, `b260e12`). Alle var godkjent av ham.
+  - I reviewene bekreftet han flyttingen av Stop 4 og at #151 er en kjent begrensning.
+  - Integrasjonstesten hans på `e795d61` ga 929/930, med et tidsavbrudd i `callHome.test.ts` som består når den kjøres alene, og 66 e2e. #118 og #194 ble lukket ved merge.
+- **Refleksjonsrapporten:** Thomas har pushet 5 commits (`44a3022`–`1a54771`): 3.2, 7.4, verktøy i 2.3, en KI-merknad i 5.2 og e-posten sin. Han har godkjent sin egen del. Den lokale kopien ble oppdatert med en fast-forward, og rapporten har nå ca. 6 600 ord (#198).
+- **#199 (lukket etter Christians ja):**
+  - `49c1def` på main: sprint-status `4-3: done`. CI og Pages er grønne.
+  - #151 er lukket som «not planned».
+  - #197 er rebaset på main og fylt ut (`401bfe5`), pushet med `--force-with-lease` (bare egne commits ble erstattet) og tatt ut av draft. Thomas står som reviewer.
+- **Tester på `49c1def` (Claude, lokalt):** lint og tsc er rene, 930/930 enhetstester og 16 playtest.
+  - e2e: første kjøring ga **1 feil av 66**, og de neste 6 kjøringene ga 66/66 (`retries: 0`). Hvilken test som feilet, ble ikke fanget opp fordi utskriften var kuttet.
+  - Dette står åpent i release-readiness under «Unstable tests».
+
+### Åpne punkter
+- Thomas reviewer og merger #197 (bare dokumentasjon).
+- Mandag 14.12: repo-sjekk (AC2), full testkjøring og release-tag.
+- Den ustabile e2e-testen er ikke identifisert. Den står i release-readiness, men er ikke ført som egen issue. Det vurderes hvis den feiler igjen mandag.
+- Refleksjonsrapporten (#198): Christians del og de felles delene, og kutt til 3000–5000 ord.
+- Christians egne vurderinger i retroen (#185).
