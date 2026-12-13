@@ -2,7 +2,7 @@
 title: 'Story 4.3 — Accessibility, themes and responsive pass'
 type: 'quality'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 baseline_commit: '262aab1'
 route: 'direct'
 context:
@@ -40,4 +40,4 @@ See the report: AC 1 and 2 are met for every screen that exists; AC 3 is the rep
 
 ## AI Involvement
 
-Audits, fixes and the report by Claude Code (Opus 5.5) on Thomas's instruction. No human test results are claimed; the VoiceOver pass is open for a person.
+Audits, fixes and the report by Claude Code (Opus 5.5) on Thomas's instruction. No human test results are claimed by Claude. The VoiceOver pass was run by Christian on an iPhone (`voiceover-uj1-2026-12-12.md`, `voiceover-work-2026-12-12.md` and `voiceover-passport-2026-12-13.md`); with the Passport run on 2026-12-13 the story is done.
