@@ -1,122 +1,125 @@
 # Release readiness
 
-**As of 2026-12-06, late evening**, `main` = `26461b3` (CI green; #138, #139 and #140 merged). Since 30.11: #134, #102, #135, #136 and #137 merged (the optional playtest build, Story 4.6); the human playtest ran on 2 December (#138); the final-week plan (#140) approved by Thomas with changes and merged. Compiled by Claude Code for Thomas from GitHub. Code freeze: Sunday 13 December; submission: Tuesday 15 December.
+**As of 2026-12-13, 15:00**, `main` = `49c1def` (all PRs for the freeze merged). Feature freeze: **Sunday 13 December at 17:00**. Submission: **Tuesday 15 December**. Compiled by Claude Code for Christian and Thomas from GitHub, the session logs and test runs on `0f1a0f1` and `49c1def`; earlier states are in git history (`26461b3` for 6 December).
 
-## Final week (plan #140, approved by Thomas with changes on 6.12)
+> Every test number names the commit it was run on. The numbers are run again on the commit that gets the release tag (Monday 14.12, after the repository check).
 
-| Priority | What | Who | State |
-|---|---|---|---|
-| 1 | Close Epic 4: 4.3 VoiceOver pass by a person, 4.4 deviation documented, 4.5 outside README run | Thomas (4.3), Christian (#142), both (4.5) | open |
-| 2 | Autosave (6.1) and the core online (GitHub Pages, #141); tag `v1.0-core` only when its checks pass | Christian | not started; Pages not verified |
-| 3 | Work batch 1 (Copenhagen, Paris, London, Rome): 5.1 rules (Thomas), 5.2 content and 5.3 quiz screen (Christian) | both | 5.1 spec in review |
-| — | Work batch 2 | — | **out of scope** before submission (Thomas, #140) |
-| 4 | Documentation, retrospective, reflection report (#126), submission | both | reflection report is a draft; whether AI help is allowed for it is not yet clarified with the course |
+## What a player can do today (`main`)
 
-**Before submission (from the sprint plan, 4.4 and 4.5):** the report merged (#138); the findings' two UX issues created (#144, #145); the README run by someone outside the team in under 10 minutes; the repository check on the final commit; final logs and `sprint-status.yaml` on `main`; the release tag; submit.
+| Part of the game | State |
+|---|---|
+| Start, intro, New journey, Continue journey after a reload (Story 6.1, autosave) | ✅ |
+| Map with Natural Earth land shapes and a Europe inset, route sheet, travel, arrival card with the street drawings | ✅ (#184) |
+| City day, Day complete, stamps, Passport and album | ✅ |
+| Work in all eight cities: one question at a time, pay per right answer, the shift keeps going after a reload (Epic 5) | ✅ (#146, #168, #161, #181, #183) |
+| Rank titles on the summary: Tourist (5 stamps), Globetrotter (6), Worldbound (7–8) | ✅ (5.3; Worldbound moved from 8 to 7 stamps in #189, see Balance) |
+| Call home, Can't-continue, Journey summary, new journey after the end | ✅ |
+| Online edition (GitHub Pages) | ✅ https://ibe160-2026.github.io/G113-rothe-storum/ |
 
-## What a player can do today
-
-| Part of the game | On `main` | Only on a PR branch |
-|---|---|---|
-| Start, intro, New journey | ✅ | — |
-| Map, route sheet, travel, arrival card | ✅ (with the street drawings, #112) | — |
-| City day, Day complete, earning stamps | ✅ (#91) | — |
-| Passport and album | ✅ (#124) | — |
-| Call home, Can't-continue | ✅ (#114) | — |
-| Journey summary | ✅ (#101, merged 29.11) | — |
-| Goal reached | ✅ (UJ-1 to the summary in e2e on CI) | — |
-| New journey after the end | ✅ (from the summary and its reduced menu) | — |
-
-**`main` has the whole core** (start → travel → arrival → city days → stamps → Passport and album → Call home / Can't-continue → Journey summary → new journey). The human playtest ran on 2 December with five players (#138).
+**How the online edition works:** `.github/workflows/pages.yml` builds `main` after the same lint and tests as CI, and publishes it to GitHub Pages. The journey is saved in the browser (`localStorage`); nothing leaves the device, and every player starts their own journey. Tag `v1.0-core` (`6f904c9`, 10.12) marks the core with autosave and Pages, before Work.
 
 ## Stories
 
-| Story | State | Where | Waiting for |
+| Story | State | Waiting for |
+|---|---|---|
+| Epics 1–3 (1.1–1.7, 2.1–2.5, 3.1–3.3) | ✅ done | — |
+| 4.1 Journey and balance tests, 4.2 e2e, 4.4 playtest and test report, 4.6 playtest build | ✅ done | — |
+| 4.3 Accessibility pass | ✅ done | #192 merged (`4f0bdb3`): the Day complete fix, the UJ-1 VoiceOver pass (12.12) and the Passport pass (7a, 13.12). The Work screens were checked in #191 (#166). `sprint-status.yaml` on `main` (`49c1def`) |
+| 4.5 README and repository check | 🟡 in progress | #187 merged (`f039f4a`). The README run by someone outside the team was done on 12.12: **AC1 not met** (Christian's assessment, see Tests). Still to do: the repository check on the final commit (AC2) |
+| 5.1 Work rules, 5.2 trivia content (batch 1 and 2), 5.3 Work UI and rank titles | ✅ done | — |
+| 6.1 Autosave and Continue journey | ✅ done | — |
+| 6.2 Nomad, Epic 7 | ⬜ backlog | out of scope before submission (#140) |
+
+## Open PRs after the freeze merges
+
+| PR | What | State |
+|---|---|---|
+| #197 | this file and a `.gitignore` clean-up | draft; review and merge after the freeze |
+| #185 | retrospective Epics 1–6 (draft) | Thomas commented 12.12; both members' own assessments still to come |
+| #126 | reflection report, part 2 (draft) | Thomas's parts (3.2, 7.4) done and approved by him 13.12; Christian's and the shared parts still to come (#198); the reflection is the group's own |
+
+## Merged on 12.12
+
+| PR | What | Merge commit |
+|---|---|---|
+| #170 (Thomas) | Thomas's manual check in Chrome on a Mac | `35dc13c` |
+| #182 | Epic 5 context and quiz picture lessons | `0fd689c` |
+| #183 | resumed shift without the earnings pill (#167) | `ca66189` |
+| #184 | map with Natural Earth land shapes and a Europe inset (#160, #122) | `246dbbd` |
+| #186 | two sight facts corrected (#172) | `6c99123` |
+| #188 | outdated docs after Epic 5 (#163, #125) | `6660efc` |
+| #189 | balance test with Work in all eight cities; Worldbound at 7 stamps (#148) | `a401cb9` |
+| #191 | VoiceOver check of the Work screens (#166) | `5cdd7f2` |
+
+**Cut:** nothing was cut from the plan for the freeze. #149 (the Start card of an ended journey) is not fixed and is listed as a known limitation.
+
+**Schedule change:** the last merges were moved from Saturday evening (Stop 4) to Sunday 13.12 before the freeze. Christian's decision on 12.12 evening, recorded in `sprint-plan.md` (`38c910e`, #187); Thomas has not confirmed it yet.
+
+## Merged on 13.12
+
+All five were reviewed and merged by Thomas between 11:57 and 11:58, in the planned order. His reviews (on the PRs) confirm moving Stop 4 to Sunday and recording #151 as a known limitation. Before merging he integrated all five locally on `e795d61`: no conflicts, lint, Prettier, `tsc -b` and build clean, Vitest 929/930 (see Tests), e2e 66/66.
+
+| PR | What | Merge commit | Closes |
 |---|---|---|---|
-| 1.1–1.7, 2.1, 2.2, 2.4, 3.1, 3.3, 4.1, 4.2, 4.4 (plan); #92 (`daysUsedAfter`), #104 (process) | ✅ merged | `main` (#101, #108, #111, #127, #91, #95, #105, #109 on 29.11) | — |
-| 2.3 Arrival card | ✅ merged (#83, street drawings #112 `549bc3a`, approved by Thomas on `e5a2539`); the recognisable street motifs accepted as a documented deviation (#106) | `main` | — |
-| 2.5 Passport and album | ✅ merged (#124 `c2b11db`, approved by Thomas on `d30fd84`) | `main` | — |
-| 3.2 Call home and Can't-continue | ✅ merged (#114 `9b67279`); the 1-day spoken label (#117) merged (#133 `34cb924`) | `main` | — |
-| 4.3 Accessibility pass | ✅ #96, #98, #99, #103, #107, #110, #127, #105, #133, #132 (`3661fba`) and the Can't-continue headline merged | `main` | — |
-| 4.2 End-to-end tests | ✅ code since #114; the close-out of the spec approved (#139 `5131865`) | `main` | — |
-| 4.4 Playtest | 🟡 run 2.12, five players, digital method on tag `playtest-v2` (`dd880d3`): **SM-2 pass** (5 of 5 without help), **SM-2b fail** (1 of 5), goal reached 2 of 5. Report merged (#138). §9.3: **30 days kept** as a documented deviation from Decision J (Thomas, #140 and #142, 6.12); 21 days was not used in the test | `main` | the deviation written into the PRD (#142, Christian) |
-| 4.5 README and repository | 🟡 README merged (#102); fresh-clone check on 30.11 (602 unit, 55 e2e, about 2.5 min) | `main` | a run by someone outside the team (AC1); the repository check again on the final commit |
-| 4.6 Playtest build (optional) | ✅ merged (#136, #137); used for all five players | `main` | Christian sets `done` on `main` |
-| 5.1 Work rules (Thomas) | 🟡 spec approved with changes by Christian (#143); the changes made in the spec and the code (#146: one answer at a time, per-city question files; 744 unit, 57 e2e, 16 playtest e2e; no destination has work until 5.2 adds content); batch 1 is conditional behind `v1.0-core` (#140) | #143, #146 | Christian's re-check of point 1 and review of #146 (Mon 7.12) |
+| #187 | the README run 12.12 (AC1 not met), Quick start in the README, the fresh-clone check | `f039f4a` | — |
+| #192 | Day complete read twice by VoiceOver (fix and test); VoiceOver passes for UJ-1 and the Passport; spec 4.3 done | `4f0bdb3` | — |
+| #193 | manual keyboard check and screenshots of out-of-days | `bc3c255` | #118 |
+| #195 | "‹ Back" on a Passport opened from Day complete; #151 recorded as a known limitation | `fb85202` | #194 |
+| #196 | screenshot of the game in the README and an updated status line | `b260e12` | — |
 
-## Trial integration of everything (2026-11-29, scratch, not pushed)
+After the merges: `sprint-status.yaml`, 4-3 done (`49c1def`); #151 closed as not planned (#199).
 
-`main` (`9418196`) + #108 + #111 + #112 + #101 + #91 (`b2b0d5e`) + #105 + #95 + #114 (`0438ba8`) + #124 (`a4bf517`) + #127, with the conflicts resolved as in the handoff on #114:
-- lint and typecheck clean, `npm test` **598/598**, build ok
-- `PW_CHANNEL=chrome npx playwright test` **46/46** (local Chrome)
+## Tests and results
 
-**Played through the real UI** (e2e, 375 × 812, also at 1280 × 800 for the journeys):
-- travel and arrival;
-- City day with sights and spending;
-- stamps, Passport and album;
-- Call home (offered, Not now, confirmed);
-- Can't-continue (out of days, stranded);
-- goal reached (UJ-1 with the full summary);
-- home early;
-- out of days;
-- out of money in Rome (UJ-2 through Call home to "Almost there.", 3 stamps, 17 days, €20, "Called home");
-- New journey after the end;
-- browser Back, Esc, ×, scrim and keyboard only.
+| Where | Lint, types | Unit | E2e | Playtest e2e | Run by |
+|---|---|---|---|---|---|
+| `main` `0f1a0f1` | ok | 930/930 | 66 (local) | 16 | Claude, 13.12 morning |
+| Trial merge of #187, #192, #193, #195 on `main` (12.12) | — | 930/930 | 66 | 16 | Claude, 12.12 |
+| Quick start from a fresh clone (`c10d826`, macOS, Node 26.8.1, empty npm cache and Playwright folder) | — | 930/930 | 66 | — | Claude, 12.12; not a run by a person outside the team |
+| README run by someone outside the team (`5cdd7f2`, Windows 11, Edge) | — | passed (count not noted) | 66 | — | the tester, 12.12, 45:38 on the stopwatch; **AC1 not met** (no `git clone` step in the README at the time, help needed after Install). Report: `.docs/test-report/readme-run-2026-12-12.md` (#187) |
+| `main` `49c1def`, after the freeze merges | ok | 930/930 | 66 (local); 1 failure in the first of 7 runs, see below | 16 | Claude, 13.12 at about 14:55 |
+| `main` `49c1def` in CI | ok | ok | ok (with WebKit) | — | GitHub Actions, CI and Pages green |
+| Integration of the five PRs on `e795d61` | ok | 929/930 | 66 | — | Thomas, 13.12 (his own Mac); the one failure is a time-out in the AD-3 test in `callHome.test.ts` that passes on its own |
 
-**Conflicts found:**
-- **The real ones:** `App.tsx` (#91 with #101, then #114, then #124), `MapScreen.tsx`, `MenuSheet.tsx`, `copy.ts`.
-- **Silent ones, caught by `tsc` and the tests:**
-  - `Icon.tsx` defines `compass` and `info` twice (#101 and #124);
-  - `EXPECTED_ROWS` needs FR-1 9, FR-8 12 and FR-9 7;
-  - one test in #124 expects no menu after the end, against 3.3 D5;
-  - four tests in #95 expect the temporary end screen.
+**Unstable tests seen on 13.12 (not fixed):** the first local e2e run on `49c1def` had 1 failure out of 66; the next 6 runs passed 66/66 with `retries: 0`. Which test failed was not recorded, because the output was cut. Thomas saw a time-out in `callHome.test.ts` (unit). Both pass in CI. They are listed here so that a failure on Monday's run is not a surprise.
 
-None of these is a product defect.
+**Mutation checks:** with the pay raised to €25 only the "8 stamps never arrive home" case fails, so the balance test guards the finding (12.12). Without `backTo="dayComplete"` two tests fail in #195 (12.12).
 
-**Accessibility of the new screens at 320 px with 200 % text** (light and dark):
-- Call home, the summary, the reduced menu and Passport (both tabs): no sideways scroll.
-- Can't-continue: the headline is 326 px of 320 (#114, Christian).
-- Day complete: fixed in #91 (`b2b0d5e`).
-- Route sheet and chips: fixed in #127.
-
-## Tests and results (2026-11-29 and 30)
-
-| Where | Lint, types | Unit | Build | E2e |
-|---|---|---|---|---|
-| `main` `d0201cb` (fresh clone, README only, 75 s) | ok | 519 | ok | 20 |
-| `main` `0be3f31` (#91, #95, #105, #109 in) | CI green | — | ok | CI e2e job green (Chromium + WebKit) |
-| #91 `af49f3c` | ok | 539 | ok | 22; CI green |
-| #105 `79d135a` | ok | 542 | ok | 22; CI green |
-| #95 `fc33ad3` | ok | 541 | ok | 41 local; **45 on CI** (with WebKit) |
-| #114, #124 (Christian's heads, 28.11) | ok | 532, 538 | ok | 18, 20 |
-| Trial integration of all (scratch, 29.11 afternoon) | ok | 598 | ok | 46 |
-| `main` `bbab6d8` (30.11, everything merged; scratch worktree) | ok | 602 (+ balance 4/4 at 30 and 21 days) | ok | 55 local; **59 on CI** (with WebKit) |
-| Fresh clone of #102 `2812fdc` (code of `main` `a52157b`), README steps only, 152 s | ok | 602 | ok | 55 |
-| Fresh clone of `main` `26461b3` (6.12, with the playtest build), README steps only, 142 s | ok | 684 | ok | 57 |
-| #146 Story 5.1 after Christian's review (`b073a2f`, worktree) | ok | 744 | ok | 57; playtest e2e 16 |
-
-**Flaky once:** `tests/rules/callHome.test.ts` ("query and apply agree") timed out once under full load and passed alone (22/22). This is the same pattern as the earlier `travelPreview` timeout. Reported to Christian.
+**Manual tests by people:** the playtest (2.12, Story 4.4); Thomas's check in Chrome on a Mac (#170); VoiceOver on Christian's iPhone (iOS 27.2.1, Safari): the Work screens (12.12, #191), UJ-1 (12.12, #192) and the Passport (13.12, #192); the keyboard check in Chrome (12.12, #193); double Back on Android (12.12, #151).
 
 ## Known limitations
 
-- **Not tested:** Firefox; Safari on a real iPhone (WebKit runs on Linux in CI only); a screen reader by a person (VoiceOver); the README by someone outside the team.
-- **At 320 px with 200 % text** some long words are broken inside a word (`overflow-wrap`, #110): "Da y" in the day chip, "COPENH AGEN" on a Polaroid. They stay readable, with no sideways scroll. Not changed before the playtest.
-- **Open UX questions:**
-  - Day complete is skipped when a city day ends the journey (spec 2.4);
-  - there is no copy for "you already picked 2 sights";
-  - "Money's tight" is not built.
-- **Not in scope before submission** (#140): Work batch 2 (Istanbul, New York, Tokyo, Sydney), Nomad (6.2), Epic 7. Work batch 1 (5.1–5.3) is conditional behind `v1.0-core`.
+These issues stay open after submission and are documented, not fixed:
+
+| Issue | What |
+|---|---|
+| #151 (closed as not planned, 13.12) | Two Backs with no tap in between leave the game: Chrome 158 on a Mac and Safari on iPhone (7.12), Chrome 158 on Android, a Samsung Galaxy S25 Ultra (12.12), and the two-finger Z in VoiceOver on iPhone (12.12). The browsers skip a history entry added without a tap; not worked around. Autosave (6.1) keeps the journey: "Continue journey" on Start. Recorded as a known limitation in #195 (`fb85202`) |
+| #149 | the Start card of an ended journey reads like an ongoing one ("Welcome back", "Continue journey"); "New journey" starts a new one |
+| #190 | the visible text is not part of the accessible name of the answer buttons and the passport strip (WCAG 2.5.3, voice control) |
+| #119 | Story 2.4: two tests postponed from Story 3.2 |
+| #165 | no Playwright e2e for a Work shift (UJ-3) with the first city |
+| #180 | the UJ-3 test uses a TEST sequence for Tokyo, not the real question file |
+| #175 | map labels are about 9.5 px on 320 px screens (NFR-5) |
+| #144 | UX: how a city day gives a stamp is not clear (playtest) |
+| #145 | UX: the goal of the game is not clear to everyone (playtest) |
+
+Closed by the merges on 13.12: #118 (#193) and #194 (#195).
+
+**Not tested:** Firefox. Safari on a real iPhone only by hand (the VoiceOver passes); the automated WebKit run is in CI only.
+
+**Balance (#148, decided):** at €24 pay with Work in all eight cities, the most stamps a player can bring home is 7; the cheapest 8-stamp route is €45 short. Thomas approved option D: Worldbound is given at 7 stamps (`config.worldboundStamps`, #189, `a401cb9`).
+
+## Steps to submission
+
+| When | What | Who |
+|---|---|---|
+| Sun 13.12 before 17:00 | ✅ the five PRs merged (11:58); ✅ sprint status 4.3 done; ✅ this file filled in; feature freeze at 17:00 | Thomas, Christian |
+| Sun 13.12 after the freeze | review and merge #197 (docs only) | Thomas |
+| Mon 14.12 | the repository check on the final commit (AC2); full test run; the release tag | both |
+| Tue 15.12 | reflection report finished (the reflection is our own, #126); final logs; submit | both |
 
 ## AI contribution and human review
 
-- Code, tests and documents on Thomas's branches were written by Claude Code (Opus 5.5) on Thomas's instructions, and on Christian's branches by Claude Code on Christian's.
-- Every PR is reviewed by the other person before merge. Reviews written with AI help say so; a formal approval names who decided.
-- Every test result in this file was run by Claude, not by a person. The human playtest (2.12) was run by Christian as facilitator and note-taker (#138).
-- **Formal reviews by Thomas on 30.11** (technical check by Claude Code, decision by Thomas): APPROVE #114 `3c828be`, #128 `d87f2e2`, #129 `2549c11`, #131 `402d9b5`; REQUEST_CHANGES #112 `af68219` (WebKit performance). #124 `5e85824`: reviewed, approval after `main` with #114 is merged in and verified.
-- **Proposed UX decisions (Thomas, 30.11, since confirmed):** #120 Passport copy as in the approved spec ("0 to go" as a follow-up); #121 shortened Album fact accepted (full text in the Polaroid sheet); #116 both texts accepted; #122 a follow-up visual defect, not a playtest blocker; #117 the 1-day screen-reader label fixed before delivery (done: merged in #133); #52 no change to the illustration strategy before the playtest.
-- **Decided on 30.11 evening:** Thomas approved Decisions O and P (#130), #124 (`d30fd84`) and #112 (`e5a2539`), and accepted the recognisable street motifs as a documented deviation (#106). Christian merged #112 and #132.
-- **Review of #134 on `4c85ba5`** (30.11, COMMENT by Thomas, technical check by Claude Code): no blocking findings; the formal approval waits for Thomas's confirmation of that commit.
-- **Decided on 30.11 late evening:** Thomas confirmed the counting rules as written in `playtest-plan.md` (#134 review).
-- **#134 approved** by Thomas on `4c85ba5` (30.11).
-- **#135 (Story 4.6 playtest build, Christian), decided by Thomas on 30.11:** the package is accepted with five clarifications (the paper protocol stays authoritative and sufficient; players use their own phones where possible; only a recording or export failure can justify repeating an attempt, game failures stay in the results; no claim of anonymity; no-go on paper if not merged and checked on a real phone by 2 December). Changes requested on `2726a07` to match them. **The paper playtest goes ahead regardless of #135.** **Merged 01.12** (`67c59ca`, after Thomas approved `f5c9ec0`). Part 1 of the build is #136 (in review). Go/no-go for the build: merged and checked on a real phone by Wed 2 December, otherwise paper.
-- **Decisions still open:** both: approve the recruitment message and freeze the playtest commit.
+- Code, tests and documents were written by Claude Code (Opus 5.5) on the instructions of the person who owns the branch; every PR is reviewed by the other person before merge.
+- Every automated test result in this file was run by Claude or CI, not by a person. The playtest (2.12), the README run (12.12) and the manual checks listed above were done by people, and their sheets are copied verbatim into the reports.
+- Decisions about the game (for example #148) are made by Christian and Thomas; Claude proposes options and shows the evidence.
