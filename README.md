@@ -34,9 +34,37 @@ WORLDBOUND: NOMAD is a mobile-first browser travel game built with Vite, React a
 
 ### Prerequisites
 
+- Git, to clone the repository (`git --version` shows it is installed)
 - Node.js `^22.22.2 || ^24.15.0 || >=26` (tested with 26.8.1 and 24.21.0)
 - npm (bundled with Node.js; tested with 11.19.0)
 - To play: a current browser (Chrome ≥ 107, Safari ≥ 16, Firefox ≥ 125). The floor comes from `Intl.Segmenter` (counts the traveller name in graphemes; Firefox ≥ 125) and Vite's default build target (baseline-widely-available; Chrome ≥ 107, Safari ≥ 16).
+
+On Windows, PowerShell may refuse to run `npm` ("running scripts is disabled on this system"). Run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, then open a new terminal.
+
+### Quick start
+
+**Just want to play?** Open https://ibe160-2026.github.io/G113-rothe-storum/ in a browser. Nothing to install.
+
+To run the game on your own machine and run the tests, use a terminal and run these one at a time:
+
+1. Get the code and go into its folder:
+
+   ```sh
+   git clone https://github.com/IBE160-2026/G113-rothe-storum.git
+   cd G113-rothe-storum
+   ```
+
+2. Install: `npm install`
+3. Play: `npm run dev`, then open http://localhost:5173 in a browser. Stop the game server with `Ctrl+C` (or `q` and Enter) in the terminal.
+4. Run the tests:
+
+   ```sh
+   npx playwright install chromium   # once, a browser for the end-to-end tests
+   npm test                          # unit and component tests
+   npm run test:e2e                  # end-to-end tests in a browser (a few minutes)
+   ```
+
+That is all a new player or examiner needs. The other commands under Scripts are for development, and the sections below explain each step.
 
 ### Install
 
@@ -49,7 +77,7 @@ On macOS 13, Playwright has no Chromium build, so `npx playwright install chromi
 
 npm 11 may print `npm warn install-scripts … approve <pkg>`. No action is needed: the app, the tests and the build do not depend on those scripts.
 
-Checked on 2026-12-06 from a fresh clone of `main` (`26461b3`) on macOS 13 (Node 24.21.0, npm 11.19.0): `npm install`, `npm test` (684), `npm run build`, `npm run lint` and `PW_CHANNEL=chrome npm run test:e2e` (57) all pass in about 2.5 minutes with a warm npm cache. Checked by Claude Code; a run by someone outside the team is still to come (Story 4.5, AC1).
+Checked on 2026-12-06 from a fresh clone of `main` (`26461b3`) on macOS 13 (Node 24.21.0, npm 11.19.0): `npm install`, `npm test` (684), `npm run build`, `npm run lint` and `PW_CHANNEL=chrome npm run test:e2e` (57) all pass in about 2.5 minutes with a warm npm cache. Checked by Claude Code. On 2026-12-12 a person outside the team ran it on Windows 11 with no README clone step and no order of steps; Quick start was added after that run ([README run report](.docs/test-report/readme-run-2026-12-12.md), Story 4.5, AC1).
 
 ### Scripts
 
