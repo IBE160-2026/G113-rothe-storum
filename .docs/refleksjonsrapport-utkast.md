@@ -1,6 +1,6 @@
 # Refleksjonsrapport – Programmering med KI (UTKAST)
 
-> **Om dette utkastet.** Laget med Claude Code (Opus 5.5) 2026-11-29 etter malen i [`.docs/reference/reflection-report-template.md`](reference/reflection-report-template.md). Oppdatert 2026-11-30 med det som har skjedd siden (mergene 29.11, gatetegningene i #112 og Story 2.5), og 2026-12-11 med tall og stikkord for 8.–11.12. Fakta i kapittel 1–3 er hentet fra repoet, og kilden står i parentes. Kapittel 4–7 har bare **stikkord og eksempler fra repoet** og **spørsmål dere svarer på med egne ord**. Meningene og refleksjonene der skal være gruppens egne, og 7.4 er tom med vilje.
+> **Om dette utkastet.** Laget med Claude Code (Opus 5.5) 2026-11-29 etter malen i [`.docs/reference/reflection-report-template.md`](reference/reflection-report-template.md). Oppdatert 2026-11-30 med det som har skjedd siden (mergene 29.11, gatetegningene i #112 og Story 2.5), 2026-12-11 med tall og stikkord for 8.–11.12, og 2026-12-13 med stikkord for 12.–13.12. Fakta i kapittel 1–3 er hentet fra repoet, og kilden står i parentes. Kapittel 4–7 har bare **stikkord og eksempler fra repoet** og **spørsmål dere svarer på med egne ord**. Meningene og refleksjonene der skal være gruppens egne, og 7.4 er tom med vilje.
 >
 > **KI-regelen for rapporten (bekreftet av Christian 2026-12-12):** KI-hjelp er tillatt og oppfordres til det tekniske (fakta, tall, kilder, struktur), men refleksjonen og analysene skal være gruppens egne. KI skal brukes målrettet og fornuftig. Derfor har Claude bare lagt inn fakta med kilder, tall og spørsmål; vurderingene i kapittel 3.3 og 4–7 og hele 7.4 skrives av dere.
 >
@@ -62,7 +62,7 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 
 - **Frontend:** React og TypeScript (`strict`), bygget med Vite, og CSS Modules med design-tokens i `tokens.css` (AD-9).
 - **Backend:** ingen. Appen er statiske filer. Spillreglene er en ren funksjonell kjerne i `src/rules/` (AD-1, AD-2).
-- **Data:** spillinnholdet ligger som JSON i `content/` og valideres med zod (AD-7). Den eneste lagringen er `localStorage` (navn og intro-flagg) bak én adapter (AD-8). Lagring av en reise ble bevisst flyttet til utvidelsen (Decision L).
+- **Data:** spillinnholdet ligger som JSON i `content/` og valideres med zod (AD-7). Den eneste lagringen er `localStorage` bak én adapter (AD-8): navn og intro-flagg, og fra Story 6.1 hele reisen (autosave, #150). Lagring av en reise ble først bevisst flyttet til utvidelsen (Decision L), og så tatt inn igjen i siste uke (#140, #147).
 - **KI-verktøy:** Claude Code (Opus 5.5) med BMAD-skills. Det gjelder blant annet `bmad-prd`, `bmad-architecture`, `bmad-build` og `bmad-review` med parallelle review-lag (adversarial, edge-case, verification-gap), i tillegg til `sesjonslogg`.
 - **Testing:** Vitest, Testing Library og Playwright.
 - **Kodekvalitet:** ESLint (`--max-warnings 0`) og Prettier.
@@ -130,7 +130,14 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
   - **Bufferen byttet 10.12:** lydeffektene og postkortet ut, Work batch 2 og kartet (#160) inn som valgfri buffer. Thomas svarte først nei, og endret til ja etter en samtale med Christian. D3 ble endret etter forslag fra Claude: sight-spørsmålene gjenbruker polaroidene, så det trengs 12 nye tegninger i stedet for 20 (logg 906, PRD §9.2).
   - **Work i `main`:** 5.1 (#146) og 5.3 (#168) merget 10.12, og 5.2 batch 1 (#161: København, Paris, Tokyo, London) 11.12. `sprint-status.yaml` er oppdatert (`db56de8`).
   - **Batch 2 merget 11.12:** #181 (Roma, Istanbul, New York, Sydney, 60 spørsmål og 12 tegninger) ble merget samme dag (`9c6fc06`), og Epic 5 er satt til ferdig i `sprint-status.yaml` (`44072bf`). Batch 2 har ingen egen spec; avviket er dokumentert i #171.
-  - **Åpent 11.12:** kartet (#160) er ikke merget.
+  - **Åpent 11.12:** kartet (#160) er ikke merget. (Merget 12.12 i #184.)
+- **Tillegg 12.–13. desember (stikkord, sesjonslogg 897 og PR-ene):**
+  - **Merget 12.12:** åtte PR-er, blant dem kartet (#184), to faktarettelser (#186), gjenopptatt skift (#183), Thomas sin manuelle sjekk på Mac (#170), Worldbound ved 7 stempler (#189) og VoiceOver-sjekken av Work-skjermene (#191, #166).
+  - **README-testen (4.5, AC1):** kjørt 12.12 av en person utenfor gruppen, på Windows 11 med Edge (`5cdd7f2`). Stoppeklokka viste 45:38, og uten spillingen tok testen ca. 18 min. Første forsøk ble stoppet fordi README ikke hadde noe `git clone`-steg, og testpersonen trengte hjelp etter Install. Christians vurdering: **AC1 ikke oppfylt**. README fikk deretter en Quick start med Pages-lenken først og Git/Windows i forutsetningene, og Claude sjekket Quick start fra en fersk kloning på macOS (ca. 1 min; ikke en test med en person utenfor gruppen) (`.docs/test-report/readme-run-2026-12-12.md`, #187).
+  - **Funn fra README-testen:** «Map» øverst i albumet åpnet fra Day complete gikk ikke rett tilbake (#194, rettet i #195), og dobbel Back på Android forlot spillet (#151, ført som kjent begrensning). Testpersonen forventet «goal reached» etter å ha ringt hjem med 5 stempler; det er riktig etter reglene (`src/rules/end.ts`).
+  - **Manuelle tester av Christian:** VoiceOver på iPhone over UJ-1 (12.12; Day complete ble lest to ganger, rettet i #192), tastatursjekken (#118, #193) og VoiceOver på Passport (13.12, alt som forventet). Story 4.3 ble satt til done (#192).
+  - **Plan:** siste merge ble flyttet fra lørdag kveld (Stop 4) til søndag 13.12 før frysen kl. 17, etter Christians beslutning («Thomas kan reviewe og merge imorgen», `sprint-plan.md`, #187).
+  - **Release-forberedelser 13.12:** release-readiness som draft (#197), 63 merget grener slettet på GitHub og `.gitignore` ryddet for maler som ikke ble brukt.
 - `TODO`: status ved innlevering, inkludert om S4 (utvidelsen) ble gjennomført.
 
 ---
@@ -231,9 +238,15 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 - **Fra retrospektiven (X4) – reviews skrevet av KI:** mange reviews ble formulert av Claude og lagt ut fra deres kontoer, med en signatur om at den tekniske sjekken er Claudes og beslutningen er deres. Noen sier «delegated authority for this session» (#150, #152, #153, #161, #168, #169). I #135 nektet den KI-skrevne reviewen å godkjenne fordi PR-en hadde endret omfang, og Thomas la til fem egne beslutninger.
 - **12. desember – balansetesten (#148):**
   - Søket viste at 8 stempler («Worldbound») ikke kan nås: det mangler €45. Claude anbefalte først å beholde tittelen og dokumentere funnet (som planen sa), og laget så en spec for å øke betalingen fra €24 til €25. En uavhengig review fant 18 tester som ville feile.
-  - Christian spurte om severdigheter kreves for stempel, og foreslo så å flytte tittelgrensen i stedet. Fem elicitation-metoder viste at €25 bare ville gitt én rute uten feil svar, og at en regel om maks 7 stempler ville gitt samme utfall som å flytte tittelen, men med mer kode. Christian valgte å flytte tittelen til 7 (venter på Thomas).
+  - Christian spurte om severdigheter kreves for stempel, og foreslo så å flytte tittelgrensen i stedet. Fem elicitation-metoder viste at €25 bare ville gitt én rute uten feil svar, og at en regel om maks 7 stempler ville gitt samme utfall som å flytte tittelen, men med mer kode. Christian valgte å flytte tittelen til 7, og Thomas godkjente det (alternativ D; #189, merget 12.12, `a401cb9`).
   - Claude skrev et klokkeslett i en logg uten å sjekke klokka (08:15 i stedet for 07:54), og en påstand om at kartet «ikke var startet» uten å sjekke. Begge ble rettet.
   - Claudes første versjon av balansetesten feilet også i et case som ikke skulle feile; mutasjonssjekken med €25 avslørte det.
+- **12.–13. desember – feil fra Claude som ble rettet (sesjonslogg 897 og sesjonsloggen 13.12):** de tre første ble rettet etter at Christian sa fra; de to siste fant Claude selv, den ene fordi Christians svar ikke stemte med skjemaet.
+  - Skjemaet fra README-testen fikk først detaljer Christian ikke hadde sagt: et klokkeslett, en mappe, hjelpen han ga ordrett og at testpersonen spurte. Alt ble fjernet.
+  - Claude regnet først ut 9,5 min ut fra 37 min; riktig tall var ca. 18 min, regnet ut fra stoppeklokka.
+  - Et Windows-brukernavn ble fjernet fra testrapporten fordi repoet er offentlig.
+  - VoiceOver-skjemaet for Passport (13.12) hadde feil forventning i ett punkt: Claude hadde lest Playwright-snapshotet feil (albumkortets navn erstatter innholdet). Christian hørte noe annet enn skjemaet sa, og feilen er forklart i rapporten (`voiceover-passport-2026-12-13.md`, #192).
+  - I utkastet til release-readiness (13.12) skrev Claude to ting som ikke sto i loggen («observed by Christian» og «lint ok» for prøvemergen); de ble fjernet før commit.
 
 `TODO`: velg 2–3 av disse som de viktigste, og skriv hva *dere* lærte av dem.
 
@@ -351,7 +364,7 @@ Begge skrev og reviewet tester for reglene, så kvalitetssikringen ikke hvilte p
 
 - **Fra repoet:**
   - ingen hemmeligheter i repoet (`.gitignore` utelukker `.env`);
-  - appen lagrer bare navn og intro-flagg lokalt i nettleseren;
+  - appen lagrer navn, intro-flagg og, fra Story 6.1, reisen (autosave) lokalt i nettleseren; ingenting sendes til en server;
   - i faktasjekk-dokumentet ble den lokale stien redigert bort;
   - `CLAUDE.md` og minnet sier at KI ikke skal sende personopplysninger til eksterne tjenester;
   - planen for playtesten bruker P1–P5 i stedet for navn (reviewen av #109).
