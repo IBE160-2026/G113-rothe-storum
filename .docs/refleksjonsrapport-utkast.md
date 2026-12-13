@@ -46,11 +46,7 @@
 
 **KI i prosessen:**
 
-🟦 Claude Code (Opus 5.5) gjorde det meste av det praktiske utviklingsarbeidet. I BMAD-arbeidsflyten skrev KI planleggingsdokumentene (brief, PRD, UX, arkitektur og epics), specene, koden, testene og de tekniske reviewene. Vi bestemte krav, systemvalg og prioriteringer, og hver PR ble godkjent og merget av en av oss. Ansvaret var fordelt allerede i addendumet til briefen: «the human team retains control of requirements, system choices, code-review judgment, testing, approval, prioritization, and quality assurance».
-
-🟦 Reglene for KI sto i `CLAUDE.md`. KI skulle ikke dikte opp historikk, ikke påstå at noe var testet uten å ha kjørt testen, og skulle ha et eksplisitt «ja» før den skrev filer, committet, pushet eller opprettet issues. Hver økt ble logget i `.logs/` med oppgave, plan, resultat og åpne punkter. Per 13.12 er det ca. 135 logger. Åpne punkter ble ført som GitHub-issues.
-
-🟦 **Fordelingen i tall (13.12):** 754 commits på `main` (615 fra Christian og 132 fra Thomas) og 95 mergede PR-er (73 åpnet av Christian og 22 av Thomas). Thomas godkjente 67 av dem.
+🟦 Claude Code (Opus 5.5) gjorde det meste av det praktiske arbeidet i BMAD-arbeidsflyten: planleggingsdokumenter, specer, kode, tester og tekniske reviews. Vi bestemte krav, systemvalg og prioriteringer, og godkjente og merget hver PR. Reglene sto i `CLAUDE.md`: KI skulle ikke dikte opp historikk eller påstå at noe var testet uten å ha kjørt testen, og skulle ha et eksplisitt «ja» før den skrev filer, committet eller pushet. Hver økt ble logget i `.logs/` (ca. 135 logger), og åpne punkter ble ført som GitHub-issues. Per 13.12 har `main` 754 commits (615 fra Christian og 132 fra Thomas) og 95 mergede PR-er.
 
 🟧 **Hvordan det var å styre KI (Christian):** Regelen om eksplisitt ja ga god kontroll. KI er god på å oppsummere og vise de viktigste punktene. En gamechanger var tipset fra faglærer om å få KI til å lage visualiseringsmodeller i SVG-format av arbeidsprosessene vi holdt på med.
 
