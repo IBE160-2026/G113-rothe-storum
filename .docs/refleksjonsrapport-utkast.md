@@ -182,14 +182,16 @@
 - 🟦 **KI-en som gikk for fort:** Claude skrev at Thomas hadde tatt en beslutning som var gruppens, og la inn et playtest-mål med en grense Claude hadde funnet på. Christian rettet det.
 - 🟦 **Faktafeil i innhold:** i Story 2.2 ble 8 av 24 fakta endret etter faktasjekken med websøk, blant dem London, Tivoli, Topkapı og Senso-ji.
 - 🟦 **Gatetegningene (#106, #112):** Christian avviste KIs første versjon. Tegningene ble laget på nytt over fem runder med review-subagenter og rettelser by for by. Feil KI ikke så selv: Roma «ligner for mye på Paris», Sydney «kunne vært hvor som helst», og en fold gikk gjennom halvmånen i det tyrkiske flagget.
-- 🟨 **Hvordan det ble håndtert:**
 
-  - hvert funn ble sjekket mot koden før det ble rettet;
-  - en triage-logg med begrunnelse per funn;
-  - regelen i `CLAUDE.md` om aldri å påstå at noe er testet uten å ha kjørt testen;
-  - mutasjonssjekker som viser at testene kan feile.
+🟧 **Hva vi lærte (Christian):** Funnene fra KI ble undersøkt og sjekket. Hvis et funn ikke ga mening, var det lett å rette opp i.
 
-🟩 `TODO` (rødt hos faglærer): hva *dere* lærte av disse utfordringene, med egne ord. Spørsmål kommer.
+🟧 Da Claude gikk for fort, var det jeg som oppdaget det og ba om at det ble rettet: Claude hadde skrevet at Thomas tok en beslutning som var gruppens, og lagt inn et playtest-mål med en grense den selv hadde funnet på. Tilliten min til Claude er fortsatt veldig høy, men etter hvert ble jeg bedre til å sette i gang subagenter, slik at de kunne sjekke hverandres arbeid.
+
+🟧 Jeg synes det var viktig at faktaene stemte. Egne KI-agenter sjekket hverandre, så det var lett å styre KI-en i riktig retning.
+
+🟧 Av tegningene lærte jeg at man må være nøye i beskrivelsene, og ikke alltid være fornøyd med første utkast. Etter hvert ble jeg bedre til å se om et bilde kunne fungere eller ikke, og satset på å finne flere alternativer.
+
+🟧 Det vanskeligste var definitivt bildedesignene. Det tok mye lenger tid enn jeg forventet: De første åtte bildene tok rundt åtte timer. Det gikk fortere etter hvert, da jeg fant oppskriften. På et tidspunkt hadde jeg seks terminaler med Claude-agenter oppe, og tre av dem hadde tre underagenter hver. Det vil si 15 agenter i sving samtidig, selv om ikke alle arbeidet. Da røk plutselig internett. Jeg vet ikke om det var tilfeldig eller ikke.
 
 ---
 
