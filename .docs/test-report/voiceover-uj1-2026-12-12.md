@@ -14,7 +14,7 @@ The checklist was written by Claude Code from the app's accessibility tree (Play
 |---|---|---|
 | 1, 2a–c, 3, 4, 5a–b, 6a, 8a–b, 9, 10a–c | as expected | — |
 | **6b** | **finding, fixed** | "Copenhagen stamp added to your passport" was read twice: in the visible eyebrow and in the headline's hidden text. Fixed in this PR (`1487c3a`): the eyebrow is hidden from screen readers on a first day. |
-| **7a** | **not tested** | Christian heard the passport button on the Map, but did not open the Passport itself (his answer, 2026-12-12). |
+| **7a** | **not tested here; tested 2026-12-13, as expected** | Christian heard the passport button on the Map, but did not open the Passport itself (his answer, 2026-12-12). Tested in a separate run the next day: `voiceover-passport-2026-12-13.md`. |
 | **7b** | **finding, known limitation** | The two-finger Z on a route sheet left the game for the Start screen, which offered "Continue journey" (his answer, 2026-12-12): Safari treats the gesture as browser Back. The same pattern as #151 (two Backs leave the game); autosave (6.1) kept the journey. Recorded on #151. |
 | 2a, 9 (amounts) | VoiceOver/iPhone | Amounts were read in Norwegian ("1 500 euro") and "Money" in English. The page is `lang="en"`; iOS reads numbers and currency with the phone's language. Not a game defect. |
 | Finding: no way out of a shift | by design | Answers are committed, and Back does nothing during a shift (EXPERIENCE → Back navigation; `ShiftScreen.test.tsx`). |
