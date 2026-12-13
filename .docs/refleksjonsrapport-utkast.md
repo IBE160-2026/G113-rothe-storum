@@ -60,11 +60,13 @@
 - 🟦 **KI-verktøy:** Claude Code (Opus 5.5) med BMAD-skills. Det gjelder blant annet `bmad-prd`, `bmad-architecture`, `bmad-build` og `bmad-review` med parallelle review-lag (adversarial, edge-case, verification-gap), i tillegg til `sesjonslogg`.
 - 🟦 **Testing:** Vitest, Testing Library og Playwright.
 - 🟦 **Kodekvalitet:** ESLint (`--max-warnings 0`) og Prettier.
-- 🟪🟩 **Editor og utviklingsmiljø:** Thomas brukte Visual Studio Code. `TODO` (Christian): din editor.
-- 🟪 **KI-assistent i praksis:** Thomas kjørte Claude Code i Terminal på sin Mac, ved siden av editoren.
-- 🟦 **Andre verktøy:** BMAD, GitHub CLI (`gh`), GitHub Actions.
+- 🟧 **Tidlig fase (før product brief):** Vi brukte ChatGPT til å utforske mulighetene før vi skrev product brief, og som teknisk hjelp, helt til vi fant ut at det var bedre å bare bruke Claude. Vi så videoer av Backpacker 2 på YouTube og søkte på Google etter nyere versjoner. Pitchen vår på 10 lysbilder fra september ligger i repoet (`imports/`).
+- 🟦 **Valg av stakk:** Pitchen planla Python, Docker og Supabase. Faglærer anbefalte i tilbakemeldingen på product brief (6.10) en enkel nettleserapp i TypeScript med lagring i nettleseren, og å vente med Supabase og Python. KI-agenten foreslo Vite, React og TypeScript i arkitekturen, og Thomas godkjente det i reviewen av PR #4.
+- 🟧 **Editor og KI-assistent:** Begge brukte VS Code. Thomas kjørte Claude Code i Terminal på Mac. Christian brukte Claude Code både i Terminal og i VS Code.
+- 🟦 **Enheter vi testet på:** Mac (begge), iPhone (Safari med VoiceOver, og Vivaldi i mobiltesten for `v1.0-core`), Android (Samsung Galaxy S25 Ultra med Chrome, #151) og en Windows 11-PC med Edge (README-testen). Firefox er ikke testet.
+- 🟦 **Andre verktøy:** BMAD, GitHub CLI (`gh`), GitHub Actions, GitHub Pages (den publiserte utgaven), Python (skriptene som tegnet gate- og quizbildene som SVG) og Microsoft Teams (se 2.2).
 
-🟩 `TODO`: hvorfor dere valgte denne stakken. Se `ARCHITECTURE-SPINE.md` og `architecture/technology.md`.
+🟩 `TODO`: hvorfor dere godtok forslaget om stakken (én eller to setninger).
 
 ### 2.4 Utviklingsfaser
 
