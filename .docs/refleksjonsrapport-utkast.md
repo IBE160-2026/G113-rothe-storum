@@ -12,7 +12,7 @@
 
 **Gruppemedlemmer:**
 
-- Thomas Rothe – `TODO` [Student-ID/E-post]
+- Thomas Rothe – `TODO` (Thomas) [Student-ID/E-post, som malen krever; ikke kandidatnummer]
 - Christian Storum – `TODO` [Student-ID/E-post]
 
 **Dato:** `TODO` [DD.MM.ÅÅÅÅ]
@@ -58,7 +58,9 @@ Vi brukte Git og GitHub i tråd med faglærers krav. Dette fungerte bra med PR-e
 - **KI-verktøy:** Claude Code (Opus 5.5) med BMAD-skills. Det gjelder blant annet `bmad-prd`, `bmad-architecture`, `bmad-build` og `bmad-review` med parallelle review-lag (adversarial, edge-case, verification-gap), i tillegg til `sesjonslogg`.
 - **Testing:** Vitest, Testing Library og Playwright.
 - **Kodekvalitet:** ESLint (`--max-warnings 0`) og Prettier.
-- **Andre verktøy:** BMAD, GitHub CLI (`gh`), GitHub Actions. `TODO`: editor.
+- **Editor og utviklingsmiljø:** Thomas brukte Visual Studio Code. `TODO` (Christian): din editor.
+- **KI-assistent i praksis:** Thomas kjørte Claude Code i Terminal på sin Mac, ved siden av editoren.
+- **Andre verktøy:** BMAD, GitHub CLI (`gh`), GitHub Actions.
 
 `TODO`: hvorfor dere valgte denne stakken. Se `ARCHITECTURE-SPINE.md` og `architecture/technology.md`.
 
@@ -349,7 +351,7 @@ Vi brukte Git og GitHub i tråd med faglærers krav. Dette fungerte bra med PR-e
   - KI-styring nevnes i PR-beskrivelsene;
   - tilbakemeldingene fra faglærer er merket «utarbeidet med KI-støtte»;
   - prosessen bak gatetegningene er lagt i repoet som kontaktark per runde, med det som ble forkastet og rettet (`gh-106-process/`, #112).
-- **Fakta om 7.4:** Thomas sin personlige refleksjon er skrevet av Claude Code ut fra Thomas sine egne svar i retrospektiven (#185), med lett språkvask; meningene er hans.
+- **Fakta om 7.4 (Thomas):** refleksjonene kommer fra Thomas (svarene i retrospektiven #185 og avklaringer 13.12). Claude Code ordnet og plasserte dem, rettet språket og koblet dem til PR- og issue-numre fra GitHub. Thomas leser og godkjenner teksten før innlevering. Det samme gjelder Thomas sitt avsnitt i 3.2.
 - `TODO`: skriv med egne ord hvordan KI er brukt i rapporten: Claude Code samlet fakta, tall og kilder fra repoet og laget stikkord og spørsmål; refleksjonen og analysene er deres egne (emnet tillater KI-hjelp til det tekniske).
 - **Spørsmål:** Hva hadde skjedd om dere ikke var åpne om KI-bruken?
 
@@ -424,17 +426,19 @@ Vi brukte Git og GitHub i tråd med faglærers krav. Dette fungerte bra med PR-e
 
 **Thomas Rothe:**
 
-> Skrevet ut fra Thomas sine egne svar i retrospektiven 12.12 (#185, `.docs/implementation-artifacts/epics-1-6-retro-2026-12-11.md` → Personal reflections). Claude Code har satt svarene sammen til tekst og rettet språket lett; meningene er Thomas sine. Thomas leser gjennom og godkjenner teksten før innlevering.
+> **Om teksten:** refleksjonene under kommer fra Thomas, fra svarene hans i retrospektiven 12.12 (#185) og hans egne avklaringer 13.12. Claude Code (Opus 5.5) har satt dem sammen, ordnet dem og rettet språket, og koblet dem til eksempler fra GitHub (PR- og issue-numrene). Thomas er ansvarlig for innholdet og leser og godkjenner teksten før innlevering.
 
 Det meste fungerte bra i prosjektet. Samarbeidet og kommunikasjonen med Christian var gode, og det gjorde det lettere å dele arbeidet og ta beslutninger underveis.
 
-Prosjektet hadde hatt godt av mer tid. Vi hadde en regel om at den andre skulle reviewe og godkjenne før merge, og det hendte at jeg måtte vente på det før jeg kom videre. Likevel mener jeg at de kontrollene var viktige for kvaliteten. Jeg så også hva som skjer når de hoppes over: en merge uten gyldig godkjenning kan gi ekstra arbeid når noe må rettes i etterkant.
+Jeg hadde ansvaret for flere av skjermene i spillet (startskjermen, kartet, reisen, ankomstkortet og bydagen: #44, #63, #73, #83, #91), for e2e-testene (#95), for tilgjengelighetsrunden (#98, #99, #105, #110, #127, #132, #133) og for Work-reglene (spec #143 og kode #146). Det meste av dette gjorde jeg sammen med Claude Code, og det jeg sitter igjen med, er først og fremst erfaring med hvordan man jobber med KI-agenter i et team. Når KI-en forsto instruksene og gjorde det den skulle, var den svært effektiv og nyttig. Men det var ikke alltid slik. Ett eksempel fra mitt eget område: en test for 200 % tekst, skrevet av KI, testet ingenting, fordi skriftstørrelsene fortsatt var i `px`. Det ble rettet ved å flytte skriftene til `rem` (#97, #98).
 
 Claude gjorde mange av de tekniske reviewene mine og skrev review-kommentarene på GitHub på mine vegne. Det fungerte godt og gjorde prosessen mer effektiv.
 
-Jeg har fått mange positive erfaringer med å bruke KI-agenter i et team. Når KI-en virker som den skal og følger instruksene, er den et svært effektivt og nyttig utviklingsverktøy.
+Det som var mest krevende, var tiden. Vi hadde en regel om at den andre skulle reviewe og godkjenne før merge, og jeg måtte av og til vente på det før jeg kom videre. Likevel mener jeg at kontrollene var viktige for kvaliteten. Da jeg reviewet batch 1 av Work-innholdet (#161), var PR-en grønn alene, men feilet sammen med `main`, og det ble rettet før merge. Jeg så også hva som skjer når kontrollen hoppes over: en merge uten gyldig godkjenning kan gi ekstra arbeid når noe må rettes i etterkant. #137 ble merget mens jeg hadde bedt om endringer, og statusen for 4.6 måtte senere trekkes tilbake (`5f443e7`).
 
-`TODO` (Thomas): malen ber om refleksjon over egen *læring og utvikling*. Vil du legge til noe om dette? For eksempel hva du lærte av områdene du ledet (UI-skjermene, e2e-testene, tilgjengelighet og Work-reglene i 5.1), og hva du ville gjort annerledes selv.
+Det jeg ville gjort annerledes, er å sette av mer tid, også til at reviews og godkjenninger tar tid. Alt i alt har prosjektet gitt meg mange positive, praktiske erfaringer med å bruke KI-agenter i et utviklingsteam.
+
+`TODO` (Thomas): les teksten og si fra om noe ikke stemmer med din erfaring, eller om du vil legge til noe om hva du lærte.
 
 **Christian Storum:**
 
