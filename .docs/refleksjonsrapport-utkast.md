@@ -128,42 +128,29 @@
 
 ### 3.1 Tekniske utfordringer
 
-**Utfordring 1: Avrunding av priser med flyttall**
+**Utfordring 1: Det høyeste målet i spillet kunne ikke nås** (12. desember, #148, #189)
 
-- 🟦 **Problem:** overnattingsprisen skulle runde halve euro opp. Med flyttall ble Sydney i budsjettklassen €59 i stedet for €60, fordi `50 × 1.7 × 0.7 = 59.49999999999999`. Resultatet avhang av rekkefølgen multiplikasjonene ble gjort i (#26).
-- 🟦 **Løsning:** all prisberegning gjøres med heltall i én funksjon, `accommodationPrice()`, og regelen er skrevet inn i AD-5.
-- 🟩 **KI sin rolle:** feilen ble funnet i en walkthrough av PR #21, i en detaljgjennomgang av pengeregningen. Issuen ble opprettet fra Christians konto 18.11 (#26). `TODO` (Christian): så du feilen selv, eller var det KI i walkthroughen?
+- 🟦 **Problem:** Balansetesten med ekte spørsmål i alle åtte byene viste at tittelen «Worldbound» for 8 stempler aldri kunne nås med €24 per riktig svar. Det manglet €45.
+- 🟦 **Løsning:** Worldbound ved 7 stempler (5 Tourist, 6 Globetrotter, 7–8 Worldbound). Bare tittelgrensen ble endret, ikke prisene eller reglene. Thomas godkjente, og endringen ble merget 12.12 (#189).
 
-**Utfordring 2: Tilbake-knappen og ark som lukkes (`popstate`)**
+🟧 Det var en tung beskjed å få, dagen før frysen. Hele verden falt bokstavelig talt sammen. Etter en kort tenkepause tenkte jeg at jeg bare måtte finne en løsning, og Claude og jeg begynte å brainstorme.
 
-- 🟦 **Problem:** når Polaroid-arket på Day complete ble lukket med ×, Esc eller scrim, ble spilleren sendt til kartet. Årsaken var at `popstate` nådde alle `useBackToClose`-instanser samtidig. En lignende feil ble funnet tidligere: et ekstra trykk før `popstate` gikk to steg tilbake i historikken.
-- 🟦 **Løsning:** én eier per `popstate`, rettet i #91.
-- 🟦🟥 **KI sin rolle:** feilen ble funnet av e2e-testen for tastatur, som KI skrev i Story 4.2 (#95). I en tidligere review hadde KI mistenkt en lignende race, men den ble forkastet etter sjekk, fordi kartet er `inert` mens arket er åpent. Ikke alle mistanker fra KI var riktige, men noen var det.
+🟧 Først gikk vi for å heve betalingen per riktig svar. Men det ville forandre noen av de grunnleggende reglene, og veldig mye i spillet måtte gjøres om. Helgen før var jeg på tur med en som jobber i utenriksavdelingen i en nyhetsredaksjon, og hun sa ofte: «Hva om vi zoomer litt ut?» Det tenkte jeg også nå. Finnes det andre måter å løse dette på? Jeg foreslo å justere kravene til titlene i stedet, og ba Claude vurdere alternativene grundig med flere metoder.
 
-**Utfordring 3: Tester som var for trege, og tester som ikke testet noe**
+🟧 Vurderingen viste at det å flytte tittelen var en akseptabel løsning, og jeg valgte den av tre grunner. Den første var enkelhet. Thomas hadde liten kapasitet og mange reviews som ventet, så store omskrivinger var ikke et alternativ. Da hadde jeg heller ikke fått gjennom de fire ekstra byene med spørsmål og tegninger, som jeg allerede hadde laget. Den andre var tid. Vi måtte nesten helt tilbake til grunnreglene, og det var ikke riktig tidspunkt å begynne å forandre på den koden. Den tredje var spilltilgjengelighet. Det ville være dumt om det bare fantes én måte å nå spillets høyeste mål på, og den nesten var umulig. Det hadde blitt skikkelig demotiverende for dem som skulle spille.
 
-- 🟦 **Problem 1:** en hjelpefunksjon (`applyFrozen`) klonet og sammenlignet hele innholdet i hvert av omtrent 3 000 kall. Det tok omtrent 1 400 ms, mot 72 ms uten.
-- 🟦 **Problem 2:** sjekken av 200 % tekst var meningsløs, fordi alle skriftstørrelsene var i `px`. Overskriften var 29 px både med og uten 200 % (#97).
-- 🟦 **Løsning:** hjelpefunksjonen ble gjort raskere. Skriftene ble flyttet til `rem` (#98), og testene ble laget slik at de **feiler uten rettelsen** («mutasjonssjekk»).
-- 🟩 **KI sin rolle:** KI fant rotårsaken i begge tilfellene. Men KI hadde også skrevet sjekken av 200 % tekst som ikke testet noe. `TODO`: refleksjon.
+🟧 Det jeg lærte, er at KI ikke alltid har alle svarene. Noen ganger må man angripe ting fra flere vinkler, og den beste løsningen kom her fra et spørsmål, ikke fra KI.
 
-**Utfordring 4: En merge som Git løste feil uten å si fra** (30. november)
+**Utfordring 2: To PR-er som var riktige hver for seg, men ikke sammen** (8. desember, #146, #150)
 
-- 🟦 **Problem:** da `main` ble merget inn i 2.5-grenen (#124), markerte Git fire konflikter. To feil til ble slått sammen automatisk, uten konflikt:
-  - begge grenene hadde hevet antall FR-1-rader i `EXPECTED_ROWS` fra 7 til 8, og Git beholdt 8. Riktig tall var 9;
-  - begge grenene hadde lagt til ikonene `compass` og `info` med ulike streker, så objektet fikk to like nøkler.
-- 🟦 **Løsning:** TypeScript og sporbarhetstesten fant begge feilene før commit. Kompasset fra 2.5 ble beholdt fordi det er identisk med mockupen, og valget er ført i specens Spec Change Log.
-- 🟩🟥 **KI sin rolle:** KI løste konfliktene og kjørte testene, og fant de to feilene. Det viser at det er testene og typesjekken som fanger slike feil, ikke en gjennomlesning av konfliktene. `TODO`: refleksjon.
+- 🟦 **Problem:** Work-reglene (#146, Thomas) og autosave (#150, Christian) var begge grønne i CI. Da Claude sjekket dem sammen i reviewen av #146, viste det seg at lagringen fjernet listen over brukte spørsmål. Etter en reload kunne spilleren tjene penger på de samme svarene igjen, og det bryter FR-16.
+- 🟦 **Løsning:** Lagringen ble rettet i #150 med 11 nye tester. Da det samme skjedde igjen med #161 (10.–11.12), fant Thomas feilen selv ved å merge lokalt mot `main` før han godkjente.
 
-**Utfordring 5: To PR-er som var riktige hver for seg, men ikke sammen** (8. desember)
+🟧 Den første tanken var: Å nei, hva er galt? Er hele greia ødelagt? Begge PR-ene var jo grønne. Jeg måtte bare spørre Claude om hvordan vi kunne løse det.
 
-- 🟦 **Problem:** i re-reviewen av Work-reglene (#146) sjekket Claude dem mot autosave (#150). Lagringsskjemaet fjernet felt det ikke kjente, blant dem `questionsUsed`. En reload ville da nullstille spørsmålene i en by, og spilleren kunne tjene penger på de samme svarene igjen. Det bryter FR-16, som Christian sin review av #143 skulle hindre. Begge PR-ene var grønne i CI.
-- 🟦 **I samme review:** et åpent skift i en by uten spørsmål kunne låse reisen (`shiftOpen`), slik at ingen handling var lov og reisen aldri sluttet. Funnet av to av tre review-linser hver for seg.
-- 🟦 **Løsning:** lagringen ble rettet i #150 (11 nye tester). Låsen ble lagt inn som bindende endring i reviewen av #146, for Thomas å rette.
-- 🟩 **KI sin rolle:** feilen i lagringen ble funnet fordi PR-ene ble testet sammen i et midlertidig worktree (802 tester), ikke hver for seg. `TODO`: refleksjon.
-- 🟦 **Samme mønster igjen (10.–11. desember):**
-  - #161 var grønn alene, men feilet kombinert med `main` etter #146 og #168: 2 feil i `tsc -b` og 3 e2e-tester. Thomas fant det med en lokal merge og ba om endringer (review på #161). Testdataene og e2e-testene ble rettet, og PR-en ble godkjent 11.12.
-  - #168 pekte fortsatt mot 5.1-grenen, ikke `main`, og hadde konflikt med 6.1 og #100. Thomas fikk derfor ikke merget den. Konfliktene ble løst ved å beholde begge sider, med 868 enhetstester og 63 e2e grønne.
+🟧 Feilen lå i krysningen mellom min og Thomas sin kode, men det ble ingen sak av det. Vi fikk rettet det, sa sorry og gikk videre.
+
+🟧 Etterpå ble vi nok mer nøyaktige, og vi avtalte å ta unna ting fortløpende, så det ikke skulle skje igjen. KI hjalp veldig mye akkurat her: Feilen ble funnet fordi Claude testet PR-ene sammen, ikke hver for seg.
 
 ### 3.2 Samarbeidsutfordringer
 
@@ -230,7 +217,7 @@
 - 🟨 **Eksempler:**
   - arkitekturreglene AD-1 til AD-10 blir håndhevet, blant annet med en ESLint-regel som holder `rules/` fri for UI;
   - review-lagene fant ekte feil, som fargeflaten over tallet i stempelkomponenten og det doble steget tilbake i historikken;
-  - re-reviewen av #146 fant en lås i reisen og et hull mellom Work og autosave før merge (se 3.1, utfordring 5).
+  - re-reviewen av #146 fant en lås i reisen og et hull mellom Work og autosave før merge (se 3.1, utfordring 2).
 - 🟩 **Spørsmål:** Ville koden vært like konsekvent uten KI?
 
 ### 4.2 Begrensninger og ulemper
