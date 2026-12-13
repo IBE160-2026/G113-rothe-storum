@@ -46,11 +46,13 @@
 
 **KI i prosessen:**
 
-- 🟦 **Hva KI gjorde:** Claude Code skrev planleggingsdokumenter, kode, tester og reviews i BMAD-arbeidsflyten.
-- 🟦 **Hva gruppen bestemte:** krav, systemvalg, prioritering, godkjenning og merge (addendum til briefen, «roles»).
-- 🟦⚠️ **Sesjonslogger:** hver økt ble logget med `sesjonslogg`-skillen i `.logs/<bruker>/`, med oppgave, plan, resultat og åpne punkter. Per 2026-12-11 finnes det 132 sesjonslogger på `main`.
-- 🟦 **Fordelingen i tall (GitHub, per 13.12):** 754 commits uten merge-commits på `main`, 615 fra Christian og 132 fra Thomas. 95 PR-er er merget, 73 åpnet av Christian og 22 av Thomas. Thomas ledet startskjermen, kartet, reisen, ankomstkortet og bydagen (1.5–1.7, 2.3, 2.4; #44, #63, #73, #83, #91), e2e-testene (4.2, #95), tilgjengelighetsrunden (4.3, #98, #99, #105 og flere), README og playtest-planen (4.5, #102; 4.4, #109) og Work-reglene (5.1, #143, #146). Han godkjente 67 av de 95 mergede PR-ene og merget 8 av dem selv, blant dem de siste fem før frysen 13.12 (#187, #192, #193, #195, #196), etter at Christian ba om det (#199).
-- 🟦 **Regler for KI:** `CLAUDE.md` setter reglene. KI-en skal ikke dikte opp historikk, ikke påstå at noe er testet uten å ha kjørt testen, og skal få eksplisitt «ja» før den skriver filer, committer, pusher eller oppretter issues.
+🟦 Claude Code (Opus 5.5) gjorde det meste av det praktiske utviklingsarbeidet. I BMAD-arbeidsflyten skrev KI planleggingsdokumentene (brief, PRD, UX, arkitektur og epics), specene, koden, testene og de tekniske reviewene. Vi bestemte krav, systemvalg og prioriteringer, og hver PR ble godkjent og merget av en av oss. Ansvaret var fordelt allerede i addendumet til briefen: «the human team retains control of requirements, system choices, code-review judgment, testing, approval, prioritization, and quality assurance».
+
+🟦 Reglene for KI sto i `CLAUDE.md`. KI skulle ikke dikte opp historikk, ikke påstå at noe var testet uten å ha kjørt testen, og skulle ha et eksplisitt «ja» før den skrev filer, committet, pushet eller opprettet issues. Hver økt ble logget i `.logs/` med oppgave, plan, resultat og åpne punkter. Per 13.12 er det ca. 135 logger. Åpne punkter ble ført som GitHub-issues.
+
+🟦 **Fordelingen i tall (13.12):** 754 commits på `main` (615 fra Christian og 132 fra Thomas) og 95 mergede PR-er (73 åpnet av Christian og 22 av Thomas). Thomas godkjente 67 av dem.
+
+🟩 `TODO`: én setning med egne ord om hvordan dere opplevde å styre KI.
 
 ### 2.3 Teknologi og verktøy
 
