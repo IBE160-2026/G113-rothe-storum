@@ -52,7 +52,13 @@
 
 🟦 **Fordelingen i tall (13.12):** 754 commits på `main` (615 fra Christian og 132 fra Thomas) og 95 mergede PR-er (73 åpnet av Christian og 22 av Thomas). Thomas godkjente 67 av dem.
 
-🟩 `TODO`: én setning med egne ord om hvordan dere opplevde å styre KI.
+🟧 **Hvordan det var å styre KI (Christian):** Regelen ga god kontroll. KI er god på å oppsummere og vise de viktigste punktene. En gamechanger var tipset fra faglærer om å få KI til å lage visualiseringsmodeller i SVG-format av arbeidsprosessene vi holdt på med.
+
+🟧 Jeg sjekker KI sitt arbeid etter beste evne. Når noe høres galt ut eller ser feil ut, må man gå det etter i sømmene. Hvis man ser på det store bildet, er det lett å vite når man skal stole på KI og når ikke. Dersom man er usikker, kan man alltids pause, grave litt dypere, eller be om en anbefaling eller brainstorming. Det var fint når KI satte begrensninger for hva som var realistisk å oppnå i forhold til tid og arbeidskapasitet tilgjengelig.
+
+🟧 Noen ganger gikk det for fort, men da ble det også feil, eller ikke slik man hadde tenkt, slik at man måtte spole tilbake for å rette opp i feilene. Det førte til mye ekstra arbeid. Mot slutten var det viktigere å jobbe rolig og fornuftig, litt og litt, slik at ting satt med en gang.
+
+🟧 Definitivt. Når Claude ba meg gå gjennom stegene og så spørre om noe var uklart, hendte det at jeg godkjente. Men etter hvert blir man bedre på å se over kode, sjekke tester og få KI til å forklare og utbrodere. Som alt annet er det en prosess. Man blir bedre til å styre KI etter hvert, gir den større oppgaver og mer frihet, samtidig som man beholder kontroll og målet i sikte.
 
 ### 2.3 Teknologi og verktøy
 
