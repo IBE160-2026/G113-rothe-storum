@@ -191,10 +191,20 @@
 
 - 🟦 **Konflikter i `sprint-status.yaml`:** feltet `last_updated` ga konflikter i nesten alle PR-er. Løsningen var at status bare endres på `main` etter merge (#104, #108).
 - 🟦 **Avhengigheter mellom PR-er:** PR-er bygget på hverandre (#91 → #105, #95), og merge-rekkefølgen måtte koordineres (#108 → #111 → #101).
-- 🟦 **Ujevn fordeling av storyer:** fordelingen ble justert i #11, slik at begge ble synlige som eiere av storyer.
-- 🟦⚠️ **Review-køen:** per 29. november ventet elleve PR-er med grønn CI på review eller merge. Etter mergene samme dag var det seks igjen 30. november, og flere av dem venter på review fra Thomas.
+- 🟦 **Review-køen:** Christians PR-er ventet median 14 timer fra de ble åpnet til de ble merget, og den lengste ventet 104 timer. 29. november ventet elleve PR-er med grønn CI på review eller merge.
 - 🟪 **Thomas sin opplevelse** (egne svar i retrospektiven, #185): samarbeidet og kommunikasjonen med Christian fungerte godt. Det som var vanskelig, var tiden. Det å vente på den andres review og godkjenning bremset av og til fremdriften, selv om de kontrollene var viktige for kvaliteten.
-- 🟩 `TODO` (Christian): din egen opplevelse. Hva fungerte, hva var vanskelig, og hvordan kommuniserte dere?
+
+🟧 **Christians opplevelse:** Det ble en del ventetid på review etter hvert, og det måtte mases og purres en del, men vi er to travle folk, så det er forståelig. I de tidlige fasene hadde jeg plutselig mange reviews å gjøre som jeg ikke var klar over. Dette bedret seg etter hvert som vi begynte å spørre Claude hva som sto utestående, eller kommuniserte direkte med hverandre gjennom Teams. Det var ikke alltid like lett å plukke opp beskjeder gjennom GitHub.
+
+🟧 Fordelingen av arbeidet ble avklart mellom oss. Thomas har jobbet mye med spillreglene, som jeg synes var vanskelig. Mot slutten avklarte vi at den som hadde overskudd, tok mer. Hver gang jeg har stått fast eller trengt hjelp, har Thomas vært tilgjengelig.
+
+🟧 Det er nok eksempler på at det gikk litt fort i svingene, for eksempel at PR-er ble merget uten gyldig godkjenning (#137). Vi skjønte vel ikke helt hvordan prosessen foregikk før vi kom et stykke ut i prosjektet. I ettertid ble vi bedre på å sjekke om ting var klart, og at det ikke oppsto konflikter når vi merget.
+
+🟧 Samarbeidet begynte rolig, kjørte seg litt fast i midten, og på slutten tok det av i en veldig positiv retning, der ting bare ble laget, testet, ordnet og fikset. Vi ble bedre til å sende hverandre oppdateringer om hva vi holdt på med, og hva som måtte gjøres. Kommunikasjon, som det så fint heter.
+
+🟧 De store beslutningene tok vi over telefon. Et eksempel er starten, da vi skulle bli enige om å dele prosjektet i en core- og en extended-del. Et annet er senere, da vi skulle meisle ut veien videre: hva vi skulle ha med, og hvordan vi skulle fullføre prosjektet. Det fungerte fint.
+
+🟧 Hvis vi skulle gjort det igjen, ville jeg satt av bedre tid og blitt enige om faste check-ins eller møter, kanskje bare på ti minutter, slik at man vet hvor man står. Samtidig har vi gitt hverandre rom. Man skjønner når den andre har mye på gang utenom studiet, og at det da kanskje ikke er så lurt å mase om reviews og planlegge fremgang.
 
 ### 3.3 KI-spesifikke utfordringer
 
