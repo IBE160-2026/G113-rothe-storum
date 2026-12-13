@@ -139,7 +139,11 @@ Arbeide videre med refleksjonsrapporten (#126, #198). Christian ville ha inn sin
 - **Kart:** `~/Desktop/refleksjonsrapport-kuttkart.md` viser ordtall per avsnitt i 2.4, 3.1 og 3.3.
 
 ### Åpne punkter
-- #197 og #185 venter på godkjenning og merge fra Thomas. Når #185 er merget, settes retrospektivene til `done` i sprint-status på `main`.
+- #197 er merget av Thomas (`c91e23a`, 13.12 kl. 16:21). På #185 ba Thomas om endringer (13.12 kl. 16:21):
+  - Christians egne refleksjoner (står som *Pending*) må skrives av Christian selv;
+  - retroen må nevne at Epic 6 er done og at 6.2 er strøket;
+  - utdaterte opplysninger må rettes: `b28db9e` ble godkjent i etterkant, og #166, #148 og #171 er lukket.
+  Deretter godkjenner Thomas, og Christian merger. Retrospektivene settes så til `done` i sprint-status på `main`. Planlagt mandag 14.12.
 - Rapporten (#198):
   - 4.1 og Fase 2 i 2.4 er røde og mangler gruppens egen tekst.
   - 🟦-punktet «KI-en som gikk for fort» i 3.3 overlapper nå med Christians tekst og kan fjernes.
