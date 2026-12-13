@@ -111,3 +111,38 @@ Christian ville arbeide videre med refleksjonsrapporten (#126, #198). Han ba om 
 - #197 venter på review og merge fra Thomas.
 - Rapporten (#198): neste del er 3.2 (Christians opplevelse) og Christians 7.4, med samme arbeidsmåte. Etter det kommer kuttet i 2.4, 3.1 og 3.3 (ca. 3 500 ord), 🟥-setningene, 5.2 og dato. Fargekodingen fjernes før innlevering.
 - Mandag: repo-sjekk (AC2), full testkjøring og release-tag.
+
+## 2026-12-13 kl. 17:27 — Albion812
+
+### Oppgave
+Arbeide videre med refleksjonsrapporten (#126, #198). Christian ville ha inn sin egen 7.4 og 3.2. Han ville korte ned rapporten og følge opp det faglærer hadde merket rødt i malen (gruppens egen refleksjon). I tillegg ville han ha status for merge og fremdrift utenom rapporten.
+
+### Plan
+- Spørsmål med episoder fra repoet. Christians svar settes inn som 🟧, og fra kvelden av med lett redigering. Det har han gitt lov til, og det er lagret i minnet.
+- Fakta som legges til, sjekkes mot loggene og chatten først.
+- Fila redigeres bare når Christian har lagret og lukket den. Hver endring blir en egen commit.
+
+### Resultat
+- **Rapporten,** commits på `reflection-report-draft`:
+  - `b4665d8`, `b92bbf5`: Christians 7.4, satt inn nesten ordrett, og seks språkrettelser han godkjente for å få færre gjentakelser.
+  - `b38afdf`: 3.2, Christians opplevelse i seks avsnitt. Svaret om fordelingen av arbeidet skrev han om selv, slik at det handler om avtalen mellom dem og om Thomas sitt arbeid med spillreglene. Punktet om review-køen er oppdatert (median 14 t fra PR til merge, lengste 104 t).
+  - `fe1ba74`: 2.4 og 3.3 kuttet. Status og tillegg er erstattet med ett statusavsnitt per 13.12, som også svarer på TODO-en om S4.
+  - `f368999`: 3.1 har to utfordringer med Christians refleksjon: balansetesten (#148, #189) og Work/autosave (#146, #150).
+  - `4606e21`: 3.3, Christians refleksjon i fem avsnitt.
+  - Ordtall uten fargemerker: 7 907 → 6 101.
+- **Faglærers markeringer:** Christian lastet ned malen som `.docx` og leste den med skript. Rødt (gruppens egen refleksjon) gjelder 2.2 Oppgavefordeling og KI-bruk, 2.4 Fase 2 KI-bruk, hele 3.1–3.3 og hele 4.1. Gult gjelder 2.4 Fase 2 «Hva gjorde dere». Fila ligger bare i `~/Downloads`, ikke i repoet.
+- **Rettet etter logg og chat:**
+  - Christian husket at «en subagent» fant løsningen på balansetesten. Chatten 12.12 viser at han selv foreslo å justere titlene (kl. 07:17). `bmad-advanced-elicitation` vurderte alternativene etterpå.
+  - Han trodde det var Claude som oppdaget feilen der Claude gikk for fort. Loggen fra 16.11 sier at Christian rettet den.
+- **Main:** `2e6f7df` setter Epic 6 til `done` i `sprint-status.yaml`. Den eneste storyen (6-1) er ferdig, og 6.2 er strøket. Pushet.
+- **Melding til Thomas** om å godkjenne og merge #197 og #185 er lagt på utklippstavlen.
+- **Kart:** `~/Desktop/refleksjonsrapport-kuttkart.md` viser ordtall per avsnitt i 2.4, 3.1 og 3.3.
+
+### Åpne punkter
+- #197 og #185 venter på godkjenning og merge fra Thomas. Når #185 er merget, settes retrospektivene til `done` i sprint-status på `main`.
+- Rapporten (#198):
+  - 4.1 og Fase 2 i 2.4 er røde og mangler gruppens egen tekst.
+  - 🟦-punktet «KI-en som gikk for fort» i 3.3 overlapper nå med Christians tekst og kan fjernes.
+  - Rapporten må ned fra 6 101 til maks 5 000 ord.
+  - Etter det: 7.1–7.3, 🟥-setningene, 5.2 og dato. Fargekodingen fjernes før innlevering.
+- Mandag 14.12: repo-sjekk (4.5/AC2), full testkjøring og release-tag. Den ustabile e2e-testen fra 13.12 er ikke identifisert.
