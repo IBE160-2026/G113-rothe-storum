@@ -1,6 +1,6 @@
 # Refleksjonsrapport – Programmering med KI (UTKAST)
 
-> **Om dette utkastet.** Laget med Claude Code (Opus 5.5) 2026-11-29 etter malen i [`.docs/reference/reflection-report-template.md`](reference/reflection-report-template.md). Oppdatert 2026-11-30 med det som har skjedd siden (mergene 29.11, gatetegningene i #112 og Story 2.5), 2026-12-11 med tall og stikkord for 8.–11.12, og 2026-12-13 med stikkord for 12.–13.12. Fakta i kapittel 1–3 er hentet fra repoet, og kilden står i parentes. Kapittel 4–7 har bare **stikkord og eksempler fra repoet** og **spørsmål dere svarer på med egne ord**. Meningene og refleksjonene der skal være gruppens egne, og 7.4 er tom med vilje.
+> **Om dette utkastet.** Laget med Claude Code (Opus 5.5) 2026-11-29 etter malen i [`.docs/reference/reflection-report-template.md`](reference/reflection-report-template.md). Oppdatert 2026-11-30 med det som har skjedd siden (mergene 29.11, gatetegningene i #112 og Story 2.5), 2026-12-11 med tall og stikkord for 8.–11.12, og 2026-12-13 med stikkord for 12.–13.12. 2026-12-13 ble også Thomas sin del lagt inn (3.2 og 7.4), skrevet ut fra Thomas sine egne svar i retrospektiven (#185), med tall om hans arbeid fra GitHub. Fakta i kapittel 1–3 er hentet fra repoet, og kilden står i parentes. Kapittel 4–7 har bare **stikkord og eksempler fra repoet** og **spørsmål dere svarer på med egne ord**. Meningene og refleksjonene der skal være gruppens egne. I 7.4 er Thomas sin del skrevet ut fra hans egne svar, og Christian sin del er tom med vilje.
 >
 > **KI-regelen for rapporten (bekreftet av Christian 2026-12-12):** KI-hjelp er tillatt og oppfordres til det tekniske (fakta, tall, kilder, struktur), men refleksjonen og analysene skal være gruppens egne. KI skal brukes målrettet og fornuftig. Derfor har Claude bare lagt inn fakta med kilder, tall og spørsmål; vurderingene i kapittel 3.3 og 4–7 og hele 7.4 skrives av dere.
 >
@@ -47,6 +47,7 @@ Vi brukte Git og GitHub i tråd med faglærers krav. Dette fungerte bra med PR-e
 - **Hva KI gjorde:** Claude Code skrev planleggingsdokumenter, kode, tester og reviews i BMAD-arbeidsflyten.
 - **Hva gruppen bestemte:** krav, systemvalg, prioritering, godkjenning og merge (addendum til briefen, «roles»).
 - **Sesjonslogger:** hver økt ble logget med `sesjonslogg`-skillen i `.logs/<bruker>/`, med oppgave, plan, resultat og åpne punkter. Per 2026-12-11 finnes det 132 sesjonslogger på `main`.
+- **Fordelingen i tall (GitHub, per 13.12):** 754 commits uten merge-commits på `main`, 615 fra Christian og 132 fra Thomas. 95 PR-er er merget, 73 åpnet av Christian og 22 av Thomas. Thomas ledet startskjermen, kartet, reisen, ankomstkortet og bydagen (1.5–1.7, 2.3, 2.4; #44, #63, #73, #83, #91), e2e-testene (4.2, #95), tilgjengelighetsrunden (4.3, #98, #99, #105 og flere), README og playtest-planen (4.5, #102; 4.4, #109) og Work-reglene (5.1, #143, #146). Han godkjente 67 av de 95 mergede PR-ene og merget 8 av dem selv, blant dem de siste fem før frysen 13.12 (#187, #192, #193, #195, #196), etter at Christian ba om det (#199).
 - **Regler for KI:** `CLAUDE.md` setter reglene. KI-en skal ikke dikte opp historikk, ikke påstå at noe er testet uten å ha kjørt testen, og skal få eksplisitt «ja» før den skriver filer, committer, pusher eller oppretter issues.
 
 ### 2.3 Teknologi og verktøy
@@ -110,7 +111,7 @@ Vi brukte Git og GitHub i tråd med faglærers krav. Dette fungerte bra med PR-e
   - arbeidsdelingen ble justert (#11).
 - **Status 30. november:**
   - åtte PR-er ble merget 29. november, blant dem 2.4 (#91), 3.3 (#101), e2e-testene (#95) og planen for playtesten (#109);
-  - `sprint-status.yaml` ble oppdatert på `main` etterpå (`8fc67ba`, logg 923). Statusen for 4.2 og 4.4 ble satt ut fra Thomas sine egne PR-tekster og må bekreftes av ham;
+  - `sprint-status.yaml` ble oppdatert på `main` etterpå (`8fc67ba`, logg 923). Statusen for 4.2 og 4.4 ble satt ut fra Thomas sine egne PR-tekster. I dag står begge som `done` i `sprint-status.yaml`: 4.2 ble levert i Thomas sin PR #95 (merget 29.11), og 4.4 ble satt til `done` 12.12 etter Thomas sin beslutning i reviewen av retrospektiven (#185, `af2a187`);
   - åpne PR-er til review: 2.3 med gatetegningene (#112), 2.5 (#124), 3.2 (#114) og #128. 4.5 (#102) og denne rapporten (#126) er draft;
   - ingen playtest er kjørt ennå (4.4).
 - **Tillegg 8. desember (stikkord, tall oppdateres ved innlevering):**
@@ -143,7 +144,7 @@ Vi brukte Git og GitHub i tråd med faglærers krav. Dette fungerte bra med PR-e
 
 - **Problem:** overnattingsprisen skulle runde halve euro opp. Med flyttall ble Sydney i budsjettklassen €59 i stedet for €60, fordi `50 × 1.7 × 0.7 = 59.49999999999999`. Resultatet avhang av rekkefølgen multiplikasjonene ble gjort i (#26).
 - **Løsning:** all prisberegning gjøres med heltall i én funksjon, `accommodationPrice()`, og regelen er skrevet inn i AD-5.
-- **KI sin rolle:** feilen ble funnet i en walkthrough av PR #21, i en detaljgjennomgang av pengeregningen. `TODO`: hvem så feilen, og var det KI eller dere?
+- **KI sin rolle:** feilen ble funnet i en walkthrough av PR #21, i en detaljgjennomgang av pengeregningen. Issuen ble opprettet fra Christians konto 18.11 (#26). `TODO` (Christian): så du feilen selv, eller var det KI i walkthroughen?
 
 **Utfordring 2: Tilbake-knappen og ark som lukkes (`popstate`)**
 
@@ -182,7 +183,8 @@ Vi brukte Git og GitHub i tråd med faglærers krav. Dette fungerte bra med PR-e
 - **Avhengigheter mellom PR-er:** PR-er bygget på hverandre (#91 → #105, #95), og merge-rekkefølgen måtte koordineres (#108 → #111 → #101).
 - **Ujevn fordeling av storyer:** fordelingen ble justert i #11, slik at begge ble synlige som eiere av storyer.
 - **Review-køen:** per 29. november ventet elleve PR-er med grønn CI på review eller merge. Etter mergene samme dag var det seks igjen 30. november, og flere av dem venter på review fra Thomas.
-- `TODO`: deres egen opplevelse. Hva fungerte, hva var vanskelig, og hvordan kommuniserte dere?
+- **Thomas sin opplevelse** (egne svar i retrospektiven, #185): samarbeidet og kommunikasjonen med Christian fungerte godt. Det som var vanskelig, var tiden. Det å vente på den andres review og godkjenning bremset av og til fremdriften, selv om de kontrollene var viktige for kvaliteten.
+- `TODO` (Christian): din egen opplevelse. Hva fungerte, hva var vanskelig, og hvordan kommuniserte dere?
 
 ### 3.3 KI-spesifikke utfordringer
 
@@ -347,6 +349,7 @@ Vi brukte Git og GitHub i tråd med faglærers krav. Dette fungerte bra med PR-e
   - KI-styring nevnes i PR-beskrivelsene;
   - tilbakemeldingene fra faglærer er merket «utarbeidet med KI-støtte»;
   - prosessen bak gatetegningene er lagt i repoet som kontaktark per runde, med det som ble forkastet og rettet (`gh-106-process/`, #112).
+- **Fakta om 7.4:** Thomas sin personlige refleksjon er skrevet av Claude Code ut fra Thomas sine egne svar i retrospektiven (#185), med lett språkvask; meningene er hans.
 - `TODO`: skriv med egne ord hvordan KI er brukt i rapporten: Claude Code samlet fakta, tall og kilder fra repoet og laget stikkord og spørsmål; refleksjonen og analysene er deres egne (emnet tillater KI-hjelp til det tekniske).
 - **Spørsmål:** Hva hadde skjedd om dere ikke var åpne om KI-bruken?
 
@@ -421,7 +424,17 @@ Vi brukte Git og GitHub i tråd med faglærers krav. Dette fungerte bra med PR-e
 
 **Thomas Rothe:**
 
-`TODO` – skrives av Thomas selv.
+> Skrevet ut fra Thomas sine egne svar i retrospektiven 12.12 (#185, `.docs/implementation-artifacts/epics-1-6-retro-2026-12-11.md` → Personal reflections). Claude Code har satt svarene sammen til tekst og rettet språket lett; meningene er Thomas sine. Thomas leser gjennom og godkjenner teksten før innlevering.
+
+Det meste fungerte bra i prosjektet. Samarbeidet og kommunikasjonen med Christian var gode, og det gjorde det lettere å dele arbeidet og ta beslutninger underveis.
+
+Prosjektet hadde hatt godt av mer tid. Vi hadde en regel om at den andre skulle reviewe og godkjenne før merge, og det hendte at jeg måtte vente på det før jeg kom videre. Likevel mener jeg at de kontrollene var viktige for kvaliteten. Jeg så også hva som skjer når de hoppes over: en merge uten gyldig godkjenning kan gi ekstra arbeid når noe må rettes i etterkant.
+
+Claude gjorde mange av de tekniske reviewene mine og skrev review-kommentarene på GitHub på mine vegne. Det fungerte godt og gjorde prosessen mer effektiv.
+
+Jeg har fått mange positive erfaringer med å bruke KI-agenter i et team. Når KI-en virker som den skal og følger instruksene, er den et svært effektivt og nyttig utviklingsverktøy.
+
+`TODO` (Thomas): malen ber om refleksjon over egen *læring og utvikling*. Vil du legge til noe om dette? For eksempel hva du lærte av områdene du ledet (UI-skjermene, e2e-testene, tilgjengelighet og Work-reglene i 5.1), og hva du ville gjort annerledes selv.
 
 **Christian Storum:**
 
