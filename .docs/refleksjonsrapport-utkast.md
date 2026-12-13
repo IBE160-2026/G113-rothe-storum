@@ -12,7 +12,7 @@
 
 **Gruppemedlemmer:**
 
-- Thomas Rothe – `TODO` (Thomas) [Student-ID/E-post, som malen krever; ikke kandidatnummer]
+- Thomas Rothe – throt0705@himolde.no
 - Christian Storum – `TODO` [Student-ID/E-post]
 
 **Dato:** `TODO` [DD.MM.ÅÅÅÅ]
