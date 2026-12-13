@@ -426,7 +426,7 @@ Vi brukte Git og GitHub i tråd med faglærers krav. Dette fungerte bra med PR-e
 
 **Thomas Rothe:**
 
-> **Om teksten:** refleksjonene under kommer fra Thomas, fra svarene hans i retrospektiven 12.12 (#185) og hans egne avklaringer 13.12. Claude Code (Opus 5.5) har satt dem sammen, ordnet dem og rettet språket, og koblet dem til eksempler fra GitHub (PR- og issue-numrene). Thomas er ansvarlig for innholdet og leser og godkjenner teksten før innlevering.
+> **Om teksten:** refleksjonene under kommer fra Thomas, fra svarene hans i retrospektiven 12.12 (#185) og hans egne avklaringer 13.12. Avsnittet om hva han har lært, er hans egen formulering. Claude Code (Opus 5.5) har satt dem sammen, ordnet dem og rettet språket, og koblet dem til eksempler fra GitHub (PR- og issue-numrene). Thomas er ansvarlig for innholdet og leser og godkjenner teksten før innlevering.
 
 Det meste fungerte bra i prosjektet. Samarbeidet og kommunikasjonen med Christian var gode, og det gjorde det lettere å dele arbeidet og ta beslutninger underveis.
 
@@ -436,9 +436,11 @@ Claude gjorde mange av de tekniske reviewene mine og skrev review-kommentarene p
 
 Det som var mest krevende, var tiden. Vi hadde en regel om at den andre skulle reviewe og godkjenne før merge, og jeg måtte av og til vente på det før jeg kom videre. Likevel mener jeg at kontrollene var viktige for kvaliteten. Da jeg reviewet batch 1 av Work-innholdet (#161), var PR-en grønn alene, men feilet sammen med `main`, og det ble rettet før merge. Jeg så også hva som skjer når kontrollen hoppes over: en merge uten gyldig godkjenning kan gi ekstra arbeid når noe må rettes i etterkant. #137 ble merget mens jeg hadde bedt om endringer, og statusen for 4.6 måtte senere trekkes tilbake (`5f443e7`).
 
+Det viktigste jeg har lært, er hvor effektivt KI kan brukes i utviklingsarbeid når oppgavene og forventningene er tydelige. Samtidig har jeg erfart at resultatene må kontrolleres, og at god kommunikasjon og tydelig ansvarsfordeling fortsatt er viktig når flere arbeider på samme prosjekt.
+
 Det jeg ville gjort annerledes, er å sette av mer tid, også til at reviews og godkjenninger tar tid. Alt i alt har prosjektet gitt meg mange positive, praktiske erfaringer med å bruke KI-agenter i et utviklingsteam.
 
-`TODO` (Thomas): les teksten og si fra om noe ikke stemmer med din erfaring, eller om du vil legge til noe om hva du lærte.
+`TODO` (Thomas): bekreft endelig ordlyd. Thomas har bekreftet at forrige versjon i hovedsak stemmer med hans erfaringer (13.12); teksten regnes ikke som godkjent før den endelige ordlyden er bekreftet.
 
 **Christian Storum:**
 
