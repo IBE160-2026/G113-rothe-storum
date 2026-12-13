@@ -81,3 +81,33 @@ Etter pausen ba Christian om en sjekk av om Thomas hadde merget PR-ene. Deretter
 - Den ustabile e2e-testen er ikke identifisert. Den står i release-readiness, men er ikke ført som egen issue. Det vurderes hvis den feiler igjen mandag.
 - Refleksjonsrapporten (#198): Christians del og de felles delene, og kutt til 3000–5000 ord.
 - Christians egne vurderinger i retroen (#185).
+
+## 2026-12-13 kl. 15:57 — Albion812
+
+### Oppgave
+Christian ville arbeide videre med refleksjonsrapporten (#126, #198). Han ba om et nytt kart over hvem som har skrevet hva, et format for kildeliste og en rensing av utkastet. Han ville også ha inline fargekoding, oversikt over og utfylling av 2.3, og et utkast til «KI i prosessen». Til slutt ville han ha en idémyldring om hvordan det var å styre KI.
+
+### Plan
+- Jobbe i fila bare når Christian har lagret og lukket den. Endringene hans committes først og uendret.
+- Ta Claudes tekst i egne commits, så det er lett å se hva Claude har endret.
+- I refleksjonsdelene stiller Claude spørsmål med episoder fra repoet. Christians svar settes inn nesten ordrett, og Claudes overlappende tekst kortes ned.
+
+### Resultat
+- **Kart v3** ligger på skrivebordet (`refleksjonsrapport-kart-v3.md`), med linjenumre for `1a54771`, fargene 🟧 for Christian og 🟪 for Thomas, og ordtall.
+- **Kilder:** malen og sensorveiledningen har ingen krav om kildeliste. Claude anbefalte PR- og issue-nummer i teksten, ikke logghenvisninger, og en kildeliste i APA 7 bare for eksterne kilder.
+- **Commits på `reflection-report-draft`**, pushet 15:57:
+  - `d509a01`: Christians egen rensing av kapittel 1 og 2.1, committet uendret.
+  - `2d471a0`: ca. 40 logghenvisninger, 25 hasher og 15 filstier fjernet fra kapittel 2–6. Seksjonen «Kilder» (APA 7) er lagt inn før Ordantall.
+  - `e150d8e`: midlertidig fargekoding med forklaring øverst. Kommandoen som fjerner den, står i commit-meldingen, og den er testet på en kopi: teksten blir identisk med `2d471a0`.
+  - `c5eca76`: 2.3 har fått tidlig fase, valg av stakk, editor, testenheter og flere verktøy. Christians opplysninger: ChatGPT før product brief og som teknisk hjelp, YouTube-videoer av Backpacker 2, Google-søk, VS Code, og Claude Code i Terminal og VS Code.
+    - Rettet underveis: Christian husket at stakken ble foreslått i tilbakemeldingen på PRD-en, men den kom i tilbakemeldingen på **product brief** (6.10). Den feile henvisningen til `architecture/technology.md` er fjernet; den fila gjelder et annet prosjekt.
+    - Thomas sine to linjer om editor og terminal er slått sammen med Christians. Thomas bør få vite det.
+  - `10d2ccc`, `4d00fa4`, `39a642a`, `50d7032`: «KI i prosessen» i 2.2. Christians svar på spørsmål 1–6 er satt inn med rettede skrivefeil og tre småord («En», «Jeg», «det»). «Definitivt.» ble byttet ut med en presisering Christian godkjente. Claudes tekst er kortet ned til ett avsnitt, og omtrent 70 % av avsnittet er nå Christians tekst.
+- **Inspirasjonsfiler:** i repoet ligger én fil, `imports/WORLDBOUND_NOMAD_10_slides_logo_AI-agenter.pptx`. Lysbilde 7 planla Python, Docker og Supabase. Flere tidlige filer ligger lokalt i `~/Downloads` og `~/Desktop/Ny mappe med objekter/`; de er ikke åpnet og ikke lagt i repoet.
+- **Ordtall:** 7 131 med `wc -w`, inkludert ca. 160 fargemerker.
+- **Minne:** Christian likte arbeidsmåten med spørsmål og episoder fra repoet («Jeg likte denne måten å jobbe på. Det gjorde skriveprosessen enklere»). Den er lagret i minnet.
+
+### Åpne punkter
+- #197 venter på review og merge fra Thomas.
+- Rapporten (#198): neste del er 3.2 (Christians opplevelse) og Christians 7.4, med samme arbeidsmåte. Etter det kommer kuttet i 2.4, 3.1 og 3.3 (ca. 3 500 ord), 🟥-setningene, 5.2 og dato. Fargekodingen fjernes før innlevering.
+- Mandag: repo-sjekk (AC2), full testkjøring og release-tag.
