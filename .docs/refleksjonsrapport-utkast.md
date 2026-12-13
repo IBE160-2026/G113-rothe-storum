@@ -351,7 +351,7 @@ Vi brukte Git og GitHub i tråd med faglærers krav. Dette fungerte bra med PR-e
   - KI-styring nevnes i PR-beskrivelsene;
   - tilbakemeldingene fra faglærer er merket «utarbeidet med KI-støtte»;
   - prosessen bak gatetegningene er lagt i repoet som kontaktark per runde, med det som ble forkastet og rettet (`gh-106-process/`, #112).
-- **Fakta om 7.4 (Thomas):** refleksjonene kommer fra Thomas (svarene i retrospektiven #185 og avklaringer 13.12). Claude Code ordnet og plasserte dem, rettet språket og koblet dem til PR- og issue-numre fra GitHub. Thomas leser og godkjenner teksten før innlevering. Det samme gjelder Thomas sitt avsnitt i 3.2.
+- **Fakta om 7.4 (Thomas):** refleksjonene kommer fra Thomas (svarene i retrospektiven #185 og avklaringer 13.12). Claude Code ordnet og plasserte dem, rettet språket og koblet dem til PR- og issue-numre fra GitHub. Thomas har lest og godkjent teksten 13.12.2026. Det samme gjelder Thomas sitt avsnitt i 3.2.
 - `TODO`: skriv med egne ord hvordan KI er brukt i rapporten: Claude Code samlet fakta, tall og kilder fra repoet og laget stikkord og spørsmål; refleksjonen og analysene er deres egne (emnet tillater KI-hjelp til det tekniske).
 - **Spørsmål:** Hva hadde skjedd om dere ikke var åpne om KI-bruken?
 
@@ -426,7 +426,7 @@ Vi brukte Git og GitHub i tråd med faglærers krav. Dette fungerte bra med PR-e
 
 **Thomas Rothe:**
 
-> **Om teksten:** refleksjonene under kommer fra Thomas, fra svarene hans i retrospektiven 12.12 (#185) og hans egne avklaringer 13.12. Avsnittet om hva han har lært, er hans egen formulering. Claude Code (Opus 5.5) har satt dem sammen, ordnet dem og rettet språket, og koblet dem til eksempler fra GitHub (PR- og issue-numrene). Thomas er ansvarlig for innholdet og leser og godkjenner teksten før innlevering.
+> **Om teksten:** refleksjonene under kommer fra Thomas, fra svarene hans i retrospektiven 12.12 (#185) og hans egne avklaringer 13.12. Avsnittet om hva han har lært, er hans egen formulering. Claude Code (Opus 5.5) har satt dem sammen, ordnet dem og rettet språket, og koblet dem til eksempler fra GitHub (PR- og issue-numrene). Thomas er ansvarlig for innholdet. Han har lest og godkjent teksten, sammen med sitt avsnitt i 3.2, 13.12.2026.
 
 Det meste fungerte bra i prosjektet. Samarbeidet og kommunikasjonen med Christian var gode, og det gjorde det lettere å dele arbeidet og ta beslutninger underveis.
 
@@ -440,7 +440,7 @@ Det viktigste jeg har lært, er hvor effektivt KI kan brukes i utviklingsarbeid 
 
 Det jeg ville gjort annerledes, er å sette av mer tid, også til at reviews og godkjenninger tar tid. Alt i alt har prosjektet gitt meg mange positive, praktiske erfaringer med å bruke KI-agenter i et utviklingsteam.
 
-`TODO` (Thomas): bekreft endelig ordlyd. Thomas har bekreftet at forrige versjon i hovedsak stemmer med hans erfaringer (13.12); teksten regnes ikke som godkjent før den endelige ordlyden er bekreftet.
+_Lest og godkjent av Thomas Rothe 13.12.2026._
 
 **Christian Storum:**
 
