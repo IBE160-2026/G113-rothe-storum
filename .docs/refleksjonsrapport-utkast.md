@@ -104,7 +104,7 @@
   12. 10.12, Christian (ordrett): «Første utkast er langt ifra bra nok». → én design-subagent per quiz-tegning.
 - 🟩 `TODO`: velg hvilke prompts som skal med, og skriv hvorfor de var viktige for *dere*.
 
-**Fase 2: Utvikling (16. november – nå)**
+**Fase 2: Utvikling (16. november – 13. desember)**
 
 - 🟦 **Arbeidsflyten per story:**
   1. `bmad-build` skriver en spec i `.docs/implementation-artifacts/spec-*.md`, med «elicitation» for å finne kanttilfeller.
@@ -119,30 +119,8 @@
   - S0 ble forlenget (sprint-plan);
   - et sprint change proposal ble laget 25. november;
   - arbeidsdelingen ble justert (#11).
-- 🟦 **Status 30. november:**
-  - åtte PR-er ble merget 29. november, blant dem 2.4 (#91), 3.3 (#101), e2e-testene (#95) og planen for playtesten (#109);
-  - `sprint-status.yaml` ble oppdatert på `main` etterpå. Statusen for 4.2 og 4.4 ble satt ut fra Thomas sine egne PR-tekster. I dag står begge som `done` i `sprint-status.yaml`: 4.2 ble levert i Thomas sin PR #95 (merget 29.11), og 4.4 ble satt til `done` 12.12 etter Thomas sin beslutning i reviewen av retrospektiven (#185);
-  - åpne PR-er til review: 2.3 med gatetegningene (#112), 2.5 (#124), 3.2 (#114) og #128. 4.5 (#102) og denne rapporten (#126) er draft;
-  - ingen playtest er kjørt ennå (4.4).
-- 🟦 **Tillegg 8. desember (stikkord, tall oppdateres ved innlevering):**
-  - **Playtesten (4.4):** gjort digitalt med et eget playtest-bygg (4.6, #135, #137). Thomas godkjente skriftlig at alt kunne gjøres digitalt. Fem spillere 2. desember: SM-2 bestått (5 av 5 fullførte uten hjelp), SM-2b ikke bestått (1 av 5 svarte ja) (#138).
-  - **Siste uke planlagt på nytt** 6. desember med `bmad-brainstorming` (#140) og `bmad-correct-course` (#147). Decisions R–U: 30 dager beholdes som et dokumentert avvik fra Decision J; autosave (6.1) først, deretter Work batch 1; to faktasjekk-agenter med review-tabell; rangtitler. Det er fire review-stopp, og «godkjent med endringer» er bindende.
-  - **Sikkerhetspunkt:** taggen `v0.9-pre-extension` (Thomas sin anbefaling).
-  - **Startet i siste uke:** 6.1 autosave (#150), 5.1 Work-reglene (Thomas, spec #143 og kode #146), 5.2 spørsmål for København og Paris, og Pages-workflowen (#153).
-- 🟦 **Tillegg 11. desember (stikkord, tall oppdateres ved innlevering):**
-  - **Release `v1.0-core`:** release-PR #169 med sjekkliste og prøveintegrasjon. 10.12 ble #159, #152, #153, #150 og #169 merget i fast rekkefølge, med grønn CI etter hver. Mobiltesten ble først simulert i Chrome, så gjort på en ekte iPhone (Vivaldi, WebKit): 8 av 8 steg OK. Android er ikke testet. Taggen ble satt på `6f904c9` etter go fra Thomas på #140. Thomas sin manuelle sjekk i Chrome på Mac er ført i #170.
-  - **Bufferen byttet 10.12:** lydeffektene og postkortet ut, Work batch 2 og kartet (#160) inn som valgfri buffer. Thomas svarte først nei, og endret til ja etter en samtale med Christian. D3 ble endret etter forslag fra Claude: sight-spørsmålene gjenbruker polaroidene, så det trengs 12 nye tegninger i stedet for 20 (PRD §9.2).
-  - **Work i `main`:** 5.1 (#146) og 5.3 (#168) merget 10.12, og 5.2 batch 1 (#161: København, Paris, Tokyo, London) 11.12. `sprint-status.yaml` er oppdatert.
-  - **Batch 2 merget 11.12:** #181 (Roma, Istanbul, New York, Sydney, 60 spørsmål og 12 tegninger) ble merget samme dag, og Epic 5 er satt til ferdig i `sprint-status.yaml`. Batch 2 har ingen egen spec; avviket er dokumentert i #171.
-  - **Åpent 11.12:** kartet (#160) er ikke merget. (Merget 12.12 i #184.)
-- 🟦 **Tillegg 12.–13. desember (stikkord fra PR-ene):**
-  - **Merget 12.12:** åtte PR-er, blant dem kartet (#184), to faktarettelser (#186), gjenopptatt skift (#183), Thomas sin manuelle sjekk på Mac (#170), Worldbound ved 7 stempler (#189) og VoiceOver-sjekken av Work-skjermene (#191, #166).
-  - **README-testen (4.5, AC1):** kjørt 12.12 av en person utenfor gruppen, på Windows 11 med Edge. Stoppeklokka viste 45:38, og uten spillingen tok testen ca. 18 min. Første forsøk ble stoppet fordi README ikke hadde noe `git clone`-steg, og testpersonen trengte hjelp etter Install. Christians vurdering: **AC1 ikke oppfylt**. README fikk deretter en Quick start med Pages-lenken først og Git/Windows i forutsetningene, og Claude sjekket Quick start fra en fersk kloning på macOS (ca. 1 min; ikke en test med en person utenfor gruppen) (#187).
-  - **Funn fra README-testen:** «Map» øverst i albumet åpnet fra Day complete gikk ikke rett tilbake (#194, rettet i #195), og dobbel Back på Android forlot spillet (#151, ført som kjent begrensning). Testpersonen forventet «goal reached» etter å ha ringt hjem med 5 stempler; det er riktig etter reglene.
-  - **Manuelle tester av Christian:** VoiceOver på iPhone over UJ-1 (12.12; Day complete ble lest to ganger, rettet i #192), tastatursjekken (#118, #193) og VoiceOver på Passport (13.12, alt som forventet). Story 4.3 ble satt til done (#192).
-  - **Plan:** siste merge ble flyttet fra lørdag kveld (Stop 4) til søndag 13.12 før frysen kl. 17, etter Christians beslutning («Thomas kan reviewe og merge imorgen», #187).
-  - **Release-forberedelser 13.12:** release-readiness som draft (#197), 63 merget grener slettet på GitHub og `.gitignore` ryddet for maler som ikke ble brukt.
-- 🟩 `TODO`: status ved innlevering, inkludert om S4 (utvidelsen) ble gjennomført.
+- 🟦 **Status 13. desember:** Epic 1–3, 5 og 6 er ferdige. I Epic 4 gjenstår repo-sjekken (4.5). Playtesten ble gjort digitalt 2. desember med fem spillere (#138). `v1.0-core` ble tagget 10. desember, og Work (batch 1 og 2) og kartet ble merget 10.–12. desember. Utvidelsen (S4) ble delvis gjennomført: autosave og Work kom med, mens Nomad mode (6.2) ble strøket. README-testen med en person utenfor gruppen (12. desember) viste at README manglet steg, og README ble skrevet om (#187). Siste merge før frysen var 13. desember.
+- 🟩 `TODO` (rødt hos faglærer): hvordan *dere* brukte KI i fase 2, med egne ord. Spørsmål kommer.
 
 ---
 
@@ -215,61 +193,16 @@
   - stempelkomponenten: 12 av 23 funn ble avvist etter at Christian spurte «sikker?»;
   - 29. november påsto et review-lag at e2e-jobben aldri hadde kjørt i CI. Den hadde kjørt, og 33 av 33 tester besto.
 - 🟦 **KI-en som gikk for fort:** Claude skrev at Thomas hadde tatt en beslutning som var gruppens, og la inn et playtest-mål med en grense Claude hadde funnet på. Christian rettet det.
-- 🟦 **Faktafeil i innhold:** i Story 2.2 ble 8 av 24 fakta endret etter faktasjekken med websøk. Fire av dem ble endret fordi faktasjekken krevde det: London, Tivoli, Topkapı og Senso-ji. Prompter og svar er lagret i `.docs/content-review/story-2-2-fact-check.md`.
-- 🟦 **KI som overser noe:** i CI-oppsettet overså Claude først en advarsel om utdatert kode (`DEP0169`). Den ble bare funnet fordi loggsøket ble kjørt på nytt.
-- 🟦 **Påstander om testing:** PR-beskrivelser oppga testtall som ikke lenger stemte med koden (reviewen av #95).
-- 🟦 **Gatetegningene (#106, #112):** KI tegnet de åtte gatetegningene som SVG-linjekunst med Python-skript, etter referansefoto fra Wikimedia Commons.
-
-  - Christian avviste første versjon etter NFR-8 29. november. Tegningene ble laget på nytt over fem runder med review-subagenter, og Christian ga rettelser by for by.
-  - Christian: «bildene som er revidert av agent, er bedre enn dine første utkast».
-  - Feil KI ikke så selv, men som ble funnet ved gjennomgang: Roma «ligner for mye på Paris», Sydney «kunne vært hvor som helst», og i det tyrkiske flagget gikk en fold gjennom halvmånen. Senere pekte stjernen feil vei. Det siste ble funnet av hovedøkten i en forstørret sjekk.
-  - Prosessen er dokumentert med kontaktark for hver runde, inkludert ideer som ble forkastet.
+- 🟦 **Faktafeil i innhold:** i Story 2.2 ble 8 av 24 fakta endret etter faktasjekken med websøk, blant dem London, Tivoli, Topkapı og Senso-ji.
+- 🟦 **Gatetegningene (#106, #112):** Christian avviste KIs første versjon. Tegningene ble laget på nytt over fem runder med review-subagenter og rettelser by for by. Feil KI ikke så selv: Roma «ligner for mye på Paris», Sydney «kunne vært hvor som helst», og en fold gikk gjennom halvmånen i det tyrkiske flagget.
 - 🟨 **Hvordan det ble håndtert:**
 
   - hvert funn ble sjekket mot koden før det ble rettet;
   - en triage-logg med begrunnelse per funn;
   - regelen i `CLAUDE.md` om aldri å påstå at noe er testet uten å ha kjørt testen;
   - mutasjonssjekker som viser at testene kan feile.
-- 🟦 **Siste uke:**
 
-  - **Claude sa imot to av Christians idéer:** at Work ikke skulle koste dager (bryter SM-3 og SM-C2), og at fakta bare skulle stikkprøves (svekker NFR-8). Christian endret begge. Claude påpekte også at 30 dager avviker fra Decision J, og det ble skrevet ned som avvik.
-  - **Christian valgte annerledes enn Claude:** to subagenter var uenige om hvordan quiz-juksing skulle hindres. Claude anbefalte å levere alle fem svarene samlet. Christian valgte ett svar om gangen, fordi det følger FR-15 uten å tolke kravet. Christian valgte også inkrementell modus i `bmad-correct-course`, og Tokyo i stedet for Roma.
-  - **Navn:** Claude rådet imot rangtittelen «Backpacker», fordi spillet ikke skal bruke navnet på et annet spill (PRD §1.1), og imot «Traveller», som er standardnavnet på spilleren.
-  - **Begrensninger i verktøyet:** tillatelsessystemet i Claude Code stoppet merge av #140 og postingen av reviewen av #146. Christian merget #140 selv, og poster reviewen av #146 selv.
-- 🟦 **Siste uke, 9.–11. desember:**
-
-  - **Review av 5.3:** 5 testhull ble lagt til, og 14 funn ble avvist, 9 av dem som feil. Christian satte grensen for «A good day's work.» til 3 av 5 riktige; Claude hadde foreslått 1 av 5.
-  - **Quiztegningene (#157):** Christian avviste Claudes egne utkast, og hver tegning fikk deretter sin egen subagent. Hovedøkten sendte tegninger tilbake i flere runder, og fremgangsmåten ble lagret i `QUIZ-PICTURES.md`.
-  - **Feil fra Claude som ble rettet:** fire alt-tekster røpet svaret og ble skrevet om før Christian så dem; den første e2e-testen for quizbildet antok feil at q02 ikke hadde bilde (testen ble rettet, ikke koden); Claude tolket et «ok» som godkjenning før Christian hadde sett bildene, og korrigerte det; Claude påsto at Paris og Tokyo gjensto, men de var ferdige.
-  - **Godkjenning uten egen testkjøring:** re-checken av #146 bygde på grønn CI og Thomas sin kjøring, og det står åpent i reviewen.
-  - **Faktasjekken i batch 2:** to uavhengige subagenter i 3–4 runder og en egen kildesjekk uten Wikipedia; Christian godkjente alle radene (#181). Sjekken fant også upresise fakta i eksisterende `sights.json` (#172).
-  - **Driftsfeil:** subagenter stoppet på nettverksfeil (ENOTFOUND) og ble gjenopptatt uten at arbeid gikk tapt.
-- 🟦 **Review-funn som ikke holdt (8. desember):** en review-linse påsto at #146 manglet radene for FR-15 og FR-16 i `fr-test-map.md`. Radene fantes; linsen hadde bare fått kodediffen.
-- 🟦 **Fra retrospektiven (#185, X3) – menneskelig review som rettet KI, ikke nevnt over:**
-
-  - **Quiz-juksing (5.1):** i specen viste quizen riktig svar før svaret var lagret. En spiller kunne gå ut og ta quizen på nytt med kjente svar, og få €120 hver gang. Christian fant det i sin review av specen (#143), og det ble rettet med ett svar om gangen (#146).
-  - **Call home kunne vinne spillet (25.11):** KI-økten (correct course) valgte først alternativ B (strengere straff). Thomas spurte i #70 om en reise som ringte hjem fortsatt kunne telle som «Goal reached», og alternativ E (Call home teller aldri som mål) erstattet B (Decision N).
-  - **To «viktige» race-funn i #73** ble nedgradert til «lav» etter at Christian testet dem i Chromium, WebKit, Firefox og på en ekte iPhone (kommentarer på #73, 27.11).
-  - **Spec 3.3:** Claudes anbefaling D8 («Traveller's journey») var i strid med EXPERIENCE.md; Christian bestemte at den skulle rettes (R1 i specen).
-  - **UJ-2-testen (3.1):** subagentens test gikk en annen vei enn PRD-historien til samme tilstand, og ble skrevet om til å følge PRD-en. *Sjekk:* retrospektiven sier at Christian rettet den; loggen sier bare «jeg rettet».
-  - **Absolutte lokale stier** i en spec ble funnet av review-laget Blind Hunter og fjernet før commit.
-- 🟦 **Fra retrospektiven (X1) – styring som sviktet:** tre ganger ble det merget uten gyldig godkjenning: #41, #47 og #53 (23.–24.11, uten review), #137 (merget mens Thomas hadde «changes requested», og playtesten kjørte på den commiten) og `b28db9e` (en PRD-endring committet 20 sekunder etter Thomas' godkjenning av #181, etter instruks fra Claude i en parallell økt).
-- 🟦 **Fra retrospektiven (X4) – reviews skrevet av KI:** mange reviews ble formulert av Claude og lagt ut fra deres kontoer, med en signatur om at den tekniske sjekken er Claudes og beslutningen er deres. Noen sier «delegated authority for this session» (#150, #152, #153, #161, #168, #169). I #135 nektet den KI-skrevne reviewen å godkjenne fordi PR-en hadde endret omfang, og Thomas la til fem egne beslutninger.
-- 🟦 **12. desember – balansetesten (#148):**
-
-  - Søket viste at 8 stempler («Worldbound») ikke kan nås: det mangler €45. Claude anbefalte først å beholde tittelen og dokumentere funnet (som planen sa), og laget så en spec for å øke betalingen fra €24 til €25. En uavhengig review fant 18 tester som ville feile.
-  - Christian spurte om severdigheter kreves for stempel, og foreslo så å flytte tittelgrensen i stedet. Fem elicitation-metoder viste at €25 bare ville gitt én rute uten feil svar, og at en regel om maks 7 stempler ville gitt samme utfall som å flytte tittelen, men med mer kode. Christian valgte å flytte tittelen til 7, og Thomas godkjente det (alternativ D; #189, merget 12.12).
-  - Claude skrev et klokkeslett i en logg uten å sjekke klokka (08:15 i stedet for 07:54), og en påstand om at kartet «ikke var startet» uten å sjekke. Begge ble rettet.
-  - Claudes første versjon av balansetesten feilet også i et case som ikke skulle feile; mutasjonssjekken med €25 avslørte det.
-- 🟦 **12.–13. desember – feil fra Claude som ble rettet:** de tre første ble rettet etter at Christian sa fra; de to siste fant Claude selv, den ene fordi Christians svar ikke stemte med skjemaet.
-
-  - Skjemaet fra README-testen fikk først detaljer Christian ikke hadde sagt: et klokkeslett, en mappe, hjelpen han ga ordrett og at testpersonen spurte. Alt ble fjernet.
-  - Claude regnet først ut 9,5 min ut fra 37 min; riktig tall var ca. 18 min, regnet ut fra stoppeklokka.
-  - Et Windows-brukernavn ble fjernet fra testrapporten fordi repoet er offentlig.
-  - VoiceOver-skjemaet for Passport (13.12) hadde feil forventning i ett punkt: Claude hadde lest Playwright-snapshotet feil (albumkortets navn erstatter innholdet). Christian hørte noe annet enn skjemaet sa, og feilen er forklart i rapporten (#192).
-  - I utkastet til release-readiness (13.12) skrev Claude to ting som ikke sto i loggen («observed by Christian» og «lint ok» for prøvemergen); de ble fjernet før commit.
-
-🟩 `TODO`: velg 2–3 av disse som de viktigste, og skriv hva *dere* lærte av dem.
+🟩 `TODO` (rødt hos faglærer): hva *dere* lærte av disse utfordringene, med egne ord. Spørsmål kommer.
 
 ---
 
