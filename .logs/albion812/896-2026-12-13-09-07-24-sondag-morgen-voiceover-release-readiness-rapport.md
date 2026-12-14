@@ -150,3 +150,29 @@ Arbeide videre med refleksjonsrapporten (#126, #198). Christian ville ha inn sin
   - Rapporten må ned fra 6 101 til maks 5 000 ord.
   - Etter det: 7.1–7.3, 🟥-setningene, 5.2 og dato. Fargekodingen fjernes før innlevering.
 - Mandag 14.12: repo-sjekk (4.5/AC2), full testkjøring og release-tag. Den ustabile e2e-testen fra 13.12 er ikke identifisert.
+
+## 2026-12-14 kl. 16:20 — Albion812
+
+### Oppgave
+Mandag: skrive ferdig refleksjonsrapporten (#198, PR #126) med Christians egne svar, kutte den under 5 000 ord, rense den og sende den til Thomas. Rette #185 etter Thomas' review og skrive Christians retro-refleksjoner.
+
+### Plan
+- Arbeidsmåten fra søndag: spørsmål → Christians svar → lett språkvask → forslag → «ja» → én commit per endring. Fila redigeres bare når den er lagret og lukket.
+- #185 i worktreen `retro-epics-1-5`, rapporten i `reflection-report`. Ingen checkout i hovedmappen.
+- To forklaringssider (private artifacts): «Retro Epic 1–6 forklart» og «Kutt i refleksjonsrapporten» (før/etter per kuttforslag).
+
+### Resultat
+- **#185 (retro), `c66c653`, pushet:** Christians fem refleksjoner (oversatt til engelsk, lett språkvask, merket som hans). Faktarettelser etter Thomas' review: Epic 6 done og 6.2 strøket, `b28db9e` «approved after the fact (A2)» med X1 beholdt, #166/#148/#171 (og #151/#118 i Epic 4) merket som lukket etter 11.12. Melding til Thomas lagt på utklippstavlen.
+- **Rapporten, commits på `reflection-report-draft` (alle pushet):**
+  - `860e9c8`, `b682ecb`, `a374f7a`: 4.1, 2.4 fase 2 (Christian og Thomas), «den endelige bestemmelsen» av spillreglene.
+  - `b25ed4c`: retro-refleksjonene flettet inn i 3.2 og 7.2.
+  - `038ceb5` 7.1, `624b7c3` 7.3, `a36aca0` 4.3/4.4, `bc33d8d` fase 1 (tre prompts med begrunnelse) og 5.2, `1940b87` 4.2, `e91f39c` Docker-avsnittet og 2.3, `df490da` kapittel 5 og 6, `e4853a8` vedlegg etter malen (kilder fjernet), `b511f7c` e-post og dato.
+  - Kutt: `5486c11` (rens og Claudes faktatekst, 6 796 → 5 731) og `16d5bb0` (26 kutt i gjentakelser og faktatekst, godkjent på sammenligningssiden, → 4 971).
+  - `9061113`: fargemarkører, fargekodeboks og «(UTKAST)» fjernet; `0ddf918`: 3.2 som sammenhengende avsnitt. Ordantall ca. 4 940.
+  - Rettet underveis: Docker var Christians forslag i pitchen (ikke fra malen); rådet om stakken kom i tilbakemeldingen på product brief (6.10). Kilden til commit- og testregelen kunne ikke fastslås, så rapporten sier ingenting om den.
+- **PR #126** er gjort klar for review (ikke lenger draft), med ny tittel og beskrivelse. Thomas er reviewer. Melding til Thomas lagt på utklippstavlen; Christian sendte den i Teams.
+
+### Åpne punkter
+- #185: Thomas godkjenner `c66c653`, Christian merger. Deretter retrospektivene til `done` i sprint-status på `main` (egen commit).
+- #126 / #198: Thomas leser og godkjenner. Deretter merge, og PDF lages (Markdown → HTML med skjermbildet bakt inn → Chrome headless). Christian ser gjennom PDF-en før innlevering 15.12.
+- Repo-sjekk (4.5/AC2), full testkjøring og release-tag gjenstår fortsatt.
