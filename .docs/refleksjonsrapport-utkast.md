@@ -73,7 +73,7 @@ Vi godtok forslaget fordi det fulgte rådet fra faglærer, som mente stakken pas
 
 - **Arbeidsflyten per story:** `bmad-build` skrev en spec, koden kom med tester, flere review-lag gikk gjennom den, og til slutt reviewet det andre medlemmet.
 - **Sprintene:** S1 regelkjernen, S2 spillbart UI og S3 tester, tilgjengelighet og playtest.
-- **Status 13.12:** Epic 1–3, 5 og 6 er ferdige, og i Epic 4 gjenstår repo-sjekken (4.5). Playtesten ble gjort digitalt med fem spillere (#138). Av utvidelsen kom autosave og Work med, mens Nomad mode ble strøket.
+- **Status 15.12:** Epic 1–3, 5 og 6 er ferdige. I Epic 4 er repo-sjekken (AC2 i 4.5) gjort, mens README-testen med en utenforstående (AC1) ikke ble oppfylt. Playtesten ble gjort digitalt med fem spillere (#138). Av utvidelsen kom autosave og Work med, mens Nomad mode ble strøket.
 
 **Hvordan jeg brukte KI i fase 2 (Christian):** En vanlig økt startet med at jeg ba Claude sjekke hva som var endret, hva som var gjort og hva som var neste steg. Det skjedde ofte gjennom `/bmad-build`, eller ved at Claude hentet opp neste story. Etter hvert som jeg fikk mer oversikt, kunne jeg sette i gang parallelle økter. Først var jeg begrenset av femtimersvinduet i Anthropic-abonnementet. Deretter nærmet jeg meg ukesgrensen, og da måtte jeg rett og slett krype til korset og oppgradere til Claude Ultra. Da begynte jeg å styre KI i flere retninger samtidig, og fremgangen gikk fortere, delvis fordi fristen nærmet seg.
 
