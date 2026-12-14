@@ -19,7 +19,7 @@ An examiner can run the game and the tests from the README alone, and the reposi
 | AC | Status |
 |---|---|
 | 1 A clean machine or folder: someone outside the team follows only the README; the game runs and the tests pass in under 10 minutes; gaps fixed | ❌ **Run 2026-12-12, not met** (see the observation below): Windows 11, commit `5cdd7f2`; README had no clone step and no order of steps, so help was needed twice, and setup and tests took about 18 minutes without the play. Gaps fixed in README (Quick start). Earlier equivalent check by Claude Code on 2026-11-30: a fresh clone of #102 `2812fdc` on a Mac, 152 s with a warm npm cache |
-| 2 The repository: no secrets, build output or `node_modules`; the README describes the app, the folder structure and links to planning and process; external references labelled; photo credits | ✅ (2026-11-30) for #102 `2812fdc`: no tracked `dist/`, `node_modules/` or `.env`, no keys or tokens found by a pattern search; `.gitignore` covers them. README: the game (PRD §1), what it is built with, status, prerequisites, scripts, structure, tests, adding a destination, credits for sight and street drawings, the playtest build, the AI and review workflow, documentation links; `architecture/technology.md` labelled as an external reference. To be repeated on the final commit |
+| 2 The repository: no secrets, build output or `node_modules`; the README describes the app, the folder structure and links to planning and process; external references labelled; photo credits | ✅ (2026-11-30) for #102 `2812fdc`: no tracked `dist/`, `node_modules/` or `.env`, no keys or tokens found by a pattern search; `.gitignore` covers them. README: the game (PRD §1), what it is built with, status, prerequisites, scripts, structure, tests, adding a destination, credits for sight and street drawings, the playtest build, the AI and review workflow, documentation links; `architecture/technology.md` labelled as an external reference. **Repeated 2026-12-14 on `main` `e98f470`, ✅:** the same pattern search found no secrets; no tracked `dist/`, `node_modules/` or `.env`; README has Project structure and Documentation sections linking the PRD, architecture, epics, sprint plan, UX, test reports and logs; `technology.md` still labelled as external; all 32 sight and quiz images credited in README and the 6 street drawings in `public/assets/streets/README.md`, which README links. The largest tracked file is the 2.9 MB pitch deck (kept). In a clean worktree: `npm ci`, lint, `npm test` 930/930, build, `npm run test:e2e` 66/66. `npm audit` found two dev-only findings via ESLint (`cross-spawn` critical, `minimatch` low), fixed in a separate PR |
 
 ## Changes in this story (README)
 
@@ -32,7 +32,7 @@ An examiner can run the game and the tests from the README alone, and the reposi
 
 ## Still to do (before the deadline)
 
-- The run by someone outside the team (AC1) was done on 12 December and did not meet AC1 (see the observation below); the gaps are fixed in README. The repository check again on the final commit (AC2).
+- The run by someone outside the team (AC1) was done on 12 December and did not meet AC1 (see the observation below); the gaps are fixed in README. The repository check on the final commit (AC2) was done on 2026-12-14 (see the table).
 - "How to play" is covered by the game description; a screenshot is not required by the acceptance criteria and is not added.
 
 ## README run by someone outside the team (AC1): observation
