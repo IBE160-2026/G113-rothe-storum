@@ -215,7 +215,7 @@
 
 🟧 Jeg forstår mer av hvordan en app er bygget opp og hvordan GitHub fungerer. Det jeg har lært mest av, er kanskje BMAD-rammeverket. Det er laget av utviklere, og man følger det steg for steg. Gjennom det lærte jeg hvordan man kan få forskjellige KI-agenter til å gjøre forskjellige jobber. Mens jeg sitter her og reflekterer, ser jeg at dette egentlig var det som sto i emnebeskrivelsen: at vi skulle lære å bruke KI i forskjellige roller i et utviklingsprosjekt.
 
-🟧 Jeg skjønner ikke helt valget av stack, eller hvordan Docker fungerer. Docker var en del av malen vi startet fra, og ble omtalt som sandkassen vår, et sted der vi tester om ting fungerer. Jeg skjønner fortsatt ikke hvordan det henger sammen.
+🟧 Jeg skjønner ikke helt valget av stack, eller hvordan Docker fungerer. Docker var med i den opprinnelige stacken etter forslag fra meg, fordi vi hadde fått beskjed om at vi trengte Docker i faget, og ble omtalt som sandkassen vår, et sted der vi tester om ting fungerer. Jeg skjønner fortsatt ikke hvordan det henger sammen.
 
 **Kvalitet på koden:**
 
@@ -227,36 +227,21 @@
 
 ### 4.2 Begrensninger og ulemper
 
-🟨 **Kvalitet og pålitelighet:** se 3.3. Omtrent halvparten av review-funnene ble avvist i flere runder. Også i siste uke var minst ett funn feil, fordi linsen bare så en del av endringen (8. desember). I reviewen av 5.3 ble 14 funn avvist og 5 testhull tatt.
+**Kvalitet og pålitelighet:**
 
-- 🟨🟥 **Flere eksempler (retrospektiven, X3):** quiz-juksing i 5.1-specen, Call home som kunne vinne spillet, en spec-anbefaling i strid med EXPERIENCE (3.3, D8) og to race-funn som var overdrevne (#73). Alle ble funnet av et menneske, ikke av KI-reviewen (se 3.3).
-- 🟨🟥 **KI som foreslår for raskt (12.12, #148):** Claude laget en spec for å øke betalingen før alternativene var undersøkt; det var Christians spørsmål og forslag som førte til en enklere løsning (se 3.3).
-- 🟩 **Spørsmål:** Hva betyr det for hvor mye dere kan stole på KI som reviewer?
+🟦 Omtrent halvparten av review-funnene fra KI ble avvist i flere runder. Flere av de viktigste feilene ble funnet av et menneske, ikke av KI-reviewen. Eksempler er juks i quizen i 5.1-specen, at Call home kunne vinne spillet, og to overdrevne race-funn (#73) (se 3.3).
 
-**Styring og ansvar:**
-
-- 🟨 **Eksempler:**
-  - tre tilfeller av merge uten gyldig godkjenning, ett av dem etter instruks fra KI i en parallell økt (retrospektiven, X1);
-  - reviews skrevet av KI og lagt ut fra deres kontoer, med signatur (X4);
-  - tillatelsessystemet i Claude Code stoppet enkelte handlinger, som en push til `main` uten eksplisitt ja.
-- 🟩 **Spørsmål:**
-  - Hvem eier en review som KI har skrevet og dere har lagt ut?
-  - Ble godkjenning en vane snarere enn en kontroll? Hva ville stoppet det (for eksempel branch protection med «dismiss stale approvals»)?
+🟧 Man må alltid ha et menneske til å se over.
 
 **Avhengighet og forståelse:**
 
-- 🟩 **Spørsmål:**
-  - Kunne dere forklart regelkjernen eller `useBackToClose` uten KI?
-  - Var det steder dere godkjente uten å forstå?
+🟧 Jeg ble definitivt avhengig av KI. Jeg ble bedre til å kjøre kommandoer etter hvert, men KI gjorde absolutt en stor del av jobben. Når jeg ikke skjønte noe, spurte jeg KI, og den er god til å forklare og veilede. Da jeg skulle teste brukervennligheten, måtte jeg plutselig inn i Docker. Docker hadde logget seg ut, men var koblet riktig, så det løste seg.
 
 **Kreativitet og problemløsning:**
 
-- 🟨 **Eksempler:**
-  - Christian sto for alle ideene i idémyldringen om lagring. KI kom med ett forslag (en reisekode), og det ble avvist;
-  - forslaget «CPH» på stempelet ble avvist til fordel for hele bynavnet;
-  - gatetegningene: regelen i EXPERIENCE var, fritt gjengitt, vanlige gater og ikke landemerker. Christian endret retningen til byenes kjente gater, med begrunnelsen at «brukerne måtte få en følelse av at de var i den byen de faktisk var der. Med den originale teksten, ble det bare åtte gangsk like gater». Den låste teksten ble stående, og avviket er dokumentert (spec-gh-106, NFR-8 i `public/assets/streets/README.md`);
-  - instruksen til tegne-agentene var Christians: «Tenk at dere er designere, arkitekter og turister på tur.» (chat-historikk 30.11, ikke i loggene)
-- 🟩 **Spørsmål:** Styrte KI hvilke løsninger dere vurderte?
+🟧 KI gjorde meg mer kreativ, fordi den åpnet nye muligheter. Den laget utkast og kom med gode forslag når jeg ba om det.
+
+🟦 Samtidig var det ofte vi som styrte retningen. Reisekoden fra KI ble avvist, og hele bynavnet erstattet «CPH». Gatetegningene fikk byenes kjente gater, fordi «brukerne måtte få en følelse av at de var i den byen de faktisk var i» (Christian, spec-gh-106).
 
 ### 4.3 Sammenligning: Med og uten KI
 
