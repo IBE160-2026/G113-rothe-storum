@@ -369,7 +369,11 @@
 
 ### 7.3 Anbefalinger
 
-🟩 `TODO`: råd, fallgruver og beste praksis til andre studenter.
+🟧 **Christian:**
+
+- **Råd om effektiv bruk:** Få installasjonen på plass tidlig, og hold tritt med forelesningene. Ha Claude og VS Code åpne i forelesningen, så du kan gjøre det samme mens faglærer viser, og gjør lab-øvelsene i læreverket. Skaff deg en ekstra skjerm tidlig.
+- **Fallgruver:** Ikke la KI hamre gjennom opplegget ukritisk, og ta pauser underveis. Ikke bruk en mindre kraftig språkmodell til å prompte Claude.
+- **Beste praksis:** Lag SVG-tegninger av prosessen, fremgangen, forklaringer og forbedringer. Be Claude lage utkast den kan presentere, og jobb videre med idéene i flere runder. Bruk BMAD-verktøyene walkthrough og brainstorming, og agenter som angriper problemet fra flere vinkler.
 
 ### 7.4 Personlig refleksjon (individuelt)
 
