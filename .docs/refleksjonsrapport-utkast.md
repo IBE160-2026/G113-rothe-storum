@@ -120,7 +120,12 @@
   - et sprint change proposal ble laget 25. november;
   - arbeidsdelingen ble justert (#11).
 - 🟦 **Status 13. desember:** Epic 1–3, 5 og 6 er ferdige. I Epic 4 gjenstår repo-sjekken (4.5). Playtesten ble gjort digitalt 2. desember med fem spillere (#138). `v1.0-core` ble tagget 10. desember, og Work (batch 1 og 2) og kartet ble merget 10.–12. desember. Utvidelsen (S4) ble delvis gjennomført: autosave og Work kom med, mens Nomad mode (6.2) ble strøket. README-testen med en person utenfor gruppen (12. desember) viste at README manglet steg, og README ble skrevet om (#187). Siste merge før frysen var 13. desember.
-- 🟩 `TODO` (rødt hos faglærer): hvordan *dere* brukte KI i fase 2, med egne ord. Spørsmål kommer.
+
+🟧 **Hvordan jeg brukte KI i fase 2 (Christian):** En vanlig økt startet med at jeg ba Claude sjekke hva som var endret, hva som var gjort og hva som var neste steg. Det skjedde ofte gjennom `/bmad-build`, eller ved at Claude hentet opp neste story. Etter hvert som jeg fikk mer oversikt, kunne jeg sette i gang parallelle økter. Først var jeg begrenset av femtimersvinduet i Anthropic-abonnementet. Deretter nærmet jeg meg ukesgrensen, og da måtte jeg rett og slett krype til korset og oppgradere til Claude Ultra. Da begynte jeg å styre KI i flere retninger samtidig, og fremgangen gikk fortere, delvis fordi fristen nærmet seg.
+
+🟧 Bruken ble mer effektiv underveis. Jeg ble bedre til å stille tydelige krav og til å styre KI-en. For eksempel skrev jeg «Første utkast er langt ifra bra nok» da quiz-tegningene kom tilbake (10.12), og ba om én design-subagent per tegning. Vi brukte KI til å utforske, designe, brainstorme, sjekke og utvikle. Refleksjonene og bestemmelsen av spillreglene lot vi ikke KI gjøre.
+
+🟪 `TODO` **Thomas (2–3 setninger):** hvordan brukte du KI i fase 2, for eksempel til spillreglene og reviewene?
 
 ---
 
