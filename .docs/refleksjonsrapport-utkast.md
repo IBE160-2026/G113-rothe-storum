@@ -265,7 +265,8 @@
   - README har en egen seksjon om kreditering av innhold og bilder;
   - spillet skal være uavhengig av Backpacker 2, med inspirasjon, men uten kopiering;
   - gatetegningene er tegnet etter fotografier fra Wikimedia Commons. Er fotoet CC BY eller CC BY-SA, er tegningen CC BY-SA 4.0. Er fotoet i det fri eller CC0, er tegningen CC0. Seks tegninger er CC BY-SA og to er CC0, og fotografen og lisensen står i `content/destinations.json` (#112). Underveis ble lisensen for København rettet fra CC0 til CC BY-SA.
-- 🟩 **Spørsmål:** Hvem eier koden KI har skrevet?
+
+🟧 KI har skrevet koden på bestilling fra oss. Koden er vår, og den tilhører hele gruppen. Thomas og jeg står ansvarlige hvis noe er feil, for da har vi ikke testet eller sett over skikkelig.
 
 ### 5.2 Transparens
 
@@ -283,12 +284,11 @@
 
 ### 5.3 Påvirkning på læring og kompetanse
 
-- 🟩 **Spørsmål:** Hvilke ferdigheter øvde dere *ikke* på fordi KI gjorde det? Hvordan balanserte dere tempo mot læring?
+🟧 Jeg har ikke trent på å skrive kode i det hele tatt.
 
 ### 5.4 Arbeidsmarkedet
 
-- 🟩 Ingen kilde i repoet. Dette er deres egne refleksjoner.
-- 🟩 **Spørsmål:** Hvilke roller blir viktigere? Pek gjerne på det dere selv gjorde mest av: spesifisere, reviewe, teste og bestemme.
+🟧 Det som blir viktig, er å ha nok teknisk innsikt til å bruke mulighetene KI gir, innenfor trygge rammer. Det kan gi oss superkrefter når oppgavene er tidkrevende. Jeg tror de fleste repetitive oppgaver kan automatiseres.
 
 ### 5.5 Datasikkerhet og personvern
 
@@ -298,7 +298,8 @@
   - i faktasjekk-dokumentet ble den lokale stien redigert bort;
   - `CLAUDE.md` og minnet sier at KI ikke skal sende personopplysninger til eksterne tjenester;
   - planen for playtesten bruker P1–P5 i stedet for navn (reviewen av #109).
-- 🟩 **Spørsmål:** Hvilke data delte dere med Claude, for eksempel hele repoet, e-post og filstier? Hva er risikoen?
+
+🟧 Vi prøvde å sette opp begrensninger i starten. I begynnelsen var jeg skeptisk til å slippe KI til på maskinen, men bekymringen ble mindre etter hvert. Jeg er usikker på når jeg ga tilgang til alle filstiene på maskinen. KI har også fått personlig informasjon som navn og e-post. Det er litt skremmende når den sier «slik jeg kjenner deg, tror jeg du ville svart …».
 
 ---
 
@@ -310,7 +311,8 @@
   - streng arkitektur som håndheves (ESLint, `strict`, ingen TODO eller `any` i `src/`);
   - mappetreet i ARCHITECTURE-SPINE hang etter koden (#125);
   - e2e-hjelpefunksjonene ble duplisert på tvers av filer (reviewen av #95).
-- 🟩 **Spørsmål:** Blir KI-kode vanskeligere å vedlikeholde? Var den lett å feilsøke?
+
+🟧 Jeg tror det er lett å vedlikeholde, fordi alt ligger tilgjengelig i repoet.
 
 ### 6.2 Standarder og beste praksis
 
@@ -319,11 +321,12 @@
   - prisregning med flyttall (#26);
   - tester som passerer før skjermen er tegnet (reviewen av #95);
   - `.check({ force: true })`, som hopper over Playwrights sjekk av om et element kan klikkes.
-- 🟩 **Spørsmål:** Hva lærte dere om å validere forslag fra KI?
+
+🟧 Forslag fra KI må alltid sjekkes av et menneske. Det fungerte best når KI først viste hva den ville gjøre, og vi godkjente før noe ble endret.
 
 ### 6.3 Fremtidig utvikling
 
-- 🟩 **Spørsmål:** Hvilke anbefalinger har dere for KI i utvikling? Hvilke ferdigheter blir viktigere?
+🟧 KI bør brukes i en tydelig rolle og under oppsyn, ikke slippes løs ukritisk. Ferdigheten som blir viktigere, er å ha nok teknisk innsikt til å bruke mulighetene trygt.
 
 ---
 
