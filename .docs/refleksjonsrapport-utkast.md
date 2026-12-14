@@ -392,22 +392,15 @@
 
 ## 8. Vedlegg (valgfritt)
 
-- 🟦 **Repo:** https://github.com/IBE160-2026/G113-rothe-storum
-- 🟦 **Planlegging:** `.docs/planning-artifacts/` (brief, PRD, UX, arkitektur, epics)
-- 🟦 **Implementasjon:** `.docs/implementation-artifacts/` (specer, sprint-plan, sprint-status)
-- 🟦 **Sesjonslogger:** `.logs/albion812/` og `.logs/thomas-rothe/`
-- 🟩 `TODO`: skjermbilder av appen, og testrapporten fra playtesten (4.4).
+- 🟦 **Skjermbilder av applikasjonen:** kartet i Bergen, ankomstkortet i København og «Day complete» med det første stempelet og albumbildet.
 
----
+  ![Tre mobilskjermer fra Worldbound: kartet i Bergen, ankomstkortet i København og Day complete med stempelet og det første albumbildet](readme/worldbound-screens.png)
 
-## Kilder
-
-🟩 `TODO`: fyll inn eksterne kilder som brukes i teksten, eller fjern seksjonen hvis dere ikke bruker noen. Format: APA 7. Henvisning i teksten: (Etternavn, år) eller (Organisasjon, år). Sorter alfabetisk. Ta bare med kilder som faktisk er brukt.
-
-- 🟦 Etternavn, F. (år). *Tittel på artikkel eller rapport*. Utgiver eller nettsted. https://…
-- 🟦 Organisasjon. (år, dag. måned). *Tittel på nettside*. https://…
-
-🟦 Repoet er primærkilden vår. PR- og issue-numre i teksten (for eksempel #148) viser til https://github.com/IBE160-2026/G113-rothe-storum.
+- 🟦 **GitHub-repository:** https://github.com/IBE160-2026/G113-rothe-storum. PR- og issue-numre i teksten (for eksempel #148) viser hit.
+- 🟦 **Annen relevant dokumentasjon:**
+  - testrapporten fra playtesten: `.docs/test-report/playtest-report.md`;
+  - planlegging: `.docs/planning-artifacts/`, og implementasjon: `.docs/implementation-artifacts/`;
+  - sesjonslogger: `.logs/albion812/` og `.logs/thomas-rothe/`.
 
 ---
 
