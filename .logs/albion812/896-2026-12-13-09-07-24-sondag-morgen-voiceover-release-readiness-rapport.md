@@ -197,3 +197,29 @@ Mens Thomas leser #185 og #126: ta repo-sjekken (Story 4.5, AC2) på sluttcommit
 - Thomas: #185, #126, #201, #202. Etter merge av #185: retrospektivene til `done` i sprint-status på `main`. Etter merge av #126: PDF, som Christian ser gjennom før innlevering 15.12.
 - Release-tag etter merge av #185 og #126.
 - Worktreene `repo-check-1412`, `audit-fix` og `repo-check-record` fjernes etter merge.
+
+## 2026-12-14 kl. 21:26 — Albion812
+
+### Oppgave
+Kveld: Thomas godkjente #185, #126, #201 og #202. Merge alle fire, oppdatere sprint-status, lage PDF av refleksjonsrapporten, sluttest på main, release-tagg og opprydding.
+
+### Plan
+- Rette statuslinjen i rapporten (2.4) etter godkjenningen, og si fra til Thomas.
+- Merge med vanlige merge-commits; #126 først når CI etter siste push var grønn.
+- PDF: Markdown → HTML (marked, i scratchpad) med skjermbildet som base64 → Chrome headless.
+- Christian godkjente hvert steg («ja»).
+
+### Resultat
+- **Rapporten:** statuslinjen i 2.4 endret til «Status 15.12: … repo-sjekken (AC2 i 4.5) gjort, mens README-testen med en utenforstående (AC1) ikke ble oppfylt» (`e986538`). Melding til Thomas på utklippstavlen. 4 948 ord. 5.3 og 6.1 er korte; Christian valgte å la rapporten stå.
+- **#201** ble lukket uten merge kl. 16:31 fra Albion812-kontoen (ukjent årsak) og åpnet igjen.
+- **Merget:** #201 `2435352`, #202 `883766d`, #185 `eec19fc`, #126 `ba4b4e1`. Grenene er ikke slettet.
+- **Sprint-status:** retrospektivene for Epic 1–6 satt til `done` (`1dd8a53`). Issue #198 lukket med kommentar.
+- **PDF:** 13 sider, laget fra `ba4b4e1`, med skjermbildet i vedlegget. Fete deloverskrifter holdes sammen med teksten under. Lagt på skrivebordet som `Refleksjonsrapport-G113.pdf` (ikke i repoet).
+- **Sluttest på `1dd8a53`** i ren worktree: `npm ci`, `npm audit` 0 sårbarheter, lint OK, vitest 930/930, build OK, Playwright 66/66.
+- **CI på main:** e2e hang i 18 min på Playwright-installasjonen; avbrutt og kjørt på nytt, grønn (check og e2e).
+- **Tagg `v1.0`** (annotert) på `1dd8a53`, pushet.
+- **Worktrees fjernet:** `repo-check-1412`, `audit-fix`, `repo-check-record`, `retro-epics-1-5`, `reflection-report` (alle rene og pushet).
+
+### Åpne punkter
+- Christian leverer PDF-en 15.12.
+- 4.5 står som `in-progress` fordi AC1 ikke ble oppfylt; #165, #180 og #151 er kjente begrensninger.
