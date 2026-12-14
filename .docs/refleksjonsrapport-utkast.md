@@ -265,15 +265,11 @@
 
 ### 4.3 Sammenligning: Med og uten KI
 
-- 🟩 **Spørsmål:**
-  - Hvor mye av omfanget hadde dere klart uten KI?
-  - Hvilke deler ville vært lettere uten, for eksempel fordi det var mindre å sjekke?
-  - Hadde sluttresultatet vært bedre eller dårligere?
+🟧 Uten KI hadde vi klart veldig lite av omfanget. Spørsmålene til quizen, faktaene og severdighetene kunne vi laget selv, men det hadde tatt lang tid. Det som hadde vært lettere uten KI, er å lese og sjekke. Uten KI hadde det vært mindre tekst å gå gjennom (se 4.1). Sluttresultatet hadde blitt mye, mye dårligere uten KI.
 
 ### 4.4 Samlet vurdering
 
-- 🟩 **Spørsmål:** Var KI netto positivt? Hva er den viktigste lærdommen?
-- 🟨🟥 **Stikkord:** «KI foreslår, mennesker bestemmer» fungerte bare fordi beslutningene ble sjekket og skrevet ned.
+🟧 KI var netto positivt for prosjektet, fordi det var motoren som dro hele prosjektet fremover. Vi bare styrte det. Den viktigste lærdommen er å bruke KI i en tydelig rolle, som utvikleragent i utviklingen.
 
 ---
 
