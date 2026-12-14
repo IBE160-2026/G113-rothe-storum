@@ -46,7 +46,7 @@
 
 **KI i prosessen:**
 
-🟦 Claude Code (Opus 5.5) gjorde det meste av det praktiske arbeidet i BMAD-arbeidsflyten: planleggingsdokumenter, specer, kode, tester og tekniske reviews. Vi bestemte krav, systemvalg og prioriteringer, og godkjente og merget hver PR. Reglene sto i `CLAUDE.md`: KI skulle ikke dikte opp historikk eller påstå at noe var testet uten å ha kjørt testen, og skulle ha et eksplisitt «ja» før den skrev filer, committet eller pushet. Hver økt ble logget i `.logs/` (ca. 135 logger), og åpne punkter ble ført som GitHub-issues. Per 13.12 har `main` 754 commits (615 fra Christian og 132 fra Thomas) og 95 mergede PR-er.
+🟦 Claude Code (Opus 5.5) gjorde det meste av det praktiske arbeidet i BMAD-arbeidsflyten: planleggingsdokumenter, specer, kode, tester og tekniske reviews. Vi bestemte krav, systemvalg og prioriteringer, og godkjente og merget hver PR. Reglene sto i `CLAUDE.md`: KI skulle ikke dikte opp historikk eller påstå at noe var testet uten å ha kjørt testen, og skulle ha et eksplisitt «ja» før den skrev filer, committet eller pushet. Hver økt ble logget i `.logs/` (ca. 135 logger), og åpne punkter ble ført som GitHub-issues. Ved frysen 13.12 har `main` 763 commits uten merge-commits (624 fra Christian og 132 fra Thomas) og 96 mergede PR-er.
 
 🟧 **Hvordan det var å styre KI (Christian):** Regelen om eksplisitt ja ga god kontroll. KI er god på å oppsummere og vise de viktigste punktene. En gamechanger var tipset fra faglærer om å få KI til å lage visualiseringsmodeller i SVG-format av arbeidsprosessene vi holdt på med.
 
@@ -203,24 +203,25 @@
 
 **Effektivitet og produktivitet:**
 
-- 🟨 **Eksempler fra repoet:**
-  - 🟨🟥⚠️ 855 commits på `main`, 82 merget PR-er, 886 enhetstester, 68 e2e-tester og 32 playtest-tester grønne i CI (per 11. desember), for to personer på omtrent fire uker med utvikling;
-  - specer, tester og review per story;
-  - faktasjekk av innholdet med websøk.
-- 🟩 **Spørsmål:** Hvilke oppgaver gikk raskest? Hvor sparte dere ikke tid, for eksempel fordi dere måtte sjekke review-funn eller løse merge-konflikter?
+🟦 Ved frysen 13.12 hadde prosjektet rundt 930 enhetstester og 66 e2e-tester, i tillegg til commit- og PR-tallene i 2.2.
+
+🟧 KI er ekstremt effektivt. En bekjent omtaler det som superkrefter. Koden gikk mye fortere. Det begynte rolig, men etter hvert som jeg forsto hvordan jeg skulle bruke det, gikk det unna i et forrykende tempo. Faktasjekken gikk veldig fort, og resultatet ble lagt fram ryddig for kontroll. Tegningene gikk ekstremt fort. De første utkastene kom alt for fort og var ikke gode nok, og deretter brukte KI lengre tid (se 3.3). Likevel er det en brøkdel av tiden vi ellers ville brukt. For ikke å snakke om at vi verken har evnene eller kunnskapen til å lage tegningene som KI-agentene laget.
+
+🟧 Det som tok tid, var å sjekke det KI hadde gjort og lese lange beskrivelser. Etter hvert ble jeg bedre til å be KI oppsummere det viktigste fra mye tekst og lage modeller som visualiserte det.
 
 **Læring og forståelse:**
 
-- 🟨 **Eksempler:** heltallsaritmetikk for penger (AD-5), tilgjengelighet (`rem`, kontrast, fokus, `inert`) og historikken i nettleseren (`popstate`).
-- 🟩 **Spørsmål:** Hva forstår dere nå som dere ikke forsto før? Hva har dere bare fått forklart, uten å forstå det selv?
+🟧 Jeg forstår mer av hvordan en app er bygget opp og hvordan GitHub fungerer. Det jeg har lært mest av, er kanskje BMAD-rammeverket. Det er laget av utviklere, og man følger det steg for steg. Gjennom det lærte jeg hvordan man kan få forskjellige KI-agenter til å gjøre forskjellige jobber. Mens jeg sitter her og reflekterer, ser jeg at dette egentlig var det som sto i emnebeskrivelsen: at vi skulle lære å bruke KI i forskjellige roller i et utviklingsprosjekt.
+
+🟧 Jeg skjønner ikke helt valget av stack, eller hvordan Docker fungerer. Docker var en del av malen vi startet fra, og ble omtalt som sandkassen vår, et sted der vi tester om ting fungerer. Jeg skjønner fortsatt ikke hvordan det henger sammen.
 
 **Kvalitet på koden:**
 
-- 🟨 **Eksempler:**
-  - arkitekturreglene AD-1 til AD-10 blir håndhevet, blant annet med en ESLint-regel som holder `rules/` fri for UI;
-  - review-lagene fant ekte feil, som fargeflaten over tallet i stempelkomponenten og det doble steget tilbake i historikken;
-  - re-reviewen av #146 fant en lås i reisen og et hull mellom Work og autosave før merge (se 3.1, utfordring 2).
-- 🟩 **Spørsmål:** Ville koden vært like konsekvent uten KI?
+🟧 Jeg tror ikke koden hadde vært like ryddig uten KI. Jeg prøvde å skrive JavaScript på lærerskolen i 2010. Satte man ett tegn feil, krasjet hele siden. I dag skriver KI, tester og fikser, og resultatet ser meget ryddig ut.
+
+🟦 Review-lagene fant ekte feil før merge, blant annet det doble steget tilbake i nettleserhistorikken og låsen i reisen i #146 (se 3.1, utfordring 2).
+
+🟧 Flere ganger var det godt at noen fanget opp feil. Når noe har sett rart ut eller ikke fungert, har vi kunnet dykke ned i det. Vi har fått KI til å undersøke og komme med forslag til ulike løsninger, og så sett etterpå om det virker.
 
 ### 4.2 Begrensninger og ulemper
 
