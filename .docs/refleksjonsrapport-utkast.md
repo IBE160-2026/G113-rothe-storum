@@ -168,9 +168,11 @@
 
 🟧 Fordelingen av arbeidet ble avklart mellom oss. Thomas har jobbet mye med spillreglene, som jeg synes var vanskelig. Mot slutten avklarte vi at den som hadde overskudd, tok mer. Hver gang jeg har stått fast eller trengt hjelp, har Thomas vært tilgjengelig.
 
-🟧 Det er nok eksempler på at det gikk litt fort i svingene, for eksempel at PR-er ble merget uten gyldig godkjenning (#137). Vi skjønte vel ikke helt hvordan prosessen foregikk før vi kom et stykke ut i prosjektet. I ettertid ble vi bedre på å sjekke om ting var klart, og at det ikke oppsto konflikter når vi merget.
+🟧 Det er nok eksempler på at det gikk litt fort i svingene, for eksempel at PR-er ble merget uten gyldig godkjenning (#137, og en endring i PRD-en som kom etter godkjenningen i #181). Det var dumt, vi mistet litt oversikten. Heldigvis gikk det an å rette opp i etterkant, og det gjorde meg mer bevisst på hvordan jeg kjørte parallelle økter. Vi skjønte vel ikke helt hvordan prosessen foregikk før vi kom et stykke ut i prosjektet. I ettertid ble vi bedre på å sjekke om ting var klart, og at det ikke oppsto konflikter når vi merget.
 
 🟧 Samarbeidet begynte rolig, kjørte seg litt fast i midten, og på slutten tok det av i en veldig positiv retning, der ting bare ble laget, testet, ordnet og fikset. Vi ble bedre til å sende hverandre oppdateringer om hva vi holdt på med, og hva som måtte gjøres. Kommunikasjon, som det så fint heter.
+
+🟧 På en måte ble vi to prosjektledere som styrte mange KI-arbeidere. Det gikk bra, men det blir flere å forholde seg til. Reviewene Claude skrev fra Thomas' konto hadde en veldig direkte tone, og det var uvant før jeg skjønte at det var en KI-agent som hadde skrevet dem. Da fungerte det bra, og jeg brukte det selv.
 
 🟧 De store beslutningene tok vi over telefon. Et eksempel er starten, da vi skulle bli enige om å dele prosjektet i en core- og en extended-del. Et annet er senere, da vi skulle meisle ut veien videre: hva vi skulle ha med, og hvordan vi skulle fullføre prosjektet. Det fungerte fint.
 
@@ -360,9 +362,9 @@
 
 ### 7.2 Hva ville dere gjort annerledes?
 
-- 🟩 **Tekniske valg:** `TODO`. For eksempel `rem` fra start, eller felles hjelpefunksjoner for testene fra start.
-- 🟩 **Bruk av KI:** `TODO`.
-- 🟩⚠️ **Samarbeid og organisering:** `TODO`. For eksempel å reviewe fortløpende, så køen ikke vokser, og en jevnere commit-historikk. 311 av 390 commits kom i uke 47–48.
+- 🟧 **Tidligere bygging:** Vi skulle begynt å bygge tidligere, slik at vi kunne bygget nøyere og hatt mer tid til testing. Noe vi ville endret etter testingen, kom for sent. Et eksempel er nettadressen: med bedre tid kunne den vært bare «Worldbound» eller «Nomad», hvis domenet var ledig, i stedet for ibe160-2026.github.io/G113-rothe-storum.
+- 🟧 **Bruk av KI:** Bruke subagenter og flere terminaler fra start (se 7.4).
+- 🟧 **Oversikt og organisering:** Skaffe oversikt over hva som gjensto, og hvordan, mye tidligere. Den fikk jeg først da faglærer tipset om å lage SVG-er av prosessen. Vi skulle også tatt unna reviews fortløpende, så de ikke hopet seg opp.
 
 ### 7.3 Anbefalinger
 
