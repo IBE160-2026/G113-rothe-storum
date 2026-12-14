@@ -90,19 +90,14 @@
 - 🟦 **KI-bruk:** BMAD-skills for brief, PRD, arkitektur, UX, epics og sprint-plan. Promptene og beslutningene står i sesjonsloggene og i `.memlog.md` i hver planleggingsmappe.
 - 🟦 **Viktige prompts (stikkord, samlet fra loggene 12.12).** «Ordrett» betyr at brukerens egne ord står i kilden; «referat» betyr at loggen gjengir forespørselen. Ingen `.memlog.md` har ordrette prompts, og Thomas sine logger har nesten bare referater.
 
-  1. Okt, gruppen (referat): spillet skal ikke beskrives som bare en web-app, men som et responsivt nettleserspill for PC, nettbrett og mobil. → scope i briefen skrevet om.
-  2. 13.10, Thomas (referat): en siste KI-kvalitetssjekk av UX-spesifikasjonen før første commit. → 5 rettelser; KI-forslag som var merket som beslutninger, ble merket om.
-  3. 13.11, Christian (ordrett): «Ingen commit/push uten eksplisitt godkjenning». → arbeidsregelen for hele prosjektet.
-  4. 13.11, Christian (ordrett): «Never claim that functionality has been tested unless the tests have actually been executed.» → loggene skiller mellom det som ble kjørt og det som ikke ble kjørt.
-  5. 16.11, Christian (referat): reisekoden fra idémyldringen ble avvist, og Christian ba om en anbefaling i stedet for MoSCoW-tabellen. → lagring etter hver handling ble Must (#13).
-  6. 19.11, Christian (ordrett): «løse problemene med arkitekturen først». → arkitekturen rettet før code review av 1.2.
-  7. 28.11, Thomas (referat): finn hvorfor testen av bydagen av og til får tidsavbrudd, og rett det «uten å svekke testen». → rettelsen av #82.
-  8. 28.–29.11, Christian (ordrett): «Sett igang med alle punktene», etter at gatetegningene ble vurdert mot NFR-8. → NFR-8 «ikke godkjent» og nye tegninger i #112.
-  9. 30.11, Christian (ordrett): «Tenk at dere er designere, arkitekter og turister på tur.» → instruksen til tegne-agentene (chat-historikk 30.11, ikke i loggene).
-  10. 2.12, Thomas (ordrett, Teams): «Jeg godkjenner at vi skal gjøre alt digitalt…» → hele playtesten digital (#137).
-  11. 6.12, Christian (referat): ukesplan for Epic 5–7; Christian ga opp to av sine egne idéer etter at Claude sa imot. → planen for siste uke (#140).
-  12. 10.12, Christian (ordrett): «Første utkast er langt ifra bra nok». → én design-subagent per quiz-tegning.
-- 🟩 `TODO`: velg hvilke prompts som skal med, og skriv hvorfor de var viktige for *dere*.
+  1. 13.11, Christian (ordrett): «Ingen commit/push uten eksplisitt godkjenning». → arbeidsregelen for hele prosjektet.
+  2. 13.11, Christian (ordrett): «Never claim that functionality has been tested unless the tests have actually been executed.» → loggene skiller mellom det som ble kjørt og det som ikke ble kjørt.
+  3. 19.11, Christian (ordrett): «løse problemene med arkitekturen først». → arkitekturen rettet før code review av 1.2.
+
+🟧 **Hvorfor promptene var viktige (Christian):** Commit-regelen og testregelen var rekkverk for å holde kontrollen. KI skulle ikke committe uten godkjenning, og ikke påstå at noe var testet uten at testene var kjørt. Arkitekturen måtte rettes først, fordi det var viktig å få den til å virke før vi reviewet koden.
+
+🟧 **Hvordan jeg brukte KI i fase 1 (Christian):** Jeg startet med å sparre med ChatGPT om hva som var mulig å få til. Deretter brukte vi BMAD-skills for brief og PRD, som vi fylte ut sammen med Claude.
+
 
 **Fase 2: Utvikling (16. november – 13. desember)**
 
@@ -296,8 +291,10 @@
   - tilbakemeldingene fra faglærer er merket «utarbeidet med KI-støtte»;
   - prosessen bak gatetegningene er lagt i repoet som kontaktark per runde, med det som ble forkastet og rettet (#112).
 - 🟪 **Fakta om 7.4 (Thomas):** refleksjonene kommer fra Thomas (svarene i retrospektiven #185 og avklaringer 13.12). Claude Code ordnet og plasserte dem, rettet språket og koblet dem til PR- og issue-numre fra GitHub. Thomas har lest og godkjent teksten 13.12.2026. Det samme gjelder Thomas sitt avsnitt i 3.2.
-- 🟩 `TODO`: skriv med egne ord hvordan KI er brukt i rapporten: Claude Code samlet fakta, tall og kilder fra repoet og laget stikkord og spørsmål; refleksjonen og analysene er deres egne (emnet tillater KI-hjelp til det tekniske).
-- 🟩 **Spørsmål:** Hva hadde skjedd om dere ikke var åpne om KI-bruken?
+
+🟧 **Hvordan KI er brukt i rapporten (Christian):** Rapporten var relativt omfattende. Først prøvde jeg å få Claude til å svare på den, men i siste forelesning sa faglærer at det var våre egne refleksjoner han var ute etter. I starten gikk utfyllingen trått og tungt. Det løsnet da jeg samarbeidet med Claude. Den minnet meg på ting vi hadde gjort, satte spørsmålene i kontekst og utdypet dem, og deretter stilte den spørsmål som jeg svarte på. Det fungerte veldig bra.
+
+🟧 Hvis vi ikke hadde vært åpne om KI-bruken, hadde faglærer og sensor skjønt det. Vi hadde neppe strøket på grunn av det, men svarene ville ikke vært like relevante, og det ville trukket karakteren ned i stedet for opp. Jeg føler vi har landet på et godt sted. Brukt riktig er KI et fantastisk hjelpemiddel.
 
 ### 5.3 Påvirkning på læring og kompetanse
 
