@@ -15,9 +15,9 @@
 **Gruppemedlemmer:**
 
 - 🟦 Thomas Rothe – throt0705@himolde.no
-- 🟩 Christian Storum – `TODO` [Student-ID/E-post]
+- 🟦 Christian Storum – christian.e.storum@himolde.no
 
-🟩 **Dato:** `TODO` [DD.MM.ÅÅÅÅ]
+🟩 **Dato:** 15.12.2026
 
 ---
 
@@ -97,7 +97,6 @@
 🟧 **Hvorfor promptene var viktige (Christian):** Commit-regelen og testregelen var rekkverk for å holde kontrollen. KI skulle ikke committe uten godkjenning, og ikke påstå at noe var testet uten at testene var kjørt. Arkitekturen måtte rettes først, fordi det var viktig å få den til å virke før vi reviewet koden.
 
 🟧 **Hvordan jeg brukte KI i fase 1 (Christian):** Jeg startet med å sparre med ChatGPT om hva som var mulig å få til. Deretter brukte vi BMAD-skills for brief og PRD, som vi fylte ut sammen med Claude.
-
 
 **Fase 2: Utvikling (16. november – 13. desember)**
 
@@ -395,9 +394,9 @@
 - 🟦 **Skjermbilder av applikasjonen:** kartet i Bergen, ankomstkortet i København og «Day complete» med det første stempelet og albumbildet.
 
   ![Tre mobilskjermer fra Worldbound: kartet i Bergen, ankomstkortet i København og Day complete med stempelet og det første albumbildet](readme/worldbound-screens.png)
-
 - 🟦 **GitHub-repository:** https://github.com/IBE160-2026/G113-rothe-storum. PR- og issue-numre i teksten (for eksempel #148) viser hit.
 - 🟦 **Annen relevant dokumentasjon:**
+
   - testrapporten fra playtesten: `.docs/test-report/playtest-report.md`;
   - planlegging: `.docs/planning-artifacts/`, og implementasjon: `.docs/implementation-artifacts/`;
   - sesjonslogger: `.logs/albion812/` og `.logs/thomas-rothe/`.
