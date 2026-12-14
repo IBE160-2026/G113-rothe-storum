@@ -2,12 +2,6 @@
 
 > **Fargekoding (midlertidig – fjernes før innlevering):** 🟦 fakta formulert av Claude (sjekkes) · 🟨 stikkord/eksempler fra Claude (råstoff) · 🟥 inneholder en vurdering formulert av Claude (skriv om eller fjern) · ⚠️ utdatert · 🟩 ikke skrevet ennå (`TODO`, spørsmål) · 🟧 Christians tekst · 🟪 Thomas sin tekst (godkjent av ham). Merket står først i hvert avsnitt eller punkt; underpunkter har samme farge som punktet over.
 
-> 🟦 **Om dette utkastet.** Laget med Claude Code (Opus 5.5) 2026-11-29 etter malen i [`.docs/reference/reflection-report-template.md`](reference/reflection-report-template.md). Oppdatert 2026-11-30 med det som har skjedd siden (mergene 29.11, gatetegningene i #112 og Story 2.5), 2026-12-11 med tall og stikkord for 8.–11.12, og 2026-12-13 med stikkord for 12.–13.12. 2026-12-13 ble også Thomas sin del lagt inn (3.2 og 7.4), skrevet ut fra Thomas sine egne svar i retrospektiven (#185), med tall om hans arbeid fra GitHub. Fakta i kapittel 1–3 er hentet fra repoet, og kilden står i parentes. Kapittel 4–7 har bare **stikkord og eksempler fra repoet** og **spørsmål dere svarer på med egne ord**. Meningene og refleksjonene der skal være gruppens egne. I 7.4 er Thomas sin del skrevet ut fra hans egne svar, og Christian sin del er tom med vilje.
->
-> 🟦 **KI-regelen for rapporten (bekreftet av Christian 2026-12-12):** KI-hjelp er tillatt og oppfordres til det tekniske (fakta, tall, kilder, struktur), men refleksjonen og analysene skal være gruppens egne. KI skal brukes målrettet og fornuftig. Derfor har Claude bare lagt inn fakta med kilder, tall og spørsmål; vurderingene i kapittel 3.3 og 4–7 og hele 7.4 skrives av dere.
->
-> 🟩 **Før innlevering:** skriv åpent i 5.2 hvordan KI er brukt i rapporten. Fjern denne boksen og alle `TODO`-merker. Tall som endrer seg (tester, PR-er, commits) skal oppdateres på innleveringsdagen.
-
 ## 1. Gruppeinformasjon
 
 🟦 **Gruppenavn:** G113 – Worldbound (IBE160-2026/G113-rothe-storum)
@@ -25,12 +19,7 @@
 
 ### 2.1 Oversikt over prosjektet
 
-🟦 WORLDBOUND: NOMAD er et nettleserbasert reisespill for mobil. Spilleren starter i Bergen med €1 500 og 30 dager, reiser mellom destinasjoner med fly, tog eller buss, bruker bydager på severdigheter og samler stempler i passet. Målet er å komme hjem i tide med nok stempler (PRD).
-
-🟦 Prosjektet hadde to mål fra starten (product brief):
-
-1. 🟦 **Produktmålet:** et lite, men helhetlig spill som kan spilles fra start til slutt.
-2. 🟦 **Forskningsmålet:** å undersøke hvordan KI-agenter fungerer gjennom hele utviklingssyklusen, etter prinsippet «AI proposes, humans decide», med sporbarhet i Git fra prompt til rettet versjon.
+🟦 WORLDBOUND: NOMAD er et nettleserbasert reisespill for mobil. Spilleren starter i Bergen med €1 500 og 30 dager, reiser mellom byer og samler stempler i passet. Målet er å komme hjem i tide med nok stempler (PRD). Prosjektet hadde også et forskningsmål: å undersøke hvordan KI-agenter fungerer gjennom hele utviklingssyklusen, etter prinsippet «AI proposes, humans decide» (product brief).
 
 🟧 Vi valgte dette prosjektet, fordi vi tenkte det kunne være kult å prøve å lage et spill inspirert av et klassisk reisespill fra slutten av 90-tallet. Vi tenkte at med dagens teknologi og verktøy, ville vi kunne lage bedre grafikk, og flyt i spillet. Vi valgte det også fordi at alle andre prosjekter vi så på, følte vi at det var et stort behov for en database, eller materiale vi ikke hadde tilgang til. Med valget av denne oppgaven, ville alt vi trengte være tilgjengelig på internett, og i vår egen fantasi.
 
@@ -46,7 +35,7 @@
 
 **KI i prosessen:**
 
-🟦 Claude Code (Opus 5.5) gjorde det meste av det praktiske arbeidet i BMAD-arbeidsflyten: planleggingsdokumenter, specer, kode, tester og tekniske reviews. Vi bestemte krav, systemvalg og prioriteringer, og godkjente og merget hver PR. Reglene sto i `CLAUDE.md`: KI skulle ikke dikte opp historikk eller påstå at noe var testet uten å ha kjørt testen, og skulle ha et eksplisitt «ja» før den skrev filer, committet eller pushet. Hver økt ble logget i `.logs/` (ca. 135 logger), og åpne punkter ble ført som GitHub-issues. Ved frysen 13.12 har `main` 763 commits uten merge-commits (624 fra Christian og 132 fra Thomas) og 96 mergede PR-er.
+🟦 Claude Code (Opus 5.5) gjorde det meste av det praktiske arbeidet i BMAD-arbeidsflyten: planleggingsdokumenter, specer, kode, tester og tekniske reviews. Vi bestemte krav og prioriteringer, og godkjente og merget hver PR. Hver økt ble logget i `.logs/`. Ved frysen 13.12 hadde `main` 763 commits uten merge-commits (624 fra Christian og 132 fra Thomas) og 96 mergede PR-er.
 
 🟧 **Hvordan det var å styre KI (Christian):** Regelen om eksplisitt ja ga god kontroll. KI er god på å oppsummere og vise de viktigste punktene. En gamechanger var tipset fra faglærer om å få KI til å lage visualiseringsmodeller i SVG-format av arbeidsprosessene vi holdt på med.
 
@@ -58,17 +47,14 @@
 
 ### 2.3 Teknologi og verktøy
 
-- 🟦 **Frontend:** React og TypeScript (`strict`), bygget med Vite, og CSS Modules med design-tokens i `tokens.css` (AD-9).
-- 🟦 **Backend:** ingen. Appen er statiske filer. Spillreglene er en ren funksjonell kjerne i `src/rules/` (AD-1, AD-2).
-- 🟦 **Data:** spillinnholdet ligger som JSON i `content/` og valideres med zod (AD-7). Den eneste lagringen er `localStorage` bak én adapter (AD-8): navn og intro-flagg, og fra Story 6.1 hele reisen (autosave, #150). Lagring av en reise ble først bevisst flyttet til utvidelsen (Decision L), og så tatt inn igjen i siste uke (#140, #147).
-- 🟦 **KI-verktøy:** Claude Code (Opus 5.5) med BMAD-skills. Det gjelder blant annet `bmad-prd`, `bmad-architecture`, `bmad-build` og `bmad-review` med parallelle review-lag (adversarial, edge-case, verification-gap), i tillegg til `sesjonslogg`.
-- 🟦 **Testing:** Vitest, Testing Library og Playwright.
-- 🟦 **Kodekvalitet:** ESLint (`--max-warnings 0`) og Prettier.
+- 🟦 **Kode:** React og TypeScript med Vite. Det er ingen backend: appen er statiske filer, spillreglene er en ren kjerne i `src/rules/`, innholdet ligger som JSON, og lagringen skjer i nettleseren (`localStorage`).
+- 🟦 **KI-verktøy:** Claude Code (Opus 5.5) med BMAD-skills, blant annet for PRD, arkitektur, bygging og review.
+- 🟦 **Testing og kodekvalitet:** Vitest, Testing Library, Playwright, ESLint og Prettier.
 - 🟧 **Tidlig fase (før product brief):** Vi brukte ChatGPT til å utforske mulighetene før vi skrev product brief, og som teknisk hjelp, helt til vi fant ut at det var bedre å bare bruke Claude. Vi så videoer av Backpacker 2 på YouTube og søkte på Google etter nyere versjoner. Pitchen vår på 10 lysbilder fra september ligger i repoet (`imports/`).
-- 🟦 **Valg av stakk:** Pitchen planla Python, Docker og Supabase. Faglærer anbefalte i tilbakemeldingen på product brief (6.10) en enkel nettleserapp i TypeScript med lagring i nettleseren, og å vente med Supabase og Python. KI-agenten foreslo Vite, React og TypeScript i arkitekturen, og Thomas godkjente det i reviewen av PR #4.
+- 🟦 **Valg av stakk:** Pitchen planla Python, Docker og Supabase. Faglærer anbefalte i stedet en enkel nettleserapp i TypeScript (6.10), og KI-agenten foreslo Vite, React og TypeScript i arkitekturen.
 - 🟧 **Editor og KI-assistent:** Begge brukte VS Code. Thomas kjørte Claude Code i Terminal på Mac. Christian brukte Claude Code både i Terminal og i VS Code.
-- 🟦 **Enheter vi testet på:** Mac (begge), iPhone (Safari med VoiceOver, og Vivaldi i mobiltesten for `v1.0-core`), Android (Samsung Galaxy S25 Ultra med Chrome, #151) og en Windows 11-PC med Edge (README-testen). Firefox er ikke testet.
-- 🟦 **Andre verktøy:** BMAD, GitHub CLI (`gh`), GitHub Actions, GitHub Pages (den publiserte utgaven), Python (skriptene som tegnet gate- og quizbildene som SVG) og Microsoft Teams (se 2.2).
+- 🟦 **Enheter vi testet på:** Mac, iPhone, Android og en Windows-PC. Firefox er ikke testet.
+- 🟦 **Andre verktøy:** GitHub (CLI, Actions og Pages), Python-skript for tegningene, og Teams.
 
 🟧 Vi godtok forslaget fordi det fulgte rådet fra faglærer, som mente stakken passet godt til det vi skulle lage.
 
@@ -76,19 +62,10 @@
 
 **Fase 1: Planlegging (september – 19. november)**
 
-- 🟦 **Product brief** (15. september). Faglærer ga tilbakemelding 6. oktober:
-
-  - reglene måtte konkretiseres;
-  - innholdsmengden måtte bestemmes;
-  - det trengtes én primærspiller.
-
-  Briefen ble revidert 12.–13. oktober.
-- 🟦 **PRD** (13. oktober) med beslutninger før utvikling. Faglærer ga tilbakemelding 12. november.
-- 🟦 **UX:** Thomas skrev UX-spesifikasjonen for kjerneskjermene på mobil. DESIGN- og EXPERIENCE-dokumentene ble deretter laget i `ux/` og `ux-designs/`.
-- 🟦 **Arkitektur, epics og sprint-plan** (13. november), med tidslinjen S0–S4 frem mot 15. desember. Planen ble rettet etter Thomas sin review av PR #4. UI startet da allerede i S1, så S2 ikke skulle bli overbelastet.
-- 🟦 **Konkurrentresearch og idémyldring om lagring** (16. november). KI anbefalte autolagring i kjernen, men gruppen avviste det og la lagring i utvidelsen (Decision L).
-- 🟦 **KI-bruk:** BMAD-skills for brief, PRD, arkitektur, UX, epics og sprint-plan. Promptene og beslutningene står i sesjonsloggene og i `.memlog.md` i hver planleggingsmappe.
-- 🟦 **Viktige prompts (stikkord, samlet fra loggene 12.12).** «Ordrett» betyr at brukerens egne ord står i kilden; «referat» betyr at loggen gjengir forespørselen. Ingen `.memlog.md` har ordrette prompts, og Thomas sine logger har nesten bare referater.
+- 🟦 **Product brief** (15.9), revidert 12.–13.10 etter tilbakemelding fra faglærer om konkrete regler, innholdsmengde og én primærspiller.
+- 🟦 **PRD** (13.10), **UX** (Thomas skrev UX-spesifikasjonen for mobil) og **arkitektur, epics og sprint-plan** (13.11), med tidslinjen S0–S4 frem mot 15.12.
+- 🟦 **Idémyldring om lagring** (16.11): KI anbefalte autolagring i kjernen, men vi la lagring i utvidelsen (Decision L).
+- 🟦 **Viktige prompts** (ordrett fra loggene):
 
   1. 13.11, Christian (ordrett): «Ingen commit/push uten eksplisitt godkjenning». → arbeidsregelen for hele prosjektet.
   2. 13.11, Christian (ordrett): «Never claim that functionality has been tested unless the tests have actually been executed.» → loggene skiller mellom det som ble kjørt og det som ikke ble kjørt.
@@ -100,20 +77,9 @@
 
 **Fase 2: Utvikling (16. november – 13. desember)**
 
-- 🟦 **Arbeidsflyten per story:**
-  1. `bmad-build` skriver en spec i `.docs/implementation-artifacts/spec-*.md`, med «elicitation» for å finne kanttilfeller.
-  2. Implementasjon med tester i samme PR (AD-10).
-  3. Review med flere review-lag.
-  4. Hvert funn sjekkes mot koden og føres i specens «Review Triage Log» som rettet, avvist eller utsatt.
-  5. Walkthrough, og review fra det andre medlemmet.
-- 🟦 **S1:** regelkjernen (1.3, 1.4, 2.1, 3.1) og de første skjermene (1.5, 1.6).
-- 🟦 **S2:** spillbart UI (1.7, 2.3–2.5, 3.2, 3.3).
-- 🟦 **S3:** tester (4.1, 4.2), tilgjengelighet (4.3) og playtest (4.4).
-- 🟦 **Avvik fra planen** ble skrevet ned:
-  - S0 ble forlenget (sprint-plan);
-  - et sprint change proposal ble laget 25. november;
-  - arbeidsdelingen ble justert (#11).
-- 🟦 **Status 13. desember:** Epic 1–3, 5 og 6 er ferdige. I Epic 4 gjenstår repo-sjekken (4.5). Playtesten ble gjort digitalt 2. desember med fem spillere (#138). `v1.0-core` ble tagget 10. desember, og Work (batch 1 og 2) og kartet ble merget 10.–12. desember. Utvidelsen (S4) ble delvis gjennomført: autosave og Work kom med, mens Nomad mode (6.2) ble strøket. README-testen med en person utenfor gruppen (12. desember) viste at README manglet steg, og README ble skrevet om (#187). Siste merge før frysen var 13. desember.
+- 🟦 **Arbeidsflyten per story:** `bmad-build` skrev en spec, koden kom med tester i samme PR, flere review-lag gikk gjennom den, og hvert funn ble ført som rettet, avvist eller utsatt. Til slutt reviewet det andre medlemmet.
+- 🟦 **Sprintene:** S1 regelkjernen, S2 spillbart UI og S3 tester, tilgjengelighet og playtest. Avvik ble skrevet ned, blant annet en forlenget S0 og et sprint change proposal 25.11.
+- 🟦 **Status 13.12:** Epic 1–3, 5 og 6 er ferdige, og i Epic 4 gjenstår repo-sjekken (4.5). Playtesten ble gjort digitalt med fem spillere (#138), og `v1.0-core` ble tagget 10.12. Av utvidelsen kom autosave og Work med, mens Nomad mode ble strøket. README-testen med en person utenfor gruppen førte til en ny README (#187).
 
 🟧 **Hvordan jeg brukte KI i fase 2 (Christian):** En vanlig økt startet med at jeg ba Claude sjekke hva som var endret, hva som var gjort og hva som var neste steg. Det skjedde ofte gjennom `/bmad-build`, eller ved at Claude hentet opp neste story. Etter hvert som jeg fikk mer oversikt, kunne jeg sette i gang parallelle økter. Først var jeg begrenset av femtimersvinduet i Anthropic-abonnementet. Deretter nærmet jeg meg ukesgrensen, og da måtte jeg rett og slett krype til korset og oppgradere til Claude Ultra. Da begynte jeg å styre KI i flere retninger samtidig, og fremgangen gikk fortere, delvis fordi fristen nærmet seg.
 
@@ -129,8 +95,8 @@
 
 **Utfordring 1: Det høyeste målet i spillet kunne ikke nås** (12. desember, #148, #189)
 
-- 🟦 **Problem:** Balansetesten med ekte spørsmål i alle åtte byene viste at tittelen «Worldbound» for 8 stempler aldri kunne nås med €24 per riktig svar. Det manglet €45.
-- 🟦 **Løsning:** Worldbound ved 7 stempler (5 Tourist, 6 Globetrotter, 7–8 Worldbound). Bare tittelgrensen ble endret, ikke prisene eller reglene. Thomas godkjente, og endringen ble merget 12.12 (#189).
+- 🟦 **Problem:** Balansetesten med ekte spørsmål i alle åtte byene viste at tittelen «Worldbound» for 8 stempler aldri kunne nås. Det manglet €45.
+- 🟦 **Løsning:** Worldbound ved 7 stempler. Bare tittelgrensen ble endret, ikke prisene eller reglene (#189).
 
 🟧 Det var en tung beskjed å få, dagen før frysen. Hele verden falt bokstavelig talt sammen. Etter en kort tenkepause tenkte jeg at jeg bare måtte finne en løsning, og Claude og jeg begynte å brainstorme.
 
@@ -142,8 +108,8 @@
 
 **Utfordring 2: To PR-er som var riktige hver for seg, men ikke sammen** (8. desember, #146, #150)
 
-- 🟦 **Problem:** Work-reglene (#146, Thomas) og autosave (#150, Christian) var begge grønne i CI. Da Claude sjekket dem sammen i reviewen av #146, viste det seg at lagringen fjernet listen over brukte spørsmål. Etter en reload kunne spilleren tjene penger på de samme svarene igjen, og det bryter FR-16.
-- 🟦 **Løsning:** Lagringen ble rettet i #150 med 11 nye tester. Da det samme skjedde igjen med #161 (10.–11.12), fant Thomas feilen selv ved å merge lokalt mot `main` før han godkjente.
+- 🟦 **Problem:** Work-reglene (#146, Thomas) og autosave (#150, Christian) var grønne hver for seg. Testet sammen viste det seg at lagringen glemte hvilke spørsmål som var brukt, så spilleren kunne tjene penger på de samme svarene igjen.
+- 🟦 **Løsning:** Lagringen ble rettet i #150 med 11 nye tester. Da det samme skjedde med #161, fant Thomas feilen selv ved å teste mot `main` før han godkjente.
 
 🟧 Den første tanken var: Å nei, hva er galt? Er hele greia ødelagt? Begge PR-ene var jo grønne. Jeg måtte bare spørre Claude om hvordan vi kunne løse det.
 
@@ -153,9 +119,7 @@
 
 ### 3.2 Samarbeidsutfordringer
 
-- 🟦 **Konflikter i `sprint-status.yaml`:** feltet `last_updated` ga konflikter i nesten alle PR-er. Løsningen var at status bare endres på `main` etter merge (#104, #108).
-- 🟦 **Avhengigheter mellom PR-er:** PR-er bygget på hverandre (#91 → #105, #95), og merge-rekkefølgen måtte koordineres (#108 → #111 → #101).
-- 🟦 **Review-køen:** Christians PR-er ventet median 14 timer fra de ble åpnet til de ble merget, og den lengste ventet 104 timer. 29. november ventet elleve PR-er med grønn CI på review eller merge.
+- 🟦 **Konflikter og kø:** feltet `last_updated` i `sprint-status.yaml` ga konflikter i nesten alle PR-er, så status endres nå bare på `main` etter merge (#104). PR-er bygget på hverandre, og merge-rekkefølgen måtte koordineres. Christians PR-er ventet median 14 timer på merge, og 29.11 ventet elleve PR-er på review.
 - 🟪 **Thomas sin opplevelse** (egne svar i retrospektiven, #185): samarbeidet og kommunikasjonen med Christian fungerte godt. Det som var vanskelig, var tiden. Det å vente på den andres review og godkjenning bremset av og til fremdriften, selv om de kontrollene var viktige for kvaliteten.
 
 🟧 **Christians opplevelse:** Det ble en del ventetid på review etter hvert, og det måtte mases og purres en del, men vi er to travle folk, så det er forståelig. I de tidlige fasene hadde jeg plutselig mange reviews å gjøre som jeg ikke var klar over. Dette bedret seg etter hvert som vi begynte å spørre Claude hva som sto utestående, eller kommuniserte direkte med hverandre gjennom Teams. Det var ikke alltid like lett å plukke opp beskjeder gjennom GitHub.
@@ -174,15 +138,9 @@
 
 ### 3.3 KI-spesifikke utfordringer
 
-- 🟦 **Review-funn fra KI som ikke holdt:**
-
-  - Story 1.2: 33 funn, og 18 ble forkastet med begrunnelse;
-  - Story 1.4: 27 funn, og 14 ble avvist;
-  - stempelkomponenten: 12 av 23 funn ble avvist etter at Christian spurte «sikker?»;
-  - 29. november påsto et review-lag at e2e-jobben aldri hadde kjørt i CI. Den hadde kjørt, og 33 av 33 tester besto.
-- 🟦 **KI-en som gikk for fort:** Claude skrev at Thomas hadde tatt en beslutning som var gruppens, og la inn et playtest-mål med en grense Claude hadde funnet på. Christian rettet det.
-- 🟦 **Faktafeil i innhold:** i Story 2.2 ble 8 av 24 fakta endret etter faktasjekken med websøk, blant dem London, Tivoli, Topkapı og Senso-ji.
-- 🟦 **Gatetegningene (#106, #112):** Christian avviste KIs første versjon. Tegningene ble laget på nytt over fem runder med review-subagenter og rettelser by for by. Feil KI ikke så selv: Roma «ligner for mye på Paris», Sydney «kunne vært hvor som helst», og en fold gikk gjennom halvmånen i det tyrkiske flagget.
+- 🟦 **Review-funn som ikke holdt:** I Story 1.2 ble 18 av 33 funn forkastet, i 1.4 ble 14 av 27 avvist, og i stempelkomponenten 12 av 23 etter at Christian spurte «sikker?».
+- 🟦 **Faktafeil:** 8 av 24 fakta i Story 2.2 ble endret etter faktasjekk med websøk.
+- 🟦 **Gatetegningene (#106, #112):** KIs første versjon ble avvist og laget på nytt over fem runder. Feil KI ikke så selv: Roma «ligner for mye på Paris», og Sydney «kunne vært hvor som helst».
 
 🟧 **Hva vi lærte (Christian):** Funnene fra KI ble undersøkt og sjekket. Hvis et funn ikke ga mening, var det lett å rette opp i.
 
@@ -197,8 +155,6 @@
 ---
 
 ## 4. Kritisk vurdering av KI sin påvirkning
-
-> 🟨 Stikkord fra repoet → **dere skriver vurderingen.**
 
 ### 4.1 Fordeler med KI-assistanse
 
@@ -254,27 +210,16 @@
 
 ## 5. Etiske implikasjoner
 
-> 🟦 Stoff i addendumet til briefen (§ Ethics) og i repoet → **dere skriver drøftingen.**
-
 ### 5.1 Ansvar og eierskap
 
-- 🟦 **Fra addendumet:** gruppen har ansvaret for koden, kvaliteten, testene, innholdet og valgene, uansett hvor mye KI har bidratt.
-- 🟦 **Opphavsrett:**
-  - hver severdighet og hvert foto har feltene `source`, `author` og `licence` (AD-7);
-  - README har en egen seksjon om kreditering av innhold og bilder;
-  - spillet skal være uavhengig av Backpacker 2, med inspirasjon, men uten kopiering;
-  - gatetegningene er tegnet etter fotografier fra Wikimedia Commons. Er fotoet CC BY eller CC BY-SA, er tegningen CC BY-SA 4.0. Er fotoet i det fri eller CC0, er tegningen CC0. Seks tegninger er CC BY-SA og to er CC0, og fotografen og lisensen står i `content/destinations.json` (#112). Underveis ble lisensen for København rettet fra CC0 til CC BY-SA.
+- 🟦 **Fra addendumet til briefen:** gruppen har ansvaret for koden, kvaliteten, testene, innholdet og valgene, uansett hvor mye KI har bidratt.
+- 🟦 **Opphavsrett:** hvert foto og hver severdighet har kilde, forfatter og lisens, og README krediterer innhold og bilder. Gatetegningene er tegnet etter fotografier fra Wikimedia Commons, og lisensen følger fotoet.
 
 🟧 KI har skrevet koden på bestilling fra oss. Koden er vår, og den tilhører hele gruppen. Thomas og jeg står ansvarlige hvis noe er feil, for da har vi ikke testet eller sett over skikkelig.
 
 ### 5.2 Transparens
 
-- 🟦 **Eksempler:**
-  - sesjonslogger for hver økt;
-  - «Co-Authored-By: Claude» på commits;
-  - KI-styring nevnes i PR-beskrivelsene;
-  - tilbakemeldingene fra faglærer er merket «utarbeidet med KI-støtte»;
-  - prosessen bak gatetegningene er lagt i repoet som kontaktark per runde, med det som ble forkastet og rettet (#112).
+- 🟦 **Eksempler:** sesjonslogger for hver økt, «Co-Authored-By: Claude» på commits, KI-styring i PR-beskrivelsene og kontaktark for hver runde med gatetegninger (#112).
 - 🟪 **Fakta om 7.4 (Thomas):** refleksjonene kommer fra Thomas (svarene i retrospektiven #185 og avklaringer 13.12). Claude Code ordnet og plasserte dem, rettet språket og koblet dem til PR- og issue-numre fra GitHub. Thomas har lest og godkjent teksten 13.12.2026. Det samme gjelder Thomas sitt avsnitt i 3.2.
 
 🟧 **Hvordan KI er brukt i rapporten (Christian):** Rapporten var relativt omfattende. Først prøvde jeg å få Claude til å svare på den, men i siste forelesning sa faglærer at det var våre egne refleksjoner han var ute etter. I starten gikk utfyllingen trått og tungt. Det løsnet da jeg samarbeidet med Claude. Den minnet meg på ting vi hadde gjort, satte spørsmålene i kontekst og utdypet dem, og deretter stilte den spørsmål som jeg svarte på. Det fungerte veldig bra.
@@ -291,12 +236,7 @@
 
 ### 5.5 Datasikkerhet og personvern
 
-- 🟦 **Fra repoet:**
-  - ingen hemmeligheter i repoet (`.gitignore` utelukker `.env`);
-  - appen lagrer navn, intro-flagg og, fra Story 6.1, reisen (autosave) lokalt i nettleseren; ingenting sendes til en server;
-  - i faktasjekk-dokumentet ble den lokale stien redigert bort;
-  - `CLAUDE.md` og minnet sier at KI ikke skal sende personopplysninger til eksterne tjenester;
-  - planen for playtesten bruker P1–P5 i stedet for navn (reviewen av #109).
+🟦 Ingen hemmeligheter ligger i repoet, appen lagrer bare lokalt i nettleseren, og playtesten brukte P1–P5 i stedet for navn.
 
 🟧 Vi prøvde å sette opp begrensninger i starten. I begynnelsen var jeg skeptisk til å slippe KI til på maskinen, men bekymringen ble mindre etter hvert. Jeg er usikker på når jeg ga tilgang til alle filstiene på maskinen. KI har også fått personlig informasjon som navn og e-post. Det er litt skremmende når den sier «slik jeg kjenner deg, tror jeg du ville svart …».
 
@@ -306,20 +246,9 @@
 
 ### 6.1 Kodekvalitet og vedlikehold
 
-- 🟨 **Eksempler:**
-  - streng arkitektur som håndheves (ESLint, `strict`, ingen TODO eller `any` i `src/`);
-  - mappetreet i ARCHITECTURE-SPINE hang etter koden (#125);
-  - e2e-hjelpefunksjonene ble duplisert på tvers av filer (reviewen av #95).
-
 🟧 Jeg tror det er lett å vedlikeholde, fordi alt ligger tilgjengelig i repoet.
 
 ### 6.2 Standarder og beste praksis
-
-- 🟨 **Eksempler på svake KI-løsninger:**
-  - skriftstørrelser i `px`, som brøt med 200 % tekst (#97);
-  - prisregning med flyttall (#26);
-  - tester som passerer før skjermen er tegnet (reviewen av #95);
-  - `.check({ force: true })`, som hopper over Playwrights sjekk av om et element kan klikkes.
 
 🟧 Forslag fra KI må alltid sjekkes av et menneske. Det fungerte best når KI først viste hva den ville gjøre, og vi godkjente før noe ble endret.
 
