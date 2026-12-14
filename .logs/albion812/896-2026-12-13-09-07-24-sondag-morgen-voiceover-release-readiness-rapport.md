@@ -223,3 +223,5 @@ Kveld: Thomas godkjente #185, #126, #201 og #202. Merge alle fire, oppdatere spr
 ### Åpne punkter
 - Christian leverer PDF-en 15.12.
 - 4.5 står som `in-progress` fordi AC1 ikke ble oppfylt; #165, #180 og #151 er kjente begrensninger.
+
+**Tillegg samme kveld (etter levering):** Christian leverte PDF-en. Ryddet på GitHub etter godkjenning: issue #200 (release-verifisering) lukket med kommentar om sjekken, og de 10 remote-grenene som var merget inn i `main`, slettet (`audit-fix`, `docs-readme-final`, `fix-194-album-back`, `fix-day-complete-double-read`, `keyboard-118`, `reflection-report-draft`, `release-readiness-draft`, `repo-check-record`, `retro-epics-1-5`, `story-4-5-readme-test`). Bare `main` står igjen på GitHub. Åpne issues er nå de åtte kjente begrensningene (#190, #180, #175, #165, #149, #145, #144, #119).
