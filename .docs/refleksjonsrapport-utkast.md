@@ -113,10 +113,9 @@ Etterpå ble vi nok mer nøyaktige, og vi avtalte å ta unna ting fortløpende, 
 
 ### 3.2 Samarbeidsutfordringer
 
-- **Konflikter og kø:** feltet `last_updated` i `sprint-status.yaml` ga konflikter i nesten alle PR-er, så status endres nå bare på `main` etter merge (#104). Christians PR-er ventet median 14 timer på merge, og 29.11 ventet elleve PR-er på review.
-- **Thomas sin opplevelse** (egne svar i retrospektiven, #185): samarbeidet og kommunikasjonen med Christian fungerte godt. Det som var vanskelig, var tiden. Det å vente på den andres review og godkjenning bremset av og til fremdriften, selv om de kontrollene var viktige for kvaliteten.
+**Thomas sin opplevelse** (egne svar i retrospektiven, #185): samarbeidet og kommunikasjonen med Christian fungerte godt. Det som var vanskelig, var tiden. Det å vente på den andres review og godkjenning bremset av og til fremdriften, selv om de kontrollene var viktige for kvaliteten.
 
-**Christians opplevelse:** Det ble en del ventetid på review etter hvert, og det måtte mases og purres en del, men vi er to travle folk, så det er forståelig. I de tidlige fasene hadde jeg plutselig mange reviews å gjøre som jeg ikke var klar over. Dette bedret seg etter hvert som vi begynte å spørre Claude hva som sto utestående, eller kommuniserte direkte med hverandre gjennom Teams. Det var ikke alltid like lett å plukke opp beskjeder gjennom GitHub. Thomas jobbet mye med spillreglene, som jeg synes var vanskelig, og hver gang jeg sto fast, var han tilgjengelig.
+**Christians opplevelse:** Det ble en del ventetid på review etter hvert (PR-ene mine ventet median 14 timer før merge), og det måtte mases og purres en del, men vi er to travle folk, så det er forståelig. I de tidlige fasene hadde jeg plutselig mange reviews å gjøre som jeg ikke var klar over. Dette bedret seg etter hvert som vi begynte å spørre Claude hva som sto utestående, eller kommuniserte direkte med hverandre gjennom Teams. Det var ikke alltid like lett å plukke opp beskjeder gjennom GitHub. Thomas jobbet mye med spillreglene, som jeg synes var vanskelig, og hver gang jeg sto fast, var han tilgjengelig.
 
 Det er nok eksempler på at det gikk litt fort i svingene, for eksempel at PR-er ble merget uten gyldig godkjenning (#137, og en endring i PRD-en som kom etter godkjenningen i #181). Det var dumt, vi mistet litt oversikten. Heldigvis gikk det an å rette opp i etterkant, og det gjorde meg mer bevisst på hvordan jeg kjørte parallelle økter. Vi skjønte vel ikke helt hvordan prosessen foregikk før vi kom et stykke ut i prosjektet. I ettertid ble vi bedre på å sjekke om ting var klart, og at det ikke oppsto konflikter når vi merget.
 
@@ -318,4 +317,4 @@ Jeg er fornøyd med resultatet, og jeg synes det er kjempebra. Skulle jeg gjort 
 
 ---
 
-**Ordantall:** ca. 4 970 ord.
+**Ordantall:** ca. 4 940 ord.
