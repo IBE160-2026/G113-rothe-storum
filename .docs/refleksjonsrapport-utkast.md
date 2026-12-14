@@ -70,7 +70,7 @@
 - 🟦 **Enheter vi testet på:** Mac (begge), iPhone (Safari med VoiceOver, og Vivaldi i mobiltesten for `v1.0-core`), Android (Samsung Galaxy S25 Ultra med Chrome, #151) og en Windows 11-PC med Edge (README-testen). Firefox er ikke testet.
 - 🟦 **Andre verktøy:** BMAD, GitHub CLI (`gh`), GitHub Actions, GitHub Pages (den publiserte utgaven), Python (skriptene som tegnet gate- og quizbildene som SVG) og Microsoft Teams (se 2.2).
 
-🟩 `TODO`: hvorfor dere godtok forslaget om stakken (én eller to setninger).
+🟧 Vi godtok forslaget fordi det fulgte rådet fra faglærer, som mente stakken passet godt til det vi skulle lage.
 
 ### 2.4 Utviklingsfaser
 
@@ -215,7 +215,7 @@
 
 🟧 Jeg forstår mer av hvordan en app er bygget opp og hvordan GitHub fungerer. Det jeg har lært mest av, er kanskje BMAD-rammeverket. Det er laget av utviklere, og man følger det steg for steg. Gjennom det lærte jeg hvordan man kan få forskjellige KI-agenter til å gjøre forskjellige jobber. Mens jeg sitter her og reflekterer, ser jeg at dette egentlig var det som sto i emnebeskrivelsen: at vi skulle lære å bruke KI i forskjellige roller i et utviklingsprosjekt.
 
-🟧 Jeg skjønner ikke helt valget av stack, eller hvordan Docker fungerer. Docker var med i den opprinnelige stacken etter forslag fra meg, fordi vi hadde fått beskjed om at vi trengte Docker i faget, og ble omtalt som sandkassen vår, et sted der vi tester om ting fungerer. Jeg skjønner fortsatt ikke hvordan det henger sammen.
+🟧 Docker var med i pitchen etter forslag fra meg, fordi vi hadde fått beskjed om at vi trengte Docker i faget. Den ble omtalt som sandkassen vår, et sted der vi tester om ting fungerer. Den endelige stakken ble valgt etter råd fra faglærer, som mente den passet til det vi skulle lage (se 2.3). Hvordan Docker henger sammen med resten, skjønner jeg fortsatt ikke helt.
 
 **Kvalitet på koden:**
 
