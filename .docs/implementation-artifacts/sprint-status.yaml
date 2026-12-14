@@ -33,7 +33,7 @@
 #   touch it (neither story lines nor last_updated); state the intended status in the PR
 #   description instead. Enforced for bmad-build and bmad-code-review via _bmad/custom/*.toml.
 generated: 11-13-2026 15:53
-last_updated: 12-13-2026 16:09
+last_updated: 12-14-2026 20:10
 project: Worldbound Nomad
 project_key: NOKEY
 tracking_system: file-system
@@ -47,7 +47,7 @@ development_status:
   1-5-start-screen-and-first-time-intro-ui: done
   1-6-map-screen-and-route-sheet-ui: done
   1-7-travel-and-travel-home-ui: done
-  epic-1-retrospective: optional
+  epic-1-retrospective: done
 
   epic-2: done
   2-1-city-day-stamps-and-sights-rules: done
@@ -55,13 +55,13 @@ development_status:
   2-3-arrival-fact-card-ui: done
   2-4-city-day-screen-and-day-complete-ui: done
   2-5-passport-stamps-and-photo-album-ui: done
-  epic-2-retrospective: optional
+  epic-2-retrospective: done
 
   epic-3: done
   3-1-goal-call-home-and-end-rules-rules: done
   3-2-call-home-and-can-t-continue-sheets-ui: done
   3-3-journey-summary-and-new-journey-ui: done
-  epic-3-retrospective: optional
+  epic-3-retrospective: done
 
   epic-4: in-progress
   4-1-journey-and-balance-tests-rules: done
@@ -70,17 +70,17 @@ development_status:
   4-4-playtest-and-test-report: done
   4-5-readme-runnability-and-repository-check: in-progress
   4-6-playtest-build: done
-  epic-4-retrospective: optional
+  epic-4-retrospective: done
 
   epic-5: done
   5-1-shift-and-question-sequence-rules: done
   5-2-trivia-content-batch-1: done
   5-3-work-shift-ui-rank-titles-and-transport-icons: done
-  epic-5-retrospective: optional
+  epic-5-retrospective: done
 
   epic-6: done
   6-1-autosave-and-continue-journey: done
-  epic-6-retrospective: optional
+  epic-6-retrospective: done
 
   epic-7: backlog
   epic-7-retrospective: optional
