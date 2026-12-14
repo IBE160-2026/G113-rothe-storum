@@ -176,3 +176,24 @@ Mandag: skrive ferdig refleksjonsrapporten (#198, PR #126) med Christians egne s
 - #185: Thomas godkjenner `c66c653`, Christian merger. Deretter retrospektivene til `done` i sprint-status på `main` (egen commit).
 - #126 / #198: Thomas leser og godkjenner. Deretter merge, og PDF lages (Markdown → HTML med skjermbildet bakt inn → Chrome headless). Christian ser gjennom PDF-en før innlevering 15.12.
 - Repo-sjekk (4.5/AC2), full testkjøring og release-tag gjenstår fortsatt.
+
+## 2026-12-14 kl. 16:30 — Albion812
+
+### Oppgave
+Mens Thomas leser #185 og #126: ta repo-sjekken (Story 4.5, AC2) på sluttcommit, rette funnene fra `npm audit` og føre sjekken inn i 4.5-specen.
+
+### Plan
+- Ren worktree `repo-check-1412` på `origin/main` `e98f470`: statisk sjekk og full kjøring.
+- To PR-er i hver sin worktree (`audit-fix`, `repo-check-record`), godkjent av Christian («Sett igang a og B», «ja»).
+
+### Resultat
+- **Repo-sjekk på `e98f470`, oppfylt:** ingen hemmeligheter, ingen sporede `dist/`, `node_modules/` eller `.env`; `.gitignore` dekker dem. README har struktur- og dokumentasjonslenker; `technology.md` er merket ekstern; 32 bilde- og 6 gatetegningskreditter. Største fil er pitch-pptx-en (2,9 MB, beholdt). Ren kjøring: `npm ci`, lint, vitest 930/930, build (advarsel om chunk > 500 kB), Playwright 66/66.
+- **`npm audit`:** `cross-spawn` 7.0.6 (critical) og `minimatch` 11.0.8 (low), begge via ESLint, kun dev.
+- **PR #201** (`audit-fix`): `npm audit fix`, bare `package-lock.json` (cross-spawn 7.1.2, minimatch 11.0.13). 0 sårbarheter, lint OK, 930/930, build OK. E2e ikke kjørt på nytt lokalt.
+- **PR #202** (`repo-check-record`): AC2-raden i `spec-4-5` oppdatert med sjekken 14.12; AC1 står fortsatt som ikke oppfylt, status `in-progress`.
+- Thomas er reviewer på begge. Melding lagt på utklippstavlen for Teams.
+
+### Åpne punkter
+- Thomas: #185, #126, #201, #202. Etter merge av #185: retrospektivene til `done` i sprint-status på `main`. Etter merge av #126: PDF, som Christian ser gjennom før innlevering 15.12.
+- Release-tag etter merge av #185 og #126.
+- Worktreene `repo-check-1412`, `audit-fix` og `repo-check-record` fjernes etter merge.
