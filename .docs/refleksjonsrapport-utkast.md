@@ -353,12 +353,13 @@
 
 ### 7.1 Viktigste lærdommer
 
-🟩 `TODO`: 3–5 punkter med egne ord. Mulige tema fra repoet:
+🟧 **Christian:**
 
-- 🟨 Funn fra KI må sjekkes før de rettes.
-- 🟨 Tester må kunne feile.
-- 🟨 Planer må holdes oppdatert.
-- 🟨 Små PR-er og avhengighetene mellom dem.
+1. **Subagenter som sjekker hverandre.** Det viktigste jeg tar med meg er å la subagenter utvikle og hovedagenten sjekke, før jeg ser resultatet (se 7.4).
+2. **Be KI vise forslaget før den endrer noe.** Claude viser forslaget og venter på et «ja» før den skriver eller committer.
+3. **Ikke vær fornøyd med første utkast.** Resultatet blir bare så godt som beskrivelsen (se 3.3).
+4. **Parallelle økter trenger hvert sitt rom.** Hver økt må ha sin egen arbeidsmappe, ellers går de i beina på hverandre.
+5. **Lær ved å gjøre.** Den beste måten å lære et program på, er å arbeide med det (se 7.4).
 
 ### 7.2 Hva ville dere gjort annerledes?
 
